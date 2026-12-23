@@ -3056,10 +3056,10 @@ html header .ctl:has(.dpan.open){z-index:46}
 header .ctl .dpan #month,header .ctl .dpan #today{flex:none!important;width:100%!important;height:46px!important;min-height:46px!important;font-size:16px!important;text-align:center;text-align-last:center;justify-content:center}
 /* Titre : le logo (la lampe) et le nom, au milieu entre la lecture et le son */
 html header #ttl{order:3!important;flex:1 1 100%!important;position:relative;z-index:1;display:flex!important;align-items:center;justify-content:center;gap:9px;height:36px;margin:0!important;padding:0!important;font:700 27px/1 Spectral,Georgia,serif!important;letter-spacing:.04em;color:#ffe9a8!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-/* Le mot est centré sous le soleil ; la lampe, allumée dans sa niche vert foncé (outils/logo/logo.py), se pose à côté sans le décaler */
+/* Le mot est centré sous le soleil ; la lampe (outils/logo/logo.py) se pose à côté sans le décaler */
 html header #ttl{overflow:visible!important}
-html header #ttl::before{flex:none;width:56px;height:90px;margin:-52px 0 0!important;margin-inline-start:-65px!important;background-image:url(img/lampe-titre.webp);filter:drop-shadow(0 0 3px rgba(255,236,160,.9)) drop-shadow(0 0 12px rgba(255,206,80,.85))}
-html[dir=rtl] header #ttl::before,html [dir=rtl] header #ttl::before{margin-inline:-81px 16px!important}/* مصباح est plus court : la lampe s'écarte des rayons du soleil */
+html header #ttl::before{flex:none;width:187px;height:209px;margin:-109px -62px -62px!important;margin-inline-start:-133px!important;background-image:url(img/lampe-titre.webp);filter:none;pointer-events:none}/* 63 x 85 pour la lampe, 62 de lumière autour */
+html[dir=rtl] header #ttl::before,html [dir=rtl] header #ttl::before{margin-inline:-150px -46px!important}/* مصباح est plus court : la lampe s'écarte des rayons du soleil */
 html header #ttl small{display:none!important}
 [dir=rtl] header #ttl{font:700 27px/1 Amiri,serif!important;letter-spacing:0;padding-bottom:7px!important}
 </style>
