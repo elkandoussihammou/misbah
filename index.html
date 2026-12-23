@@ -1235,7 +1235,7 @@ window.__prayTimes=times;
 .qbox{position:relative}
 .qsrc{font-size:11px;color:#6b6b6b;text-align:center;margin-top:4px}
 </style>
-<div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qgear" type="button" aria-expanded="false" aria-controls="qnav"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg></button><button id="qstp" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" fill="#3b1c00" d="M-6-7h4v14h-4zM2-7h4v14h-4z"/></svg></button><button id="qdef" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" fill="#3b1c00" d=""/></svg></button><div class="cbox qbox">
+<div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qgear" type="button" aria-expanded="false" aria-controls="qnav"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg></button><button id="qmk" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" d="M-6-10H6V10L0 5-6 10Z"/></svg><span class="qml" hidden></span></button><button id="qstp" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" fill="#3b1c00" d="M-6-7h4v14h-4zM2-7h4v14h-4z"/></svg></button><button id="qdef" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" fill="#3b1c00" d=""/></svg></button><div class="cbox qbox">
 <div class="qtop"><select id="qsel" aria-label="Sourate" hidden></select><button id="qselb" type="button"></button><div id="qriw" role="group" aria-label="Riwaya"><button type="button" data-rw="hafs">حفص</button><button type="button" data-rw="warsh">ورش</button></div><span id="qjz" hidden></span><span id="qpn" hidden></span><button id="qver" type="button" aria-haspopup="menu"></button></div><div id="qvm" role="menu" hidden></div>
 <div class="qleg" id="qleg"></div><div id="qpick" role="dialog" aria-modal="true"><div class="qph"><b id="qpt"></b><button id="qpx" type="button">✕</button></div><div class="qpl" id="qpl"></div></div>
 <div class="qtxt" id="qtxt"></div>
@@ -1305,9 +1305,33 @@ const vShut=()=>{$('qvm').hidden=true};
 function vMenu(b){const m=$('qvm'),k=vKey(),r=b.getBoundingClientRect();if(!m.hidden){vShut();return}
  m.innerHTML=VERS.map(v=>`<button type="button" role="menuitemradio" aria-checked="${v[0]===k}" data-v="${v[0]}">${v[1][L()]}</button>`).join('')+(window.__hifdOpen?`<button type="button" role="menuitem" class="hf" data-hifd>${{fr:'Hifd al-Qur’an',en:'Hifd al-Qur’an',ar:'حفظ القرآن'}[L()]}</button>`:'');m.hidden=false;
  m.style.top=r.bottom+4+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px'}
+// premier verset visible à l'écran, dans la version ouverte (null sur la couverture)
+function vTop(){const t=LV()?document.querySelector('#qbk .lvp.on .lvt'):$('qtxt');if(!t)return null;
+ const r=t.getBoundingClientRect(),l=[...t.querySelectorAll(':is(.pg,.tva)>span[data-y]:not(.an),#qtxt>span[data-y]:not(.an)')],a=x=>x.getClientRects()[0],e=l.find(x=>a(x)&&a(x).top>=r.top-4&&a(x).bottom<r.bottom-30)||l.find(x=>x.getBoundingClientRect().bottom>r.top+28);
+ return e?{s:+e.dataset.s||cur,y:+e.dataset.y}:null}
+// amène un verset en haut de la page
+function vPut(e,d){const q=e&&e.closest('.qtxt');if(q)q.scrollTop+=e.getClientRects()[0].top-q.getBoundingClientRect().top-d}
+// st.rd : dernier verset lu, le même pour les trois versions ; « Reprendre la lecture » et l'ouverture y ramènent
+function rdKeep(){const v=vTop();if(v)st.rd=v}
+const rdIs=v=>!!v&&!!st.rd&&v.s===st.rd.s&&v.y===st.rd.y;
+// --- Signet : #qmk. Dans la page, il se pose sur la lecture en cours (le toucher encore l'annule) ; sur la couverture, il dit où il est et y ramène. ---
+let mkOld,mkAt=0;
+const bmName=()=>{const n=Q.n[st.bm.s-1],p=pgOf(st.bm.s,st.bm.y+1);return L()==='ar'?`سورة ${n[0]} · صفحة ${AN(p)}`:`${n[1]} · page ${p}`};
+function mkSt(){if(!Q)return;const b=$('qmk'),c=LV()&&bP===0,m=b.querySelector('.qml'),x=L();let on=!!st.bm;
+ if(on&&!c)on=LV()?pgOf(st.bm.s,st.bm.y+1)===bP:SP(st.bm.s,st.bm.y).some(e=>{if(cur!==st.bm.s)return false;const r=e.getBoundingClientRect(),q=$('qtxt').getBoundingClientRect();return r.bottom>q.top&&r.top<q.bottom});
+ b.classList.toggle('on',on);m.hidden=!c;m.textContent=st.bm?bmName():{fr:'Signet',en:'Bookmark',ar:'العلامة'}[x];
+ b.setAttribute('aria-label',c?{fr:'Aller au signet',en:'Go to bookmark',ar:'اذهب إلى العلامة'}[x]:{fr:'Poser le signet ici',en:'Place the bookmark here',ar:'ضع العلامة هنا'}[x])}
+function mkSet(v){if(v)st.bm=v;else delete st.bm;save();document.querySelectorAll('#qrdlg .an.bm').forEach(e=>e.classList.remove('bm'));if(v&&(LV()||cur===v.s))SP(v.s,v.y).forEach(e=>e.classList.contains('an')&&e.classList.add('bm'));if(!LV())relay();
+ $('qbmb').hidden=!v;$('qbmb').onclick=()=>gobm();const h=document.querySelector('#qtxt .qbm');if(h&&v)h.querySelector('span').textContent={fr:'🔖 Signet : ',en:'🔖 Bookmark : ',ar:'🔖 العلامة : '}[L()]+(L()==='ar'?Q.n[v.s-1][0]+' '+AN(v.y+1):Q.n[v.s-1][1]+' '+v.s+':'+(v.y+1));mkSt()}
+$('qmk').onclick=()=>{if(!Q||bT||bBusy)return;nv(false);const x=L(),say=t=>window.__toast&&__toast(t);
+ if(LV()&&bP===0){if(st.bm)bookOpen(st.bm.s,st.bm.y,true);else say({fr:'Pas encore de signet. Pendant la lecture, touchez cette étoile pour le poser.',en:'No bookmark yet. While reading, tap this star to place it.',ar:'لا توجد علامة بعد. أثناء القراءة، اضغط على هذه النجمة لوضعها.'}[x]);return}
+ if(mkAt&&performance.now()-mkAt<6000){mkAt=0;mkSet(mkOld);say({fr:'Signet annulé.',en:'Bookmark undone.',ar:'تم التراجع عن العلامة.'}[x]);return}
+ const p=document.querySelector(LV()?'#qbk .lvp.on span.pl[data-y]':'#qtxt span.pl[data-y]'),v=p?{s:+p.dataset.s||cur,y:+p.dataset.y}:vTop();if(!v)return;
+ mkOld=st.bm;mkAt=performance.now();mkSet(v);SP(v.s,v.y).forEach(e=>{e.classList.remove('bmf');void e.offsetWidth;e.classList.add('bmf')});
+ say({fr:'🔖 Signet posé : ',en:'🔖 Bookmark placed: ',ar:'🔖 تم وضع العلامة: '}[x]+bmName()+{fr:'. Touchez encore pour annuler.',en:'. Tap again to undo.',ar:'. اضغط مرة أخرى للتراجع.'}[x])};
 // change de version en restant au même verset
 async function vGo(k){vShut();if(!Q||k===vKey())return;if(k==='traduit')await trLoad(trL());window.__qrStop&&__qrStop();
- const t=LV()?document.querySelector('#qbk .lvp.on .lvt'):$('qtxt'),r=t&&t.getBoundingClientRect(),l=t?[...t.querySelectorAll(':is(.pg,.tva)>span[data-y]:not(.an),#qtxt>span[data-y]:not(.an)')]:[],a=x=>x.getClientRects()[0],e=l.find(x=>a(x)&&a(x).top>=r.top-4&&a(x).bottom<r.bottom-30)||l.find(x=>x.getBoundingClientRect().bottom>r.top+28),s=e&&+e.dataset.s||cur,y=e?+e.dataset.y:0,head=!LV()&&t.scrollTop<40;
+ const {s,y}=vTop()||{s:cur,y:0},head=!LV()&&$('qtxt').scrollTop<40;
  localStorage.setItem('zgenda-version',k);
  if(LV()){st.pg=bP=pgOf(s,y+1);st.py=0;show(s,true);cur=s;st.s=s;selb();if(!head)setTimeout(()=>{const x=SP(s,y)[0],q=x&&x.closest('.lvt');if(q)q.scrollTop+=x.getClientRects()[0].top-q.getBoundingClientRect().top-12},400);return}
  show(s,false);const go=()=>{const q=$('qtxt'),x=q.querySelector(`span[data-y="${y}"]`);if(y&&x)q.scrollTop+=x.getClientRects()[0].top-q.getBoundingClientRect().top-24};go();document.fonts.ready.then(()=>requestAnimationFrame(go))}
@@ -1332,7 +1356,7 @@ function show(s,keep){vShut();$('qver').innerHTML=vName()+' <i>▾</i>';$('qrdlg
  selb();$('qprev').disabled=s<=1;$('qnext').disabled=s>=114;$('qprev').textContent=x.prev;$('qnext').textContent=x.next;
  t.scrollTop=keep?st.y:0;where();document.fonts.load('30px \'KFGQPC Hafs\'','ب').finally(relay);
  if(st.bm&&st.bm.s===s){const e=t.querySelector(`.an[data-y="${st.bm.y}"]`);if(e)e.classList.add('bm')}
- const g=$('qbmgo');if(g)g.onclick=()=>gobm();$('qbmb').hidden=!st.bm;$('qbmb').onclick=()=>gobm();if(!$('qrep').hidden)repFill()}
+ const g=$('qbmgo');if(g)g.onclick=()=>gobm();$('qbmb').hidden=!st.bm;$('qbmb').onclick=()=>gobm();if(!$('qrep').hidden)repFill();mkSt()}
 function gobm(){if(!st.bm)return;if(LV()){bookSee(st.bm.s,st.bm.y,()=>SP(st.bm.s,st.bm.y).forEach(e=>{e.classList.remove('bmf');void e.offsetWidth;e.classList.add('bmf')}));return}if(cur!==st.bm.s||!document.querySelector('#qtxt .an.bm'))show(st.bm.s);
  const go=smooth=>{const t=$('qtxt'),e=t.querySelector(`span[data-y="${st.bm.y}"]:not(.an)`);if(!e)return;const r=e.getBoundingClientRect(),q=t.getBoundingClientRect();
   t.scrollTo({top:t.scrollTop+(r.top-q.top)-(q.height/2)+r.height/2,behavior:smooth?'smooth':'auto'});};
@@ -1368,7 +1392,7 @@ function bookFit(e){const t=e.querySelector('.lvt'),c=t.firstChild,H=t.clientHei
  if(H<0)return;const l0=WR?2:1.85,f=bSize();set('--lk',l0);set('--qz',f+'px');
  if(ok()){let a=f,b=f*1.2;for(let i=0;i<5;i++){const m=(a+b)/2;set('--qz',m+'px');ok()?a=m:b=m}set('--qz',a+'px');
   let x=l0,y=2.35;for(let i=0;i<5;i++){const m=(x+y)/2;set('--lk',m);ok()?x=m:y=m}set('--lk',x)}
- else{t.classList.add('sc');t.addEventListener('scroll',()=>{if(e.classList.contains('on')&&!bT&&!bBusy&&bP===st.pg){st.py=Math.round(t.scrollTop);clearTimeout(bSv);bSv=setTimeout(save,300)}},{passive:true})}
+ else{t.classList.add('sc');t.addEventListener('scroll',()=>{if(e.classList.contains('on')&&!bT&&!bBusy&&bP===st.pg){st.py=Math.round(t.scrollTop);clearTimeout(bSv);bSv=setTimeout(()=>{if(bP===st.pg&&!bT&&!bBusy)rdKeep();save()},300)}},{passive:true})}
  if(!WR)c.querySelectorAll('.pg').forEach(layer)}
 let bSv=0;
 function bookHave(p){let e=bEl(p);if(!e){e=bookPage(p);bk.append(e);p&&bookFit(e)}return e}
@@ -1377,10 +1401,10 @@ function bookSet(p){
  if(p&&!(p===1&&bP===0&&st.pg>1)){if(st.pg!==p)st.py=0;st.pg=p}bP=p;$('qrdlg').classList.toggle('cov',!p);if(p<2){const o=bEl(0);o&&!o.classList.contains('on')&&p&&o.remove()}
  for(const e of [...bk.children]){if(!e.dataset.p||Math.abs(e.dataset.p-p)>1){e.remove();continue}e.classList.toggle('on',+e.dataset.p===p);e.classList.remove('un');e.style.clipPath='';if(+e.dataset.p!==p&&+e.dataset.p)e.querySelector('.lvt').scrollTop=0}
  bookHave(p).classList.add('on');clearTimeout(bIdle);bIdle=setTimeout(()=>{if(bT||bBusy)return;[p+1,p-1].forEach(n=>n>=0&&n<605&&bookHave(n))},60);
- $('qprev').disabled=p>=604;$('qnext').disabled=p<=0;if(!p){['qdisp','qrep'].forEach(i=>$(i).hidden=true);['qdb','qrbt'].forEach(i=>$(i).classList.remove('on'));$('qleg').classList.remove('show');return}
+ $('qprev').disabled=p>=604;$('qnext').disabled=p<=0;if(!p){['qdisp','qrep'].forEach(i=>$(i).hidden=true);['qdb','qrbt'].forEach(i=>$(i).classList.remove('on'));$('qleg').classList.remove('show');mkSt();return}
  const a=Q.p[p-1],z=Q.p[p]||[115,1];
  // la sourate en cours reste celle choisie si elle est sur cette page, sinon la première de la page
- if(!(cur>=a[0]&&(cur<z[0]||(cur===z[0]&&z[1]>1))))cur=a[0];st.s=cur;save();$('qsel').value=cur;selb();
+ if(!(cur>=a[0]&&(cur<z[0]||(cur===z[0]&&z[1]>1))))cur=a[0];st.s=cur;if(st.pg===p&&!(st.rd&&pgOf(st.rd.s,st.rd.y+1)===p))st.rd={s:a[0],y:a[1]-1};save();$('qsel').value=cur;selb();mkSt();
  if(!$('qrep').hidden)repFill()}
 async function bookShow(s,keep){cur=s;const WR=RW()&&QW;$('tfs').hidden=true;$('qtxt').textContent='';$('qrdlg').classList.toggle('tjw',!WR);$('qjz').hidden=$('qpn').hidden=true;legend();
  $('qprev').textContent='‹';$('qnext').textContent='›';$('qbmb').hidden=!st.bm;$('qbmb').onclick=()=>gobm();
@@ -1388,6 +1412,10 @@ async function bookShow(s,keep){cur=s;const WR=RW()&&QW;$('tfs').hidden=true;$('
  const f=WR?"30px 'Amiri Quran'":"30px 'KFGQPC Hafs'";try{await Promise.all([document.fonts.load(f,'ب'),document.fonts.load('30px Amiri','ب')])}catch(e){}
  if(!LV()||bP!==p)return;bookClear();bP=p||-1;bookSet(p);if(p)bEl(p).querySelector('.lvt').scrollTop=py;
  if(!st.lvh){st.lvh=1;save();window.__toast&&__toast({fr:'Glissez de gauche à droite pour tourner la page, de bas en haut pour lire la suite.',en:'Swipe from left to right to turn the page.',ar:'اسحب من اليسار إلى اليمين لقلب الصفحة.'}[L()])}}
+// ouvre depuis la couverture la page d'un verset, le verset en vue ; f : le faire briller
+function bookOpen(s,y,f){const p=pgOf(s,y+1),e=bookHave(p),x=e.querySelector(`span[data-s="${s}"][data-y="${y}"]`),t=e.querySelector('.lvt');
+ if(!f&&p===st.pg&&st.py)t.scrollTop=st.py;else if(y!==Q.p[p-1][1]-1||s!==Q.p[p-1][0])vPut(x,12);
+ const k=t.scrollTop;cur=s;bQ=()=>{if(bP!==p)return;cur=s;st.pg=p;st.py=Math.round(k);st.s=s;st.rd={s,y};save();selb();mkSt();if(f)SP(s,y).forEach(e=>e.classList.add('bmf'))};bookGo(1,p)}
 // to : page à découvrir sous la couverture quand on reprend la lecture
 function bookStart(dir,top,to){if(bT||bBusy)return null;const n=to||bP+dir;if(n<0||n>604||!bEl(bP))return null;
  const o=bEl(bP),e=bookHave(n),fr=dir>0?o:e,un=dir>0?e:o,mk=c=>{const d=document.createElement('div');d.className=c;bk.append(d);return d};
@@ -1417,7 +1445,7 @@ bk.addEventListener('touchmove',e=>{const t=e.touches[0];if(bMove(t.clientX,t.cl
 bk.addEventListener('touchend',e=>bUp(e.changedTouches[0].clientX,true));bk.addEventListener('touchcancel',e=>bUp(e.changedTouches[0].clientX,false));
 bk.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)bDown(e.clientX,e.clientY)});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')bMove(e.clientX,e.clientY)});addEventListener('pointerup',e=>{if(e.pointerType==='mouse')bUp(e.clientX,true)});
-bk.addEventListener('click',e=>{if(bT||bBusy||performance.now()-bNo<350)return;const c=q=>e.target.closest(q);if(bP===0){if(c('.crp')){const n=st.pg,y=st.py||0;bookHave(n).querySelector('.lvt').scrollTop=y;bookGo(1,n)}else bookGo(1);return}
+bk.addEventListener('click',e=>{if(bT||bBusy||performance.now()-bNo<350)return;const c=q=>e.target.closest(q);if(bP===0){if(c('.crp')){const r=st.rd||{s:Q.p[st.pg-1][0],y:Q.p[st.pg-1][1]-1};bookOpen(r.s,r.y)}else bookGo(1);return}
  if(c('.lvs')){pick();return}if(c('.lvv')){vMenu(c('.lvv'));return}
  const w=c('[data-rw]');if(w){$('qriw').querySelector(`[data-rw="${w.dataset.rw}"]`).click();return}
  const v=c('span[data-y]');if(v){tafsir(+v.dataset.s,+v.dataset.y);return}
@@ -1448,7 +1476,9 @@ async function open(){dRun=!!DS.on;dDown=false;nv(false);$('qrdlg').classList.ad
  if(!Q){const m=$('qtxt');$('qrdlg').classList.remove('livre');m.textContent=u().load;try{Q=await (await fetch('quran.json')).json();marks()}catch(e){$('qtxt').textContent=u().err;return}}
  if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){QW=null}}
  if(TRM())await trLoad(trL());
- sel();if(LV()){if(!st.pg&&st.bm)st.pg=pgOf(st.bm.s,st.bm.y+1);bP=QA?st.pg||pgOf(st.s||1,1):0;show(st.s||1,true)}else if(st.bm){gobm()}else show(st.s||1,true);nAt='';nSync()}
+ sel();if(st.rd&&(!Q.v[st.rd.s-1]||!Q.v[st.rd.s-1][st.rd.y]))delete st.rd;const rd=st.rd&&{...st.rd};if(LV()){if(rd){const p=pgOf(rd.s,rd.y+1);if(st.pg!==p){st.pg=p;st.py=0}}if(!st.pg&&st.bm)st.pg=pgOf(st.bm.s,st.bm.y+1);bP=QA?st.pg||pgOf(st.s||1,1):0;show(st.s||1,true)}
+ else if(rd){show(rd.s,true);const go=()=>{if(LV()||cur!==rd.s||!$('qrdlg').classList.contains('open'))return;st.rd=rd;const v=vTop();if((rd.y||st.y>40)&&!rdIs(v))vPut(SP(rd.s,rd.y)[0],24)};go();document.fonts.ready.then(()=>requestAnimationFrame(go))}
+ else if(st.bm){gobm()}else show(st.s||1,true);mkSt();nAt='';nSync()}
 // Données partagées avec la rubrique Hifd al-Qur'an
 window.__qrData=async()=>{if(!Q){Q=await (await fetch('quran.json')).json();marks()}if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){QW=null}}return {Q,QW:RW()?QW:null,pgAt}};
 window.__qrSens=async(s,y)=>{await trLoad(trL());return trHtml(s,y-1,true)};
@@ -1457,7 +1487,7 @@ const close=()=>{vShut();yKeep();$('qrdlg').classList.remove('open')};
 $('qx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&$('qrdlg').classList.contains('open'))close()});
 $('qsel').onchange=e=>show(+e.target.value);
 $('qprev').onclick=()=>LV()?bookGo(1):cur>1&&show(cur-1);$('qnext').onclick=()=>LV()?bookGo(-1):cur<114&&show(cur+1);
-const bookZoom=d=>{st.bf=Math.max(18,Math.min(46,bSize()+d));st.py=0;save();bookShow(cur,true)};
+const bookZoom=d=>{const r=vTop();st.bf=Math.max(18,Math.min(46,bSize()+d));st.py=0;save();bookShow(cur,true).then(()=>{if(r&&LV()&&bP===pgOf(r.s,r.y+1)&&(r.y!==Q.p[bP-1][1]-1||r.s!==Q.p[bP-1][0]))vPut(SP(r.s,r.y)[0],12)})};
 $('qplus').onclick=()=>{if(LV())return bookZoom(2);st.fs=Math.min(48,st.fs+2);save();document.documentElement.style.setProperty('--qfs',st.fs+'px');relay()};
 $('qminus').onclick=()=>{if(LV())return bookZoom(-2);st.fs=Math.max(16,st.fs-2);save();document.documentElement.style.setProperty('--qfs',st.fs+'px');relay()};
 $('qcol').onclick=()=>{st.c=st.c?0:1;save();$('qcol').classList.toggle('on',!!st.c);document.querySelectorAll('#qrdlg .qtxt').forEach(e=>e.classList.toggle('plain',!st.c))};
@@ -1511,8 +1541,8 @@ $('qplay').onclick=()=>{if(QA&&QA.paused&&QA.nat){const h=HL();if(!h||+h.dataset
  QA.onerror=()=>{qstop();qerr()};$('qplay').textContent='■';$('qplay').classList.add('on');qnext()};
 $('qx').addEventListener('click',qstop);$('qsel').addEventListener('change',()=>{qstop();if(!$('qrep').hidden){$('qrfa').value=1;$('qrfb').value=999;repFill()}});['qprev','qnext'].forEach(id=>$(id).addEventListener('click',()=>{qstop();if(!$('qrep').hidden){$('qrfa').value=1;$('qrfb').value=999;repFill()}}));
 $('qcol').addEventListener('contextmenu',e=>e.preventDefault());
-let sy=0,wT=0;const yKeep=()=>{if(!LV()&&$('qrdlg').classList.contains('open')){st.y=$('qtxt').scrollTop;save()}};
-$('qtxt').addEventListener('scroll',()=>{const n=performance.now();if(!dMov||n-wT>400){wT=n;where()}clearTimeout(sy);sy=setTimeout(yKeep,300)});
+let sy=0,wT=0;const yKeep=()=>{if(!LV()&&$('qrdlg').classList.contains('open')){st.y=$('qtxt').scrollTop;rdKeep();save()}};
+$('qtxt').addEventListener('scroll',()=>{const n=performance.now();if(!dMov||n-wT>400){wT=n;where();mkSt()}clearTimeout(sy);sy=setTimeout(yKeep,300)});
 // --- Version « Défilé » : le texte monte tout seul, doucement. Réglage zgenda-defile : v = vitesse (1 à 10), on = démarre à l'ouverture. ---
 // Le doigt, un verset ouvert, un menu ou la récitation le suspendent ; il reprend ensuite. #qdef le met en pause jusqu'à la prochaine ouverture.
 const DV=[2.5,4,5.5,7,9,12,15,19,24,30]; // lignes par minute : la vitesse suit ainsi la taille des lettres
@@ -2813,16 +2843,21 @@ html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qriw{grid-area:2/1}html[data-d
 /* Boutons du bas : un seul bouton en étoile dans le coin (#qgear) ouvre et ferme la barre .qnav (classe « nv » sur #qrdlg) ; pendant l'écoute, #qstp arrête la récitation */
 #qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 1px);--gr:max(2px,calc(50vw - 280px))}
 #qrdlg.livre{--gr:calc(50vw - var(--fw)/2 + 1px)}
-html body #qrdlg#qrdlg>:is(#qgear,#qstp,#qdef){width:44px!important;background:none!important;border-radius:0!important}
-#qgear,#qstp,#qdef{all:unset;position:fixed;z-index:6;bottom:var(--gb);right:var(--gr);height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 3px rgba(40,25,0,.45))}
-#qgear svg,#qstp svg,#qdef svg{display:block;width:100%;height:100%;transition:transform .25s}
-:is(#qgear,#qstp,#qdef):focus-visible{outline:2px solid #c9961c;border-radius:50%}
+html body #qrdlg#qrdlg>:is(#qgear,#qstp,#qdef,#qmk){width:44px!important;background:none!important;border-radius:0!important}
+#qgear,#qstp,#qdef,#qmk{all:unset;position:fixed;z-index:6;bottom:var(--gb);right:var(--gr);height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 3px rgba(40,25,0,.45))}
+#qgear svg,#qstp svg,#qdef svg,#qmk svg{display:block;width:100%;height:100%;transition:transform .25s}
+:is(#qgear,#qstp,#qdef,#qmk):focus-visible{outline:2px solid #c9961c;border-radius:50%}
 #qrdlg.nv #qgear svg{transform:rotate(45deg)}#qrdlg.nv #qgear .st{fill:#a8431f}#qrdlg.nv #qgear .ic{stroke:#fff3c4}
 #qstp{right:calc(var(--gr) + 46px);display:none}#qrdlg:has(#qplay.on) #qstp{display:block}
 /* #qdef : défilement automatique (version « Défilé »), dans l'autre coin ; sa vitesse est dans le panneau Aa et dans les Réglages */
 #qdef{right:auto;left:var(--gr);display:none}#qrdlg.dfl:not(:has(#qplay.on)) #qdef{display:block}
 #qdisp{flex-wrap:wrap}.qdv{display:none;flex:1 0 100%;align-items:center;justify-content:center;gap:8px;font:700 14px Amiri,Spectral,serif;color:#123f35}#qrdlg.dfl .qdv{display:flex}.qdv b{min-width:22px;text-align:center}
-#qrdlg#qrdlg:is(:has(#tfs:not([hidden])),:has(#qpick.open)) :is(#qgear,#qstp,#qdef){display:none}
+#qrdlg#qrdlg:is(:has(#tfs:not([hidden])),:has(#qpick.open)) :is(#qgear,#qstp,#qdef,#qmk){display:none}
+#qrdlg#qrdlg.dfl #qmk{left:calc(var(--gr) + 46px)}
+/* signet : étoile du coin gauche ; ruban vide, ou rouge quand le signet est sur la page ; sur la couverture, l'endroit marqué est écrit à côté */
+#qrdlg #qmk{right:auto;left:var(--gr)}#qmk .ic{fill:none;stroke:#3b1c00;stroke-width:2.4;stroke-linejoin:round}#qmk.on .ic{fill:#c0272f;stroke:#7a0f16}
+html body #qrdlg#qrdlg.cov>#qmk{display:flex;align-items:center;width:auto!important;max-width:calc(var(--fw) - 100px)}#qrdlg.cov>#qmk{direction:ltr}#qrdlg.cov #qmk svg{flex:none;width:44px}
+.qml{margin-left:-14px;padding:5px 13px 5px 20px;border-radius:0 999px 999px 0;border:1.5px solid #e9c868;background:#05251a;color:#fbe7a6;font:700 13.5px/1.25 Spectral,Amiri,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}.qml[hidden]{display:none}#qmk svg{position:relative;z-index:1}
 html body #qrdlg#qrdlg .qnav{position:fixed;z-index:6;bottom:calc(var(--gb) + 49px);right:calc(var(--gr) + 3px);left:auto;width:auto;margin:0!important;padding:6px;display:none;gap:4px!important;direction:ltr;border-radius:14px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 5px 16px rgba(60,40,0,.35)}
 html body #qrdlg#qrdlg.nv .qnav{display:flex}#qrdlg:has(#tfs:not([hidden])) .qnav{display:none!important}
 html body #qrdlg#qrdlg .qnav button{flex:none!important;width:43px;min-width:0!important;height:44px;padding:0!important;background:#fffdf5!important;border-color:#d9b65c!important}
