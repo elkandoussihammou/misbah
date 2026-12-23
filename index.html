@@ -1694,12 +1694,12 @@ function cats(){$('ddlg').classList.toggle('dua',isDu());last[isDu()?'dua':'adk'
  $('dcats').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.k;cnt={};nv(false);draw();$('dlist').scrollTop=0})}
 const nv=on=>{$('ddlg').classList.toggle('nv',on);$('dgear').setAttribute('aria-expanded',on);if(!on)$('drem').hidden=true;bell()},bell=()=>$('dbell').setAttribute('aria-expanded',!$('drem').hidden);
 const MB={fr:['Boutons des Adkar','🔔 Rappels','↺ Remettre à zéro','✕ Quitter'],en:['Adkar buttons','🔔 Reminders','↺ Reset','✕ Leave'],ar:['أزرار الأذكار','🔔 التذكير','↺ إعادة العد','✕ خروج']};
-const TS=['Tasbih','Tasbih','التسبيح'];
+const TS=['Tasbih','Tasbih','التسبيح'],TD=['Compter le dhikr','Count your dhikr','عدّ الأذكار'];
 function menu(){const m=MB[L()];$('dtas').textContent=TS[li()];$('dtas').onclick=()=>{nv(false);__tasOpen()};$('dgear').setAttribute('aria-label',m[0]);['dbell','dreset','dx'].forEach((k,i)=>$(k).textContent=m[i+1]);
  $('dtrl').innerHTML=[...(L()==='ar'?[['0','ع']]:[]),['fr','FR'],['en','EN'],['2','FR + EN']].map(([k,n])=>`<button data-tk="${k}" class="${k===TK()?'on':''}" aria-pressed="${k===TK()}">${n}</button>`).join('');
  $('dtrl').querySelectorAll('button').forEach(b=>b.onclick=()=>{localStorage.setItem('zgenda-trad-adk',b.dataset.tk);nv(false);draw2()})}
 function draw(){$('dttl').textContent=u().t;cats();menu();const c=ALL.find(x=>x.k===cat),x=u();
- $('dlist').innerHTML=`<button type="button" class="tsopen">📿 ${TS[li()]}</button><h3 class="dh dcur">${c.i} ${c.t[li()]}</h3>`+(c.st?hd(c.h[0])+`<ol class="dst">${c.st.map(o=>`<li>${NL().map(l=>`<p lang="${l}">${o.t[LI[l]]}</p>`).join('')}<span class="src">${src(o.s)}</span></li>`).join('')}</ol>`+hd(c.h[1]):'')+(c.m?`<div class="dnote">${NL().map(l=>`<p lang="${l}">${c.m[LI[l]]}</p>`).join('')}</div>`:'')+c.l.map((d,i)=>{const left=cnt[i]==null?d.n:cnt[i];const tr=TL().map(l=>`<div class="tr" lang="${l}">${l==='en'?d.e:d.f}</div>`).join('');
+ $('dlist').innerHTML=`<button type="button" class="tsopen"><img src="img/tasbih-logo.webp" alt=""><span><b>${TS[li()]}</b><i>${TD[li()]}</i></span></button><h3 class="dh dcur">${c.i} ${c.t[li()]}</h3>`+(c.st?hd(c.h[0])+`<ol class="dst">${c.st.map(o=>`<li>${NL().map(l=>`<p lang="${l}">${o.t[LI[l]]}</p>`).join('')}<span class="src">${src(o.s)}</span></li>`).join('')}</ol>`+hd(c.h[1]):'')+(c.m?`<div class="dnote">${NL().map(l=>`<p lang="${l}">${c.m[LI[l]]}</p>`).join('')}</div>`:'')+c.l.map((d,i)=>{const left=cnt[i]==null?d.n:cnt[i];const tr=TL().map(l=>`<div class="tr" lang="${l}">${l==='en'?d.e:d.f}</div>`).join('');
   return `<div class="dk${left===0?' done':''}"><div class="ar">${d.a}</div>${tr}${d.w?NL().map(l=>`<div class="wn" lang="${l}">⚠︎ ${d.w[LI[l]]}</div>`).join(''):''}<div class="ft"><span class="src">${src(d.s)}</span>${isDu()&&d.n===1?'':`<button class="cnt${left===0?' done':''}" data-i="${i}" title="${x.tap}">${left===0?x.done:'× '+AN(left)}</button>`}</div></div>`}).join('');
  $('dlist').querySelector('.tsopen').onclick=()=>__tasOpen();
  $('dlist').querySelectorAll('.cnt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=c.l[i];const left=cnt[i]==null?d.n:cnt[i];if(left>0){cnt[i]=left-1;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}draw2(i)}})
@@ -3413,7 +3413,7 @@ html body #tasdlg#tasdlg button:not(#tstap,#tsgear){flex:none;min-width:0!import
 html body #tasdlg#tasdlg #tsx{width:36px!important;height:34px;min-height:34px!important;padding:0}
 html body #tasdlg#tasdlg#tasdlg#tasdlg .tsf{position:absolute;z-index:2;width:42px!important;height:42px;padding:0 0 4px;font-size:30px;line-height:1;top:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 48px)}
 #tsp{inset-inline-start:8px}#tsq{inset-inline-end:8px}[dir=rtl] .tsf{transform:scaleX(-1)}
-html body #tasdlg#tasdlg #tsm{position:absolute;z-index:2;left:8px;bottom:calc(var(--sb) + 8px);width:52px!important;height:42px;padding:0;direction:ltr}
+html body #tasdlg#tasdlg #tsm{position:absolute;z-index:2;left:8px;bottom:calc(var(--sb) + 8px);height:42px;padding:0 13px;font-size:14px}#tsm:disabled{opacity:.4}[dir=rtl] #tasdlg#tasdlg #tsm{font-family:Amiri,serif;font-size:17px}
 html body #tasdlg#tasdlg #tsgear{all:unset;position:absolute;z-index:4;right:6px;bottom:calc(var(--sb) + 5px);width:48px!important;height:48px;background:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 4px #000)}
 #tsgear svg{display:block;width:100%;height:100%;transition:transform .25s}#tasdlg.nv #tsgear svg{transform:rotate(45deg)}#tasdlg.nv #tsgear .st{fill:#a8431f}#tasdlg.nv #tsgear .ic{stroke:#fff3c4}
 html body #tasdlg#tasdlg #tsgear:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
@@ -3444,8 +3444,14 @@ html body #tasdlg#tasdlg #tstap:focus-visible{outline:2px solid #ffdf8a;outline-
 /* écran large : les bords de l'image se fondent */
 @media(min-width:601px){#tstap .r{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
 /* Entrée dans la page Adkar */
-#ddlg#ddlg .tsopen{display:block;margin:2px auto 8px;min-height:40px;padding:4px 22px;border-radius:999px;border:1.5px solid #c9961c;background:var(--jau)!important;color:var(--jat);font:700 16px/1.2 Spectral,Georgia,serif;cursor:pointer}
-[dir=rtl] #ddlg#ddlg .tsopen{font:700 19px/1.2 Amiri,serif}
+html body #ddlg#ddlg .tsopen{display:flex;align-items:center;justify-content:center;gap:14px;width:min(290px,96%)!important;height:auto;margin:14px auto 12px;padding:6px 18px 6px 6px;border-radius:999px;border:2px solid #e9b63c;background:linear-gradient(100deg,#0a3a20,#03190e)!important;color:#ffdf8a;box-shadow:0 0 14px rgba(255,190,60,.6),0 3px 8px rgba(40,25,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+[dir=rtl] #ddlg#ddlg#ddlg .tsopen{padding:6px 6px 6px 18px}
+#ddlg .tsopen img{flex:none;width:84px;height:84px;border-radius:50%;border:1.5px solid #e9b63c}
+#ddlg .tsopen span{flex:1;display:flex;flex-direction:column;align-items:center}
+#ddlg .tsopen b{font:700 29px/1.15 Spectral,Georgia,serif}#ddlg .tsopen i{font:14px/1.3 Spectral,Georgia,serif;color:#f1e3b8}
+[dir=rtl] #ddlg .tsopen b{font:700 32px/1.4 Amiri,serif}[dir=rtl] #ddlg .tsopen i{font:17px/1.3 Amiri,serif}
+@media(max-width:380px){#ddlg#ddlg#ddlg .tsopen{gap:8px;padding-inline-end:12px}#ddlg .tsopen img{width:62px;height:62px}#ddlg#ddlg .tsopen b{font-size:23px}#ddlg#ddlg .tsopen i{font-size:12.5px;white-space:nowrap}}
+#ddlg .tsopen:active{transform:scale(.97)}
 </style>
 <div class="cdlg" id="tasdlg" role="dialog" aria-modal="true"><div class="cbox dbox"><div class="tsh"><div class="tsi" id="tsi"></div><button id="tsx">✕</button></div>
 <button type="button" id="tstap"><span><span class="a" id="tsar" lang="ar"></span><span class="f" id="tsfr"></span></span><span class="r" id="tss" aria-hidden="true"><img src="img/tasbih-fond.webp" alt=""><canvas id="tscv"></canvas><img class="dv" src="img/tasbih-devant.webp" alt=""><img class="pp" src="img/tasbih-pompon.webp" alt=""></span><span class="n"><b id="tsn"></b><i id="tso"></i></span></button>
@@ -3455,7 +3461,7 @@ html body #tasdlg#tasdlg #tstap:focus-visible{outline:2px solid #ffdf8a;outline-
 <script>
 /* Tasbih. Sauvé dans zgenda-tasbih : k = dhikr choisi, g = objectif (0 = libre), v = vibration, c = compte de chaque dhikr, d / j = jour et total du jour. */
 (()=>{const $=i=>document.getElementById(i),A=window.__A,li=()=>({fr:0,en:1,ar:2})[A.lang]||0,KEY='zgenda-tasbih';
-const W={t:['📿 Tasbih','📿 Tasbih','📿 التسبيح'],x:['Fermer','Close','إغلاق'],z:['↺ Zéro','↺ Reset','↺ تصفير'],u:['↶ Annuler','↶ Undo','↶ تراجع'],m:['− 1','− 1','− ١'],von:['📳 Oui','📳 On','📳 نعم'],voff:['📴 Non','📴 Off','📴 لا'],vl:['Vibreur','Vibration','الاهتزاز'],
+const W={t:['📿 Tasbih','📿 Tasbih','📿 التسبيح'],x:['Fermer','Close','إغلاق'],z:['↺ Zéro','↺ Reset','↺ تصفير'],u:['↶ Annuler','↶ Undo','↶ تراجع'],ul:['Annuler la dernière touche','Undo the last touch','التراجع عن آخر لمسة'],von:['📳 Oui','📳 On','📳 نعم'],voff:['📴 Non','📴 Off','📴 لا'],vl:['Vibreur','Vibration','الاهتزاز'],
  lib:['Libre','Free','حر'],p:['Dhikr précédent','Previous dhikr','الذكر السابق'],q:['Dhikr suivant','Next dhikr','الذكر التالي'],b:['Boutons du tasbih','Tasbih buttons','أزرار التسبيح'],tap:['Touchez pour compter','Tap to count','اضغط للعد'],tr:['Tours','Rounds','الدورات'],to:['Total','Total','المجموع'],j:['Aujourd’hui','Today','اليوم']};
 const Z=[
  {k:'subhan',n:['Subhan Allah','Subhan Allah','سبحان الله'],a:'سُبْحَانَ اللَّهِ',t:['Gloire à Allah','Glory be to Allah']},
@@ -3467,7 +3473,7 @@ const Z=[
  {k:'hawla',n:['La hawla wa la quwwata','La hawla wa la quwwata','لا حول ولا قوة إلا بالله'],a:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',t:['Il n’y a de force ni de puissance qu’en Allah','There is no might nor power except with Allah']},
  {k:'salat',n:['Salat sur le Prophète ﷺ','Salat upon the Prophet ﷺ','الصلاة على النبي ﷺ'],a:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',t:['Ô Allah, prie sur notre Prophète Muhammad et salue-le','O Allah, send blessings and peace upon our Prophet Muhammad']},
  {k:'autre',n:['Autre dhikr','Other dhikr','ذكر آخر'],a:'',t:['Comptez le dhikr de votre choix','Count any dhikr you like','عُدّ أي ذكر تختاره']}];
-let S={k:'subhan',g:33,v:1,c:{},d:'',j:0},undo=null,ut=0;
+let S={k:'subhan',g:33,v:1,c:{},d:'',j:0},H=[];
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o&&typeof o==='object')Object.assign(S,o)}catch(e){}
 if(!Z.some(z=>z.k===S.k))S.k='subhan';if(![33,100,1000,0].includes(S.g))S.g=33;if(!S.c||typeof S.c!=='object')S.c={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},w=k=>W[k][li()],N=n=>li()===2?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n),
@@ -3507,22 +3513,23 @@ function num(){day();const n=cnt(),g=S.g,m=g&&n?(n-1)%g+1:0;
  $('tsn').textContent=N(g?m:n);$('tstap').style.setProperty('--nz',Math.min(1,3.4/String(g?m:n).length));$('tso').textContent=g?'/ '+N(g):'';$('tstap').classList.toggle('fin',!!g&&m===g);
  but(n);
  $('tsi').innerHTML=[...(g?[[w('tr'),Math.floor(n/g)],[w('to'),n]]:[]),[w('j'),S.j]].map(([t,v])=>`<span>${t} : ${N(v)}</span>`).join('');
- $('tstap').setAttribute('aria-label',`${w('tap')} : ${N(n)}`);$('tsz').textContent=undo?w('u'):w('z')}
+ $('tstap').setAttribute('aria-label',`${w('tap')} : ${N(n)}`);$('tsz').textContent=w('z');$('tsm').disabled=!H.length&&!n}
 function draw(){const i=li(),z=Z.find(z=>z.k===S.k);
  $('tasdlg').setAttribute('aria-label',w('t'));$('tsx').setAttribute('aria-label',w('x'));
  $('tsc').innerHTML=Z.map(z=>`<button data-k="${z.k}" class="${z.k===S.k?'on':''}" aria-pressed="${z.k===S.k}">${z.n[i]}</button>`).join('');
- $('tsc').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.k=b.dataset.k;forget();nv(false);save();draw()});
+ $('tsc').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.k!==b.dataset.k){garde();S.k=b.dataset.k}nv(false);save();draw()});
  for(const [k,l] of [['tsp','p'],['tsq','q'],['tsgear','b']])$(k).setAttribute('aria-label',w(l));
  $('tsar').textContent=z.a;$('tsar').style.display=z.a?'':'none';$('tsfr').textContent=z.t[i]||'';
  $('tsg').innerHTML=[33,100,1000,0].map(g=>`<button data-g="${g}" class="${g===S.g?'on':''}" aria-pressed="${g===S.g}">${g?N(g):w('lib')}</button>`).join('');
- $('tsg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.g=+b.dataset.g;nv(false);save();draw()});
- $('tsm').textContent=w('m');$('tsv').textContent=w(S.v?'von':'voff');$('tsv').setAttribute('aria-label',w('vl'));$('tsv').setAttribute('aria-pressed',!!S.v);$('tsv').hidden=!navigator.vibrate;num();peins()}
-const forget=()=>{undo=null;clearTimeout(ut)};
+ $('tsg').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.g!==+b.dataset.g){garde();S.g=+b.dataset.g}nv(false);save();draw()});
+ $('tsm').textContent=w('u');$('tsm').setAttribute('aria-label',w('ul'));$('tsv').textContent=w(S.v?'von':'voff');$('tsv').setAttribute('aria-label',w('vl'));$('tsv').setAttribute('aria-pressed',!!S.v);$('tsv').hidden=!navigator.vibrate;num();peins()}
+// H : états d'avant chaque touche (compte, zéro, dhikr, objectif, vibreur) ; « Annuler » revient au dernier
+const garde=()=>{day();H.push({k:S.k,g:S.g,v:S.v,d:S.d,j:S.j,c:{...S.c}});if(H.length>300)H.shift()};
 const nv=on=>{$('tasdlg').classList.toggle('nv',on);$('tsgear').setAttribute('aria-expanded',on)};
 $('tsgear').onclick=()=>nv(!$('tasdlg').classList.contains('nv'));
-const autre=d=>{const i=Z.findIndex(z=>z.k===S.k);S.k=Z[(i+d+Z.length)%Z.length].k;forget();nv(false);save();draw()};$('tsp').onclick=()=>autre(-1);$('tsq').onclick=()=>autre(1);
+const autre=d=>{garde();const i=Z.findIndex(z=>z.k===S.k);S.k=Z[(i+d+Z.length)%Z.length].k;nv(false);save();draw()};$('tsp').onclick=()=>autre(-1);$('tsq').onclick=()=>autre(1);
 // menu ouvert : le premier toucher le referme, sans compter
-const plus=()=>{forget();day();const n=S.c[S.k]=cnt()+1;S.j++;save();num();vib(S.g&&n%S.g===0?[120,70,120]:18)};
+const plus=()=>{garde();const n=S.c[S.k]=cnt()+1;S.j++;save();num();vib(S.g&&n%S.g===0?[120,70,120]:18)};
 // Toucher = 1. Glisser le pouce vers le bas fait suivre les perles : une perle tous les PAS px, comptée à mi-chemin ; remonter le pouce sans le lever permet de recommencer.
 const PAS=54,tap=$('tstap');let G=null;
 const menuOuvert=()=>$('tasdlg').classList.contains('nv');
@@ -3532,13 +3539,14 @@ tap.addEventListener('pointermove',e=>{const g=G;if(!g||e.pointerId!==g.id)retur
  if(e.clientY<g.bas-12||g.bas===undefined&&e.clientY<g.y-12){g.y=e.clientY;g.bas=e.clientY;g.b=cnt();g.n=0;but(cnt());return}
  if(g.bas!==undefined&&e.clientY<=g.bas)return;g.bas=e.clientY;const v=Math.max(0,(g.bas-g.y)/PAS);while(Math.round(v)>g.n){g.n++;g.fait=1;plus()}if(v>.12||g.fait)but(g.b+v)});
 tap.addEventListener('pointerup',e=>{if(G&&e.pointerId===G.id)fin()});tap.addEventListener('pointercancel',e=>{if(G&&e.pointerId===G.id)fin(true)});
+// sans ceci, un glissement rapide laisse un élan au navigateur, qui avale le toucher suivant (sur « Annuler » par exemple)
+tap.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 // clavier et lecteur d'écran : clic sans pointeur
 tap.onclick=e=>{if(e.detail===0)menuOuvert()?nv(false):plus()};
-$('tsm').onclick=()=>{if(!cnt())return;forget();day();S.c[S.k]--;S.j=Math.max(0,S.j-1);save();num()};
-// remise à zéro du dhikr affiché ; « Annuler » reste proposé quelques secondes
-$('tsz').onclick=()=>{if(undo){S.c[S.k]=undo;forget()}else if(cnt()){undo=cnt();S.c[S.k]=0;clearTimeout(ut);ut=setTimeout(()=>{forget();num()},6000)}save();num()};
-$('tsv').onclick=()=>{S.v=S.v?0:1;save();draw();vib(40)};
-const open=()=>{forget();nv(false);$('tasdlg').classList.add('open');draw()},close=()=>$('tasdlg').classList.remove('open');window.__tasOpen=open;
+$('tsm').onclick=()=>{const o=H.pop();nv(false);day();if(o){const j=o.d===S.d?o.j:S.j;Object.assign(S,o,{d:S.d,j})}else if(cnt()){S.c[S.k]--;S.j=Math.max(0,S.j-1)}else return;save();draw();vib([12,50,12])};
+$('tsz').onclick=()=>{if(cnt()){garde();S.c[S.k]=0;save();num()}nv(false)};
+$('tsv').onclick=()=>{garde();S.v=S.v?0:1;save();draw();vib(40)};
+const open=()=>{nv(false);$('tasdlg').classList.add('open');draw()},close=()=>$('tasdlg').classList.remove('open');window.__tasOpen=open;
 $('tsx').onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tasdlg').classList.contains('open')){close();e.stopImmediatePropagation()}},true);
 })();
