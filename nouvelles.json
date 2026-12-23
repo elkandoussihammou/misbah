@@ -1,0 +1,28 @@
+{
+ "sources": [
+  {"cat": "monde", "langue": "en", "nom": "Al Jazeera English", "site": "https://www.aljazeera.com/", "rss": "https://www.aljazeera.com/xml/rss/all.xml"},
+  {"cat": "monde", "langue": "en", "nom": "Middle East Eye", "site": "https://www.middleeasteye.net/", "rss": "https://www.middleeasteye.net/rss"},
+  {"cat": "monde", "langue": "fr", "nom": "Radio-Canada International", "site": "https://ici.radio-canada.ca/info/international", "rss": "https://ici.radio-canada.ca/info/rss/info/international/en-continu"},
+  {"cat": "monde", "langue": "fr", "nom": "France 24 – Moyen-Orient", "site": "https://www.france24.com/fr/moyen-orient/", "rss": "https://www.france24.com/fr/moyen-orient/rss"},
+  {"cat": "monde", "langue": "ar", "nom": "الجزيرة نت", "site": "https://www.aljazeera.net/", "rss": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"},
+  {"cat": "monde", "langue": "ar", "nom": "هسبريس (المغرب)", "site": "https://www.hespress.com/", "rss": "https://www.hespress.com/feed"},
+  {"cat": "monde", "langue": "ar", "nom": "فرانس 24", "site": "https://www.france24.com/ar/", "rss": "https://www.france24.com/ar/rss"},
+  {"cat": "ici", "langue": "fr", "nom": "Radio-Canada – Grand Montréal", "site": "https://ici.radio-canada.ca/grandmontreal", "rss": "https://ici.radio-canada.ca/info/rss/regions/montreal-environs/en-continu"},
+  {"cat": "ici", "langue": "fr", "nom": "Radio-Canada – Politique", "site": "https://ici.radio-canada.ca/info/politique", "rss": "https://ici.radio-canada.ca/info/rss/info/politique/en-continu"},
+  {"cat": "ici", "langue": "fr", "nom": "La Presse – Politique", "site": "https://www.lapresse.ca/actualites/politique/", "rss": "https://www.lapresse.ca/actualites/politique/rss"},
+  {"cat": "ici", "langue": "en", "nom": "CBC Montreal", "site": "https://www.cbc.ca/news/canada/montreal", "rss": "https://www.cbc.ca/webfeed/rss/rss-canada-montreal"},
+  {"cat": "ici", "langue": "en", "nom": "Global News Montreal", "site": "https://globalnews.ca/montreal/", "rss": "https://globalnews.ca/montreal/feed/"},
+  {"cat": "communaute", "langue": "fr", "nom": "SaphirNews", "site": "https://www.saphirnews.com/", "rss": "https://www.saphirnews.com/xml/syndication.rss"},
+  {"cat": "communaute", "langue": "fr", "nom": "Oumma", "site": "https://oumma.com/", "rss": "https://oumma.com/feed/"},
+  {"cat": "communaute", "langue": "en", "nom": "NCCM – Musulmans du Canada|NCCM – Canadian Muslims|المجلس الوطني لمسلمي كندا", "site": "https://www.nccm.ca/", "rss": "https://nccm.ca/feed/"}
+ ],
+ "radios": [
+  {"nom": "Radio Moyen-Orient 104,5 FM|Middle East Radio 104.5 FM|راديو الشرق الأوسط 104.5", "ville": "Montréal|Montreal|مونتريال", "texte": "En arabe : nouvelles, émissions et musique|In Arabic: news, shows and music|بالعربية: أخبار وبرامج وموسيقى", "site": "https://meradio.ca/", "flux": "https://s2.voscast.com:7387/stream"},
+  {"nom": "Radio Islam Canada (CIBN)", "ville": "Toronto|Toronto|تورونتو", "texte": "En anglais : nouvelles et débats de la communauté|In English: community news and talk|بالإنجليزية: أخبار ونقاشات الجالية", "site": "https://www.radioislam.ca/", "flux": ""},
+  {"nom": "Beur FM", "ville": "Paris|Paris|باريس", "texte": "En français : actualité, débats et musique|In French: news, debates and music|بالفرنسية: أخبار ونقاشات وموسيقى", "site": "https://www.beurfm.net/", "flux": "https://beurfm.ice.infomaniak.ch/beurfm-high.mp3"},
+  {"nom": "Radio Orient|Radio Orient|راديو أورينت", "ville": "Paris|Paris|باريس", "texte": "En arabe et en français : actualité et religion|In Arabic and French: news and religion|بالعربية والفرنسية: أخبار ودين", "site": "https://www.radioorient.com/", "flux": ""},
+  {"nom": "Inspire FM 105.1", "ville": "Luton", "texte": "En anglais : radio de la communauté musulmane|In English: Muslim community radio|بالإنجليزية: إذاعة الجالية المسلمة", "site": "https://www.inspirefm.org/", "flux": "https://listen-inspirefm.sharp-stream.com/inspirefm.mp3"},
+  {"nom": "Radio Islam International", "ville": "Johannesburg|Johannesburg|جوهانسبرغ", "texte": "En anglais : nouvelles, débats et rappels|In English: news, talk and reminders|بالإنجليزية: أخبار ونقاشات ومواعظ", "site": "https://www.radioislam.org.za/", "flux": "https://cast1.my-control-panel.com/proxy/netmoham/radioislam.mp3"},
+  {"nom": "Voice of the Cape", "ville": "Le Cap|Cape Town|كيب تاون", "texte": "En anglais : nouvelles et vie de la communauté|In English: news and community life|بالإنجليزية: أخبار وحياة الجالية", "site": "https://vocfm.co.za/", "flux": "https://streaming.fabrik.fm/voc/echocast/audio/low/index.m3u8"}
+ ]
+}

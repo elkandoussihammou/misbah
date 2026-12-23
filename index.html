@@ -2055,6 +2055,25 @@ html #divdlg#divdlg .dvt button.on{background:var(--jau);color:var(--jat)}
 #divdlg .dvl a:active{background:var(--jau)}
 #divdlg .dvl i{flex:none;font-style:normal}
 #divdlg .dvl span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+/* Nouvelles et Radio */
+#divdlg#divdlg .dvt3 button{min-width:min-content;padding-inline:4px;font-size:clamp(12px,3.2vw,14.5px)}
+#divdlg .dvl small{display:block;margin-top:2px;color:#7a5410;font-size:12.5px;font-weight:400}
+#divdlg .dvn h4{justify-content:space-between}
+#divdlg .dvn h4>span:first-child{flex:1 1 0;min-width:0}
+#divdlg .dvn h4>a{flex:none}
+#divdlg .dvn .dvi{margin:2px;text-align:start}
+#divdlg .dvra{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid rgba(176,140,60,.55);color:#123f35;font:14px/1.35 Spectral,Georgia,serif}
+#divdlg .dvra>div{flex:1 1 0;min-width:0}
+#divdlg .dvra b{display:block;font-size:17px;line-height:1.3}
+#divdlg .dvra a{display:inline-flex;align-items:center;min-height:32px;color:#8a6420;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#divdlg .dvra em{display:block;font-style:normal;font-weight:700;color:#1c6f49}
+#divdlg .dvra em.no{color:#a3281f}
+#divdlg#divdlg .dvra>:is(button,.dvrs){flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-width:0;min-height:0;margin:0;padding:0;box-sizing:border-box;border:2px solid #c9961c;border-radius:50%;background:#123f35;color:#f2d27a;font-size:20px;line-height:1;text-decoration:none;cursor:pointer}
+html #divdlg#divdlg .dvra>button.on{background:var(--jau);color:var(--jat)}
+/* Radio en cours, fenêtre fermée : une pastille pour l'arrêter */
+#divrad{position:fixed;z-index:45;left:50%;bottom:calc(74px + calc(env(safe-area-inset-bottom,0px)*.5));transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:80vw;min-height:44px;padding:6px 16px;box-sizing:border-box;border:2px solid #c9961c;border-radius:999px;background:#123f35;color:#f2d27a;font:700 14px/1.2 Spectral,Georgia,Amiri,serif;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}
+#divrad[hidden],#divdlg.open~#divrad{display:none}
+#divrad span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Boutons et réponses des jeux */
 #divdlg .dvk{display:block;width:100%;min-height:46px;margin:8px 0;padding:8px 14px;box-sizing:border-box;border:1.5px solid rgba(201,150,28,.6);border-radius:12px;background:rgba(255,255,255,.5);color:#123f35;font:700 16px/1.3 Spectral,Georgia,serif;text-align:center;cursor:pointer}
 #divdlg .dvk:disabled{opacity:.7}
@@ -2090,7 +2109,7 @@ html #divdlg#divdlg .dvt button.on{background:var(--jau);color:var(--jat)}
 #divdlg .mem button.k{background:#d4efd9;border-color:#2f8f55;color:#123f35}
 #divdlg .mem button.a{font-family:Amiri,serif;font-size:21px}
 #divdlg .mem.l button.a{font-size:36px;line-height:1}
-[dir=rtl] #divdlg#divdlg :is(.dvi,.dvm,.dvt button,.dvc h4,.dvc h4 a,.dvl a,.dvk,.dvq,.dve,.dvs){font-family:Amiri,serif}
+[dir=rtl] #divdlg#divdlg :is(.dvi,.dvm,.dvt button,.dvc h4,.dvc h4 a,.dvl a,.dvra,.dvk,.dvq,.dve,.dvs){font-family:Amiri,serif}
 [dir=rtl] #divdlg#divdlg :is(.dvi,.dvm,.dvt button,.dvc h4 a,.dvl a,.dve,.dvs,.dvr .dvk){font-size:16.5px}
 [dir=rtl] #divdlg .dvm b{font-size:22px}
 html:not([data-decor=classique]):not([data-decor=zellige]) #divdlg{--ds:8vw;--db:2.5vw;--dt:30vw}
@@ -2100,9 +2119,11 @@ html:not([data-decor=classique]) #divdlg .dtop button{background:rgba(255,255,25
 html:not([data-decor=classique]) #divdlg .dtop{padding-inline:7%}
 </style>
 <div class="cdlg" id="divdlg" role="dialog" aria-modal="true" aria-labelledby="dvh"><div class="cbox dbox"><div class="dtop"><button class="dvb" id="dvb" hidden></button><b id="dvh"></b><button id="dvx">✕</button></div><div class="dlist" id="dvl"></div></div></div>
+<button type="button" id="divrad" hidden><i aria-hidden="true" style="font-style:normal">⏹</i><span dir="auto"></span></button>
 <script>
-/* Divertissement : Anachid, Jeux (sudoku, memory) et Quiz.
+/* Divertissement : Anachid, Jeux (sudoku, memory), Quiz, Nouvelles et Radio.
    anachid.json : [{"nom":["fr","en","ar"],"lien":chaîne YouTube,"img":…,"avec":[{"titre","lien"}],"sans":[…]}]. « sans » : seulement des titres que la chaîne présente elle-même comme voix seule (sans instruments). Un titre peut porter trois langues : "fr|en|ar".
+   nouvelles.json : « sources » (cat = monde, ici ou communaute ; rss = fil du média) et « radios » (flux = adresse https du direct ; vide : seulement un lien vers le site). « nom », « ville » et « texte » peuvent porter trois langues : "fr|en|ar".
    quiz.json : n = niveau (1 à 3), q = question [fr,en,ar], r = réponses (la première est la bonne, elles sont mélangées à l'affichage), e = explication. */
 (()=>{const $=i=>document.getElementById(i),A=window.__A,li=()=>({fr:0,en:1,ar:2})[A.lang]||0;
 // Services : le titre de la rubrique (fr, en, ar) se change ici
@@ -2117,6 +2138,14 @@ const W={sr:['Services','Services','خدمات'],
  av:['Avec instruments','With instruments','مع آلات'],sa:['Sans instruments','Without instruments','بدون آلات'],
  san:['Des versions que les chanteurs annoncent eux-mêmes sans instruments.','Versions that the singers themselves present as having no instruments.','نسخ يعلن المنشدون أنفسهم أنها بدون آلات.'],
  yt:['Les anachid s’ouvrent sur YouTube, avec internet.','Nasheeds open on YouTube, with internet.','تُفتح الأناشيد في يوتيوب، وتحتاج إلى الإنترنت.'],
+ nv:['Nouvelles','News','أخبار'],nvd:['Politique, Québec et Canada, communauté','Politics, Quebec and Canada, community','السياسة، كيبك وكندا، الجالية'],
+ monde:['Monde','World','العالم'],ici:['Québec et Canada','Quebec & Canada','كيبك وكندا'],communaute:['Communauté','Community','الجالية'],
+ nvi:['Les titres viennent directement des médias, avec internet.','Headlines come straight from the media, with internet.','تأتي العناوين مباشرة من وسائل الإعلام، وتحتاج إلى الإنترنت.'],
+ at:['Chargement…','Loading…','جارٍ التحميل…'],nve:['Les titres ne peuvent pas s’afficher ici pour le moment.','Headlines cannot be shown here right now.','لا يمكن عرض العناوين هنا حاليًا.'],si:['Ouvrir le site','Open the site','فتح الموقع'],
+ ra:['Radio','Radio','راديو'],rad:['Des radios de la communauté, en direct','Community radio stations, live','إذاعات الجالية، بث مباشر'],
+ rai:['La radio continue quand vous fermez cette fenêtre.','The radio keeps playing when you close this window.','يستمر الراديو عند إغلاق هذه النافذة.'],
+ ec:['Écouter','Listen','استماع'],ar:['Arrêter','Stop','إيقاف'],di:['En direct','Live','بث مباشر'],rs:['À écouter sur le site de la radio','Listen on the station’s website','الاستماع على موقع الإذاعة'],
+ rer:['Cette radio ne répond pas. Essayez son site.','This station is not responding. Try its website.','هذه الإذاعة لا تستجيب. جرّب موقعها.'],
  ch:['Voir la chaîne','See the channel','زيارة القناة'],er:['La liste n’a pas pu être chargée.','The list could not be loaded.','تعذّر تحميل القائمة.'],
  su:['Sudoku','Sudoku','سودوكو'],sud:['Remplir la grille avec les chiffres de 1 à 9','Fill the grid with the numbers 1 to 9','املأ الشبكة بالأرقام من 1 إلى 9'],
  me:['Memory','Memory','لعبة الذاكرة'],med:['Retrouver les paires, idéal pour les enfants','Find the pairs, ideal for children','ابحث عن الأزواج، مناسبة للأطفال'],
@@ -2141,11 +2170,11 @@ const APPS=[{ic:'🧰',lien:'https://dalilmontreal.ca',nom:['Dalil Montréal','D
  texte:['Trouver un mécanicien, un électricien, un prof… de la communauté, dans le Grand Montréal','Find a mechanic, an electrician, a tutor… from the community, across Greater Montréal','ابحث عن ميكانيكي أو كهربائي أو أستاذ… من الجالية في مونتريال الكبرى']}];
 window.__srvBtn=()=>`<button type="button" class="notb srvb" aria-label="${w('sr')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>`;
 // Chaque page : [titre, page précédente, dessin]
-const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','menu',quiz],qq:['qz','qz',question]};
+const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','menu',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio]};
 function go(k){vue=k;tour++;$('dvh').textContent=w(V[k][0]);$('dvx').setAttribute('aria-label',w('x'));$('dvb').setAttribute('aria-label',w('b'));$('dvb').textContent='‹';$('dvb').hidden=!V[k][1];V[k][2]();L.scrollTop=0}
 const on=(s,f)=>L.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
 const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${w(d)}</span></button>`;
-function menu(){L.innerHTML=`<p class="dvi">${w('i')}</p>`+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qz','💡','qz','qzd');on('[data-go]',b=>go(b.dataset.go))}
+function menu(){L.innerHTML=`<p class="dvi">${w('i')}</p>`+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qz','💡','qz','qzd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad');on('[data-go]',b=>go(b.dataset.go))}
 function services(){const i=li();L.innerHTML=`<p class="dvi">${w('sri')}</p>`+APPS.map(a=>`<a class="dvm" href="${esc(a.lien)}" target="_blank" rel="noopener"><i aria-hidden="true">${a.ic}</i><span><b>${esc(a.nom[i])}</b>${esc(a.texte[i])}</span></a>`).join('')+`<p class="dvi">${w('srn')}</p>`}
 function jeux(){L.innerHTML=carte('su','🔢','su','sud')+carte('me','🃏','me','med');on('[data-go]',b=>go(b.dataset.go))}
 /* Anachid */
@@ -2195,6 +2224,43 @@ function question(){const i=li(),N=Q.q.length;
  const {q,o}=Q.q[Q.k];L.innerHTML=`<div class="dvs"><span>${w('qu')} <bdi dir="ltr">${Q.k+1} / ${N}</bdi></span><span>${w('sc')} : ${Q.s}</span></div><p class="dvq">${esc(q.q[i])}</p>${o.map(k=>`<button class="dvk" data-r="${k}">${esc(q.r[k][i])}</button>`).join('')}<div class="dve" aria-live="polite"></div>`;
  on('[data-r]',b=>{const k=+b.dataset.r;if(!k)Q.s++;L.querySelectorAll('[data-r]').forEach(x=>{x.disabled=true;if(x.dataset.r==='0')x.classList.add('ok')});if(k)b.classList.add('no');Q.k++;
   const e=L.querySelector('.dve');e.innerHTML=`<b>${w(k?'non':'oui')}</b> ${esc(q.e[i])}`;const s=document.createElement('button');s.className='dvk go';s.textContent=w(Q.k<N?'nx':'fi');s.onclick=()=>go('qq');L.append(s);s.scrollIntoView({block:'nearest'})})}
+/* Nouvelles : l'application lit les fils RSS par le module natif ; sur le web, seuls les médias qui l'autorisent (CORS) s'affichent, les autres gardent le lien vers leur site */
+const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.nativePromise);
+const tri=s=>{const t=s.split('|');return t[li()]||t[0]},lien=(h,l,c='')=>`<a${c} href="${esc(h)}" target="_blank" rel="noopener">${l}</a>`;
+let cat='monde';const FIL='zgenda-nouvelles',FRAIS=18e5;
+async function rss(url){const c=get(FIL,{})[url];if(c&&Date.now()-c.t<FRAIS&&Date.now()>=c.t)return c.a;
+ try{let x;if(NAT){const r=await CAP.nativePromise('CapacitorHttp','get',{url,responseType:'text',connectTimeout:12000,readTimeout:12000});if(r.status!==200)throw r.status;x=r.data}
+  else{const r=await fetch(url,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});if(!r.ok)throw r.status;x=await r.text()}
+  const P=new DOMParser,D=P.parseFromString(String(x).trim(),'text/xml'),v=(e,n)=>{const c=[...e.children].find(c=>c.nodeName===n);return c?c.textContent.trim():''};
+  const a=[...D.querySelectorAll('item')].map(e=>({t:P.parseFromString(v(e,'title'),'text/html').body.textContent.trim(),l:v(e,'link'),d:Date.parse(v(e,'pubDate')||v(e,'dc:date'))||0})).filter(e=>e.t&&/^https?:\/\//.test(e.l)).sort((a,b)=>b.d-a.d).slice(0,4);
+  if(!a.length)throw 0;const m=get(FIL,{});m[url]={t:Date.now(),a};put(FIL,m);return a}
+ catch(e){if(c)return c.a;throw e}}
+function age(d){if(!d)return '';const m=Math.min(0,Math.round((d-Date.now())/6e4)),h=Math.round(m/60),j=Math.round(h/24),f=new Intl.RelativeTimeFormat(['fr','en','ar-u-nu-latn'][li()],{numeric:'auto'});return m>-60?f.format(m,'minute'):h>-24?f.format(h,'hour'):f.format(j,'day')}
+function nouvelles(){const n=tour,lg=['fr','en','ar'][li()];L.innerHTML='';load('nouvelles.json').then(({sources})=>{if(n!==tour)return;
+ // Les médias dans la langue de l'application passent en premier
+ const M=sources.filter(s=>s.cat===cat).sort((a,b)=>(b.langue===lg)-(a.langue===lg));
+ L.innerHTML=`<div class="dvt dvt3" role="tablist">${['monde','ici','communaute'].map(k=>`<button role="tab" aria-selected="${cat===k}" class="${cat===k?'on':''}" data-ct="${k}">${w(k)}</button>`).join('')}</div><p class="dvi">${w('nvi')}</p>`
+ +M.map(s=>`<div class="dvc dvn"><h4><span dir="auto">${esc(tri(s.nom))}</span>${lien(s.site,w('si'))}</h4><div class="dvl"><p class="dvi">${w('at')}</p></div></div>`).join('');
+ on('[data-ct]',b=>{cat=b.dataset.ct;go('nv')});
+ M.forEach((s,k)=>{const z=L.querySelectorAll('.dvn .dvl')[k];rss(s.rss).then(a=>{if(n===tour)z.innerHTML=a.map(e=>lien(e.l,`<span dir="auto" lang="${s.langue}">${esc(e.t)}<small dir="auto">${esc(age(e.d))}</small></span>`)).join('')}).catch(()=>{if(n===tour)z.innerHTML=`<p class="dvi">${w('nve')}</p>`})})
+ }).catch(()=>{if(n===tour)L.innerHTML=`<p class="dvi">${w('er')}</p>`})}
+/* Radio : rd = lecteur, rc = radio choisie, re = état (at = chargement, di = en direct, rer = erreur) */
+let rd=null,rc=null,re='';
+function etat(e){re=e;const p=$('divrad'),joue=!!rc&&e!=='rer';p.hidden=!joue;if(joue){p.lastChild.textContent=tri(rc.nom);p.setAttribute('aria-label',w('ar')+' : '+tri(rc.nom))}
+ if(vue==='ra')L.querySelectorAll('.dvra').forEach(d=>{const moi=!!rc&&d.dataset.r===rc.nom,b=d.querySelector('button'),m=d.querySelector('em');if(!b)return;const on=moi&&joue;b.classList.toggle('on',on);b.textContent=on?'⏹':'▶';b.setAttribute('aria-label',w(on?'ar':'ec')+' : '+tri(d.dataset.r));m.textContent=moi&&e?w(e):'';m.className=e==='rer'?'no':''})}
+function stopRadio(){const a=rd;rd=null;rc=null;if(a){a.pause();a.removeAttribute('src');a.load()}if(navigator.mediaSession)navigator.mediaSession.metadata=null;etat('')}
+function ecoute(s){stopRadio();try{window.__qrStop&&__qrStop();window.__sayStop&&__sayStop()}catch(e){}
+ const a=rd=new Audio;rc=s;const rate=()=>{if(rd===a){clearTimeout(tm);rd=null;a.pause();etat('rer')}},tm=setTimeout(rate,25000);
+ a.onplaying=()=>{if(rd===a){clearTimeout(tm);etat('di')}};a.onwaiting=()=>{if(rd===a)etat('at')};a.onerror=a.onended=rate;
+ if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:tri(s.nom),artist:'Misbah'});
+ etat('at');a.src=s.flux;a.play().catch(rate)}
+// Un autre son de l'application (adhan, récitation…) arrête la radio
+const jouer=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(rd&&this!==rd)stopRadio();return jouer.call(this)};
+$('divrad').onclick=stopRadio;
+function radio(){const n=tour;L.innerHTML='';load('nouvelles.json').then(({radios})=>{if(n!==tour)return;
+ L.innerHTML=`<p class="dvi">${w('rai')}</p>`+radios.map(s=>`<div class="dvra" data-r="${esc(s.nom)}">${s.flux?'<button type="button"></button>':lien(s.site,'↗',` class="dvrs" aria-label="${esc(w('si')+' : '+tri(s.nom))}"`)}<div><b dir="auto">${esc(tri(s.nom))}</b>${esc(tri(s.ville))} · ${esc(tri(s.texte))}<br>${lien(s.site,w(s.flux?'si':'rs'))}${s.flux?'<em aria-live="polite"></em>':''}</div></div>`).join('');
+ L.querySelectorAll('.dvra button').forEach(b=>b.onclick=()=>{const s=radios.find(s=>s.nom===b.parentNode.dataset.r);rc===s&&rd?stopRadio():ecoute(s)});etat(re)
+ }).catch(()=>{if(n===tour)L.innerHTML=`<p class="dvi">${w('er')}</p>`})}
 const close=()=>{tour++;$('divdlg').classList.remove('open')};$('dvx').onclick=close;$('dvb').onclick=()=>go(V[vue][1]);
 $('divdlg').addEventListener('click',e=>{if(e.target===$('divdlg'))close()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.divb,.srvb');if(!b)return;go(b.classList.contains('srvb')?'sr':'menu');$('divdlg').classList.add('open')});
