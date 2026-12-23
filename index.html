@@ -3054,8 +3054,10 @@ html header .ctl:has(.dpan.open){z-index:46}
 header .ctl .dpan #month,header .ctl .dpan #today{flex:none!important;width:100%!important;height:46px!important;min-height:46px!important;font-size:16px!important;text-align:center;text-align-last:center;justify-content:center}
 /* Titre : le logo (la lampe) et le nom, au milieu entre la lecture et le son */
 html header #ttl{order:3!important;flex:1 1 100%!important;position:relative;z-index:1;display:flex!important;align-items:center;justify-content:center;gap:9px;height:36px;margin:0!important;padding:0!important;font:700 27px/1 Spectral,Georgia,serif!important;letter-spacing:.04em;color:#ffe9a8!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-/* Le mot est centré sous le soleil ; la lampe se pose à côté sans le décaler */
-html header #ttl::before{flex:none;width:18px;height:38px;margin:0!important;margin-inline-start:-27px!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+/* Le mot est centré sous le soleil ; la lampe, allumée dans sa niche vert foncé (outils/logo/logo.py), se pose à côté sans le décaler */
+html header #ttl{overflow:visible!important}
+html header #ttl::before{flex:none;width:56px;height:90px;margin:-52px 0 0!important;margin-inline-start:-65px!important;background-image:url(img/lampe-titre.webp);filter:drop-shadow(0 0 3px rgba(255,236,160,.9)) drop-shadow(0 0 12px rgba(255,206,80,.85))}
+html[dir=rtl] header #ttl::before,html [dir=rtl] header #ttl::before{margin-inline:-81px 16px!important}/* مصباح est plus court : la lampe s'écarte des rayons du soleil */
 html header #ttl small{display:none!important}
 [dir=rtl] header #ttl{font:700 27px/1 Amiri,serif!important;letter-spacing:0;padding-bottom:7px!important}
 </style>
@@ -3596,12 +3598,10 @@ load();
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Safari agrandit toute la page quand on touche un champ écrit en moins de 16px, et ne la remet pas à sa taille */
 @supports(-webkit-touch-callout:none){html body :is(input,select,textarea){font-size:16px!important}}
-/* Écran court (navigateur avec ses barres, lien ouvert depuis WhatsApp) : le nom monte à côté du soleil et l'en-tête rétrécit, pour laisser la place au verset.
+/* Écran court (navigateur avec ses barres, lien ouvert depuis WhatsApp) : l'en-tête rétrécit, pour laisser la place au verset. La lampe et le nom restent au milieu, sous le soleil.
    Une fois Misbah sur l'écran d'accueil, l'écran est plus haut et on retrouve la présentation de l'application. */
 @media(max-width:600px) and (max-height:800px){
 body>header{zoom:.88;position:relative}
-html body>header h1#ttl{position:absolute!important;margin:0!important;padding:0!important;left:58px;width:calc(50% - 98px);top:calc(max(6px,env(safe-area-inset-top,0px)) + 21px);height:36px;font-size:19px!important;letter-spacing:0!important;display:flex;align-items:center;justify-content:center;flex:none!important}
-html body>header h1#ttl :is(img,svg){height:26px!important;width:auto!important}
 html body.single .book{min-height:0!important}
 .book .thn{display:none!important}
 }
