@@ -963,12 +963,86 @@ if(dlg&&clk){const box=document.createElement('div');box.className='calm';box.id
 .cpr .iqh{font-size:13px;line-height:1.35;color:#6b5a2c;margin:4px 0}
 </style>
 <script>
+/* Ajouté par outils/site-web.py : fait sonner l'adhan et les alertes tant que la page est ouverte.
+   Le bloc « prières » parle au téléphone par CAP.nativePromise ; sur le site, c'est ce remplaçant qui répond. */
+window.__webCap=(()=>{
+const DEF='adhan.mp3',CACHE='misbah-adhan',RETARD=120000; // plus de 2 min après l'heure (page endormie), on ne sonne plus
+const T={fr:{stop:'Arrêter l’adhan',ecoute:'▶ Écouter l’adhan',ok:'Fermer',essai:'Faire sonner dans une minute',attend:'Laissez la page ouverte, écran allumé, et montez le son.',titre:'🕌 Essai de l’adhan',veille:'Garder l’écran allumé',veilleOn:'✓ Écran gardé allumé',refus:'Ce téléphone refuse de garder l’écran allumé.',
+  pc:'Fermée, la page ne sonne pas.',ios:'Fermée ou écran éteint, la page ne sonne pas : l’iPhone ne le permet pas.',and:'Fermée ou écran éteint, la page ne sonne pas. Pour cela, il faut l’application Misbah pour Android : demandez-la à la personne qui vous a envoyé ce lien.'},
+ en:{stop:'Stop the adhan',ecoute:'▶ Play the adhan',ok:'Close',essai:'Ring in one minute',attend:'Keep the page open with the screen on, and turn the volume up.',titre:'🕌 Adhan test',veille:'Keep the screen on',veilleOn:'✓ Screen kept on',refus:'This phone refuses to keep the screen on.',
+  pc:'The page does not ring when closed.',ios:'The page does not ring when closed or with the screen off: iPhone does not allow it.',and:'The page does not ring when closed or with the screen off. For that you need the Misbah app for Android: ask the person who sent you this link.'},
+ ar:{stop:'إيقاف الأذان',ecoute:'▶ استماع إلى الأذان',ok:'إغلاق',essai:'تجربة الأذان بعد دقيقة',attend:'اترك الصفحة مفتوحة والشاشة مضاءة وارفع الصوت.',titre:'🕌 تجربة الأذان',veille:'إبقاء الشاشة مضاءة',veilleOn:'✓ الشاشة تبقى مضاءة',refus:'هذا الهاتف لا يسمح بإبقاء الشاشة مضاءة.',
+  pc:'لا تؤذن الصفحة وهي مغلقة.',ios:'لا تؤذن الصفحة وهي مغلقة أو والشاشة مطفأة، لأن الآيفون لا يسمح بذلك.',and:'لا تؤذن الصفحة وهي مغلقة أو والشاشة مطفأة. لذلك يلزم تطبيق مصباح لأندرويد: اطلبه ممن أرسل إليك هذا الرابط.'}};
+const lang=()=>T[window.__A&&__A.lang]?__A.lang:'fr',t=()=>T[lang()];
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,android=/Android/.test(navigator.userAgent);
+
+// Petit son fabriqué ici : un silence pour débloquer le haut-parleur, deux notes pour les alertes sans adhan
+function son(sec,f){const r=8000,n=r*sec|0,b=new DataView(new ArrayBuffer(44+n)),e=(o,x)=>[...x].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+ e(0,'RIFF');b.setUint32(4,36+n,true);e(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,r,true);b.setUint32(28,r,true);b.setUint16(32,1,true);b.setUint16(34,8,true);e(36,'data');b.setUint32(40,n,true);
+ for(let i=0;i<n;i++)b.setUint8(44+i,128+(f?f(i/r)*90:0));return URL.createObjectURL(new Blob([b.buffer],{type:'audio/wav'}))}
+const SILENCE=son(.1),DING=son(1.6,s=>{const d=s%.8;return Math.sin(6.2832*(s<.8?660:880)*s)*Math.exp(-5*d)*Math.min(1,d*100)});
+
+// Un seul lecteur, débloqué au premier toucher : ensuite le navigateur le laisse sonner tout seul
+const au=new Audio();let pret=false,joue=null; // joue : 'essai' (bouton Écouter), 'adhan', ou null
+const debloque=()=>{if(pret||joue)return;pret=true;au.src=SILENCE;au.play().catch(()=>{if(!joue)pret=false})};
+document.addEventListener('click',e=>{if(items.length||notes.length||e.target.closest&&e.target.closest('#pdlg'))debloque()},true);
+// Les autres sons de la page (récitation du Coran) s'arrêtent quand l'adhan commence
+const autres=new Set(),play0=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){if(this!==au)autres.add(this);return play0.call(this)};
+const tais=()=>autres.forEach(a=>{if(!a.paused)a.pause();autres.delete(a)});
+
+// En mémoire plutôt que par adresse : Safari ne lit pas un son servi par la copie hors ligne
+const urls={};
+const charge=p=>urls[p]=urls[p]||(async()=>{const r=p===DEF?await fetch(DEF):await(await caches.open(CACHE)).match(p);if(!r||!r.ok)throw new Error('adhan');return URL.createObjectURL(await r.blob())})().catch(e=>{delete urls[p];throw e});
+async function lance(src,quoi){joue=quoi;try{const u=await src;if(joue!==quoi)return;if(quoi==='adhan')tais();au.src=u;await au.play()}catch(e){if(joue===quoi)joue=null;throw e}}
+function arrete(){joue=null;au.pause()}
+au.onended=()=>{const q=joue;joue=null;if(q==='adhan')ferme();else if(q==='essai'){const b=document.getElementById('ptest');if(b&&b.textContent.startsWith('■'))b.click()}};
+
+let carte=null;
+const ferme=()=>{if(carte)carte.remove();carte=null};
+function montre(it,boutons){ferme();carte=document.createElement('div');carte.id='adhanc';carte.dir=lang()==='ar'?'rtl':'ltr';carte.setAttribute('role','alertdialog');
+ const b=document.createElement('b'),s=document.createElement('span');b.textContent=it.title;s.textContent=it.body||'';carte.append(b,s);
+ boutons.forEach(([x,f])=>{const k=document.createElement('button');k.type='button';k.textContent=x;k.onclick=f;carte.append(k)});document.body.append(carte)}
+const fin=()=>{arrete();ferme()};
+function sonne(it){if(navigator.vibrate)try{navigator.vibrate([400,200,400])}catch(e){}
+ const p=it.path?charge(it.path).catch(()=>charge(DEF)):DING;montre(it,[[it.path?t().stop:t().ok,fin]]);
+ lance(p,it.path?'adhan':'note').catch(()=>{if(it.path&&carte)montre(it,[[t().ecoute,()=>{montre(it,[[t().stop,fin]]);lance(p,'adhan').catch(()=>{})}],[t().ok,fin]])})}
+
+let items=[],notes=[],essai=null;
+const passe=l=>{const now=Date.now(),du=l.filter(x=>x.at<=now);return [l.filter(x=>x.at>now),du.filter(x=>now-x.at<RETARD).pop()]};
+function tic(){let a,n,e=null;[items,a]=passe(items);[notes,n]=passe(notes);if(essai&&essai.at<=Date.now()){e=essai;essai=null}const it=a||e||(joue==='adhan'?null:n);if(it)sonne(it);
+ // Affiche la prochaine alerte à la place de celle qui vient de passer
+ if(a||n)setTimeout(()=>window.__prayRearm&&__prayRearm(),1500)}
+setInterval(tic,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tic();veille()}});
+
+// Écran gardé allumé, si la personne le demande
+let verrou=null;const KV='zgenda-veille',veut=()=>{try{return localStorage.getItem(KV)==='1'}catch(e){return false}};
+async function veille(){if(!veut()){if(verrou)verrou.release().catch(()=>{});verrou=null;return true}
+ if(verrou&&!verrou.released)return true;try{verrou=await navigator.wakeLock.request('screen');return true}catch(e){verrou=null;return false}}
+veille();document.addEventListener('click',()=>{if(veut())veille()});
+
+const R={
+ Adhan:{async schedule(o){items=o.items.slice();if(items[0])charge(items[0].path).catch(()=>{})},async cancel(){tic();items=[]},
+  async play(o){await lance(charge(o.path),'essai')},async stop(){if(joue==='essai')arrete()},
+  async save(o){const p='perso-'+Date.now()+'.'+o.ext,b=await(await fetch('data:audio/'+(o.ext==='m4a'?'mp4':o.ext==='mp3'?'mpeg':o.ext)+';base64,'+o.data)).blob();await(await caches.open(CACHE)).put(p,new Response(b));return {path:p}},
+  async remove(o){if(o.path!==DEF){delete urls[o.path];await(await caches.open(CACHE)).delete(o.path)}}},
+ LocalNotifications:{async schedule(o){notes=o.notifications.map(n=>({at:+new Date(n.schedule.at),title:n.title,body:n.body}))},async cancel(){notes=[]},async requestPermissions(){}},
+ Reminder:{async check(){return {notif:true}},async openAppSettings(){}}};
+return {nativePromise:async(p,m,o)=>{const f=R[p]&&R[p][m];if(!f)throw new Error(p+'.'+m);return f(o||{})},
+ // Au premier passage, l'adhan est déjà choisi ; ensuite, le choix de la personne est respecté
+ defaut(S){if(!S.mu.some(a=>a.p===DEF))S.mu.unshift({n:'Aaqib Azeez',p:DEF});if(!S.web){S.web=1;S.ad=S.ad||DEF}},
+ panneau(box){const x=t(),p=document.createElement('p'),e=document.createElement('button'),v=document.createElement('button'),m=document.createElement('p');box.replaceChildren(p,e);
+  p.textContent=ios?x.ios:android?x.and:x.pc;e.textContent=x.essai;m.setAttribute('role','status');
+  e.onclick=()=>{const path=document.getElementById('padh').value||DEF;charge(path).catch(()=>{});essai={at:Date.now()+60000,title:x.titre,body:'',path};m.textContent=x.attend};
+  if('wakeLock' in navigator){const nom=()=>{v.textContent=veut()?x.veilleOn:x.veille;v.setAttribute('aria-pressed',veut())};nom();box.append(v);
+   v.onclick=async ev=>{ev.stopPropagation();const on=!veut();try{localStorage.setItem(KV,on?'1':'0')}catch(z){}if(!(await veille())){try{localStorage.setItem(KV,'0')}catch(z){}m.textContent=x.refus}nom()}}
+  box.append(m)}}})();
 (()=>{
-const $=id=>document.getElementById(id),A=window.__A,CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.nativePromise);
+const $=id=>document.getElementById(id),A=window.__A,CAP=window.__webCap,NAT=true;
 const N={fr:['Fajr','Lever du soleil','Dhuhr','Asr','Maghrib','Icha'],en:['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'],ar:['الفجر','الشروق','الظهر','العصر','المغرب','العشاء']};
-const T={fr:{h:'🕌 Awqat Salat – أوقات الصلاة',adv:'Prévenir',min:'{n} min avant',at:'à l’heure',on:'Activer les alertes de prière',off:'Arrêter les alertes de prière',set:'Alertes actives pour les 10 prochains jours. Ouvrez l’agenda de temps en temps pour les prolonger.',web:'Les alertes sonnent seulement dans l’application Android.',deny:'Autorisez les notifications pour l’agenda dans les paramètres du téléphone.',m:'Méthode',in:'{p} dans {n} min',now:'C’est l’heure de {p}',city:'Ville : choisissez-la dans la Qibla',ad:'Adhan (muezzin)',wk:'Adhans de Wikimedia Commons (licence libre)',get:'Télécharger',getting:'Téléchargement…',have:'✓ Installé',fail:'Échec du téléchargement. Vérifiez Internet et réessayez.',none:'Sans adhan (son de notification)',add:'📲 + Ajouter un adhan de mon téléphone',nm:'Nom du muezzin',test:'▶ Écouter',stop:'■ Arrêter',del:'Supprimer',addh:'Choisissez un fichier audio d’adhan sur votre téléphone.',saved:'Adhan ajouté.',adweb:'L’adhan se choisit dans l’application Android.',exact:'Autorisez « Alarmes et rappels » pour l’agenda dans les paramètres du téléphone.'},
- en:{h:'🕌 Awqat Salat – أوقات الصلاة',adv:'Notify',min:'{n} min before',at:'at prayer time',on:'Turn on prayer alerts',off:'Turn off prayer alerts',set:'Alerts on for the next 10 days. Open the diary now and then to extend them.',web:'Alerts only ring in the Android app.',deny:'Allow notifications for the diary in the phone settings.',m:'Method',in:'{p} in {n} min',now:'Time for {p}',city:'City: choose it in Qibla',ad:'Adhan (muezzin)',wk:'Adhans from Wikimedia Commons (free licence)',get:'Download',getting:'Downloading…',have:'✓ Installed',fail:'Download failed. Check the Internet and try again.',none:'No adhan (notification sound)',add:'📲 + Add an adhan from my phone',nm:'Muezzin name',test:'▶ Listen',stop:'■ Stop',del:'Delete',addh:'Choose an adhan audio file on your phone.',saved:'Adhan added.',adweb:'The adhan is chosen in the Android app.',exact:'Allow “Alarms & reminders” for the diary in the phone settings.'},
- ar:{h:'🕌 مواقيت الصلاة',adv:'تنبيه',min:'قبل {n} دقيقة',at:'عند الأذان',on:'تفعيل تنبيهات الصلاة',off:'إيقاف تنبيهات الصلاة',set:'التنبيهات مفعلة للأيام العشرة القادمة. افتح المفكرة من حين لآخر لتمديدها.',web:'التنبيهات تعمل فقط في تطبيق أندرويد.',deny:'اسمح بالإشعارات للمفكرة من إعدادات الهاتف.',m:'طريقة الحساب',in:'{p} بعد {n} دقيقة',now:'حان وقت {p}',city:'المدينة: اخترها في القبلة',ad:'الأذان (المؤذن)',wk:'أذانات من ويكيميديا كومنز (رخصة حرة)',get:'تحميل',getting:'جارٍ التحميل…',have:'✓ مثبت',fail:'فشل التحميل. تحقق من الإنترنت وأعد المحاولة.',none:'بدون أذان (صوت الإشعار)',add:'📲 + إضافة أذان من هاتفي',nm:'اسم المؤذن',test:'▶ استماع',stop:'■ إيقاف',del:'حذف',addh:'اختر ملف أذان صوتي من هاتفك.',saved:'تمت إضافة الأذان.',adweb:'يتم اختيار الأذان في تطبيق أندرويد.',exact:'اسمح بـ«المنبهات والتذكيرات» للمفكرة من إعدادات الهاتف.'}};
+const T={fr:{h:'🕌 Awqat Salat – أوقات الصلاة',adv:'Prévenir',min:'{n} min avant',at:'à l’heure',on:'Activer les alertes de prière',off:'Arrêter les alertes de prière',set:'Laissez la page ouverte, écran allumé.',web:'Les alertes sonnent seulement dans l’application Android.',deny:'Autorisez les notifications pour l’agenda dans les paramètres du téléphone.',m:'Méthode',in:'{p} dans {n} min',now:'C’est l’heure de {p}',city:'Ville : choisissez-la dans la Qibla',ad:'Adhan (muezzin)',wk:'Adhans de Wikimedia Commons (licence libre)',get:'Télécharger',getting:'Téléchargement…',have:'✓ Installé',fail:'Échec du téléchargement. Vérifiez Internet et réessayez.',none:'Sans adhan (son de notification)',add:'📲 + Ajouter un adhan de mon téléphone',nm:'Nom du muezzin',test:'▶ Écouter',stop:'■ Arrêter',del:'Supprimer',addh:'Choisissez un fichier audio d’adhan sur votre téléphone.',saved:'Adhan ajouté.',adweb:'L’adhan se choisit dans l’application Android.',exact:'Autorisez « Alarmes et rappels » pour l’agenda dans les paramètres du téléphone.'},
+ en:{h:'🕌 Awqat Salat – أوقات الصلاة',adv:'Notify',min:'{n} min before',at:'at prayer time',on:'Turn on prayer alerts',off:'Turn off prayer alerts',set:'Keep the page open with the screen on.',web:'Alerts only ring in the Android app.',deny:'Allow notifications for the diary in the phone settings.',m:'Method',in:'{p} in {n} min',now:'Time for {p}',city:'City: choose it in Qibla',ad:'Adhan (muezzin)',wk:'Adhans from Wikimedia Commons (free licence)',get:'Download',getting:'Downloading…',have:'✓ Installed',fail:'Download failed. Check the Internet and try again.',none:'No adhan (notification sound)',add:'📲 + Add an adhan from my phone',nm:'Muezzin name',test:'▶ Listen',stop:'■ Stop',del:'Delete',addh:'Choose an adhan audio file on your phone.',saved:'Adhan added.',adweb:'The adhan is chosen in the Android app.',exact:'Allow “Alarms & reminders” for the diary in the phone settings.'},
+ ar:{h:'🕌 مواقيت الصلاة',adv:'تنبيه',min:'قبل {n} دقيقة',at:'عند الأذان',on:'تفعيل تنبيهات الصلاة',off:'إيقاف تنبيهات الصلاة',set:'اترك الصفحة مفتوحة والشاشة مضاءة.',web:'التنبيهات تعمل فقط في تطبيق أندرويد.',deny:'اسمح بالإشعارات للمفكرة من إعدادات الهاتف.',m:'طريقة الحساب',in:'{p} بعد {n} دقيقة',now:'حان وقت {p}',city:'المدينة: اخترها في القبلة',ad:'الأذان (المؤذن)',wk:'أذانات من ويكيميديا كومنز (رخصة حرة)',get:'تحميل',getting:'جارٍ التحميل…',have:'✓ مثبت',fail:'فشل التحميل. تحقق من الإنترنت وأعد المحاولة.',none:'بدون أذان (صوت الإشعار)',add:'📲 + إضافة أذان من هاتفي',nm:'اسم المؤذن',test:'▶ استماع',stop:'■ إيقاف',del:'حذف',addh:'اختر ملف أذان صوتي من هاتفك.',saved:'تمت إضافة الأذان.',adweb:'يتم اختيار الأذان في تطبيق أندرويد.',exact:'اسمح بـ«المنبهات والتذكيرات» للمفكرة من إعدادات الهاتف.'}};
 const M={isna:['Amérique du Nord (ISNA) 15°/15°','North America (ISNA) 15°/15°','أمريكا الشمالية (ISNA)',15,15],mwl:['Ligue islamique mondiale 18°/17°','Muslim World League 18°/17°','رابطة العالم الإسلامي',18,17],ma:['Maroc (Habous) 19°/17°','Morocco (Habous) 19°/17°','المغرب (الأوقاف)',19,17],uqa:['Umm al-Qura (La Mecque)','Umm al-Qura (Makkah)','أم القرى (مكة)',18.5,'90']};
 const L=()=>T[A.lang]?A.lang:'fr',u=()=>T[L()],li=()=>({fr:0,en:1,ar:2})[L()];
 // Iqama : heures de la mosquée, saisies par l'utilisateur. Rien n'est deviné : sans heure valable, rien ne s'affiche.
@@ -1008,7 +1082,7 @@ function drawIq(box){const x=uq(),n=N[L()],pl=place(),cu=/^-?\d/.test(pl.name),n
   navigator.geolocation.getCurrentPosition(p=>{window.__qSet({lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),c:null});if(iqv)drawIq(box);if(S.on&&NAT)arm()},()=>{m.textContent=x.de},{enableHighAccuracy:false,timeout:15000,maximumAge:3600000})};
  $('iqx').onclick=()=>{iqv=false;draw()}}
 setInterval(()=>{if($('iqn')&&wrap.classList.contains('open')&&!iqv)iqLine(times(selDay(),place(),S.m))},20000);
-let S={m:'isna',adv:10,on:false,p:[1,0,1,1,1,1],mu:[],ad:''};try{Object.assign(S,JSON.parse(localStorage.getItem('zgenda-prieres')||'{}'))}catch(e){}
+let S={m:'isna',adv:10,on:false,p:[1,0,1,1,1,1],mu:[],ad:''};try{Object.assign(S,JSON.parse(localStorage.getItem('zgenda-prieres')||'{}'))}catch(e){}CAP.defaut(S);
 const save=()=>{try{localStorage.setItem('zgenda-prieres',JSON.stringify(S))}catch(e){}};
 function place(){let p=null;try{p=JSON.parse(localStorage.getItem('zgenda-qibla')||'null')}catch(e){}
  if(!p||p.lat==null){const k=(window.__QC||[]).findIndex(c=>c[0].startsWith('Brossard'));p={lat:45.4501,lon:-73.4652,c:k<0?null:k}}
@@ -1040,9 +1114,10 @@ const AD=AD0;
 window.__prayT=d=>times(d,place(),S.m);window.__prayRearm=()=>{try{if(S.on&&NAT)arm();draw()}catch(e){}};
 async function arm(){const pl=place(),now=new Date(),list=[],ad=[],n=N[L()],x=u(),useAd=!!S.ad;
  for(let k=0;k<12&&list.length<60;k++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,12),t=times(d,pl,S.m);
-  t.forEach((p,j)=>{if(j===1||!S.p[j])return;const at=new Date(p.getTime()-S.adv*60000);if(at<=now)return;
+  t.forEach((p,j)=>{if(j===1||!S.p[j])return;const at=new Date(p.getTime()-S.adv*60000);
+   // L'adhan d'abord : entre l'alerte d'avance et la prière, l'alerte est passée mais l'adhan reste à programmer
    if(useAd&&p>now&&ad.length<60)ad.push({at:p.getTime(),title:'🕌 '+x.now.replace('{p}',n[j])+' – '+hm(p),body:pl.name,path:S.ad});
-   if(useAd&&!S.adv)return;
+   if(at<=now||list.length>=60||useAd&&!S.adv)return;
    list.push({id:7000+list.length,title:(S.adv?x.in.replace('{n}',S.adv):x.now).replace('{p}',n[j])+' – '+hm(p),body:pl.name,schedule:{at:at.toISOString(),allowWhileIdle:true}})})}
  // Toujours tout annuler avant de programmer : cancelAll efface aussi les adhans
  try{await LN('requestPermissions').catch(()=>{});await cancelAll();if(useAd)await AD('schedule',{items:ad});if(list.length||!useAd)await LN('schedule',{notifications:list});return true}catch(e){return false}}
@@ -1083,8 +1158,8 @@ function draw(){const box=$('cpr');if(!box||!A.D)return;wrap.querySelector('.pna
  let rows=I.on?`<span></span><span></span><span class="ph">${y.a}</span><span class="ph">${y.i}</span>`:'';t.forEach((p,j)=>{rows+=j===1?`<span></span><span class="rise">${n[j]}</span><span class="t rise">${hm(p)}</span>${qc(j)}`:`<input type="checkbox" data-j="${j}" ${S.p[j]?'checked':''} aria-label="${n[j]}"><span>${I.on?iqName(t,j):n[j]}</span><span class="t">${hm(p)}</span>${qc(j)}`});
  const opt=Object.keys(M).map(k=>`<option value="${k}" ${S.m===k?'selected':''}>${M[k][li()]}</option>`).join('');
  const adv=[0,5,10,15,20,30].map(v=>`<option value="${v}" ${S.adv==v?'selected':''}>${v?x.min.replace('{n}',v):x.at}</option>`).join('');
- box.innerHTML=`<h4>${x.h}</h4><div class="pc">${pl.name} · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}</div>${I.on?`<div class="iqn" id="iqn"></div>${I.d?`<div class="pc" style="text-align:center;margin:2px 0 0">${I.m?esc(I.m)+' · ':''}${y.up.replace('{d}',new Intl.DateTimeFormat(A.LOC[L()],{day:'numeric',month:'long',year:'numeric'}).format(I.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><div class="po"><span>${x.adv}</span><select id="padv">${adv}</select><span>${x.m}</span><select id="pmeth">${opt}</select><button id="pbtn" class="${S.on?'off':''}">${S.on?x.off:x.on}</button></div><div class="ad"><b>${x.ad}</b><button class="add big" id="padd">${x.add}</button><select id="padh"><option value="">${x.none}</option>${S.mu.map(a=>`<option value="${a.p}" ${S.ad===a.p?'selected':''}>${esc(a.n)}</option>`).join('')}</select><button id="ptest">${x.test}</button><button id="pdel">${x.del}</button><input type="file" id="pfile" accept="audio/*" hidden></div><div class="pm" id="pmsg">${S.on?x.set:(NAT?'':x.web)}</div>`;
- wireAd();alState();if(I.on)iqLine(t);$('iqb').onclick=()=>{iqv=true;draw()};$('pqib').onclick=()=>$('qb').click();
+ box.innerHTML=`<h4>${x.h}</h4><div class="pc">${pl.name} · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}</div>${I.on?`<div class="iqn" id="iqn"></div>${I.d?`<div class="pc" style="text-align:center;margin:2px 0 0">${I.m?esc(I.m)+' · ':''}${y.up.replace('{d}',new Intl.DateTimeFormat(A.LOC[L()],{day:'numeric',month:'long',year:'numeric'}).format(I.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><div class="po"><span>${x.adv}</span><select id="padv">${adv}</select><span>${x.m}</span><select id="pmeth">${opt}</select><button id="pbtn" class="${S.on?'off':''}">${S.on?x.off:x.on}</button></div><div class="ad"><b>${x.ad}</b><button class="add big" id="padd">${x.add}</button><select id="padh"><option value="">${x.none}</option>${S.mu.map(a=>`<option value="${a.p}" ${S.ad===a.p?'selected':''}>${esc(a.n)}</option>`).join('')}</select><button id="ptest">${x.test}</button><button id="pdel">${x.del}</button><input type="file" id="pfile" accept="audio/*" hidden></div><div class="pweb" id="pweb"></div><div class="pm" id="pmsg">${S.on?x.set:(NAT?'':x.web)}</div>`;
+ wireAd();alState();CAP.panneau($('pweb'));if(I.on)iqLine(t);$('iqb').onclick=()=>{iqv=true;draw()};$('pqib').onclick=()=>$('qb').click();
  box.querySelectorAll('input[data-j]').forEach(c=>c.onchange=()=>{S.p[+c.dataset.j]=c.checked?1:0;save();alState();if(S.on&&NAT)arm()});
  $('padv').onchange=e=>{S.adv=+e.target.value;save();alState();if(S.on&&NAT)arm()};
  $('pmeth').onchange=e=>{S.m=e.target.value;save();draw();if(S.on&&NAT)arm()};
@@ -3395,6 +3470,14 @@ html body.single .book{min-height:0!important}
 #aide b{display:block;font-size:1.1em}#aide svg{width:20px;height:20px;vertical-align:-4px}
 #aide button{display:block;width:100%;min-height:44px;margin-top:10px;border:0;border-radius:999px;background:linear-gradient(#ffe07a,#f3bb35);color:#3b1c00;font:inherit;font-weight:700}
 #aide button.non{background:none;min-height:36px;margin-top:4px;font-weight:400}
+/* Adhan sur le site : la carte qui s'affiche à l'heure de la prière, et le petit texte sous le choix du muezzin */
+#adhanc{position:fixed;z-index:2147483001;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 14px);max-width:440px;margin:auto;padding:18px 16px 14px;border-radius:18px;background:#123f35;border:2px solid #f2c230;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#fff;text-align:center;font:16px/1.45 Spectral,Georgia,serif}
+#adhanc[dir=rtl]{font:18px/1.7 Amiri,serif}
+#adhanc b{display:block;font-size:1.3em;color:#ffe07a}
+#adhanc button{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:999px;background:linear-gradient(#ffe07a,#f3bb35);color:#3b1c00;font:inherit;font-weight:700;cursor:pointer}
+.pweb{margin-top:8px;font-size:14px;line-height:1.4}.pweb p{margin:4px 0}
+.pweb button{min-height:40px;margin:4px 6px 4px 0;padding:4px 14px;border-radius:999px;border:1px solid #a77d0c;background:#fff6d8;color:#3b1c00;font:inherit;font-weight:700;cursor:pointer}
+[dir=rtl] .pweb button{margin:4px 0 4px 6px}.pweb button[aria-pressed=true]{background:#a8dcb4}
 </style>
 <script>
 /* Dans le navigateur, une seule fois : dire comment avoir Misbah en plein écran (iPhone), ou proposer de l'installer (Android). */
