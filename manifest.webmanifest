@@ -10,12 +10,12 @@
  "theme_color": "#123f35",
  "icons": [
   {
-   "src": "lanterne-192.png",
+   "src": "lampe-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "lanterne-512.png",
+   "src": "lampe-512.png",
    "sizes": "512x512",
    "type": "image/png"
   }
