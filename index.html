@@ -4077,7 +4077,7 @@ const ligne=(k,o,ouvre)=>{const t=`<i aria-hidden="true">${k==='s'?'🎙️':o.i
  return `<div class="pjr">${ouvre?`<a href="${esc(lien(o.lien))}" target="_blank" rel="noopener">${t}</a>`:`<span>${t}</span>`}<button type="button" data-pj="${k}" data-id="${esc(o.id)}" aria-label="${esc(w('mo')+' : '+(k==='s'?o.nom:o.titre))}">✎</button></div>`};
 const liste=(k,l,ouvre)=>l.length?`<b class="pjt">${w(k)}</b>`+l.map(o=>ligne(k,o,ouvre)).join(''):'';
 const bouton=(k,ins)=>`<button type="button" class="pjb" data-pj="${k}"${ins?` data-ins="${ins}"`:''}>${w('a'+k)}</button>`;
-window.__perso={savants:()=>liste('s',lire().s,1)+bouton('s'),chansons:ins=>bouton('c',ins)+liste('c',lire().c.filter(o=>o.ins==='tous'||(o.ins==='sans'?'sans':'avec')===ins),1)};
+window.__perso={lien,savants:()=>liste('s',lire().s,1)+bouton('s'),chansons:ins=>bouton('c',ins)+liste('c',lire().c.filter(o=>o.ins==='tous'||(o.ins==='sans'?'sans':'avec')===ins),1)};
 /* Formulaire */
 let rendre=null;
 const ferme=()=>{$('perdlg').classList.remove('open');if(rendre&&rendre.isConnected)rendre.focus();rendre=null};
@@ -4110,6 +4110,236 @@ window.__setPlus=(box,L,redraw)=>{avant(box,L,redraw);refais=redraw;const d=lire
  s.innerHTML=`<h4>${w('h')}</h4><p class="note" style="margin-top:0">${w('n')}</p>${liste('s',d.s)}${bouton('s')}${liste('c',d.c)}${bouton('c')}`;
  const c=box.querySelectorAll(':scope>section')[1];c?c.after(s):box.append(s)};
 addEventListener('perso',()=>{if(refais&&$('setdlg').classList.contains('open'))refais()});
+})();
+</script>
+<style id="biblio">
+/* Bibliothèque : une étoile entre le son et la météo (mêmes mesures que #metb) */
+header .ctl #bibb{position:absolute;right:0;top:50%;width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;margin:-80px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--etoile) center/100% 100% no-repeat!important;color:var(--zt)!important;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));cursor:pointer;-webkit-tap-highlight-color:transparent}
+[dir=rtl] header .ctl #bibb{right:auto;left:0}
+header .ctl #bibb svg{width:21px;height:21px}
+header .ctl #bibb:active{transform:scale(.92)}
+@media(max-width:370px){header .ctl #bibb{width:40px!important;height:40px!important;margin-top:-78px!important}}
+#bibdlg#bibdlg .dtop button{flex:none}
+#bibdlg .bbi{margin:2px 2px 8px;color:#123f35;font:14.5px/1.4 Spectral,Georgia,serif}
+#bibdlg .bbt{display:block;margin:16px 2px 6px;color:#123f35;font:700 17px/1.3 Spectral,Georgia,serif}
+#bibdlg .bbl{display:flex;align-items:stretch;gap:6px;margin:8px 0}
+#bibdlg#bibdlg .bbo{display:flex;align-items:center;gap:12px;flex:1 1 0;min-width:0;margin:0;padding:8px 10px;box-sizing:border-box;border:1.5px solid rgba(176,140,60,.75);border-radius:14px;background:rgba(255,255,255,.45);color:#123f35;text-align:start;text-decoration:none;font:14px/1.35 Spectral,Georgia,Amiri,serif;cursor:pointer}
+#bibdlg#bibdlg button.bbo:active{background:rgba(255,214,90,.6)}
+#bibdlg .bbc{flex:none;display:flex;align-items:center;justify-content:center;width:54px;height:74px;padding:4px 3px 4px 7px;box-sizing:border-box;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35) 0 4px,rgba(255,255,255,.18) 4px 5px,transparent 6px),var(--c,#17694a);box-shadow:inset 0 0 0 1.5px rgba(242,210,122,.75),1px 2px 4px rgba(0,0,0,.35);color:#ffe9ad;font:700 13.5px/1.25 Amiri,serif;text-align:center;overflow:hidden;overflow-wrap:anywhere}
+#bibdlg .bbn{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+#bibdlg .bbn b{display:block;font-size:17px;line-height:1.25}
+#bibdlg .bbn small{display:block;margin-top:2px;color:#7a5410;font-size:13px}
+#bibdlg .bbp{display:block;height:5px;margin-top:6px;border-radius:9px;background:rgba(18,63,53,.18);overflow:hidden}
+#bibdlg .bbp i{display:block;height:100%;background:#1c8a5a}
+#bibdlg#bibdlg .bbe{flex:0 0 46px;width:46px;min-width:46px;margin:0;padding:0;border:1px solid rgba(201,150,28,.6);border-radius:12px;background:rgba(255,255,255,.55);color:#123f35;font-size:18px;cursor:pointer}
+#bibdlg .bbv{margin:8px 0;padding:8px 10px;border:1.5px solid rgba(176,140,60,.75);border-radius:14px;background:rgba(255,255,255,.45);color:#123f35;font:14.5px/1.4 Spectral,Georgia,serif}
+#bibdlg .bbv>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer}
+#bibdlg .bbv>summary::-webkit-details-marker{display:none}
+#bibdlg .bbv>summary::after{content:"▾";flex:none;color:#8a6420;font-size:18px}
+#bibdlg .bbv[open]>summary::after{content:"▴"}
+#bibdlg .bbv p{margin:8px 0}
+#bibdlg .bbv a{display:flex;align-items:center;min-height:42px;margin-top:6px;padding:4px 12px;box-sizing:border-box;border:1px solid rgba(201,150,28,.6);border-radius:12px;background:rgba(255,214,90,.42);color:#3b1c00;font-weight:700;text-decoration:none}
+#bibdlg .pje{color:#a3261c;font:700 14.5px/1.4 Spectral,Georgia,Amiri,serif}
+/* Lecture : page pleine, sans décor */
+html #bibdlg#bibdlg.lit{background:#0f3b31!important;padding:0!important}
+html #bibdlg#bibdlg.lit::before,html #bibdlg#bibdlg.lit::after{display:none!important}
+html #bibdlg#bibdlg.lit>.cbox{position:relative;inset:auto;display:flex;flex-direction:column;width:min(760px,100%)!important;height:100%!important;max-height:100%!important;margin:0 auto!important;box-sizing:border-box;background:#fbf5e4!important;border-radius:0;padding:calc(6px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))) 0 0!important}
+html #bibdlg#bibdlg.lit .dtop{flex:none;gap:6px;margin:0;padding:2px 8px 6px;border-bottom:1px solid #d9c68f}
+html #bibdlg#bibdlg.lit .dtop b{flex:1 1 0;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#bibdlg:not(.lit) .bbh{display:none}
+#bibdlg#bibdlg .bbh{min-width:42px;font-size:16px!important}
+html #bibdlg#bibdlg.lit #bibl{flex:1 1 0;min-height:0;max-height:none;overflow:auto;-webkit-overflow-scrolling:touch;padding:0!important;-webkit-mask:none;mask:none;background:#fbf5e4}
+#bibf{display:none}
+#bibdlg.lit #bibf.on{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px calc(6px + max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)));border-top:1px solid #d9c68f;background:#f6ecd0;color:#7a5410;font:700 14px/1.2 Spectral,Georgia,Amiri,serif}
+#bibf span,#bibm,#bibp{direction:ltr}
+#bibf span{flex:1 1 0;min-width:0;text-align:center}
+#bibdlg#bibdlg #bibf button{flex:none;min-width:52px;min-height:42px;margin:0;border:0;border-radius:12px;background:#123f35;color:#f2d27a;font:700 22px/1 Spectral,serif;cursor:pointer}
+#bibdlg#bibdlg #bibf button:disabled{opacity:.25}
+#bibdlg .bbx{padding:14px 18px 30px;color:#1e1a10;font:calc(19px*var(--bz,1))/1.65 Spectral,Georgia,Amiri,serif;overflow-wrap:break-word}
+#bibdlg .bbx h3[lang]{text-align:center}
+#bibdlg .bbx h3{margin:4px 0 14px;color:#8a6420;font-size:1.2em;line-height:1.4;text-align:center}
+#bibdlg .bbx :is(p,li,blockquote,h1,h2,h4,h5,h6){margin:0 0 .75em}
+#bibdlg .bbx :is(h1,h2,h4,h5,h6){font-size:1.12em;line-height:1.4;color:#8a6420}
+#bibdlg .bbx img{display:block;max-width:100%;height:auto;margin:8px auto}
+#bibdlg .bbx :is(table,pre){display:block;max-width:100%;overflow:auto;white-space:pre-wrap}
+#bibdlg .bbx [lang=ar]{direction:rtl;font-family:Amiri,serif;font-size:1.22em;line-height:1.95;text-align:start}
+#bibdlg .bbx .ha{margin-bottom:.9em;padding:10px 12px;border-radius:12px;background:#fff8e1;border:1px solid #e3cf97}
+#bibdlg .bbx .src{margin-top:24px;padding-top:10px;border-top:1px solid #d9c68f;color:#7a5410;font-size:13px;line-height:1.4}
+#bibdlg#bibdlg .bbs button{display:block;width:100%;min-height:46px;margin:0;padding:8px 16px;border:0;border-bottom:1px solid #e3d3a4;border-radius:0;background:transparent;color:#123f35;font:16px/1.4 Spectral,Georgia,Amiri,serif;text-align:start;cursor:pointer}
+#bibdlg#bibdlg .bbs button.on{background:#ffe08a;font-weight:700}
+#bibdlg .bbg{display:flex;gap:8px;padding:16px}
+#bibdlg .bbg input{flex:1 1 0;min-width:0;min-height:46px;padding:8px 12px;box-sizing:border-box;border:1.5px solid #c9961c;border-radius:12px;background:#fffdf4;color:#1e1608;font:18px/1.3 Spectral,Georgia,serif}
+#bibdlg#bibdlg .bbg button{min-width:70px;border:0;border-radius:12px;background:var(--jau);color:var(--jat);font:700 17px/1 Spectral,Georgia,Amiri,serif;cursor:pointer}
+#bibdlg .bba{padding:40px 24px;text-align:center;color:#123f35;font:17px/1.5 Spectral,Georgia,Amiri,serif}
+#bibdlg .bbd{direction:ltr;width:calc(100%*var(--pz,1));margin:0 auto;padding:6px;box-sizing:border-box}
+#bibdlg .bbd>div{position:relative;margin:0 0 8px;background:#fff;box-shadow:0 1px 4px rgba(60,40,0,.35)}
+#bibdlg .bbd canvas{position:absolute;inset:0;width:100%;height:100%}
+#livdlg.cdlg{z-index:10060}
+#livdlg .pjf{display:grid;gap:4px;margin:0;padding:4px 4px 12px}
+#livdlg .pjf>label{margin-top:8px;color:#123f35;font:700 15px/1.3 Spectral,Georgia,Amiri,serif}
+#livdlg .pjf input:not([type=file]){width:100%;min-height:46px;margin:0;padding:8px 12px;box-sizing:border-box;border:1.5px solid #c9961c;border-radius:12px;background:#fffdf4;color:#1e1608;font:16px/1.3 Spectral,Georgia,Amiri,serif}
+#livdlg .pjf [hidden]{display:none!important}
+#livdlg .pji{margin:2px 2px 0;color:#123f35;font:14px/1.4 Spectral,Georgia,Amiri,serif}
+#livdlg .pje{min-height:20px;margin:6px 2px 0;color:#a3261c;font:700 14.5px/1.4 Spectral,Georgia,Amiri,serif}
+#livdlg .pjs{display:flex;gap:8px;margin-top:4px}
+#livdlg#livdlg .pjs button,#livdlg#livdlg .lvf{flex:1 1 0;min-height:46px;margin:0;padding:4px 8px;border:1.5px solid rgba(201,150,28,.7);border-radius:12px;background:rgba(255,255,255,.5);color:#123f35;font:700 14.5px/1.25 Spectral,Georgia,Amiri,serif;overflow-wrap:anywhere;cursor:pointer}
+#livdlg#livdlg .pjs button:is(.on,.go){background:var(--jau);border-color:#c9961c;color:var(--jat)}
+#livdlg#livdlg .pjs button:disabled{opacity:.5}
+#livdlg#livdlg .pjs .sup{color:#a3261c;border-color:#b5473c}
+[dir=rtl] :is(#bibdlg,#livdlg) :is(.bbi,.bbt,.bbv,.bbo,.pji,label,.pjs button,.lvf,.bbg button){font-family:Amiri,serif!important;font-size:16.5px!important}
+html:not([data-decor=classique]):not([data-decor=zellige]) :is(#bibdlg,#livdlg){--ds:8vw;--db:2.5vw;--dt:30vw}
+html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg)>.cbox{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px 6px!important}
+html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg) .dtop{padding-inline:7%}
+html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg) .dtop button{background:rgba(255,255,255,.35)!important}
+html:not([data-decor=classique]) #bibdlg:not(.lit) #bibl{-webkit-mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);padding-block:8px 16px}
+</style>
+<div class="cdlg" id="bibdlg" role="dialog" aria-modal="true" aria-labelledby="bibh"><div class="cbox dbox"><div class="dtop"><button type="button" class="bbh" id="bibs">☰</button><button type="button" class="bbh" id="bibm">A−</button><b id="bibh"></b><button type="button" class="bbh" id="bibp">A+</button><button type="button" id="bibx">✕</button></div><div class="dlist" id="bibl"></div><div id="bibf"><button type="button" id="bibav">‹</button><span></span><button type="button" id="bibap">›</button></div></div></div>
+<div class="cdlg" id="livdlg" role="dialog" aria-modal="true" aria-labelledby="livh"><div class="cbox dbox"><div class="dtop"><b id="livh"></b><button type="button" id="livx">✕</button></div><div class="dlist" id="livl"></div></div></div>
+<script>
+/* Bibliothèque.
+   LIVRES : les livres fournis, dans www/livres/<id>.json : [{t:titre du chapitre, p:[paragraphes]}] ; les Quarante hadiths ont aussi l'arabe (a), le français (fr) et l'anglais (en).
+   Seulement des textes libres de droits : auteurs anciens (textes arabes repris d'OpenITI et de hadith-api, sans notes d'éditeur). La traduction des Quarante hadiths a été faite pour Misbah.
+   VENTE : un livre protégé n'a que des liens vers ceux qui le vendent.
+   Les livres ajoutés (PDF, EPUB, texte ou lien) restent sur l'appareil, dans IndexedDB « zgenda-biblio » : « livres » (fiche) et « fichiers » (contenu). La place de lecture est dans localStorage « zgenda-biblio ». */
+(()=>{const $=i=>document.getElementById(i),A=window.__A,li=()=>({fr:0,en:1,ar:2})[A.lang]||0,CLE='zgenda-biblio',MAX=150e6;
+const LIVRES=[
+ {id:'nawawi',c:'#17694a',a:'الأربعون النووية',t:['Les Quarante hadiths','The Forty Hadiths','الأربعون النووية'],n:['L’imam an-Nawawi · arabe et français','Imam an-Nawawi · Arabic and English','الإمام النووي'],
+  s:['Traduction faite pour Misbah à partir du texte arabe, pas encore relue par une personne de science. En cas de doute, le texte arabe fait foi.','Translation made for Misbah from the Arabic text, not yet reviewed by a person of knowledge. If in doubt, rely on the Arabic text.','']},
+ {id:'faraj',c:'#1f4f86',a:'الفرج بعد الشدة',t:['Le soulagement après l’épreuve','Relief after Hardship','الفرج بعد الشدة'],n:['Ibn Abi ad-Dounya · en arabe','Ibn Abi ad-Dunya · in Arabic','ابن أبي الدنيا'],
+  s:['','','يجمع المؤلف الأخبار بأسانيدها، وفيها الصحيح والضعيف.']},
+ {id:'riyad',c:'#7a2f2f',a:'رياض الصالحين',t:['Les Jardins des vertueux (Riyad as-Salihin)','The Gardens of the Righteous (Riyad as-Salihin)','رياض الصالحين'],n:['L’imam an-Nawawi · en arabe','Imam an-Nawawi · in Arabic','الإمام النووي'],s:['','','']},
+ {id:'wabil',c:'#6a4a12',a:'الوابل الصيب',t:['L’averse bienfaisante : les bienfaits du dhikr','The Good Downpour: the benefits of dhikr','الوابل الصيب من الكلم الطيب'],n:['Ibn al-Qayyim · en arabe','Ibn al-Qayyim · in Arabic','ابن القيم'],s:['','','']}];
+const VENTE=[{c:'#5b3a7a',a:'لا تحزن',t:['La Tahzan – Ne sois pas triste','La Tahzan – Don’t Be Sad','لا تحزن'],n:['Aïdh al-Qarni','Aaidh al-Qarni','عائض القرني'],
+ l:[[['En français (livre)','In French (book)','بالفرنسية (كتاب)'],'https://www.librairie-sana.com/en/education-et-purification-de-l-ame-livre/3542-ne-sois-pas-triste-dapres-aidh-alquarni-9786035011471.html'],
+  [['En anglais (livre numérique EPUB)','In English (EPUB e-book)','بالإنجليزية (كتاب رقمي EPUB)'],'https://iiph.com/product/dont-be-sad-ebook-edition/'],
+  [['En arabe (livre)','In Arabic (book)','بالعربية (كتاب)'],'https://www.jarir.com/arabic-books-408774.html']]}];
+const W={b:['Bibliothèque','Library','المكتبة'],
+ i:['Lisez sans Internet, et ajoutez vos propres livres.','Read offline, and add your own books.','اقرأ بدون إنترنت، وأضف كتبك الخاصة.'],
+ add:['➕ Ajouter un livre','➕ Add a book','➕ إضافة كتاب'],mi:['Mes livres','My books','كتبي'],li:['Les livres','Books','الكتب'],ve:['où l’acheter','where to buy it','أماكن الشراء'],
+ vt:['Ce livre est protégé par le droit d’auteur : Misbah ne peut pas le donner. Voici où l’acheter. Si vous l’avez déjà en fichier, touchez « Ajouter un livre » pour le lire ici.','This book is protected by copyright, so Misbah cannot give it away. Here is where to buy it. If you already have it as a file, tap “Add a book” to read it here.','هذا الكتاب محمي بحقوق النشر، فلا يمكن لمصباح توزيعه. هذه أماكن شرائه. وإن كان عندك ملفه، فاضغط «إضافة كتاب» لقراءته هنا.'],
+ x:['Fermer','Close','إغلاق'],r:['Retour à la bibliothèque','Back to the library','العودة إلى المكتبة'],s:['Sommaire','Contents','الفهرس'],m:['Texte plus petit','Smaller text','تصغير النص'],p:['Texte plus grand','Larger text','تكبير النص'],av:['Chapitre précédent','Previous chapter','الفصل السابق'],ap:['Chapitre suivant','Next chapter','الفصل التالي'],
+ at:['Ouverture du livre…','Opening the book…','جارٍ فتح الكتاب…'],pg:['Aller à la page','Go to page','اذهب إلى الصفحة'],go:['Aller','Go','اذهب'],pa:['Partie','Part','الجزء'],
+ f:['Un fichier','A file','ملف'],l:['Un lien','A link','رابط'],ch:['📄 Choisir le fichier','📄 Choose the file','📄 اختر الملف'],
+ fi:['PDF, EPUB ou texte (.txt), jusqu’à 150 Mo. Le livre reste sur cet appareil et vous êtes seul à le voir. Il n’est pas compris dans la sauvegarde : gardez le fichier d’origine.','PDF, EPUB or text (.txt), up to 150 MB. The book stays on this device and only you can see it. It is not part of the backup, so keep the original file.','PDF أو EPUB أو نص (.txt)، حتى 150 ميغابايت. يبقى الكتاب في هذا الجهاز ولا يراه غيرك. لا تشمله النسخة الاحتياطية، فاحتفظ بالملف الأصلي.'],
+ lk:['Lien vers le livre','Link to the book','رابط الكتاب'],ti:['Titre','Title','العنوان'],au:['Auteur (facultatif)','Author (optional)','المؤلف (اختياري)'],
+ ok:['Enregistrer','Save','حفظ'],su:['Supprimer','Delete','حذف'],sc:['Supprimer ?','Delete?','حذف؟'],mo:['Modifier le livre','Edit the book','تعديل الكتاب'],
+ e1:['Écrivez un titre.','Enter a title.','اكتب العنوان.'],e2:['Choisissez un fichier.','Choose a file.','اختر ملفًا.'],e3:['Ce lien n’est pas valable. Il commence souvent par https://','This link is not valid. It usually starts with https://','هذا الرابط غير صالح. يبدأ عادة بـ https://'],
+ e4:['Ce fichier n’est ni un PDF, ni un EPUB, ni un texte.','This file is not a PDF, an EPUB or a text.','هذا الملف ليس PDF ولا EPUB ولا نصًا.'],e5:['Ce fichier dépasse 150 Mo.','This file is over 150 MB.','حجم الملف يتجاوز 150 ميغابايت.'],e6:['L’appareil n’a pas pu enregistrer le livre. Il manque peut-être de place.','The device could not save the book. It may be short of space.','تعذّر حفظ الكتاب. قد لا تكون هناك مساحة كافية.'],
+ e7:['Ce livre n’a pas pu être ouvert. Le fichier est peut-être abîmé, ou protégé par un mot de passe ou un verrou.','This book could not be opened. The file may be damaged, or locked with a password or copy protection.','تعذّر فتح هذا الكتاب. قد يكون الملف تالفًا أو محميًا بكلمة مرور أو بقفل.'],e8:['Vos livres n’ont pas pu être lus sur cet appareil.','Your books could not be read on this device.','تعذّرت قراءة كتبك على هذا الجهاز.']};
+const w=k=>W[k][li()],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),lien=t=>window.__perso.lien(t);
+const arabe=s=>{const a=(s.match(/[\u0600-\u06ff]/g)||[]).length,l=(s.match(/[a-zà-ÿ]/gi)||[]).length;return a>l};
+/* Place de lecture et taille du texte */
+let P={};try{P=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
+const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(P))}catch(e){}};
+/* Livres ajoutés */
+let base=null;
+const ouvre=()=>base||(base=new Promise((ok,no)=>{const r=indexedDB.open(CLE,1);r.onupgradeneeded=()=>{r.result.createObjectStore('livres',{keyPath:'id'});r.result.createObjectStore('fichiers')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('bloqué'))}).catch(e=>{base=null;throw e}));
+const tx=async(mode,f)=>{const d=await ouvre();return new Promise((ok,no)=>{const t=d.transaction(['livres','fichiers'],mode),q=f(t.objectStore('livres'),t.objectStore('fichiers'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
+let miens=[],panne=false;
+const charge=async()=>{try{miens=(await tx('readonly',l=>l.getAll())).sort((a,b)=>b.date-a.date);panne=false}catch(e){miens=[];panne=true}};
+/* Liste */
+let lu=null;// livre ouvert
+const barre=id=>{const p=P[id];return p&&p.pc>0?`<span class="bbp"><i style="width:${Math.min(100,Math.max(3,Math.round(p.pc*100)))}%"></i></span>`:''};
+const couv=(c,t)=>`<span class="bbc" style="--c:${c}" aria-hidden="true">${esc(t)}</span>`;
+const ligne=(at,c,cv,t,n,b)=>`<button type="button" class="bbo" ${at}>${couv(c,cv)}<span class="bbn"><b dir="auto">${esc(t)}</b><small dir="auto">${esc(n)}</small>${b}</span></button>`;
+const COUL=['#2d5d4c','#1f4f86','#7a2f2f','#6a4a12','#5b3a7a'],GENRE={pdf:'PDF',epub:'EPUB',txt:'TXT',lien:'🔗'};
+function liste(){const l=li();lu=null;$('bibdlg').classList.remove('lit');$('bibf').className='';$('bibh').textContent=w('b');$('bibx').setAttribute('aria-label',w('x'));$('bibx').textContent='✕';
+ $('bibl').innerHTML=`<p class="bbi">${w('i')}</p><button type="button" class="pjb" data-bb-add>${w('add')}</button>`
+ +(panne?`<p class="pje">${w('e8')}</p>`:'')
+ +(miens.length?`<b class="bbt">${w('mi')}</b>`+miens.map((m,i)=>`<div class="bbl">${m.type==='lien'?`<a class="bbo" href="${esc(lien(m.lien))}" target="_blank" rel="noopener">${couv(COUL[i%5],m.titre.slice(0,26))}<span class="bbn"><b dir="auto">${esc(m.titre)}</b><small dir="auto">${esc([m.auteur,GENRE.lien].filter(Boolean).join(' · '))}</small></span></a>`:ligne(`data-bb-mien="${esc(m.id)}"`,COUL[i%5],m.titre.slice(0,26),m.titre,[m.auteur,GENRE[m.type]].filter(Boolean).join(' · '),barre(m.id))}<button type="button" class="bbe" data-bb-ed="${esc(m.id)}" aria-label="${esc(w('mo')+' : '+m.titre)}">✎</button></div>`).join(''):'')
+ +`<b class="bbt">${w('li')}</b>`
+ +VENTE.map(b=>`<details class="bbv"><summary>${couv(b.c,b.a)}<span class="bbn"><b dir="auto">${esc(b.t[l])}</b><small>${esc(b.n[l])} · ${w('ve')}</small></span></summary><p>${w('vt')}</p>${b.l.map(([n,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener">🛒 ${esc(n[l])}</a>`).join('')}</details>`).join('')
+ +LIVRES.map(b=>`<div class="bbl">${ligne(`data-bb="${b.id}"`,b.c,b.a,b.t[l],b.n[l],barre(b.id))}</div>`).join('')}
+/* Lecture */
+const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
+const place=()=>P[lu.id]||(P[lu.id]={c:0,y:0,pc:0});
+let muet=0;// ignore le défilement causé par un changement de chapitre
+function note(){if(!lu||!lu.pret||performance.now()<muet)return;const b=$('bibl'),h=b.scrollHeight-b.clientHeight,y=h>0?b.scrollTop/h:0,p=place();
+ if(lu.pdf){const n=lu.boites.length;let i=0;const m=b.scrollTop+b.clientHeight*.4;while(i<n-1&&lu.boites[i+1].offsetTop<=m)i++;const d=lu.boites[i];p.c=i;p.y=Math.max(0,(b.scrollTop-d.offsetTop)/d.offsetHeight);p.pc=(i+1)/n;pied(`${i+1} / ${n}`)}
+ else{p.y=y;p.pc=(p.c+(h>0?y:1))/lu.ch.length}garde()}
+const pied=t=>{$('bibf').className='on';$('bibf').querySelector('span').textContent=t};
+const taille=()=>{const z=lu.pdf?P.pz||1:P.bz||1;$('bibl').style.setProperty(lu.pdf?'--pz':'--bz',z);$('bibm').disabled=z<=(lu.pdf?1:.8);$('bibp').disabled=z>=(lu.pdf?3:1.9)};
+function zoom(s){if(!lu||!lu.pret)return;const b=$('bibl');if(lu.som)return;const k=lu.pdf?'pz':'bz',p={...place()};P[k]=Math.min(lu.pdf?3:1.9,Math.max(lu.pdf?1:.8,+((P[k]||1)+s*(lu.pdf?.25:.1)).toFixed(2)));muet=performance.now()+250;taille();
+ if(lu.pdf){lu.boites.forEach(d=>vide(d));vaPage(p.c,p.y);b.scrollLeft=(b.scrollWidth-b.clientWidth)/2;visibles()}else b.scrollTop=p.y*(b.scrollHeight-b.clientHeight);garde()}
+function chapitre(i,y){const c=lu.ch[i],p=place();lu.som=false;p.c=i;p.y=y||0;muet=performance.now()+250;const d=$('bibl');
+ let h=c.h;if(h===undefined){const par=s=>`<p${arabe(s)?' lang="ar"':' dir="auto"'}>${esc(s)}</p>`;
+  h=(c.t?`<h3${arabe(c.t)?' lang="ar"':' dir="auto"'}>${esc(c.t)}</h3>`:'')+(c.a?`<p lang="ar" class="ha">${esc(c.a)}</p>`:'')+c.p.map(par).join('')}
+ d.innerHTML=`<div class="bbx">${h}${lu.src?`<p class="src" dir="auto">${esc(lu.src)}</p>`:''}</div>`;taille();
+ d.scrollTop=p.y*(d.scrollHeight-d.clientHeight);pied(`${i+1} / ${lu.ch.length}`);$('bibav').disabled=!i;$('bibap').disabled=i===lu.ch.length-1;p.pc=(i+(d.scrollHeight>d.clientHeight?p.y:1))/lu.ch.length;garde()}
+function sommaire(){if(!lu||!lu.pret)return;const d=$('bibl'),p=place();if(lu.som)return lu.pdf?retourPdf():chapitre(p.c,p.y);lu.som=true;muet=Infinity;
+ if(lu.pdf){lu.hote=d.firstElementChild;lu.hote.remove();d.innerHTML=`<form class="bbg"><input type="number" inputmode="numeric" min="1" max="${lu.boites.length}" value="${p.c+1}" aria-label="${w('pg')}"><button type="submit">${w('go')}</button></form>`;const f=d.firstChild;f.onsubmit=e=>{e.preventDefault();p.c=Math.min(lu.boites.length,Math.max(1,+f.firstChild.value||1))-1;p.y=0;retourPdf()};f.firstChild.focus();f.firstChild.select();return}
+ d.innerHTML=`<div class="bbs">${lu.ch.map((c,i)=>`<button type="button" dir="auto" data-bb-c="${i}"${i===p.c?' class="on"':''}>${esc(c.t||w('pa')+' '+(i+1))}</button>`).join('')}</div>`;const o=d.querySelector('.on');d.scrollTop=o?Math.max(0,o.offsetTop-d.offsetTop-d.clientHeight/3):0}
+/* PDF : seules les pages proches de l'écran sont dessinées */
+const vide=d=>{if(d._t){d._t.cancel();d._t=null}d.dataset.f='';d.replaceChildren()};
+const vaPage=(i,y)=>{const d=lu.boites[i];if(d)$('bibl').scrollTop=d.offsetTop+y*d.offsetHeight};
+function retourPdf(){const p=place();lu.som=false;$('bibl').replaceChildren(lu.hote);muet=performance.now()+250;vaPage(p.c,p.y);pied(`${p.c+1} / ${lu.boites.length}`);visibles()}
+async function dessine(L,i){const d=L.boites[i];if(d.dataset.f)return;d.dataset.f='1';try{const g=await L.pdf.getPage(i+1);if(lu!==L||!d.dataset.f)return;const v=g.getViewport({scale:1});d.style.aspectRatio=v.width+'/'+v.height;
+  const r=Math.min(d.clientWidth*Math.min(devicePixelRatio||1,2.5)/v.width,Math.sqrt(9e6/(v.width*v.height))),vp=g.getViewport({scale:r}),c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+  const t=d._t=g.render({canvasContext:c.getContext('2d'),viewport:vp});await t.promise;if(d._t===t){d._t=null;d.replaceChildren(c)}}catch(e){if(!e||e.name!=='RenderingCancelledException')d.dataset.f=''}}
+function visibles(){if(!lu||!lu.pdf||!lu.pret||lu.som)return;const b=$('bibl'),h=b.clientHeight,a=b.scrollTop-h,z=b.scrollTop+2*h;lu.boites.forEach((d,i)=>{const o=d.offsetTop,f=o+d.offsetHeight;if(f>a&&o<z)dessine(lu,i);else if(d.dataset.f&&(f<a-2*h||o>z+2*h))vide(d)})}
+let pdfjs=null;
+async function litPdf(L,buf){if(!pdfjs)pdfjs=import(new URL('lib/pdf.js',document.baseURI).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('lib/pdf-worker.js',document.baseURI).href;return m}).catch(e=>{pdfjs=null;throw e});
+ const m=await pdfjs,t=m.getDocument({data:new Uint8Array(buf),isEvalSupported:false});const pdf=await t.promise;L.fin=()=>t.destroy().catch(()=>{});if(lu!==L)return L.fin();
+ const v=(await pdf.getPage(1)).getViewport({scale:1});if(lu!==L)return L.fin();L.pdf=pdf;const h=document.createElement('div');h.className='bbd';for(let i=0;i<pdf.numPages;i++){const d=document.createElement('div');d.style.aspectRatio=v.width+'/'+v.height;h.append(d)}
+ L.boites=[...h.children];L.hote=h;L.pret=true;taille();$('bibav').disabled=$('bibap').disabled=false;retourPdf()}
+/* EPUB : on ne garde que le texte et les images, jamais les scripts, les styles ni les liens du fichier */
+const GARDE=new Set('P DIV SECTION ARTICLE H1 H2 H3 H4 H5 H6 UL OL LI BLOCKQUOTE BR HR B STRONG I EM U SUP SUB SPAN TABLE TBODY THEAD TR TD TH PRE FIGURE FIGCAPTION DL DT DD CENTER SMALL ASIDE HEADER FOOTER A'.split(' ')),JETTE=new Set('SCRIPT STYLE HEAD TITLE IFRAME OBJECT EMBED FORM INPUT BUTTON TEXTAREA SELECT AUDIO VIDEO TEMPLATE NOSCRIPT LINK META'.split(' '));
+function propre(n,img){let h='';for(const c of n.childNodes){if(c.nodeType===3||c.nodeType===4){h+=esc(c.data);continue}if(c.nodeType!==1)continue;const t=c.localName.toUpperCase();if(JETTE.has(t))continue;
+  if(t==='IMG'||t==='IMAGE'){const u=img(c.getAttribute('src')||c.getAttribute('href')||c.getAttributeNS('http://www.w3.org/1999/xlink','href')||'');if(u)h+=`<img src="${u}" alt="">`;continue}
+  const d=propre(c,img);if(!GARDE.has(t)){h+=d;continue}if(t==='BR'||t==='HR'){h+=`<${t}>`;continue}const e=t==='A'?'SPAN':t,bloc=/^(P|H\d|LI|BLOCKQUOTE|DT|DD)$/.test(t),x=bloc?c.textContent:'';h+=`<${e}${bloc?arabe(x)?' lang="ar"':' dir="auto"':''}>${d}</${e}>`}return h}
+async function litEpub(L,buf){if(!window.fflate)await script('lib/fflate.js');let total=0;const ok=/\.(x?html?|xml|opf|ncx|jpe?g|png|gif|webp)$/i;
+ const z=await new Promise((o,n)=>fflate.unzip(new Uint8Array(buf),{filter:f=>ok.test(f.name)&&(total+=f.originalSize)<4e8},(e,d)=>e?n(e):o(d)));if(lu!==L)return;
+ const D=new TextDecoder(),xml=(p,t)=>{if(!z[p])return null;const s=D.decode(z[p]);let d=new DOMParser().parseFromString(s,t||'application/xml');if(d.querySelector('parsererror'))d=new DOMParser().parseFromString(s,'text/html');return d};
+ const tag=(d,n)=>d?[...d.getElementsByTagNameNS('*',n)]:[],va=(b,h)=>{try{return decodeURIComponent(new URL(h,'http://x/'+b.split('/').map(encodeURIComponent).join('/')).pathname.slice(1))}catch(e){return ''}};
+ const rf=tag(xml('META-INF/container.xml'),'rootfile')[0],op=rf&&rf.getAttribute('full-path'),opf=op&&xml(op);if(!opf)throw new Error('epub');
+ const man={};let toc='';for(const i of tag(opf,'item')){const h=va(op,i.getAttribute('href')||'');man[i.getAttribute('id')]=h;if(/\bnav\b/.test(i.getAttribute('properties')||'')||(!toc&&/ncx/.test(i.getAttribute('media-type')||'')))toc=h}
+ const nom={},td=toc&&xml(toc);if(td){for(const n of tag(td,'navPoint')){const c=tag(n,'content')[0],t=tag(n,'text')[0],h=c&&va(toc,c.getAttribute('src')||'');if(h&&t&&!nom[h])nom[h]=t.textContent.trim()}for(const a of tag(td,'a')){const h=va(toc,a.getAttribute('href')||'');if(h&&!nom[h])nom[h]=a.textContent.trim()}}
+ const url={},U=[];L.fin=()=>U.forEach(u=>URL.revokeObjectURL(u));const TY={jpg:'jpeg',jpeg:'jpeg',png:'png',gif:'gif',webp:'webp'};
+ const img=b=>h=>{const p=va(b,h),x=(p.match(/\.(\w+)$/)||[])[1];if(!z[p]||!x||!TY[x.toLowerCase()])return '';if(!url[p])U.push(url[p]=URL.createObjectURL(new Blob([z[p]],{type:'image/'+TY[x.toLowerCase()]})));return url[p]};
+ const ch=[];for(const r of tag(opf,'itemref')){const p=man[r.getAttribute('idref')],d=p&&xml(p,'application/xhtml+xml');if(!d)continue;const b=tag(d,'body')[0];if(!b)continue;const h=propre(b,img(p));if(!/<img/.test(h)&&!b.textContent.trim())continue;const t=b.querySelector('h1,h2,h3');ch.push({t:(nom[p]||(t?t.textContent:'')).replace(/\s+/g,' ').trim().slice(0,120),h})}
+ if(!ch.length){L.fin();throw new Error('vide')}pret(L,ch)}
+function litTexte(L,buf){const o=new Uint8Array(buf);let s;if(o[0]===255&&o[1]===254)s=new TextDecoder('utf-16le').decode(o);else if(o[0]===254&&o[1]===255)s=new TextDecoder('utf-16be').decode(o);else try{s=new TextDecoder('utf-8',{fatal:true}).decode(o)}catch(e){s=new TextDecoder('windows-1256').decode(o);if(!arabe(s))s=new TextDecoder('windows-1252').decode(o)}
+ const l=s.split(/\r?\n\s*\r?\n/).length>5?s.split(/\r?\n\s*\r?\n/).map(x=>x.replace(/\s*\r?\n\s*/g,' ')):s.split(/\r?\n/),p=l.map(x=>x.trim()).filter(Boolean),ch=[];if(!p.length)throw new Error('vide');for(let i=0,c=null,n=0;i<p.length;i++){if(!c||n>12000){c={t:'',p:[]};n=0;ch.push(c)}c.p.push(p[i]);n+=p[i].length}pret(L,ch)}
+function pret(L,ch){if(lu!==L)return;L.ch=ch;L.pret=true;const p=place();chapitre(Math.min(p.c,ch.length-1),p.y)}
+async function lire(id,titre,src,f){const L=lu={id,src,som:false};$('bibdlg').classList.add('lit');$('bibf').className='';$('bibh').textContent=titre;$('bibh').dir='auto';$('bibx').setAttribute('aria-label',w('r'));
+ for(const [i,k] of [['bibs','s'],['bibm','m'],['bibp','p'],['bibav','av'],['bibap','ap']])$(i).setAttribute('aria-label',w(k));$('bibl').scrollTop=0;$('bibl').innerHTML=`<p class="bba">${w('at')}</p>`;
+ try{await f(L)}catch(e){if(lu===L)$('bibl').innerHTML=`<p class="bba">${w('e7')}</p>`}}
+const fourni=id=>{const b=LIVRES.find(b=>b.id===id),l=li();lire(id,b.t[l],b.s[l],async L=>{const r=await fetch(`livres/${id}.json`);if(!r.ok)throw new Error(r.status);const d=await r.json(),k=l===1?'en':'fr';pret(L,id==='nawawi'?d.map((c,i)=>({t:`${i+1}. ${c.t[l].replace(/^\d+\.\s*/,'')}`,a:c.a,p:l===2?[]:c[k]})):d)})};
+const mien=id=>{const m=miens.find(m=>m.id===id);if(m)lire(id,m.titre,'',async L=>{const buf=await tx('readonly',(l,f)=>f.get(id));if(!buf)throw new Error('absent');if(lu!==L)return;return m.type==='pdf'?litPdf(L,buf):m.type==='epub'?litEpub(L,buf):litTexte(L,buf)})};
+const quitte=()=>{if(lu){note();const L=lu;lu=null;if(L.fin)L.fin();liste();$('bibl').scrollTop=0}else $('bibdlg').classList.remove('open')};
+/* Ajouter ou modifier */
+const fermeF=()=>$('livdlg').classList.remove('open');
+async function genre(f){const o=new Uint8Array(await f.slice(0,1024).arrayBuffer()),s=String.fromCharCode(...o);if(s.includes('%PDF-'))return 'pdf';if(s.startsWith('PK'))return /epub/.test(s)||/\.epub$/i.test(f.name)?'epub':'';return (/\.txt$/i.test(f.name)||/^text\/plain/.test(f.type))?'txt':''}
+function forme(id){const m=miens.find(m=>m.id===id)||null;let parLien=!!m&&m.type==='lien',fich=null,sur=false,occupe=false;$('livh').textContent=w(m?'mo':'add').replace(/^➕ /,'');$('livx').setAttribute('aria-label',w('x'));
+ $('livl').innerHTML=`<form class="pjf" novalidate>${m?'':`<div class="pjs"><button type="button" data-g="0">${w('f')}</button><button type="button" data-g="1">${w('l')}</button></div>`}<div id="lvz"${m?' hidden':''}><button type="button" class="lvf" style="width:100%;margin-top:8px">${w('ch')}</button><input type="file" id="lvi" accept=".pdf,.epub,.txt,application/pdf,application/epub+zip,text/plain" hidden><p class="pji">${w('fi')}</p></div>
+ <label for="lvl" id="lvll">${w('lk')}</label><input id="lvl" type="url" inputmode="url" dir="ltr" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="https://" value="${esc(m&&m.lien||'')}"><label for="lvt">${w('ti')}</label><input id="lvt" maxlength="160" dir="auto" autocomplete="off" value="${esc(m?m.titre:'')}"><label for="lva">${w('au')}</label><input id="lva" maxlength="100" dir="auto" autocomplete="off" value="${esc(m?m.auteur:'')}">
+ <p class="pje" role="alert"></p><div class="pjs">${m?`<button type="button" class="sup">${w('su')}</button>`:''}<button type="submit" class="go">${w('ok')}</button></div></form>`;
+ const f=$('livl').firstChild,err=(k,c)=>{f.querySelector('.pje').textContent=k?w(k):'';if(c)$(c).focus()};
+ const peint=()=>{f.querySelectorAll('[data-g]').forEach(b=>{const s=!!+b.dataset.g===parLien;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});if(!m)$('lvz').hidden=parLien;$('lvl').hidden=$('lvll').hidden=!parLien};peint();
+ f.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{parLien=!!+b.dataset.g;err();peint()});
+ f.querySelector('.lvf').onclick=()=>$('lvi').click();
+ $('lvi').onchange=()=>{const x=$('lvi').files[0];if(!x)return;fich=x;err();f.querySelector('.lvf').textContent='📄 '+x.name;if(!$('lvt').value.trim())$('lvt').value=x.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim().slice(0,160)};
+ const fin=async()=>{await charge();fermeF();if(!lu)liste()};
+ f.onsubmit=async e=>{e.preventDefault();if(occupe)return;const n=m?{...m}:{id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:Date.now()};n.titre=$('lvt').value.trim();n.auteur=$('lva').value.trim();
+  if(!parLien&&!m&&!fich)return err('e2');if(!n.titre)return err('e1','lvt');if(parLien){n.type='lien';n.lien=lien($('lvl').value);if(!n.lien)return err('e3','lvl')}
+  const go=f.querySelector('.go');occupe=go.disabled=true;try{let buf=null;if(!m&&!parLien){if(fich.size>MAX)return err('e5');n.type=await genre(fich);if(!n.type)return err('e4');buf=await fich.arrayBuffer();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(x){}}
+   await tx('readwrite',(l,k)=>{l.put(n);if(buf)k.put(buf,n.id)});await fin()}catch(x){err('e6')}finally{occupe=go.disabled=false}};
+ const s=f.querySelector('.sup');if(s)s.onclick=async()=>{if(!sur){sur=true;s.textContent=w('sc');return}try{await tx('readwrite',(l,k)=>{l.delete(m.id);k.delete(m.id)});delete P[m.id];garde();await fin()}catch(x){err('e6')}};
+ $('livdlg').classList.add('open');$('livl').scrollTop=0}
+const bouton=document.createElement('button');bouton.type='button';bouton.id='bibb';bouton.setAttribute('aria-haspopup','dialog');bouton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.300 3 4.500v13.700c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2V4.500c-4-.2-7 .3-9 2zM12 6.500v13.500"/></svg>';
+const nomme=()=>{bouton.title=w('b');bouton.setAttribute('aria-label',w('b'))};nomme();document.querySelector('header .ctl').append(bouton);
+new MutationObserver(nomme).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('#bibb,[data-bb],[data-bb-mien],[data-bb-ed],[data-bb-add],[data-bb-c]');if(!t)return;const d=t.dataset;
+ if(t.id==='bibb'){await charge();liste();$('bibl').scrollTop=0;$('bibdlg').classList.add('open')}
+ else if(d.bb)fourni(d.bb);else if(d.bbMien)mien(d.bbMien);else if(d.bbC)chapitre(+d.bbC,0);else forme(d.bbEd)});
+$('bibx').onclick=quitte;$('bibs').onclick=sommaire;$('bibm').onclick=()=>zoom(-1);$('bibp').onclick=()=>zoom(1);
+const pas=s=>{if(!lu||!lu.pret)return;const p=place();if(lu.som)return;if(lu.pdf){const i=Math.min(lu.boites.length-1,Math.max(0,p.c+s));vaPage(i,0)}else if(lu.ch[p.c+s])chapitre(p.c+s,0)};
+$('bibav').onclick=()=>pas(-1);$('bibap').onclick=()=>pas(1);
+let att=0;$('bibl').addEventListener('scroll',()=>{if(att||!lu)return;att=setTimeout(()=>{att=0;note();visibles()},120)},{passive:true});
+addEventListener('resize',()=>{if(lu&&lu.pdf&&lu.pret&&!lu.som){lu.boites.forEach(vide);visibles()}});
+$('bibdlg').addEventListener('click',e=>{if(e.target===$('bibdlg')&&!lu)quitte()});
+$('livx').onclick=fermeF;$('livdlg').addEventListener('click',e=>{if(e.target===$('livdlg'))fermeF()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('livdlg').classList.contains('open')){e.stopImmediatePropagation();fermeF()}else if($('bibdlg').classList.contains('open')){e.stopImmediatePropagation();quitte()}},true);
 })();
 </script>
 <style id="site-web">
