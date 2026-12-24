@@ -39,7 +39,8 @@ const regle=(n,max=10,a=0)=>{const s=30;let d=`<rect x="${12+a*s}" y="6" width="
 const cubes=n=>{let d=`<rect x="4" y="4" width="${n*28}" height="15" rx="6" fill="${O}" stroke="#8a5a10"/>`;for(let i=0;i<n;i++)d+=`<rect x="${4+i*28}" y="28" width="28" height="28" fill="${C}" stroke="${B}" stroke-width="2"/>`;return svg(n*28+8,60,d,'cubes')};
 const rangees=(e,r,c)=>`<div class="grille" style="grid-template-columns:repeat(${c},auto)">${(`<span>${e}</span>`).repeat(r*c)}</div>`;
 const table=(l,tete=true)=>`<table>${l.map((r,i)=>`<tr>${r.map(x=>tete&&!i?`<th>${x}</th>`:`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
-const mot=t=>`<span class="mot">${t}</span>`,lire=t=>`<div class="lecture">${t}</div>`;
+const fin=t=>String(t).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
+const mot=t=>`<span class="mot">${fin(t)}</span>`,lire=t=>`<div class="lecture">${fin(t)}</div>`;
 return {svg,objets,dix,blocs,droite,figure,solide,horloge,bandes,frac,regle,cubes,rangees,table,mot,lire,FIG:Object.keys(F),SOL:Object.keys(S),B,C,O,T}})();
 /* Hasard */
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),UN=l=>l[R(0,l.length-1)],MEL=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=R(0,i);[l[i],l[j]]=[l[j],l[i]]}return l};
