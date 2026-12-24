@@ -1233,7 +1233,7 @@ window.__prayTimes=times;
 .qbox{position:relative}
 .qsrc{font-size:11px;color:#6b6b6b;text-align:center;margin-top:4px}
 </style>
-<div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qret" type="button"></button><button id="qmk" type="button"><span></span></button><div class="cbox qbox">
+<div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qret" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><path fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round" d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/><path fill="#3b1c00" d="M0-12 12.5-.5H9V10H2.8V3.2H-2.8V10H-9V-.5H-12.5Z"/></svg></button><button id="qmk" type="button"><span></span></button><div class="cbox qbox">
 <div class="qtop"><select id="qsel" aria-label="Sourate" hidden></select><button id="qselb" class="sjb" type="button" aria-haspopup="dialog"></button><div id="qriw" role="group" aria-label="Riwaya"><button type="button" data-rw="hafs">حفص</button><button type="button" data-rw="warsh">ورش</button></div><button id="qver" type="button" aria-haspopup="menu"></button></div><div id="qvm" role="menu" hidden></div>
 <div id="qpick" role="dialog" aria-modal="true"><div class="qph"><div id="qpt" role="tablist"></div><button id="qpx" type="button">✕</button></div><div class="qpl" id="qpl"></div></div>
 <div class="qtxt" id="qtxt"></div>
@@ -1328,7 +1328,10 @@ const pgOf=(s,y)=>lastAt(Q.p,s,y);
 function dots(g,d){const WR=RW()&&QW,o=g.getBoundingClientRect(),z=parseFloat(getComputedStyle(g).fontSize)/(WR?1000:2048),R=document.createRange();let h='';g.querySelectorAll(':scope>span[data-y]:not(.an)').forEach(sp=>{const a=(WR?QW.v:Q.v)[(+sp.dataset.s||cur)-1][+sp.dataset.y],q=a[3];if(!q)return;const w=document.createTreeWalker(sp,4),ns=[];let n,p=0;while(n=w.nextNode()){ns.push([n,p]);p+=n.length}
  for(let k=0;k<q.length;k+=6){const at=q[k];let i=ns.length-1;while(i&&ns[i][1]>at)i--;const [nd,b]=ns[i];R.setStart(nd,at-b);R.setEnd(nd,Math.min(nd.length,at-b+q[k+1]));const c=R.getBoundingClientRect();if(!c.width)continue;h+=`<u class="k${q[k+5]}" style="left:${(c.left-o.left+q[k+3]*z).toFixed(2)}px;top:${(c.top-o.top-q[k+4]*z).toFixed(2)}px">\u00A0${q[k+2]}</u>`}});d.insertAdjacentHTML('beforeend',h);const f=d.querySelector('u');if(f){R.selectNodeContents(f);d.style.setProperty('--du',(parseFloat(f.style.top)+o.top-R.getBoundingClientRect().top).toFixed(2)+'px')}}
 const relay=()=>{vo.disconnect();document.querySelectorAll('#qtxt .ovl').forEach(e=>e.remove());document.querySelectorAll('#qtxt .pg').forEach(e=>vo.observe(e))};addEventListener('resize',()=>relay());
-function layer(g){const WR=RW()&&QW,d=document.createElement('div');d.className='ovl';d.style.setProperty('--ink',getComputedStyle(g).color);d.setAttribute('aria-hidden','true');d.innerHTML=[...g.querySelectorAll('span[data-y]:not(.an)')].map(s=>{const z=+s.dataset.s||cur,a=(WR?QW.v:Q.v)[z-1][+s.dataset.y];return `<span>${over(a[0],a[2])}</span> <span class="an${st.bm&&st.bm.s===z&&st.bm.y===+s.dataset.y?' bm':''}">${WR?'﴿'+AN(+s.dataset.y+1)+'﴾':'<i>'+AN(+s.dataset.y+1)+'</i>'}</span> `}).join('');g.append(d);dots(g,d)}
+function layer(g){const WR=RW()&&QW,d=document.createElement('div');d.className='ovl';d.style.setProperty('--ink',getComputedStyle(g).color);d.setAttribute('aria-hidden','true');d.innerHTML=[...g.querySelectorAll('span[data-y]:not(.an)')].map(s=>{const z=+s.dataset.s||cur,a=(WR?QW.v:Q.v)[z-1][+s.dataset.y];return `<span>${over(a[0],a[2])}</span> <span class="an${st.bm&&st.bm.s===z&&st.bm.y===+s.dataset.y?' bm':''}">${WR?'﴿'+AN(+s.dataset.y+1)+'﴾':'<i>'+AN(+s.dataset.y+1)+'</i>'}</span> `}).join('');g.append(d);
+ // Colonne très étroite : si la couche ne coupe pas les lignes comme le texte, ses signes tomberaient sur d'autres mots ; on s'en passe
+ const A=g.querySelectorAll('span.an[data-y]'),B=d.querySelectorAll('.an');if([...A].some((e,i)=>{const p=e.getBoundingClientRect(),q=B[i].getBoundingClientRect();return Math.abs(p.left-q.left)>2||Math.abs(p.top-q.top)>2})){d.textContent='';return}
+ dots(g,d)}
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const g=e.target,l=g.querySelector('.ovl');if(e.isIntersecting&&!l)layer(g);else if(!e.isIntersecting&&l)l.remove()}),{root:$('qtxt'),rootMargin:'600px 0px'});
 function where(){if(!Q||!$('qrdlg').classList.contains('tjw'))return;const t=$('qtxt'),top=t.getBoundingClientRect().top+40;let c=null;for(const e of t.querySelectorAll('.pg')){if(c&&e.getBoundingClientRect().top>top)break;c=e}
  if(!c)return;const p=+c.dataset.p;if(st.pg!==p){st.pg=p;st.py=0}}
@@ -1497,7 +1500,7 @@ const TF={};let ts=0,ty=0,tfK=false;
 const tfPage=()=>{if(!$('tfs').hidden){$('tfx').click();return}const v=vTop();if(v)tafsir(v.s,v.y)};
 const HR={fr:['Hafs','Warch','Aller au signet','Retour','Boutons du Coran','Répéter','Couleurs du tajwid','Sens des couleurs','‹ Sourate précédente','Sourate suivante ›'],en:['Hafs','Warsh','Go to bookmark','Back','Quran buttons','Repeat','Tajweed colours','Colour key','‹ Previous surah','Next surah ›'],ar:['حفص','ورش','إلى العلامة','رجوع','أزرار القرآن','تكرار','ألوان التجويد','معاني الألوان','السورة السابقة','السورة التالية']};
 function tfLab(){const x=HR[L()];$('tfrw').querySelectorAll('button').forEach((b,i)=>{b.textContent=x[i];const o=(b.dataset.rw==='warsh')===RW();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
- $('qbmb').textContent='🔖 '+x[2];$('qret').textContent=$('qret2').textContent='🏠 '+x[3];$('qprev').textContent=x[8];$('qnext').textContent=x[9];$('qpbg').setAttribute('aria-label',x[4]);['qrbt','qcol','qlg'].forEach((i,k)=>$(i).setAttribute('aria-label',x[5+k]));fsv()}
+ $('qbmb').textContent='🔖 '+x[2];$('qret').setAttribute('aria-label',x[3]);$('qret2').textContent='🏠 '+x[3];$('qprev').textContent=x[8];$('qnext').textContent=x[9];$('qpbg').setAttribute('aria-label',x[4]);['qrbt','qcol','qlg'].forEach((i,k)=>$(i).setAttribute('aria-label',x[5+k]));fsv()}
 async function tafsir(sur,y){const same=ts===sur&&ty===y;ts=sur;ty=y;const x=u(),sh=$('tfs'),b=$('tfb');sh.hidden=false;
  const hl=()=>{UN('hl');const e=SP(sur,y)[0];e&&e.classList.add('hl')};if(LV()){cur=sur;bookSee(sur,y,hl)}else{UN('hl');if(sur===cur)hl()}
  const tb=st.tt||(L()==='ar'?'tf':'tr'),tr=tb==='tr',at=()=>ts===sur&&ty===y&&tb===(st.tt||(L()==='ar'?'tf':'tr'));
@@ -1522,7 +1525,8 @@ async function open(){dRun=!!DS.on;dDown=false;tfLab();$('qrdlg').classList.add(
  if(!Q){const m=$('qtxt');$('qrdlg').classList.remove('livre');m.textContent=u().load;try{Q=await (await fetch('quran.json')).json();marks()}catch(e){$('qtxt').textContent=u().err;return}}
  if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){QW=null}}
  if(TRM())await trLoad(trL());
- sel();if(st.rd&&(!Q.v[st.rd.s-1]||!Q.v[st.rd.s-1][st.rd.y]))delete st.rd;const rd=st.rd&&{...st.rd};if(LV()){if(rd){const p=pgOf(rd.s,rd.y+1);if(st.pg!==p){st.pg=p;st.py=0}}if(!st.pg&&st.bm)st.pg=pgOf(st.bm.s,st.bm.y+1);bP=QA?st.pg||pgOf(st.s||1,1):0;show(st.s||1,true)}
+ sel();if(st.rd&&(!Q.v[st.rd.s-1]||!Q.v[st.rd.s-1][st.rd.y]))delete st.rd;const rd=st.rd&&{...st.rd};if(LV()){if(rd){const p=pgOf(rd.s,rd.y+1);if(st.pg!==p){st.pg=p;st.py=0}}if(!st.pg&&st.bm)st.pg=pgOf(st.bm.s,st.bm.y+1);// à la dernière page lue ; la couverture ne s'ouvre que la première fois
+  bP=st.pg||(QA?pgOf(st.s||1,1):0);show(st.s||1,true)}
  else if(rd){show(rd.s,true);const go=()=>{if(LV()||cur!==rd.s||!$('qrdlg').classList.contains('open'))return;st.rd=rd;const v=vTop();if((rd.y||st.y>40)&&!rdIs(v))vPut(SP(rd.s,rd.y)[0],24)};go();document.fonts.ready.then(()=>requestAnimationFrame(go))}
  else if(st.bm){gobm()}else show(st.s||1,true);mkSt();nAt='';nSync()}
 // Données partagées avec la rubrique Hifd al-Qur'an
@@ -3343,11 +3347,11 @@ html:not([data-decor=classique]) #qdlg .qrow>*{background:rgba(255,255,255,.35)!
 /* Haut de la page de lecture : « Sourate · Juz » large, et à droite la version (livre, défilé…) */
 html body #qrdlg#qrdlg .qtop{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:0 7px;align-items:center;direction:ltr;width:auto}
 html:not([data-decor=classique]) body #qrdlg#qrdlg .qtop{width:92%}
-html body #qrdlg#qrdlg .qtop #qselb{grid-area:1/1;width:100%;order:0}
+html body #qrdlg#qrdlg .qtop #qselb{grid-area:1/1;justify-self:start;width:auto;max-width:100%;order:0}
 /* « Sourate · Juz » : le jaune et le bord des deux anciennes étoiles du bas, comme « Retour » */
-html body #qrdlg#qrdlg .sjb{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;height:48px;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap;border-radius:999px;border:2px solid #a8640a;background:#ffd147;box-shadow:0 1px 3px rgba(40,25,0,.45);color:#3b1c00;font-family:Amiri,Spectral,serif}
-html body #qrdlg#qrdlg .sjb b{font-size:18px;line-height:1.15;color:#3b1c00}.sjb i{font-style:normal;font-size:.75em}
-html body #qrdlg#qrdlg .sjb small{display:flex;gap:3px;max-width:100%;font-size:13px;line-height:1.2}html body #qrdlg#qrdlg .sjb small span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center}
+html body #qrdlg#qrdlg .sjb{all:unset;box-sizing:border-box;position:relative;cursor:pointer;min-width:0;height:28px;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border-radius:999px;border:1px solid #a8640a;background:#ffd147;color:#3b1c00;font-family:Amiri,Spectral,serif}
+html body #qrdlg#qrdlg .sjb b{flex:none;font-size:14px;line-height:1;color:#3b1c00}.sjb i{font-style:normal;font-size:.75em}
+html body #qrdlg#qrdlg .sjb small{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.5}@media(max-width:345px){html body #qrdlg#qrdlg .sjb{padding:0 8px;gap:4px}html body #qrdlg#qrdlg .sjb b{font-size:13px}html body #qrdlg#qrdlg .sjb small{font-size:11px}}
 html[dir=rtl] .sjb{direction:rtl}
 #qpt{flex:1;display:flex;gap:6px;justify-content:center}html body #qrdlg#qrdlg #qpick #qpt button{all:unset;box-sizing:border-box;cursor:pointer;flex:0 1 130px;height:38px;line-height:36px;text-align:center;border-radius:999px;border:1.5px solid #c9961c;background:#fff6d8;color:#5a3c06;font:700 17px/34px Amiri,Spectral,serif}
 html body #qrdlg#qrdlg #qpick #qpt button[aria-selected=true]{background:var(--jau);color:var(--jat)}
@@ -3364,13 +3368,15 @@ html body #qrdlg#qrdlg .qtop #qver{grid-area:1/2;order:0}
 #qvm button[aria-checked=true]{background:var(--jau);color:var(--jat)}
 /* arcade zellige, plus étroite : la sourate d'abord, les deux boutons dessous */
 html[data-decor=zellige] body #qrdlg#qrdlg .qtop{width:63%;margin-bottom:2vw}
-/* En bas de la page : « Retour » (#qret) ; tous les autres boutons sont dans le panneau #tfs, qui s'ouvre en touchant la page */
-#qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 3px);--gr:max(4px,calc(50vw - 280px))}
-#qrdlg.livre{--gr:calc(50vw - var(--fw)/2 + 4px)}
-html body #qrdlg#qrdlg>:is(#qret,#qmk){all:unset;box-sizing:border-box;position:fixed;z-index:6;bottom:var(--gb);left:var(--gr);width:auto!important;height:40px;padding:0 14px;border-radius:999px!important;border:1.5px solid #a8640a!important;background:#ffd147!important;color:#3b1c00;font:700 16px/37px Spectral,Amiri,serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 4px rgba(40,25,0,.45)}
+/* Coin du bas : #qret, petite étoile avec une maison, à la taille de l'ornement du coin (retour à l'accueil) ; tous les autres boutons sont dans le panneau #tfs, qui s'ouvre en touchant la page */
+#qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 2px);--gr:max(48px,calc(50vw - 230px));--rh:18px}
+#qrdlg.livre{--rh:clamp(17px,70*var(--u),26px);--gb:calc(var(--sb) + 86*var(--u) - var(--rh)/2);--gr:calc(50vw - var(--fw)/2 + 160*var(--u))}
+html body #qrdlg#qrdlg>:is(#qret,#qmk){all:unset;box-sizing:border-box;position:fixed;z-index:6;bottom:var(--gb);left:var(--gr);width:auto!important;height:var(--rh);padding:0 8px;border-radius:999px!important;border:1px solid #c9961c!important;background:#fdf3d6!important;color:#5a3c06;font:700 12px/calc(var(--rh) - 2px) Spectral,Amiri,serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#qret,#qmk)::after{content:"";position:absolute;inset:-16px -12px -8px}#qmk span{display:block;overflow:hidden;text-overflow:ellipsis}
 :is(#qret,#qmk):focus-visible{outline:2px solid #123f35!important}
 /* sur la couverture, l'endroit du signet, qui y ramène */
-html body #qrdlg#qrdlg>#qmk{display:none;left:auto;right:var(--gr);max-width:calc(var(--fw) - 126px);overflow:hidden;text-overflow:ellipsis;font-size:14px}html body #qrdlg#qrdlg.cov>#qmk{display:block}
+html body #qrdlg#qrdlg>#qmk{display:none;left:auto;right:var(--gr);max-width:calc(var(--fw)*.44)}html body #qrdlg#qrdlg.cov>#qmk{display:block}
+html body #qrdlg#qrdlg>#qret{--rh:28px;left:max(3px,calc(50vw - 280px));width:var(--rh)!important;padding:0;border:0!important;background:none!important}html body #qrdlg#qrdlg.livre>#qret{--rh:clamp(26px,104*var(--u),44px);left:calc(50vw - var(--fw)/2 + 82*var(--u) - var(--rh)/2);bottom:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}#qret svg{display:block;width:100%;height:100%}#qret::after{inset:-14px -14px -6px -6px}
 /* réglages du panneau */
 .tfw{overflow-y:auto;min-height:0;flex:1 1 auto}.tfw .tfb{overflow:visible}.tfw .tft2{position:sticky;top:0;background:#fffdf6;z-index:1}.tfs#tfs{max-height:68%}
 .tfo{display:flex;flex-direction:column;gap:7px;padding:7px 10px;border-bottom:1px solid #eadfbf;direction:ltr;font:700 15px Spectral,Amiri,serif;color:#123f35}
@@ -3389,7 +3395,7 @@ body:has(#qrdlg.open) .toast{bottom:190px;pointer-events:none}body:has(#qrdlg.op
 /* lecteur : panneau d'une ayah, et petite barre pendant la pause */
 .tfa{display:flex;gap:8px;padding:8px 10px 2px}.tfa button,.qpb button{height:42px;min-height:42px;padding:0 12px;border-radius:999px;border:1.5px solid #c9961c;background:#fff6d8;color:#5a3c06;font:700 15px Amiri,Spectral,serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tfa #tfpl,.qpb #qpbr{flex:none;background:radial-gradient(ellipse at 50% 20%,#1f7a5c,#0f4d3a 75%);color:#ffe08a;font-size:16px}.tfa #tfvo,.qpb #qpbv{flex:1 1 auto;min-width:0}
-.qpb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + 50px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:999px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 5px 16px rgba(60,40,0,.4);pointer-events:auto}.qpb :is(#qpbs,#qpbg){flex:none;width:42px;padding:0}
+.qpb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + var(--rh) + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:999px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 5px 16px rgba(60,40,0,.4);pointer-events:auto}.qpb :is(#qpbs,#qpbg){flex:none;width:42px;padding:0}
 #qrdlg.pz:not(:has(#tfs:not([hidden]))):not(:has(#qpick.open)) .qpb{display:flex}
 html body #qrdlg#qrdlg #qpick #qrq{all:unset;box-sizing:border-box;flex:1;min-width:0;height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #c9961c;background:#fffdf5;color:#3b2a08;font:600 16px Spectral,Amiri,serif}.rdn{margin:10px 8px;text-align:center;font:600 15px/1.4 Spectral,Amiri,serif;color:#5a3c06}
 html body #qrdlg#qrdlg:not(.livre) #qtxt{margin-bottom:max(7.5vw,36px)}
@@ -3428,19 +3434,19 @@ html #qrdlg#qrdlg.livre #qpick{background:#fdf5e4!important;padding:calc(var(--s
 .lvp{position:absolute;inset:0;visibility:hidden;z-index:1}
 .lvp.on{visibility:visible;z-index:3}.lvp.un{visibility:visible;z-index:1}
 .lvsh,.lvfl{position:absolute;inset:0;pointer-events:none;z-index:2}.lvfl{z-index:4}
-.lvi{position:absolute;inset:0;transform:scaleX(-1);display:flex;flex-direction:column;box-sizing:border-box;padding:calc(var(--st) + max(300*var(--u),150*var(--u) + 50px)) 0 calc(var(--sb) + 150*var(--u));background:#fdf5e4}
+.lvi{position:absolute;inset:0;transform:scaleX(-1);display:flex;flex-direction:column;box-sizing:border-box;padding:calc(var(--st) + max(300*var(--u),150*var(--u) + 34px)) 0 calc(var(--sb) + 150*var(--u));background:#fdf5e4}
 :where(.lvi i:is(.bh,.bm,.bb)){position:absolute;left:0;right:0;pointer-events:none;background:0 0/100% 100% no-repeat}
 .lvi .bh{top:var(--st);height:calc(424*var(--u));background-image:url(img/livre-bordure-haut.webp)}
 .lvi .bb{bottom:var(--sb);height:calc(624*var(--u));background-image:url(img/livre-bordure-bas.webp)}
 .lvi .bm{top:calc(var(--st) + 424*var(--u) - .5px);bottom:calc(var(--sb) + 624*var(--u) - .5px);background-image:url(img/livre-bordure-milieu.webp);background-size:100% calc(488*var(--u));background-repeat:no-repeat round}
 /* une petite lampe de Misbah en haut de chaque côté */
-.lvt0{position:absolute;z-index:1;direction:ltr;top:calc(var(--st) + 150*var(--u));left:calc(160*var(--u));right:calc(160*var(--u));height:46px;display:flex;align-items:center;justify-content:space-between;gap:7px}
+.lvt0{position:absolute;z-index:1;direction:ltr;top:calc(var(--st) + 150*var(--u));left:calc(160*var(--u));right:calc(160*var(--u));height:max(28px,142*var(--u));display:flex;align-items:center;justify-content:space-between;gap:7px}
 .lvs{all:unset;box-sizing:border-box;position:absolute;z-index:1;top:calc(-96*var(--u) - 8px);left:calc(235*var(--u));right:calc(235*var(--u));height:calc(84*var(--u) + 16px);display:flex;align-items:center;gap:4px;color:#3b2a08;font:700 max(14px,40*var(--u))/1.2 Amiri,Spectral,serif;cursor:pointer}
 .lvs span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvs i{font-style:normal}
-html body #qrdlg#qrdlg .lvm{flex:1 1 0;height:46px;padding:0 4px}html body #qrdlg#qrdlg .lvm b{font-size:clamp(16px,5vw,21px);line-height:1.1}html body #qrdlg#qrdlg .lvm small{font-size:clamp(12px,3.4vw,14px);line-height:1.15}
-/* la version, à droite ; la zone touchée déborde un peu */
-html body #qrdlg#qrdlg .lvv,html body #qrdlg#qrdlg .qtop #qver{height:44px;padding:0 clamp(9px,3.4vw,18px)!important;font-size:clamp(14px,4.3vw,19px)!important}
-.lvv{position:relative}.lvv::after{content:"";position:absolute;inset:-6px 0}
+html body #qrdlg#qrdlg .lvm{flex:0 1 auto}
+/* la version, à droite ; la zone touchée déborde des boutons, qui sont minces */
+html body #qrdlg#qrdlg .lvv,html body #qrdlg#qrdlg .qtop #qver{position:relative;height:28px;padding:0 11px!important;border-width:1px;font-size:14px!important}
+:is(.lvv,.sjb,#qver)::after{content:"";position:absolute;inset:-8px -3px}
 #qrdlg#qrdlg#qrdlg .lvt{--lh:calc(var(--qz)*var(--lk,1.8));position:relative;flex:1 1 0;min-height:0;padding:0 calc(134*var(--u) + 2px)!important;margin:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;display:flex;flex-direction:column;font-size:var(--qz);line-height:var(--lh);-webkit-mask-image:none;mask-image:none;color:#0c0c0c;text-shadow:none}
 #qrdlg .lvt::-webkit-scrollbar{display:none}
 #qrdlg#qrdlg#qrdlg .lvt.sc{-webkit-mask-image:linear-gradient(transparent 0,#000 10px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(transparent 0,#000 10px,#000 calc(100% - 34px),transparent)}
@@ -3576,9 +3582,9 @@ header .ctl .dpan #month,header .ctl .dpan #today{flex:none!important;width:100%
 html header #ttl{order:3!important;flex:1 1 100%!important;position:relative;z-index:1;display:flex!important;align-items:center;justify-content:center;gap:9px;height:36px;margin:0!important;padding:0!important;font:700 27px/1 Spectral,Georgia,serif!important;letter-spacing:.04em;color:#ffe9a8!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 /* Le mot est centré sous le soleil */
 html header #ttl{overflow:visible!important}
-/* Deux lampes en miroir, de part et d'autre du soleil : à 58 px du milieu, anses vers l'extérieur. Chacune fait 63 x 85, avec 62 de lumière autour. */
-html header #ttl::before,html header #ttl::after{content:"";position:absolute;z-index:-1;top:-110px;left:calc(50% - 4px);width:187px;height:209px;margin:0!important;background:url(img/lampe-titre.webp) center/100% 100% no-repeat;filter:none;pointer-events:none}
-html header #ttl::before{left:auto;right:calc(50% - 4px);transform:scaleX(-1)}
+/* Deux petites lampes en miroir, de part et d'autre du nom, anses vers l'extérieur. Chacune fait 33 x 44, avec 32 de lumière autour. */
+html header #ttl::before,html header #ttl::after{content:"";position:absolute;z-index:-1;top:-42px;left:calc(50% + 28px);width:97px;height:109px;margin:0!important;background:url(img/lampe-titre.webp) center/100% 100% no-repeat;filter:none;pointer-events:none}
+html header #ttl::before{left:auto;right:calc(50% + 28px);transform:scaleX(-1)}
 html header #ttl small{display:none!important}
 [dir=rtl] header #ttl{font:700 27px/1 Amiri,serif!important;letter-spacing:0;padding-bottom:7px!important}
 </style>
@@ -4830,37 +4836,41 @@ html body header:is(header,#x) .ctl #accr{all:unset;box-sizing:border-box;positi
 html[dir=rtl] body header:is(header,#x) .ctl #accr{left:auto;right:0}
 html body header:is(header,#x) .ctl #accr:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
 #accr svg{width:27px;height:27px;transition:transform .25s}#accr[aria-expanded=true] svg{transform:rotate(45deg)}
+/* Services et note du jour : dans le panneau ; les ronds restent dans la page, cachés, et le panneau appuie dessus */
+html body .notb.notb{display:none!important}
 /* Le panneau s'ouvre au-dessus de la ligne des boutons, sur les lampes : la page du jour reste entière */
 #accm{position:fixed;z-index:70;left:8px;width:min(420px,calc(100vw - 16px));box-sizing:border-box;display:none;gap:6px;padding:7px;border-radius:16px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 6px 18px rgba(0,0,0,.5)}
 #accm.open{display:grid}
 [dir=rtl] #accm{left:auto;right:8px}
 #accm>div{display:flex;gap:6px}
-html body #accm#accm button{all:unset;flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:46px;padding:0 1px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 clamp(11.5px,3.4vw,14px)/1.1 Spectral,Georgia,serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html body #accm#accm .lg button{height:40px}
+html body #accm#accm button{all:unset;flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:46px;padding:0 1px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 clamp(11px,3.1vw,13.5px)/1.1 Spectral,Georgia,serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #accm#accm .lg button{height:42px}html body #accm#accm [data-al]{flex-grow:.62}html body #accm#accm [data-ac=not].on{box-shadow:inset 0 0 0 2.5px #7a4300}/* une note est écrite ce jour-là */
 html body #accm#accm button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 html body #accm#accm button:active{filter:brightness(.92)}
 html body #accm#accm button:disabled{opacity:.5;cursor:default}
 html body #accm#accm button[hidden]{display:none}
 #accm button i{font-style:normal;font-size:17px;line-height:1}
 html body #accm#accm [data-al]:not([aria-pressed=true]),html body #accm#accm button.off{background:rgba(0,0,0,.28);color:#ffe9ae;border-color:#b98a2a}
-[dir=rtl] #accm#accm#accm button{font-family:Amiri,serif;font-size:clamp(13px,3.9vw,16px)}
+[dir=rtl] #accm#accm#accm button{font-family:Amiri,serif;font-size:clamp(12.5px,3.6vw,15.5px)}
 </style>
 <script>
 (()=>{const $=i=>document.getElementById(i),A=window.__A,ctl=document.querySelector('header .ctl');if(!ctl||!A)return;const li=()=>({fr:0,en:1,ar:2})[A.lang]||0;
 // [clé, dessin, nom court affiché, nom complet lu par le téléphone, bouton de l'en-tête à appuyer, le panneau reste ouvert]
+const note=()=>document.querySelector(`.notb[data-not="${A.cur}"]`)||document.querySelector('.notb[data-not]');
 const B=[['say','▶️',['Écouter','Listen','استمع'],['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig')],['snd','🔊',['Son : oui','Sound: on','الصوت: نعم'],['Son des pages : oui','Page sound: on','صوت الصفحات: نعم'],()=>$('snd'),1],
- ['pre','◀',['Jour avant','Day before','اليوم السابق'],['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),1],['sui','▶',['Jour après','Day after','اليوم التالي'],['Jour suivant','Next day','اليوم التالي'],()=>$('next'),1],
- ['tel','',['Applis','Apps','التطبيقات'],['Applications du téléphone','Phone apps','تطبيقات الهاتف'],()=>$('telb')],['tous','',['Réglages','Settings','الإعدادات'],['Tous les réglages','All settings','كل الإعدادات'],()=>$('setb')]],
+ ['pre','◀',['Avant','Before','السابق'],['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),1],['sui','▶',['Après','After','التالي'],['Jour suivant','Next day','اليوم التالي'],()=>$('next'),1],
+ ['srv','🔧',['Services','Services','خدمات'],['Services de la communauté','Community services','خدمات الجالية'],()=>document.querySelector('.srvb')],['not','✏️',['Note','Note','ملاحظة'],['Note du jour','Note of the day','ملاحظة اليوم'],()=>note()],
+ ['tel','📱',['Applis','Apps','التطبيقات'],['Applications du téléphone','Phone apps','تطبيقات الهاتف'],()=>$('telb')],['tous','⚙️',['Réglages','Settings','الإعدادات'],['Tous les réglages','All settings','كل الإعدادات'],()=>$('setb')]],
  STOP=[['Arrêter','Stop','أوقف'],['Arrêter la lecture','Stop reading','أوقف القراءة']],MUET=[['Son : non','Sound: off','الصوت: لا'],['Son des pages : non','Page sound: off','صوت الصفحات: لا']],REG=['Réglages','Settings','الإعدادات'];
 const b=document.createElement('button');b.type='button';b.id='accr';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','accm');b.innerHTML=`<svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></svg>`;ctl.append(b);
 const m=document.createElement('div');m.id='accm';m.setAttribute('role','dialog');
 const bt=([k,ic])=>`<button type="button" data-ac="${k}">${ic?`<i aria-hidden="true">${ic}</i>`:''}<span></span></button>`;
-m.innerHTML=`<div>${B.slice(0,4).map(bt).join('')}</div><div class="lg">`+[['ar','العربية'],['fr','Français'],['en','English']].map(([l,n])=>`<button type="button" data-al="${l}" lang="${l}">${n}</button>`).join('')+B.slice(4).map(bt).join('')+'</div>';document.body.append(m);
+m.innerHTML=`<div>${B.slice(0,5).map(bt).join('')}</div><div class="lg">${bt(B[5])}`+[['ar','ع','العربية'],['fr','FR','Français'],['en','EN','English']].map(([l,c,n])=>`<button type="button" data-al="${l}" lang="${l}" aria-label="${n}">${c}</button>`).join('')+B.slice(6).map(bt).join('')+'</div>';document.body.append(m);
 const x=k=>m.querySelector(`[data-ac=${k}]`);
 function paint(){const i=li(),s=$('sayBig'),lit=s.getAttribute('aria-pressed')==='true',son=$('snd').getAttribute('aria-pressed')==='true';b.setAttribute('aria-label',REG[i]);m.setAttribute('aria-label',REG[i]);
  const nom=(k,c,l)=>{x(k).lastChild.textContent=c[i];x(k).setAttribute('aria-label',l[i])};B.forEach(d=>nom(d[0],d[2],d[3]));if(lit)nom('say',...STOP);if(!son)nom('snd',...MUET);
  x('say').firstChild.textContent=lit?'⏹️':'▶️';x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
- x('snd').firstChild.textContent=son?'🔊':'🔇';x('snd').classList.toggle('off',!son);x('tel').hidden=!$('telb')||$('telb').hidden;
+ x('snd').firstChild.textContent=son?'🔊':'🔇';x('snd').classList.toggle('off',!son);x('not').classList.toggle('on',!!A.notes[A.cur]);x('tel').hidden=!$('telb')||$('telb').hidden;
  // En arabe les flèches suivent le sens de lecture
  x('pre').firstChild.textContent=i===2?'▶':'◀';x('sui').firstChild.textContent=i===2?'◀':'▶';
  m.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.al===A.lang))}
@@ -4902,6 +4912,8 @@ html body.single .book{min-height:0!important}
 [dir=rtl] .pweb button{margin:4px 0 4px 6px}.pweb button[aria-pressed=true]{background:#a8dcb4}
 /* Safari : taper vite deux fois la même lettre dans les jeux ne doit pas zoomer la page */
 #divdlg button{touch-action:manipulation}
+/* Safari (moteur WebKit) : dans les pages courtes du Coran en livre (Al-Fatiha), les mots qui ont une lettre en couleur ne se dessinaient pas. Peindre le texte dans son propre calque les fait revenir. */
+#qrdlg .lvt{opacity:.999}
 </style>
 <script>
 /* Dans le navigateur, une seule fois : dire comment avoir Misbah en plein écran (iPhone), ou proposer de l'installer (Android). */
