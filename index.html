@@ -4821,19 +4821,15 @@ html body header:is(header,#x) :is(#sayBig,#snd,.ctl #lgb,.ctl #prev,.ctl #next,
 .mawb:active,.notb:active{filter:brightness(.94)}
 </style>
 <style id="accueil-haut">
-/* Haut de l'accueil : les lampes et le nom, puis une seule ligne : l'étoile des réglages (#accr), Prières et la météo (#metb).
+/* Haut de l'accueil : le soleil du Coran entre les lampes et le nom, puis une seule ligne : les réglages (#accr, même étoile que la météo avec une roue dentée), Prières et la météo (#metb).
    Les autres boutons restent dans l'en-tête, cachés ; ceux du panneau #accm appuient dessus. */
-html body header:is(header,#x) :is(#sayBig,#snd,.lang,#lgb,#prev,#next,#telb,#bibb),html body header:is(header,#x)>#badgesTop#badgesTop{display:none!important}
-/* La place du soleil du Coran reste vide : les lampes, le nom et Prières ne bougent pas */
-html body header:is(header,#x)>#ttl#ttl{flex:1 1 100%!important;margin-top:84px!important}
-@media(min-width:701px){html body header:is(header,#x)>#ttl#ttl{margin-top:50px!important}}
+html body header:is(header,#x) :is(#sayBig,#snd,.lang,#lgb,#prev,#next,#telb,#bibb){display:none!important}
 html body header:is(header,#x) .ctl :is(#accr,#metb){position:absolute;top:50%;width:50px!important;height:50px!important;margin:-25px 0 0!important}
 html body header:is(header,#x) .ctl #metb svg{width:29px;height:29px}
-html body header:is(header,#x) .ctl #accr{all:unset;box-sizing:border-box;position:absolute;top:50%;left:0;right:auto;background:none!important;box-shadow:none!important;border:0!important;width:50px;height:50px;margin:-25px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1.5px 0 #8f5c17) drop-shadow(0 1px 0 #5a3508) drop-shadow(0 4px 3px rgba(0,0,0,.45))}
+html body header:is(header,#x) .ctl #accr{all:unset;box-sizing:border-box;position:absolute;top:50%;left:0;right:auto;display:flex;align-items:center;justify-content:center;background:var(--etoile) center/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;color:var(--zt)!important;width:50px;height:50px;margin:-25px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1.5px 0 #8f5c17) drop-shadow(0 1px 0 #5a3508) drop-shadow(0 4px 3px rgba(0,0,0,.45))}
 html[dir=rtl] body header:is(header,#x) .ctl #accr{left:auto;right:0}
 html body header:is(header,#x) .ctl #accr:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
-#accr svg{display:block;width:100%;height:100%;transition:transform .25s}
-#accr[aria-expanded=true] svg{transform:rotate(45deg)}#accr[aria-expanded=true] .st{fill:#a8431f}#accr[aria-expanded=true] .ic{stroke:#fff3c4}
+#accr svg{width:27px;height:27px;transition:transform .25s}#accr[aria-expanded=true] svg{transform:rotate(45deg)}
 #accm{position:fixed;z-index:70;left:10px;width:min(330px,calc(100vw - 20px));box-sizing:border-box;display:none;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;padding:12px;border-radius:18px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 8px 26px rgba(0,0,0,.6)}
 #accm.open{display:grid}
 [dir=rtl] #accm{left:auto;right:10px}
@@ -4851,18 +4847,17 @@ html body #accm#accm .tout{grid-column:1/-1}
 <script>
 (()=>{const $=i=>document.getElementById(i),A=window.__A,ctl=document.querySelector('header .ctl');if(!ctl||!A)return;const li=()=>({fr:0,en:1,ar:2})[A.lang]||0;
 // [clé, dessin, nom, bouton de l'en-tête à appuyer, le panneau reste ouvert]
-const B=[['cor','📖',['Coran','Quran','القرآن'],()=>$('qrb')],
- ['say','▶️',['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig')],['snd','🔊',['Son des pages','Page sound','صوت الصفحات'],()=>$('snd'),1],
+const B=[['say','▶️',['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig')],['snd','🔊',['Son des pages','Page sound','صوت الصفحات'],()=>$('snd'),1],
  ['pre','◀',['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),1],['sui','▶',['Jour suivant','Next day','اليوم التالي'],()=>$('next'),1],
  ['tel','📱',['Applications du téléphone','Phone apps','تطبيقات الهاتف'],()=>$('telb')]],
  STOP=['Arrêter la lecture','Stop reading','أوقف القراءة'],SON=[['Son des pages : oui','Page sound: on','صوت الصفحات: نعم'],['Son des pages : non','Page sound: off','صوت الصفحات: لا']],REG=['Réglages','Settings','الإعدادات'],TOUS=['Tous les réglages','All settings','كل الإعدادات'];
-const b=document.createElement('button');b.type='button';b.id='accr';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','accm');b.innerHTML=`<svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg>`;ctl.append(b);
+const b=document.createElement('button');b.type='button';b.id='accr';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','accm');b.innerHTML=`<svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></svg>`;ctl.append(b);
 const m=document.createElement('div');m.id='accm';m.setAttribute('role','dialog');
-m.innerHTML=B.map(([k,ic])=>`<button type="button" data-ac="${k}"${k==='tel'||k==='cor'?' class="tout"':''}><i aria-hidden="true">${ic}</i><span></span></button>`).join('')+'<div class="lg" role="group" aria-label="Langue / Language / اللغة">'+[['ar','العربية'],['fr','Français'],['en','English']].map(([l,n])=>`<button type="button" data-al="${l}" lang="${l}">${n}</button>`).join('')+'</div><button type="button" class="tout" data-ac="tous"><i aria-hidden="true">⚙️</i><span></span></button>';document.body.append(m);
+m.innerHTML=B.map(([k,ic])=>`<button type="button" data-ac="${k}"${k==='tel'?' class="tout"':''}><i aria-hidden="true">${ic}</i><span></span></button>`).join('')+'<div class="lg" role="group" aria-label="Langue / Language / اللغة">'+[['ar','العربية'],['fr','Français'],['en','English']].map(([l,n])=>`<button type="button" data-al="${l}" lang="${l}">${n}</button>`).join('')+'</div><button type="button" class="tout" data-ac="tous"><i aria-hidden="true">⚙️</i><span></span></button>';document.body.append(m);
 const x=k=>m.querySelector(`[data-ac=${k}]`);
 function paint(){const i=li(),s=$('sayBig'),lit=s.getAttribute('aria-pressed')==='true',son=$('snd').getAttribute('aria-pressed')==='true';b.setAttribute('aria-label',REG[i]);m.setAttribute('aria-label',REG[i]);
  B.forEach(([k,,n])=>x(k).lastChild.textContent=n[i]);x('tous').lastChild.textContent=TOUS[i];
- x('say').lastChild.textContent=(lit?STOP:B[1][2])[i];x('say').firstChild.textContent=lit?'⏹️':'▶️';x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
+ x('say').lastChild.textContent=(lit?STOP:B[0][2])[i];x('say').firstChild.textContent=lit?'⏹️':'▶️';x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
  x('snd').lastChild.textContent=SON[son?0:1][i];x('snd').firstChild.textContent=son?'🔊':'🔇';x('snd').classList.toggle('off',!son);x('tel').hidden=!$('telb')||$('telb').hidden;
  // En arabe les flèches suivent le sens de lecture
  x('pre').firstChild.textContent=i===2?'▶':'◀';x('sui').firstChild.textContent=i===2?'◀':'▶';
