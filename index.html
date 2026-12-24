@@ -406,10 +406,11 @@ function ref(t){const u=UI[lang],li=LI[lang];
   const r=t.r.map(([c,n])=>(lang==='ar'?'رواه ':'')+COL[c][li]+' '+n).join(lang==='ar'?'، و':', ');
   return `<b>${u.h}</b> · ${r}${t.x?` (${u.ex})`:''}`}
 // Thème du jour : le jour hégirien (1 à 30) donne le thème, le mois hégirien choisit le verset et le hadith.
+// t3 (facultatif) : un hadith de plus pour ce jour, placé entre le verset et le hadith habituel.
 function themed(o,t,li){const th=D.themes[o.th-1],h=D.texts[o.t2],ar=lang==='ar';
   const blk=(x,c)=>{const tx=lang==='fr'?x.fr:x.en;return `<p class="ar${c}">${esc(x.ar)}</p>`+(ar?'':`<p class="tr">${/[«“]/.test(tx)||/^"/.test(tx)?esc(tx):'« '+esc(tx)+' »'}</p>`)+`<div class="ref">${ref(x)}</div>`};
   return `<div class="txt thm"><div class="tht"><span class="thn">${{fr:'Thème du jour',en:'Theme of the day',ar:'موضوع اليوم'}[lang]}</span><b class="tha">${th[0]}</b>${ar?'':`<b class="thl">${esc(th[li===0?1:2])}</b>`}</div>`+
-  blk(t,'')+`<div class="hdb"><div class="thsep" aria-hidden="true">۞</div>`+blk(h,' hd')+`</div></div>`}
+  blk(t,'')+[D.texts[o.t3],h].filter(Boolean).map(x=>`<div class="hdb"><div class="thsep" aria-hidden="true">۞</div>`+blk(x,' hd')+`</div>`).join('')+`</div>`}
 function page(i,live){
   if(!D||i<0||i>=N)return '<div class="in"></div>';
   const u=UI[lang],li=LI[lang],o=D.days[i],t=D.texts[o.t],d=dateOf(i),h=o.h,ev=evOf(h);
@@ -716,7 +717,7 @@ const SHW=()=>{let v={};try{v=JSON.parse(localStorage.getItem('zgenda-show')||'{
 function body(x){return plain(x).replace(/\s*(\((?=[^()]*\d)[^()]*\)|\[(?=[^\[\]]*\d)[^\[\]]*\])/g,',').replace(/,(?=\s*([.,;:!?»”"'}\])]|$))/g,'').replace(/([.;:!?,])\s*,/g,'$1').replace(/\s+/g,' ').replace(/[\s,;:]+$/,'').replace(/([^.!?…])$/,'$1.')}
 function partsOf(i){const o=__A.D.days[i],L=__A.lang,sh=SHW(),th=sh.th&&o.th&&__A.D.themes?__A.D.themes[o.th-1]:null;
  const one=t=>L==='ar'?t.ar.replace(/ \/ /g,'، ').replace(/ \.\.\. /g,'، ')+'. '+plain(__A.ref(t)):body(L==='fr'?t.fr:t.en);
- return{head:th?(L==='ar'?th[0]:th[L==='fr'?1:2])+'. ':'',verse:one(__A.D.texts[o.t]),hadith:(o.t2!=null&&sh.hd)?one(__A.D.texts[o.t2]):''}}
+ return{head:th?(L==='ar'?th[0]:th[L==='fr'?1:2])+'. ':'',verse:one(__A.D.texts[o.t]),hadith:sh.hd?[o.t3,o.t2].filter(k=>k!=null).map(k=>one(__A.D.texts[k])).join(' '):''}}
 function textOf(i){const p=partsOf(i);return (p.head+p.verse+' '+p.hadith).trim()}
 const MALE=/(^|[^e])male|homme|-x-(frd|frb|iol|iom|tpd|ard|arz|gbd|gbb|rjs)-|thomas|daniel|nicolas|maged|tarik|hamed|naayf|david|mark|guy|george|fred|alex|paul|henri|rayan/i,FEM=/female|femme/i;
 function rankV(vs,l){const p=l.slice(0,2).toLowerCase();const c=vs.map((v,i)=>({v,i})).filter(o=>(o.v.lang||'').toLowerCase().replace('_','-').startsWith(p));
