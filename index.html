@@ -702,7 +702,7 @@ function setBtn(b,on){if(!b)return;b.setAttribute('aria-pressed',on);const u=S[_
 let AUD=null;const REC=()=>{const v=localStorage.getItem('zgenda-recit');return v===null?'Alafasy_128kbps':v};
 window.__recUrl=(s,a)=>'https://everyayah.com/data/'+(REC()||'Alafasy_128kbps')+'/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
 function stop(){if(AUD){AUD.pause();AUD.src='';AUD=null}if(TTS)TTS.stop().catch(()=>{});else if(web)speechSynthesis.cancel();setBtn(btn,false);btn=null}
-window.__sayStop=stop;window.__sayText=textOf;window.__toast=toast;
+window.__sayStop=stop;window.__dire=sayOne;window.__sayText=textOf;window.__toast=toast;
 window.__sayUpd=()=>{const b=document.getElementById('sayBig');if(!b||!__A.D)return;const u=S[__A.lang]||S.fr,t=__A.D.texts[__A.D.days[__A.cur].t];
  b.dataset.say=__A.cur;const ok=canSay(t);b.disabled=!ok;b.setAttribute('aria-pressed','false');b.querySelector('span').textContent=ok?u.say:u.noq;b.title=ok?u.say:u.noqt;b.style.display=(TTS||web)?'':'none'};
 window.canSay=t=>(!!(TTS||web)||!!REC())&&(__A.lang!=='ar'||t.k!=='q'||QURAN_AR||(!!REC()&&!!t.s));
@@ -4139,7 +4139,7 @@ const paint=()=>{b.hidden=!active};
 const load=()=>PH('status').then(r=>{active=!!(r&&r.active);paint()}).catch(()=>{});
 /* Page du jour : on ferme les fenêtres ouvertes, puis on revient à aujourd'hui (la récitation en cours continue) */
 const jour=()=>{const n=new Date(),i=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5);if(A.cur!==i&&A.cur+(innerWidth>=900?1:0)!==i)$('today').click()};
-window.__accueil=()=>{for(const [d,x] of [['depm','dmx'],['shdlg','shx']])if($(d)&&$(d).classList.contains('open'))$(x).click();
+window.__accueil=()=>{const ec=document.getElementById('ecodlg');if(ec)ec.remove();for(const [d,x] of [['depm','dmx'],['shdlg','shx']])if($(d)&&$(d).classList.contains('open'))$(x).click();
  for(let k=0;k<2;k++)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
  document.querySelectorAll('[role=dialog].open').forEach(d=>d.classList.remove('open'));jour()};
 /* L'écran d'accueil reste ouvert des jours entiers : la page passe seule au jour suivant */
@@ -4335,6 +4335,9 @@ html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg)>.cbox{background
 html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg) .dtop{padding-inline:7%}
 html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg) .dtop button{background:rgba(255,255,255,.35)!important}
 html:not([data-decor=classique]) #bibdlg:not(.lit) #bibl{-webkit-mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);padding-block:8px 16px}
+/* L'école : les cours de www/ecole, en pleine page */
+#ecodlg{position:fixed;inset:0;z-index:10070;display:flex;flex-direction:column;background:#123f35;padding:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) 0 max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px))}
+#ecodlg iframe{flex:1;width:100%;border:0;background:#fbf5e4}
 </style>
 <div class="cdlg" id="bibdlg" role="dialog" aria-modal="true" aria-labelledby="bibh"><div class="cbox dbox"><div class="dtop"><button type="button" class="bbh" id="bibs">☰</button><button type="button" class="bbh" id="bibm">A−</button><b id="bibh"></b><button type="button" class="bbh" id="bibp">A+</button><button type="button" id="bibx">✕</button></div><div class="dlist" id="bibl"></div><div id="bibf"><button type="button" id="bibav">‹</button><span></span><button type="button" id="bibap">›</button></div></div></div>
 <div class="cdlg" id="livdlg" role="dialog" aria-modal="true" aria-labelledby="livh"><div class="cbox dbox"><div class="dtop"><b id="livh"></b><button type="button" id="livx">✕</button></div><div class="dlist" id="livl"></div></div></div>
@@ -4458,6 +4461,7 @@ const W={b:['Bibliothèque','Library','المكتبة'],
  i:['Lisez sans Internet, et ajoutez vos propres livres.','Read offline, and add your own books.','اقرأ بدون إنترنت، وأضف كتبك الخاصة.'],
  add:['➕ Ajouter un livre','➕ Add a book','➕ إضافة كتاب'],mi:['Mes livres','My books','كتبي'],l3:['en trois langues','in three languages','بثلاث لغات'],lg:[['en français','en anglais','en arabe'],['in French','in English','in Arabic'],['بالفرنسية','بالإنجليزية','بالعربية']],to:['Toutes','All','الكل'],fl:['Langue des livres','Language of the books','لغة الكتب'],ve:['où l’acheter','where to buy it','أماكن الشراء'],
  vg:['Ces guides officiels sont gratuits. Ils s’ouvrent sur Internet.','These official guides are free. They open on the Internet.','هذه الأدلة الرسمية مجانية، وتُفتح على الإنترنت.'],
+ et:['L’école de Misbah','Misbah’s School (in French)','مدرسة مصباح (بالفرنسية)'],en:['Leçons et exercices, sans Internet : maths de 1re année','Lessons and exercises, offline: Grade 1 math','دروس وتمارين بدون إنترنت: رياضيات السنة الأولى'],
  ec:['Ces sites sont gratuits. Ils s’ouvrent sur Internet : avec les plus jeunes, restez à côté.','These sites are free. They open on the Internet, so stay close to younger children.','هذه المواقع مجانية وتُفتح على الإنترنت، فابقوا بجانب الصغار.'],
  vt:['Ce livre est protégé par le droit d’auteur : Misbah ne peut pas le donner. Voici où l’acheter. Si vous l’avez déjà en fichier, touchez « Ajouter un livre » pour le lire ici.','This book is protected by copyright, so Misbah cannot give it away. Here is where to buy it. If you already have it as a file, tap “Add a book” to read it here.','هذا الكتاب محمي بحقوق النشر، فلا يمكن لمصباح توزيعه. هذه أماكن شرائه. وإن كان عندك ملفه، فاضغط «إضافة كتاب» لقراءته هنا.'],
  x:['Fermer','Close','إغلاق'],r:['Retour à la bibliothèque','Back to the library','العودة إلى المكتبة'],s:['Sommaire','Contents','الفهرس'],m:['Texte plus petit','Smaller text','تصغير النص'],p:['Texte plus grand','Larger text','تكبير النص'],av:['Chapitre précédent','Previous chapter','الفصل السابق'],ap:['Chapitre suivant','Next chapter','الفصل التالي'],
@@ -4492,7 +4496,7 @@ function liste(){const l=li();lu=null;$('bibdlg').classList.remove('lit');$('bib
  +(panne?`<p class="pje">${w('e8')}</p>`:'')
  +(miens.length?`<b class="bbt">${w('mi')}</b>`+miens.map((m,i)=>`<div class="bbl">${m.type==='lien'?`<a class="bbo" href="${esc(lien(m.lien))}" target="_blank" rel="noopener">${couv(COUL[i%5],m.titre.slice(0,26))}<span class="bbn"><b dir="auto">${esc(m.titre)}</b><small dir="auto">${esc([m.auteur,GENRE.lien].filter(Boolean).join(' · '))}</small></span></a>`:ligne(`data-bb-mien="${esc(m.id)}"`,COUL[i%5],m.titre.slice(0,26),m.titre,[m.auteur,GENRE[m.type]].filter(Boolean).join(' · '),barre(m.id))}<button type="button" class="bbe" data-bb-ed="${esc(m.id)}" aria-label="${esc(w('mo')+' : '+m.titre)}">✎</button></div>`).join(''):'')
  +`<div class="lgf" role="group" aria-label="${w('fl')}">${[['Français',0],['English',1],['العربية',2],[w('to'),3]].map(([t,k])=>`<button type="button" data-bb-l="${k}" aria-pressed="${k===langue()}">${t} <small>${LIVRES.filter(b=>k===3||b.g.includes(k)).length}</small></button>`).join('')}</div>`
- +ORDRE.map(i=>{const r=RAYONS[i],k=langue(),x=LIVRES.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>`<div class="bbl">${ligne(`data-bb="${b.id}"`,b.c,b.a,b.t[l],b.n[l]+' · '+(b.g[2]?w('l3'):w('lg')[b.g[0]]),barre(b.id))}</div>`).join('')+vente(i,k,l);return x&&`<b class="bbt">${r[l]}</b>`+x}).join('')}
+ +ORDRE.map(i=>{const r=RAYONS[i],k=langue();let x=LIVRES.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>`<div class="bbl">${ligne(`data-bb="${b.id}"`,b.c,b.a,b.t[l],b.n[l]+' · '+(b.g[2]?w('l3'):w('lg')[b.g[0]]),barre(b.id))}</div>`).join('')+vente(i,k,l);if(i===7)x=`<div class="bbl">${ligne('data-bb-ecole',COUL[0],'مصباح',w('et'),w('en'),'')}</div>`+x;return x&&`<b class="bbt">${r[l]}</b>`+x}).join('')}
 const langue=()=>P.lgf>=0?P.lgf:li();
 const vente=(i,k,l)=>VENTE.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>`<details class="bbv"><summary>${couv(b.c,b.a)}<span class="bbn"><b dir="auto">${esc(b.t[l])}</b><small>${esc(b.n[l])}${b.w==='vt'?' · '+w('ve'):''}</small></span></summary><p>${w(b.w)}</p>${b.l.map(([n,h])=>`<a href="${esc(typeof h==='string'?h:h[l]||h[0])}" target="_blank" rel="noopener">${b.w==='vt'?'🛒':'🔗'} ${esc(n[l])}</a>`).join('')}</details>`).join('');
 /* Lecture */
@@ -4553,6 +4557,10 @@ const pensee=(q,l)=>`<div class="pen"><p lang="ar"${q.a[0]==='﴿'?' class="aya"
 const adapte=(id,d,l)=>id==='nawawi'?d.map((c,i)=>({t:`${i+1}. ${c.t[l].replace(/^\d+\.\s*/,'')}`,a:c.a,p:l===2?[]:c[l===1?'en':'fr']})):id==='pensees'?d.map(c=>({t:c.t[l],h:`<h3${l===2?' lang="ar"':''}>${esc(c.t[l])}</h3>`+c.q.map(q=>pensee(q,l)).join('')})):d;
 const fourni=id=>{const b=LIVRES.find(b=>b.id===id),l=li();lire(id,b.t[l],b.s[l],async L=>{let d;try{const r=await fetch(`livres/${id}.json`);if(!r.ok)throw 0;d=await r.json()}catch(e){L.err='e9';throw e}pret(L,adapte(id,d,l))})};
 const mien=id=>{const m=miens.find(m=>m.id===id);if(m)lire(id,m.titre,'',async L=>{const buf=await tx('readonly',(l,f)=>f.get(id));if(!buf)throw new Error('absent');if(lu!==L)return;return m.type==='pdf'?litPdf(L,buf):m.type==='epub'?litEpub(L,buf):litTexte(L,buf)})};
+/* Les cours de l'école : une page à part (www/ecole), aussi ouvrable seule dans un navigateur */
+const fermeE=()=>{const d=$('ecodlg');if(d){window.__sayStop&&__sayStop();d.remove()}};
+function ecole(){fermeE();window.__sayStop&&__sayStop();const d=document.createElement('div');d.id='ecodlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',w('et'));const f=document.createElement('iframe');f.src='ecole/index.html';f.title=w('et');d.append(f);document.body.append(d);f.onload=()=>f.focus()}
+addEventListener('message',e=>{const d=$('ecodlg');if(d&&e.data==='ecole-ferme'&&e.source===d.firstChild.contentWindow)fermeE()});
 const quitte=()=>{if(lu){note();const L=lu;lu=null;if(L.fin)L.fin();liste();$('bibl').scrollTop=0}else $('bibdlg').classList.remove('open')};
 /* Ajouter ou modifier */
 const fermeF=()=>$('livdlg').classList.remove('open');
@@ -4576,7 +4584,7 @@ function forme(id){const m=miens.find(m=>m.id===id)||null;let parLien=!!m&&m.typ
 const bouton=document.createElement('button');bouton.type='button';bouton.id='bibb';bouton.setAttribute('aria-haspopup','dialog');bouton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.300 3 4.500v13.700c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2V4.500c-4-.2-7 .3-9 2zM12 6.500v13.500"/></svg>';
 const nomme=()=>{bouton.title=w('b');bouton.setAttribute('aria-label',w('b'))};nomme();document.querySelector('header .ctl').append(bouton);
 new MutationObserver(nomme).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('#bibb,[data-bb],[data-bb-mien],[data-bb-ed],[data-bb-add],[data-bb-c],[data-bb-l]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('#bibb,[data-bb-ecole],[data-bb],[data-bb-mien],[data-bb-ed],[data-bb-add],[data-bb-c],[data-bb-l]');if(!t)return;const d=t.dataset;if('bbEcole' in d)return ecole();
  if(t.id==='bibb'){await charge();liste();$('bibl').scrollTop=0;$('bibdlg').classList.add('open')}
  else if(d.bb)fourni(d.bb);else if(d.bbMien)mien(d.bbMien);else if(d.bbC)chapitre(+d.bbC,0);else if(d.bbL){P.lgf=+d.bbL;garde();const y=$('bibl').scrollTop;liste();$('bibl').scrollTop=y;document.querySelector(`[data-bb-l="${P.lgf}"]`).focus({preventScroll:true})}else forme(d.bbEd)});
 $('bibx').onclick=quitte;$('bibs').onclick=sommaire;$('bibm').onclick=()=>zoom(-1);$('bibp').onclick=()=>zoom(1);
