@@ -1222,7 +1222,7 @@ window.__prayTimes=times;
 .qtxt .qh small{display:block;font:13px Spectral,Georgia,serif;color:#8a6a1c;direction:ltr}
 .qtxt .qbs{text-align:center;margin:2px 0 4px}
 .qtxt .an{color:#a77d0c;font-family:Amiri,serif;font-size:.8em;white-space:nowrap}
-.qtxt .k0{color:#2E8B2A}.qtxt .k1{color:#878178}.qtxt .k2{color:#A97500}.qtxt .k3{color:#E06500}.qtxt .k4{color:#E8281E}.qtxt .k5{color:#9E1B1B}.qtxt .k6{color:#3F97D3}.qtxt .k7{color:#2F6C90}
+.qtxt .k0{color:#2E8B2A}.qtxt .k1{color:#878178}.qtxt .k2{color:#A97500}.qtxt .k3{color:#E06500}.qtxt .k4{color:#E8281E}.qtxt .k5{color:#9E1B1B}.qtxt .k6{color:#3F97D3}.qtxt .k7{color:#2F6C90}.qtxt .k8{color:#C2187F}.qtxt .k9{color:#7A4FD0}.qtxt .k10{color:#007F86}
 .qtxt.plain span[class^=k]{color:inherit}
 .qnav{display:flex;gap:8px;margin-top:6px}.qnav button{flex:1;min-height:38px;border-radius:10px;border:1px solid #cdbf9e;background:#fff;color:#123f35;font:700 14px Spectral,Georgia,serif;cursor:pointer}
 .qtxt span[data-y]{cursor:pointer;border-radius:6px}.qtxt span[data-y].hl{background:rgba(242,194,48,.28)}
@@ -1243,7 +1243,7 @@ window.__prayTimes=times;
 <div class="qdisp" id="qdisp" hidden><button id="qminus" aria-label="A-">A−</button><span id="qfsv"></span><button id="qplus" aria-label="A+">A+</button><button id="qcol" class="on">🎨</button><button id="qlg" aria-label="?">?</button></div><div class="qdv"><span id="qdvl"></span><button id="qdvm" aria-label="−">−</button><b id="qdvv"></b><button id="qdvp" aria-label="+">+</button></div><div class="qrep" id="qrep" hidden><div><span id="qrl1"></span><select id="qrfa"></select><span id="qrl2"></span><select id="qrfb"></select></div><div><span id="qrl3"></span><select id="qrv"></select><span id="qrl4"></span><select id="qrp"></select></div></div><div class="qnav" id="qnav"><button id="qprev"></button><button id="qplay" aria-label="▶">▶</button><button id="qrbt" aria-label="🔁">🔁</button><button id="qvo" type="button">🎙️</button><button id="qbmb" aria-label="🔖" hidden>🔖</button><button id="qdb" aria-label="Aa">Aa</button><button id="qx" aria-label="×">✕</button><button id="qnext"></button></div>
 <div class="qpb" id="qpb"><button id="qpbr" type="button"></button><button id="qpbv" type="button"></button><button id="qpbs" type="button" aria-label="■">■</button></div>
 <div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfbm" title="🔖">🔖</button><button id="tfp">‹</button><button id="tfn">›</button><button id="tfx">✕</button></div><div class="tfa"><button id="tfpl" type="button"></button><button id="tfvo" type="button"></button></div><div class="tft2" id="tft2"></div><div class="tfb" id="tfb"></div></div>
-<div class="qsrc">Texte et police Hafs : Complexe du roi Fahd (KFGQPC, qurancomplex.gov.sa) via fawazahmed0/quran-api · Tajwid : cpfair/quran-tajweed (CC BY 4.0), couleurs adaptées, râ emphatique calculé par Misbah · Police Warsh : Amiri Quran (OFL) · Tafsir Ibn Kathir (arabe, domaine public) via spa5k/tafsir_api · Texte Warsh : Complexe du roi Fahd (qurancomplex.gov.sa, v8) via fawazahmed0/quran-api · Récitations : everyayah.com<span id="trsrc"></span></div>
+<div class="qsrc">Texte et police Hafs : Complexe du roi Fahd (KFGQPC, qurancomplex.gov.sa) via fawazahmed0/quran-api · Tajwid : cpfair/quran-tajweed (CC BY 4.0), couleurs adaptées, râ emphatique calculé par Misbah · Police Warsh : Amiri Quran (OFL) · Tafsir Ibn Kathir (arabe, domaine public) via spa5k/tafsir_api · Texte Warsh : Complexe du roi Fahd (qurancomplex.gov.sa, v8) via fawazahmed0/quran-api · Tajwid Warsh : Quran-Tajweed-Engine (Abubakr Elmallah, MIT) pour taqlîl, badal, lîn, râ et lâm ; règles communes calculées par Misbah · Récitations : everyayah.com<span id="trsrc"></span></div>
 </div></div>
 <script>
 (()=>{
@@ -1255,6 +1255,11 @@ const LG={fr:['Ghunna, ikhfa, idgham avec ghunna, iqlab','Lettres non prononcée
  en:['Ghunnah, ikhfa, idgham with ghunnah, iqlab','Silent letters','Madd 2 counts (small letters)','Madd 2, 4 or 6 counts (when stopping)','Madd 4 or 5 counts','Madd 6 counts (lazim)','Qalqalah','Heavy ra'],
  ar:['غنة، إخفاء، إدغام بغنة، إقلاب','حروف لا تُنطق','مد طبيعي حركتان (الحروف الصغيرة)','مد عارض ٢ أو ٤ أو ٦','مد واجب أو جائز ٤ أو ٥','مد لازم ٦ حركات','قلقلة','راء مفخمة']};
 const LC=['#2E8B2A','#878178','#A97500','#E06500','#E8281E','#9E1B1B','#3F97D3','#2F6C90'];
+// Warch : ses propres règles (rang = numéro de la classe k). Les rangs vides ne servent pas dans cette lecture.
+const LGW={fr:[LG.fr[0],LG.fr[1],LG.fr[2],'Madd 2, 4 ou 6 temps (badal, ou à l’arrêt)','','Madd 6 temps','Qalqala','Lâm emphatique','Taqlîl (entre « a » et « é »)','Lîn 4 ou 6 temps','Râ léger'],
+ en:[LG.en[0],LG.en[1],LG.en[2],'Madd 2, 4 or 6 counts (badal, or when stopping)','','Madd 6 counts','Qalqalah','Heavy lam','Taqlil (between “a” and “e”)','Lin 4 or 6 counts','Light ra'],
+ ar:[LG.ar[0],LG.ar[1],LG.ar[2],'مد البدل أو العارض ٢ أو ٤ أو ٦','','مد ٦ حركات','قلقلة','لام مغلّظة','تقليل','مد اللين ٤ أو ٦','راء مرققة']};
+const LCW=[...LC,'#C2187F','#7A4FD0','#007F86'];
 const L=()=>T[A.lang]?A.lang:'fr',u=()=>T[L()];
 let QW=null;const RW=()=>localStorage.getItem('zgenda-riwaya')==='warsh';
 let Q=null,cur=1,st={s:1,y:0,fs:26,c:1};try{Object.assign(st,JSON.parse(localStorage.getItem('zgenda-coran')||'{}'))}catch(e){}
@@ -1310,17 +1315,17 @@ const vHead=x=>{let h=x.dataset.y==='0'&&x.closest('.pg');while(h&&!h.classList.
 let pT=false;$('qpt').onclick=e=>{const b=e.target.closest('[data-j]');if(b)pick(pT=!!b.dataset.j)};
 $('qselb').onclick=()=>{if(Q)pick(pT)};$('qpx').onclick=()=>$('qpick').classList.remove('open');
 $('qpl').onclick=e=>{const d=e.target.closest('button[data-rd]');if(d){$('qpick').classList.remove('open');rdSet(d.dataset.rd);return}const z=e.target.closest('button[data-jz]');if(z){$('qpick').classList.remove('open');jGo(+z.dataset.jz);return}const b=e.target.closest('button[data-s]');if(!b)return;$('qpick').classList.remove('open');const s=$('qsel');s.value=b.dataset.s;s.dispatchEvent(new Event('change'))};
-function legend(){const l=LG[L()];$('qleg').innerHTML=RW()&&QW?'':LC.map((c,i)=>c&&l[i]?`<span><i style="background:${c}"></i>${l[i]}</span>`:'').join('');$('qcol').title=u().col}
+function legend(){const w=RW()&&QW,l=(w?LGW:LG)[L()];$('qleg').innerHTML=(w?LCW:LC).map((c,i)=>c&&l[i]?`<span><i style="background:${c}"></i>${l[i]}</span>`:'').join('');$('qcol').title=u().col}
 // pages, juz et hizb du moushaf de Médine
 let pgAt={},hzAt={};
 function marks(){Q.p.forEach((a,i)=>pgAt[a[0]+':'+a[1]]=i+1);Q.h.forEach((a,i)=>hzAt[a[0]+':'+a[1]]=i)}
 const lastAt=(l,s,y)=>{let k=0;l.forEach((a,i)=>{if(a[0]<s||(a[0]===s&&a[1]<=y))k=i+1});return k};
 const pgOf=(s,y)=>lastAt(Q.p,s,y);
 // alif suscrit et autres signes que la police lie à la lettre : redessinés à leur place exacte
-function dots(g,d){const o=g.getBoundingClientRect(),z=parseFloat(getComputedStyle(g).fontSize)/2048,R=document.createRange();let h='';g.querySelectorAll(':scope>span[data-y]:not(.an)').forEach(sp=>{const a=Q.v[(+sp.dataset.s||cur)-1][+sp.dataset.y],q=a[3];if(!q)return;const w=document.createTreeWalker(sp,4),ns=[];let n,p=0;while(n=w.nextNode()){ns.push([n,p]);p+=n.length}
+function dots(g,d){const WR=RW()&&QW,o=g.getBoundingClientRect(),z=parseFloat(getComputedStyle(g).fontSize)/(WR?1000:2048),R=document.createRange();let h='';g.querySelectorAll(':scope>span[data-y]:not(.an)').forEach(sp=>{const a=(WR?QW.v:Q.v)[(+sp.dataset.s||cur)-1][+sp.dataset.y],q=a[3];if(!q)return;const w=document.createTreeWalker(sp,4),ns=[];let n,p=0;while(n=w.nextNode()){ns.push([n,p]);p+=n.length}
  for(let k=0;k<q.length;k+=6){const at=q[k];let i=ns.length-1;while(i&&ns[i][1]>at)i--;const [nd,b]=ns[i];R.setStart(nd,at-b);R.setEnd(nd,Math.min(nd.length,at-b+q[k+1]));const c=R.getBoundingClientRect();if(!c.width)continue;h+=`<u class="k${q[k+5]}" style="left:${(c.left-o.left+q[k+3]*z).toFixed(2)}px;top:${(c.top-o.top-q[k+4]*z).toFixed(2)}px">\u00A0${q[k+2]}</u>`}});d.insertAdjacentHTML('beforeend',h);const f=d.querySelector('u');if(f){R.selectNodeContents(f);d.style.setProperty('--du',(parseFloat(f.style.top)+o.top-R.getBoundingClientRect().top).toFixed(2)+'px')}}
 const relay=()=>{vo.disconnect();document.querySelectorAll('#qtxt .ovl').forEach(e=>e.remove());document.querySelectorAll('#qtxt .pg').forEach(e=>vo.observe(e))};addEventListener('resize',()=>relay());
-function layer(g){const d=document.createElement('div');d.className='ovl';d.setAttribute('aria-hidden','true');d.innerHTML=[...g.querySelectorAll('span[data-y]:not(.an)')].map(s=>{const z=+s.dataset.s||cur,a=Q.v[z-1][+s.dataset.y];return `<span>${over(a[0],a[2])}</span> <span class="an${st.bm&&st.bm.s===z&&st.bm.y===+s.dataset.y?' bm':''}"><i>${AN(+s.dataset.y+1)}</i></span> `}).join('');g.append(d);dots(g,d)}
+function layer(g){const WR=RW()&&QW,d=document.createElement('div');d.className='ovl';d.style.setProperty('--ink',getComputedStyle(g).color);d.setAttribute('aria-hidden','true');d.innerHTML=[...g.querySelectorAll('span[data-y]:not(.an)')].map(s=>{const z=+s.dataset.s||cur,a=(WR?QW.v:Q.v)[z-1][+s.dataset.y];return `<span>${over(a[0],a[2])}</span> <span class="an${st.bm&&st.bm.s===z&&st.bm.y===+s.dataset.y?' bm':''}">${WR?'﴿'+AN(+s.dataset.y+1)+'﴾':'<i>'+AN(+s.dataset.y+1)+'</i>'}</span> `}).join('');g.append(d);dots(g,d)}
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const g=e.target,l=g.querySelector('.ovl');if(e.isIntersecting&&!l)layer(g);else if(!e.isIntersecting&&l)l.remove()}),{root:$('qtxt'),rootMargin:'600px 0px'});
 function where(){if(!Q||!$('qrdlg').classList.contains('tjw'))return;const t=$('qtxt'),top=t.getBoundingClientRect().top+40;let c=null;for(const e of t.querySelectorAll('.pg')){if(c&&e.getBoundingClientRect().top>top)break;c=e}
  if(!c)return;const p=+c.dataset.p;if(st.pg!==p){st.pg=p;st.py=0}}
@@ -1379,13 +1384,14 @@ addEventListener('pointerdown',e=>{if(!$('qvm').hidden&&!e.target.closest('#qvm,
 function show(s,keep){vShut();$('qver').innerHTML=vName()+' <i>▾</i>';$('qrdlg').classList.toggle('livre',LV());dWait(2500);dSync();if(LV())return bookShow(s,keep);
  if(st.s!==s)st.y=0;bookClear();if(RW())delete st.pg;cur=s;$('tfs')&&($('tfs').hidden=true);st.s=s;save();const WR=RW()&&QW,n=Q.n[s-1],v=(WR?QW.v:Q.v)[s-1],x=u();
  const BMT={fr:['🔖 Signet','Aller','Signet placé ici','Touchez une aya puis 🔖 pour marquer où vous êtes arrivé.'],en:['🔖 Bookmark','Go','Bookmark set here','Tap a verse then 🔖 to mark where you stopped.'],ar:['🔖 العلامة','اذهب','تم وضع العلامة هنا','اضغط على آية ثم 🔖 لتحديد موضع وقوفك.']}[L()];
- let h=(st.bm?`<div class="qbm"><span>${BMT[0]} : ${L()==='ar'?Q.n[st.bm.s-1][0]+' '+AN(st.bm.y+1):Q.n[st.bm.s-1][1]+' '+st.bm.s+':'+(st.bm.y+1)}</span><button id="qbmgo">${BMT[1]}</button></div>`:`<div class="qhint">${BMT[3]}</div>`)+`<div class="qhint">${x.hint}</div><div class="qh">سُورَةُ ${n[0]}<small>${n[1]} · ${n[2]} · ${n[3]} ${x.ay} · ${n[4]==='Meccan'?x.mk:x.md}<br>${WR?'رواية ورش عن نافع':'رواية حفص عن عاصم'}</small></div>${WR&&s!==1&&s!==9?`<div class="qbs">${esc(QW.v[0][0][0])}</div>`:''}`;
+ let h=(st.bm?`<div class="qbm"><span>${BMT[0]} : ${L()==='ar'?Q.n[st.bm.s-1][0]+' '+AN(st.bm.y+1):Q.n[st.bm.s-1][1]+' '+st.bm.s+':'+(st.bm.y+1)}</span><button id="qbmgo">${BMT[1]}</button></div>`:`<div class="qhint">${BMT[3]}</div>`)+`<div class="qhint">${x.hint}</div><div class="qh">سُورَةُ ${n[0]}<small>${n[1]} · ${n[2]} · ${n[3]} ${x.ay} · ${n[4]==='Meccan'?x.mk:x.md}<br>${WR?'رواية ورش عن نافع':'رواية حفص عن عاصم'}</small></div>${WR&&s!==1&&s!==9?`<div class="qbs">${ayah(QW.v[0][0][0],QW.v[0][0][1])}</div>`:''}`;
  const vs=(a,i)=>`<span data-y="${i}">${ayah(a[0],a[1])}</span> <span class="an" data-y="${i}">${WR?'﴿'+AN(i+1)+'﴾':'<i>'+AN(i+1)+'</i>'}</span> `;
  // Coran traduit : un bloc par verset, la traduction dessous
  if(TRM()){h+=trL().filter(k=>TR[k]).map(k=>`<div class="qhint trh">${trBy(k)}</div>`).join('');if(!WR&&s!==1&&s!==9)h+=`<div class="qbs">${ayah(Q.v[0][0][0],Q.v[0][0][1])}</div>`;let pg=pgOf(s,1);
   v.forEach((a,i)=>{const np=!WR&&pgAt[s+':'+(i+1)];if(np&&i){h+=`<div class="pn">${AN(pg)}</div>`;pg=np}
-   h+=`<div class="tv"><div class="${WR?'tva':'pg'}" data-p="${pg}">${vs(a,i)}</div><div class="tvt" data-y="${i}">${trHtml(s,i)}</div></div>`});if(!WR)h+=`<div class="pn">${AN(pg)}</div>`}
- else if(WR)h+=v.map(vs).join('');
+   h+=`<div class="tv"><div class="pg${WR?' tva':''}" data-p="${pg}">${vs(a,i)}</div><div class="tvt" data-y="${i}">${trHtml(s,i)}</div></div>`});if(!WR)h+=`<div class="pn">${AN(pg)}</div>`}
+ // Warch : un bloc par page, pour que les couleurs des signes se posent au fil de la lecture
+ else if(WR)h+='<div class="pg">'+v.map((a,i)=>(i&&pgAt[s+':'+(i+1)]?'</div><div class="pg">':'')+vs(a,i)).join('')+'</div>';
  else{if(s!==1&&s!==9)h+=`<div class="qbs">${ayah(Q.v[0][0][0],Q.v[0][0][1])}</div>`;
   let pg=pgOf(s,1);h+=`<div class="pg" data-p="${pg}">`;
   v.forEach((a,i)=>{const np=pgAt[s+':'+(i+1)];if(np&&i){h+=`</div><div class="pn">${AN(pg)}</div><div class="pg" data-p="${np}">`;pg=np}
@@ -1393,7 +1399,7 @@ function show(s,keep){vShut();$('qver').innerHTML=vName()+' <i>▾</i>';$('qrdlg
   h+=`</div><div class="pn">${AN(pg)}</div>`}
  const t=$('qtxt');t.innerHTML=h;t.classList.toggle('plain',!st.c);t.classList.toggle('trad',TRM());$('qrdlg').classList.toggle('tjw',!WR);legend();$('qsel').value=s;
  selb();$('qprev').disabled=s<=1;$('qnext').disabled=s>=114;$('qprev').textContent=x.prev;$('qnext').textContent=x.next;
- t.scrollTop=keep?st.y:0;where();jLab();document.fonts.load('30px \'KFGQPC Hafs\'','ب').finally(relay);
+ t.scrollTop=keep?st.y:0;where();jLab();document.fonts.load(WR?"30px 'Amiri Quran'":"30px 'KFGQPC Hafs'",'ب').finally(relay);
  if(st.bm&&st.bm.s===s){const e=t.querySelector(`.an[data-y="${st.bm.y}"]`);if(e)e.classList.add('bm')}
  const g=$('qbmgo');if(g)g.onclick=()=>gobm();$('qbmb').hidden=!st.bm;$('qbmb').onclick=()=>gobm();if(!$('qrep').hidden)repFill();mkSt()}
 function gobm(){if(!st.bm)return;if(LV()){bookSee(st.bm.s,st.bm.y,()=>SP(st.bm.s,st.bm.y).forEach(e=>{e.classList.remove('bmf');void e.offsetWidth;e.classList.add('bmf')}));return}if(cur!==st.bm.s||!document.querySelector('#qtxt .an.bm'))show(st.bm.s);
@@ -1416,7 +1422,7 @@ function bookCover(){const e=document.createElement('div'),q=st.pg>1&&st.pg,n=q&
  e.innerHTML=`<div class="lvi"><div class="ck">${FR}<div class="cx"><div class="cm" role="img" aria-label="القرآن الكريم – Le Coran – The Holy Quran"></div><div class="ct"></div><div class="cb">${q?`<button type="button" class="crp">${{fr:'Reprendre la lecture',en:'Resume reading',ar:'متابعة القراءة'}[l]}<small>${l==='ar'?`سورة ${n[0]} · صفحة ${AN(q)}`:`${n[1]} · page ${q}`}</small></button>`:''}</div></div></div></div>`;return e}
 function bookPage(p){if(!p)return bookCover();const WR=RW()&&QW,V=WR?QW.v:Q.v,[s0,y0]=Q.p[p-1],[s1,y1]=Q.p[p]||[115,1];let h='',top=[];
  for(let s=s0;s<=s1&&s<=114;s++){const a=s===s0?y0:1,z=s===s1?y1-1:V[s-1].length;if(z<a)continue;top.push(Q.n[s-1]);
-  if(a===1){h+=`<div class="lvh"><span>سُورَةُ ${Q.n[s-1][0]}</span></div>`;if(s!==1&&s!==9)h+=`<div class="lvb">${WR?esc(QW.v[0][0][0]):ayah(Q.v[0][0][0],Q.v[0][0][1])}</div>`}
+  if(a===1){h+=`<div class="lvh"><span>سُورَةُ ${Q.n[s-1][0]}</span></div>`;if(s!==1&&s!==9)h+=`<div class="lvb">${ayah(V[0][0][0],V[0][0][1])}</div>`}
   h+='<div class="pg">';for(let y=a;y<=z;y++){const q=WR?undefined:hzAt[s+':'+y],v=V[s-1][y-1],d=`data-s="${s}" data-y="${y-1}"`,b=st.bm&&st.bm.s===s&&st.bm.y===y-1?' bm':'';
    if(q!==undefined)h+=`<span class="hz"><b>۞</b>${['','ربع ','نصف ','ثلاثة أرباع '][q%4]}الحزب<br>${AN((q>>2)+1)}</span>`;
    h+=`<span ${d}>${ayah(v[0],v[1])}</span> <span class="an${b}" ${d}>${WR?'﴿'+AN(y)+'﴾':'<i>'+AN(y)+'</i>'}</span> `}
@@ -1432,7 +1438,7 @@ function bookFit(e){const t=e.querySelector('.lvt'),c=t.firstChild,H=t.clientHei
  if(ok()){let a=f,b=f*1.2;for(let i=0;i<5;i++){const m=(a+b)/2;set('--qz',m+'px');ok()?a=m:b=m}set('--qz',a+'px');
   let x=l0,y=2.35;for(let i=0;i<5;i++){const m=(x+y)/2;set('--lk',m);ok()?x=m:y=m}set('--lk',x)}
  else{t.classList.add('sc');t.addEventListener('scroll',()=>{if(e.classList.contains('on')&&!bT&&!bBusy&&bP===st.pg){st.py=Math.round(t.scrollTop);clearTimeout(bSv);bSv=setTimeout(()=>{if(bP===st.pg&&!bT&&!bBusy)rdKeep();save()},300)}},{passive:true})}
- if(!WR)c.querySelectorAll('.pg').forEach(layer)}
+ c.querySelectorAll('.pg').forEach(layer)}
 let bSv=0;
 function bookHave(p){let e=bEl(p);if(!e){e=bookPage(p);bk.append(e);p&&bookFit(e)}return e}
 function bookSet(p){
@@ -3318,14 +3324,17 @@ paint();new MutationObserver(paint).observe(document.getElementById('qrdlg'),{at
 #qrdlg.tjw #qriw{order:2}#qrdlg.tjw #qselb{order:0}#qrdlg.tjw .qtop{direction:ltr}
 #qrdlg#qrdlg.tjw .qtxt{padding:6px 0 16px;color:#0c0c0c;text-shadow:none;font-family:'KFGQPC Hafs','Amiri Quran',serif;font-size:var(--qz);line-height:var(--lh);position:relative}
 #qrdlg.tjw .pg{padding:0 26px 0 11px;text-align:justify;background:linear-gradient(to top,rgba(150,110,40,.38) 1.5px,transparent 1.5px) 0 0/100% var(--lh);border-top:1.5px solid rgba(150,110,40,.38)}
-#qrdlg.tjw .pg{position:relative}
-#qrdlg.tjw .ovl{position:absolute;inset:0;padding:inherit;color:transparent;pointer-events:none;-webkit-user-select:none;user-select:none}
-#qrdlg.tjw .ovl b{font-weight:inherit}
-#qrdlg.tjw .ovl b[class="k-1"]{color:#0c0c0c}
-#qrdlg.tjw .ovl .an.an{color:transparent;background:none}
-#qrdlg.tjw .ovl .an.bm::before{visibility:hidden}
-#qrdlg.tjw .ovl u{position:absolute;margin-top:var(--du,0);text-decoration:none;line-height:normal;white-space:pre;-webkit-text-stroke:.35px currentColor}
-#qrdlg.tjw .plain .ovl{display:none}
+#qrdlg .qtxt .pg{position:relative}
+#qrdlg:not(.tjw) .qtxt:not(.trad) .pg{text-align-last:center}
+/* le halo clair d'un mot coloré voilerait ses voisins */
+#qrdlg#qrdlg .qtxt:not(.plain) .pg{text-shadow:none}
+#qrdlg .ovl{position:absolute;inset:0;padding:inherit;color:transparent;pointer-events:none;-webkit-user-select:none;user-select:none}
+#qrdlg .ovl b{font-weight:inherit}
+#qrdlg .ovl b[class="k-1"]{color:var(--ink,#0c0c0c)}
+#qrdlg .ovl .an.an{color:transparent;background:none}
+#qrdlg .ovl .an.bm::before{visibility:hidden}
+#qrdlg .ovl u{position:absolute;margin-top:var(--du,0);text-decoration:none;line-height:normal;white-space:pre;-webkit-text-stroke:.35px currentColor}
+#qrdlg .plain .ovl{display:none}
 #qrdlg.tjw .pn{text-align:center;font:20px/40px Amiri,serif;color:#5a3c06}
 #qrdlg.tjw .qbs{margin:0;line-height:var(--lh)}
 #qrdlg.tjw .qtxt .an{display:inline-block;line-height:1;vertical-align:middle;font-size:calc(var(--qz)*.5);color:#0c0c0c}
@@ -4704,7 +4713,7 @@ const W={b:['Bibliothèque','Library','المكتبة'],
  add:['➕ Ajouter un livre','➕ Add a book','➕ إضافة كتاب'],mi:['Mes livres','My books','كتبي'],l3:['en trois langues','in three languages','بثلاث لغات'],lg:[['en français','en anglais','en arabe'],['in French','in English','in Arabic'],['بالفرنسية','بالإنجليزية','بالعربية']],to:['Toutes','All','الكل'],fl:['Langue des livres','Language of the books','لغة الكتب'],ve:['où l’acheter','where to buy it','أماكن الشراء'],
  vc:['Ces cours sont gratuits et s’ouvrent sur YouTube. Pour la prononciation, faites-vous aussi écouter par un professeur. Il y a d’autres cours en anglais et en arabe : changez la langue en haut de la bibliothèque.','These courses are free and open on YouTube. For pronunciation, also recite to a teacher. There are more courses in French and Arabic: change the language at the top of the library.','هذه الدورات مجانية وتُفتح على يوتيوب. ولإتقان النطق اقرأ أيضًا على معلّم. وهناك دورات أخرى بالفرنسية والإنجليزية: غيّر اللغة في أعلى المكتبة.'],
  vg:['Ces guides officiels sont gratuits. Ils s’ouvrent sur Internet.','These official guides are free. They open on the Internet.','هذه الأدلة الرسمية مجانية، وتُفتح على الإنترنت.'],
- et:['L’école de Misbah','Misbah’s School (in French)','مدرسة مصباح (بالفرنسية)'],en:['Leçons et exercices, sans Internet : maths et français, 1re et 2e année','Lessons and exercises, offline: math and French, Grades 1 and 2','دروس وتمارين بدون إنترنت: رياضيات وفرنسية، السنتان الأولى والثانية'],
+ et:['L’école de Misbah','Misbah’s School (in French)','مدرسة مصباح (بالفرنسية)'],en:['Leçons et exercices, sans Internet : maths et français, 1re, 2e et 3e année','Lessons and exercises, offline: math and French, Grades 1 to 3','دروس وتمارين بدون إنترنت: رياضيات وفرنسية، السنوات الأولى إلى الثالثة'],
  ec:['Ces sites sont gratuits. Ils s’ouvrent sur Internet : avec les plus jeunes, restez à côté.','These sites are free. They open on the Internet, so stay close to younger children.','هذه المواقع مجانية وتُفتح على الإنترنت، فابقوا بجانب الصغار.'],
  vt:['Ce livre est protégé par le droit d’auteur : Misbah ne peut pas le donner. Voici où l’acheter. Si vous l’avez déjà en fichier, touchez « Ajouter un livre » pour le lire ici.','This book is protected by copyright, so Misbah cannot give it away. Here is where to buy it. If you already have it as a file, tap “Add a book” to read it here.','هذا الكتاب محمي بحقوق النشر، فلا يمكن لمصباح توزيعه. هذه أماكن شرائه. وإن كان عندك ملفه، فاضغط «إضافة كتاب» لقراءته هنا.'],
  x:['Fermer','Close','إغلاق'],r:['Retour à la bibliothèque','Back to the library','العودة إلى المكتبة'],s:['Sommaire','Contents','الفهرس'],m:['Texte plus petit','Smaller text','تصغير النص'],p:['Texte plus grand','Larger text','تكبير النص'],av:['Chapitre précédent','Previous chapter','الفصل السابق'],ap:['Chapitre suivant','Next chapter','الفصل التالي'],

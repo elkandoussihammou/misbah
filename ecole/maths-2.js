@@ -1,10 +1,6 @@
 /* Maths, 2e année du primaire : nombres jusqu'à 1000, selon la progression du Québec. */
 (()=>{const m=V.mot,s=(n,x)=>n>1?x+'s':x,OB=['🍎','⭐','🐟','🎈','🌷','🍪','🚗','🍓'];
-const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
-const nom=n=>{if(n===1000)return 'mille';if(n>=100){const c=Math.floor(n/100),r=n%100;return (c>1?U[c]+' ':'')+(c>1&&!r?'cents':'cent')+(r?' '+nom(r):'')}if(n<20)return U[n];const d=Math.floor(n/10),u=n%10;if(d===7||d===9)return D[d]+(n===71?' et ':'-')+U[10+u];if(!u)return D[d]+(d===8?'s':'');return D[d]+(u===1&&d<8?' et un':'-'+U[u])};
-/* opération posée, chiffres alignés */
-const pose=(a,b,o,r='')=>{const w=Math.max(...[a,b,r].map(x=>String(x).length));return `<div style="display:inline-block;font:700 32px/1.3 ui-monospace,Menlo,Consolas,monospace;text-align:right;white-space:pre">  ${String(a).padStart(w)}\n${o} ${String(b).padStart(w)}<div style="border-top:3px solid #1f2a25">${r===''?'&nbsp;':String(r).padStart(w)}</div></div>`};
-const uniq=(l,r)=>[...new Set(l)].filter(x=>x!==r&&x>=0).slice(0,3);
+const {nom,pose,uniq}=V;
 const tab=(c,d,u)=>V.table([['centaines','dizaines','unités'],[c,d,u]]);
 const trait=(n,c)=>`<rect x="4" y="${c?40:8}" width="${n}" height="18" rx="6" fill="${c?'#6fa3dc':'#f0c040'}" stroke="#444"/>`;
 COURS('maths-2',{auto:true,lecons:[

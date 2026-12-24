@@ -8,7 +8,7 @@ const LIV={};const COURS=(id,o)=>{LIV[id]=o};
 let P={};try{P=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
 const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(P))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const T=s=>esc(String(s).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const T=s=>esc(String(s).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/ ([×÷]) /g,'\u00a0$1\u00a0').replace(/ ([=+−]) (?=[\d{?])/g,' $1\u00a0').replace(/(^|\s)-(?=[a-zà-ÿ])/g,'$1\u2011')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
 /* Voix */
 let hote=null;try{if(parent!==window&&parent.__dire)hote=parent}catch(e){}
 const nat=!!(hote&&hote.Capacitor&&hote.Capacitor.isNativePlatform&&hote.Capacitor.isNativePlatform()),web='speechSynthesis' in window;

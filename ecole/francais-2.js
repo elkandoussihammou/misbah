@@ -1,9 +1,7 @@
 /* Français, 2e année du primaire : orthographe, mots, verbes, phrases, lecture. */
 (()=>{const m=V.mot,L=V.lire,G=e=>`<div style="font-size:72px;line-height:1.2">${e}</div>`,o=t=>`<b style="color:#c9961c">${t}</b>`;
 const son=l=>l.map(([e,mot,r,...c])=>['Complète le mot.',r,...c,{v:(e?G(e):'')+m(mot.replace('_',o('__'))),x:`On écrit « ${mot.replace('_','**'+r+'**')} ».`,d:'Complète le mot : '+mot.replace('_',r)}]);
-const trou=(q,l)=>l.map(([p,r,...c])=>{let x='';if(c[c.length-1]&&typeof c[c.length-1]==='object')x=c.pop().x+' ';return [q,r,...c,{v:m(p),d:q+' '+p,x:x+p.replace('…','**'+r+'**')}]});
-const lire=(t,...q)=>q.map(([a,...r])=>[a,...r,{v:L(t.replace(/\*\*(.+?)\*\*/,'<b>$1</b>')),d:a}]);
-const dans=(q,l)=>l.map(([p,r,...c])=>[q,r,...c,{v:m(p),d:q+' '+p}]);
+const {trou,lecture:lire,dans}=FR;
 COURS('francais-2',{auto:true,lecons:[
 {id:'s',g:'Bien écrire les mots',t:'s ou ss',i:'ss',
  e:[['Entre deux voyelles, un seul s se dit « z » : rose, maison.',G('🌹')+m('ro'+o('s')+'e')],['Pour garder le son « s » entre deux voyelles, il faut deux s : poisson, tasse.',G('🐟')+m('poi'+o('ss')+'on')]],
