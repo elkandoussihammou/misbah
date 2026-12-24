@@ -4830,44 +4830,45 @@ html body header:is(header,#x) .ctl #accr{all:unset;box-sizing:border-box;positi
 html[dir=rtl] body header:is(header,#x) .ctl #accr{left:auto;right:0}
 html body header:is(header,#x) .ctl #accr:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
 #accr svg{width:27px;height:27px;transition:transform .25s}#accr[aria-expanded=true] svg{transform:rotate(45deg)}
-#accm{position:fixed;z-index:70;left:10px;width:min(330px,calc(100vw - 20px));box-sizing:border-box;display:none;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;padding:12px;border-radius:18px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 8px 26px rgba(0,0,0,.6)}
+/* Le panneau s'ouvre au-dessus de la ligne des boutons, sur les lampes : la page du jour reste entière */
+#accm{position:fixed;z-index:70;left:8px;width:min(420px,calc(100vw - 16px));box-sizing:border-box;display:none;gap:6px;padding:7px;border-radius:16px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 6px 18px rgba(0,0,0,.5)}
 #accm.open{display:grid}
-[dir=rtl] #accm{left:auto;right:10px}
-html body #accm#accm button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:5px 10px;border-radius:14px;border:1.5px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 16px/1.2 Spectral,Georgia,serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[dir=rtl] #accm{left:auto;right:8px}
+#accm>div{display:flex;gap:6px}
+html body #accm#accm button{all:unset;flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:46px;padding:0 1px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 clamp(11.5px,3.4vw,14px)/1.1 Spectral,Georgia,serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #accm#accm .lg button{height:40px}
 html body #accm#accm button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 html body #accm#accm button:active{filter:brightness(.92)}
 html body #accm#accm button:disabled{opacity:.5;cursor:default}
 html body #accm#accm button[hidden]{display:none}
-#accm button i{font-style:normal;font-size:20px;line-height:1}
-#accm .lg{grid-column:1/-1;display:flex;gap:8px}html body #accm#accm .lg button{flex:1 1 0;padding-inline:4px}
-html body #accm#accm .lg button:not([aria-pressed=true]),html body #accm#accm button.off{background:rgba(0,0,0,.28);color:#ffe9ae;border-color:#b98a2a}
-html body #accm#accm .tout{grid-column:1/-1}
-[dir=rtl] #accm#accm#accm button{font-family:Amiri,serif;font-size:18px}
+#accm button i{font-style:normal;font-size:17px;line-height:1}
+html body #accm#accm [data-al]:not([aria-pressed=true]),html body #accm#accm button.off{background:rgba(0,0,0,.28);color:#ffe9ae;border-color:#b98a2a}
+[dir=rtl] #accm#accm#accm button{font-family:Amiri,serif;font-size:clamp(13px,3.9vw,16px)}
 </style>
 <script>
 (()=>{const $=i=>document.getElementById(i),A=window.__A,ctl=document.querySelector('header .ctl');if(!ctl||!A)return;const li=()=>({fr:0,en:1,ar:2})[A.lang]||0;
-// [clé, dessin, nom, bouton de l'en-tête à appuyer, le panneau reste ouvert]
-const B=[['say','▶️',['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig')],['snd','🔊',['Son des pages','Page sound','صوت الصفحات'],()=>$('snd'),1],
- ['pre','◀',['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),1],['sui','▶',['Jour suivant','Next day','اليوم التالي'],()=>$('next'),1],
- ['tel','📱',['Applications du téléphone','Phone apps','تطبيقات الهاتف'],()=>$('telb')]],
- STOP=['Arrêter la lecture','Stop reading','أوقف القراءة'],SON=[['Son des pages : oui','Page sound: on','صوت الصفحات: نعم'],['Son des pages : non','Page sound: off','صوت الصفحات: لا']],REG=['Réglages','Settings','الإعدادات'],TOUS=['Tous les réglages','All settings','كل الإعدادات'];
+// [clé, dessin, nom court affiché, nom complet lu par le téléphone, bouton de l'en-tête à appuyer, le panneau reste ouvert]
+const B=[['say','▶️',['Écouter','Listen','استمع'],['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig')],['snd','🔊',['Son : oui','Sound: on','الصوت: نعم'],['Son des pages : oui','Page sound: on','صوت الصفحات: نعم'],()=>$('snd'),1],
+ ['pre','◀',['Jour avant','Day before','اليوم السابق'],['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),1],['sui','▶',['Jour après','Day after','اليوم التالي'],['Jour suivant','Next day','اليوم التالي'],()=>$('next'),1],
+ ['tel','',['Applis','Apps','التطبيقات'],['Applications du téléphone','Phone apps','تطبيقات الهاتف'],()=>$('telb')],['tous','',['Réglages','Settings','الإعدادات'],['Tous les réglages','All settings','كل الإعدادات'],()=>$('setb')]],
+ STOP=[['Arrêter','Stop','أوقف'],['Arrêter la lecture','Stop reading','أوقف القراءة']],MUET=[['Son : non','Sound: off','الصوت: لا'],['Son des pages : non','Page sound: off','صوت الصفحات: لا']],REG=['Réglages','Settings','الإعدادات'];
 const b=document.createElement('button');b.type='button';b.id='accr';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','accm');b.innerHTML=`<svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></svg>`;ctl.append(b);
 const m=document.createElement('div');m.id='accm';m.setAttribute('role','dialog');
-m.innerHTML=B.map(([k,ic])=>`<button type="button" data-ac="${k}"${k==='tel'?' class="tout"':''}><i aria-hidden="true">${ic}</i><span></span></button>`).join('')+'<div class="lg" role="group" aria-label="Langue / Language / اللغة">'+[['ar','العربية'],['fr','Français'],['en','English']].map(([l,n])=>`<button type="button" data-al="${l}" lang="${l}">${n}</button>`).join('')+'</div><button type="button" class="tout" data-ac="tous"><i aria-hidden="true">⚙️</i><span></span></button>';document.body.append(m);
+const bt=([k,ic])=>`<button type="button" data-ac="${k}">${ic?`<i aria-hidden="true">${ic}</i>`:''}<span></span></button>`;
+m.innerHTML=`<div>${B.slice(0,4).map(bt).join('')}</div><div class="lg">`+[['ar','العربية'],['fr','Français'],['en','English']].map(([l,n])=>`<button type="button" data-al="${l}" lang="${l}">${n}</button>`).join('')+B.slice(4).map(bt).join('')+'</div>';document.body.append(m);
 const x=k=>m.querySelector(`[data-ac=${k}]`);
 function paint(){const i=li(),s=$('sayBig'),lit=s.getAttribute('aria-pressed')==='true',son=$('snd').getAttribute('aria-pressed')==='true';b.setAttribute('aria-label',REG[i]);m.setAttribute('aria-label',REG[i]);
- B.forEach(([k,,n])=>x(k).lastChild.textContent=n[i]);x('tous').lastChild.textContent=TOUS[i];
- x('say').lastChild.textContent=(lit?STOP:B[0][2])[i];x('say').firstChild.textContent=lit?'⏹️':'▶️';x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
- x('snd').lastChild.textContent=SON[son?0:1][i];x('snd').firstChild.textContent=son?'🔊':'🔇';x('snd').classList.toggle('off',!son);x('tel').hidden=!$('telb')||$('telb').hidden;
+ const nom=(k,c,l)=>{x(k).lastChild.textContent=c[i];x(k).setAttribute('aria-label',l[i])};B.forEach(d=>nom(d[0],d[2],d[3]));if(lit)nom('say',...STOP);if(!son)nom('snd',...MUET);
+ x('say').firstChild.textContent=lit?'⏹️':'▶️';x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
+ x('snd').firstChild.textContent=son?'🔊':'🔇';x('snd').classList.toggle('off',!son);x('tel').hidden=!$('telb')||$('telb').hidden;
  // En arabe les flèches suivent le sens de lecture
  x('pre').firstChild.textContent=i===2?'▶':'◀';x('sui').firstChild.textContent=i===2?'◀':'▶';
  m.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.al===A.lang))}
-const ouvre=o=>{if(o){paint();const y=b.getBoundingClientRect().bottom+8;m.style.top=y+'px';m.style.maxHeight=innerHeight-y-10+'px'}m.classList.toggle('open',o)};
+const ouvre=o=>{m.classList.toggle('open',o);if(o){paint();m.style.top=Math.max(parseFloat(getComputedStyle(document.querySelector('header')).paddingTop)-2,b.getBoundingClientRect().top-m.offsetHeight-5)+'px'}};
 new MutationObserver(()=>b.setAttribute('aria-expanded',m.classList.contains('open'))).observe(m,{attributes:true,attributeFilter:['class']});
 b.onclick=()=>ouvre(!m.classList.contains('open'));
 m.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.al){document.querySelector(`header .lang [data-l=${t.dataset.al}]`).click();return void setTimeout(paint,60)}
- if(t.dataset.ac==='tous'){ouvre(false);return $('setb').click()}
- const d=B.find(d=>d[0]===t.dataset.ac);if(!d[4])ouvre(false);d[3]().click();if(d[4])setTimeout(paint,60)};
+ const d=B.find(d=>d[0]===t.dataset.ac);if(!d[5])ouvre(false);d[4]().click();if(d[5])setTimeout(paint,60)};
 document.addEventListener('pointerdown',e=>{if(m.classList.contains('open')&&!e.target.closest('#accm,#accr'))ouvre(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){ouvre(false);b.focus({preventScroll:true});e.stopImmediatePropagation()}},true);
 addEventListener('resize',()=>ouvre(false));
