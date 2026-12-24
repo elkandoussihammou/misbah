@@ -1237,8 +1237,8 @@ window.__prayTimes=times;
 .qsrc{font-size:11px;color:#6b6b6b;text-align:center;margin-top:4px}
 </style>
 <div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qgear" type="button" aria-expanded="false" aria-controls="qnav"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg></button><button id="qmk" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" d="M-6-10H6V10L0 5-6 10Z"/></svg><span class="qml" hidden></span></button><button id="qstp" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" fill="#3b1c00" d="M-6-7h4v14h-4zM2-7h4v14h-4z"/></svg></button><button id="qdef" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" fill="#3b1c00" d=""/></svg></button><div class="cbox qbox">
-<div class="qtop"><select id="qsel" aria-label="Sourate" hidden></select><button id="qselb" type="button"></button><div id="qriw" role="group" aria-label="Riwaya"><button type="button" data-rw="hafs">حفص</button><button type="button" data-rw="warsh">ورش</button></div><span id="qjz" hidden></span><span id="qpn" hidden></span><button id="qver" type="button" aria-haspopup="menu"></button></div><div id="qvm" role="menu" hidden></div>
-<div class="qleg" id="qleg"></div><div id="qpick" role="dialog" aria-modal="true"><div class="qph"><b id="qpt"></b><button id="qpx" type="button">✕</button></div><div class="qpl" id="qpl"></div></div>
+<div class="qtop"><select id="qsel" aria-label="Sourate" hidden></select><button id="qselb" type="button"></button><div id="qriw" role="group" aria-label="Riwaya"><button type="button" data-rw="hafs">حفص</button><button type="button" data-rw="warsh">ورش</button></div><button id="qjz" type="button" aria-haspopup="dialog"></button><span id="qpn" hidden></span><button id="qver" type="button" aria-haspopup="menu"></button></div><div id="qvm" role="menu" hidden></div>
+<div class="qleg" id="qleg"></div><div id="qpick" role="dialog" aria-modal="true"><div class="qph"><div id="qpt" role="tablist"></div><button id="qpx" type="button">✕</button></div><div class="qpl" id="qpl"></div></div>
 <div class="qtxt" id="qtxt"></div>
 <div class="qdisp" id="qdisp" hidden><button id="qminus" aria-label="A-">A−</button><span id="qfsv"></span><button id="qplus" aria-label="A+">A+</button><button id="qcol" class="on">🎨</button><button id="qlg" aria-label="?">?</button><div class="qdv"><span id="qdvl"></span><button id="qdvm" aria-label="−">−</button><b id="qdvv"></b><button id="qdvp" aria-label="+">+</button></div></div><div class="qrep" id="qrep" hidden><div><span id="qrl1"></span><select id="qrfa"></select><span id="qrl2"></span><select id="qrfb"></select></div><div><span id="qrl3"></span><select id="qrv"></select><span id="qrl4"></span><select id="qrp"></select></div></div><div class="qnav" id="qnav"><button id="qprev"></button><button id="qplay" aria-label="▶">▶</button><button id="qrbt" aria-label="🔁">🔁</button><button id="qbmb" aria-label="🔖" hidden>🔖</button><button id="qdb" aria-label="Aa">Aa</button><button id="qx" aria-label="×">✕</button><button id="qnext"></button></div>
 <div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfbm" title="🔖">🔖</button><button id="tfp">‹</button><button id="tfn">›</button><button id="tfx">✕</button></div><div class="tft2" id="tft2"></div><div class="tfb" id="tfb"></div></div>
@@ -1267,11 +1267,26 @@ function ayah(t,a){if(!a.length)return esc(t);const cp=Array.from(t);let o='',p=
 function over(t,o){const cp=Array.from(t);let h='',p=0;for(let k=0;k<(o||[]).length;k+=4){h+=esc(cp.slice(p,o[k]).join(''))+`<b class="k${o[k+3]}">`+esc(o[k+2])+'</b>';p=o[k]+o[k+1]}return h+esc(cp.slice(p).join(''))}
 function sel(){const s=$('qsel');s.innerHTML=Q.n.map((n,i)=>`<option value="${i+1}">${i+1}. ${n[0]} – ${n[1]}</option>`).join('');s.value=cur;selb()}
 function selb(){if(!Q)return;const n=Q.n[cur-1];$('qselb').innerHTML=`<span><em>${cur}. </em>${n[0]} – ${n[1]}</span><i>▾</i>`}
-function pick(){const x=L(),l=$('qpl');$('qpt').textContent=({fr:'Choisir une sourate',en:'Choose a surah',ar:'اختر سورة'})[x]||'Choisir une sourate';
- l.innerHTML=Q.n.map((n,i)=>`<button type="button" data-s="${i+1}" class="${i+1===cur?'on':''}"><b>${L()==='ar'?AN(i+1):i+1}</b><span class="a">${n[0]}</span><span class="l">${n[1]} · ${L()==='ar'?AN(n[3]):n[3]}</span></button>`).join('');
- $('qpick').classList.add('open');const c=l.querySelector('.on');if(c)c.scrollIntoView({block:'center'})}
+// Liste à choisir : les sourates, ou les 30 ajza (j)
+function pick(j){const x=L(),l=$('qpl'),N=n=>x==='ar'?AN(n):n;$('qpt').innerHTML=[{fr:'Sourates',en:'Surahs',ar:'السور'},{fr:'Ajza',en:'Juz',ar:'الأجزاء'}].map((t,i)=>`<button type="button" role="tab" data-j="${i||''}" aria-selected="${!!j===!!i}">${t[x]}</button>`).join('');
+ const on=j?jNow():cur,V=(RW()&&QW?QW.v:Q.v);l.classList.toggle('jz',!!j);l.classList.toggle('wr',!!(RW()&&QW));
+ l.innerHTML=j?JZ().map(([s,y],i)=>`<button type="button" data-jz="${i}" class="${i+1===on?'on':''}"><b>${N(i+1)}</b><span class="a">${esc(V[s-1][y-1][0].replace('۞','').trim().split(/\s+/).slice(0,i===5?4:3).join(' '))} …</span><span class="l">${Q.n[s-1][x==='ar'?0:1]} ${N(y)}<small>${{fr:'page',en:'page',ar:'صفحة'}[x]} ${N(pgOf(s,y))}</small></span></button>`).join('')
+  :Q.n.map((n,i)=>`<button type="button" data-s="${i+1}" class="${i+1===cur?'on':''}"><b>${N(i+1)}</b><span class="a">${n[0]}</span><span class="l">${n[1]} · ${N(n[3])}</span></button>`).join('');
+ $('qpick').classList.add('open');l.scrollTop=0;const c=l.querySelector('.on');if(c)c.scrollIntoView({block:'center'})}
+// Début des 30 ajza. Le moushaf Warch du Complexe du Roi Fahd ouvre le 4e juz un verset plus tôt (3:92, marqué ۞ dans son texte) ; les autres sont les mêmes.
+const JZ=()=>RW()&&QW?Q.j.map((a,i)=>i===3?[3,92]:a):Q.j;
+const jName=(a,b)=>'الجزء '+AN(a)+(b>a?' و'+AN(b):' <i>▾</i>');
+// juz du premier verset à l'écran ; dans le livre, celui qui commence sur la page s'il y en a un
+const jNow=()=>{if(LV()){const p=bP||st.pg||1,[s,y]=Q.p[p]||[115,1];return lastAt(JZ(),y>1?s:s-1,y>1?y-1:999)}const v=vTop()||{s:cur,y:0};return lastAt(JZ(),v.s,v.y+1)};
+let jT=0;function jLab(){jT=performance.now();if(Q&&!LV())$('qjz').innerHTML=jName(jNow())}
+function jGo(i){const [s,k]=JZ()[i],y=k-1;if(bT||bBusy)return;qstop();$('tfs').hidden=true;UN('hl');const sh=()=>SP(s,y).forEach(e=>{e.classList.remove('bmf');void e.offsetWidth;e.classList.add('bmf')});
+ if(LV()){if(pgOf(s,k)===bP){vPut(vHead(SP(s,y)[0]),12);cur=s;st.s=s;st.rd={s,y};save();selb();sh()}else bookOpen(s,y,true);return}
+ show(s,false);const go=()=>{if(LV()||cur!==s)return;if(y)vPut(SP(s,y)[0],24);jLab()};go();sh();document.fonts.ready.then(()=>requestAnimationFrame(()=>{go();yKeep()}))}
+// le titre de la sourate quand le verset l'ouvre, sinon le verset
+const vHead=x=>{let h=x.dataset.y==='0'&&x.closest('.pg');while(h&&!h.classList.contains('lvh'))h=h.previousElementSibling;return h||x};
+$('qjz').onclick=()=>{if(Q)pick(1)};$('qpt').onclick=e=>{const b=e.target.closest('[data-j]');if(b)pick(!!b.dataset.j)};
 $('qselb').onclick=()=>{if(Q)pick()};$('qpx').onclick=()=>$('qpick').classList.remove('open');
-$('qpl').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;$('qpick').classList.remove('open');const s=$('qsel');s.value=b.dataset.s;s.dispatchEvent(new Event('change'))};
+$('qpl').onclick=e=>{const z=e.target.closest('button[data-jz]');if(z){$('qpick').classList.remove('open');jGo(+z.dataset.jz);return}const b=e.target.closest('button[data-s]');if(!b)return;$('qpick').classList.remove('open');const s=$('qsel');s.value=b.dataset.s;s.dispatchEvent(new Event('change'))};
 function legend(){const l=LG[L()];$('qleg').innerHTML=RW()&&QW?'':LC.map((c,i)=>c&&l[i]?`<span><i style="background:${c}"></i>${l[i]}</span>`:'').join('');$('qcol').title=u().col}
 // pages, juz et hizb du moushaf de Médine
 let pgAt={},hzAt={};
@@ -1285,7 +1300,7 @@ const relay=()=>{vo.disconnect();document.querySelectorAll('#qtxt .ovl').forEach
 function layer(g){const d=document.createElement('div');d.className='ovl';d.setAttribute('aria-hidden','true');d.innerHTML=[...g.querySelectorAll('span[data-y]:not(.an)')].map(s=>{const z=+s.dataset.s||cur,a=Q.v[z-1][+s.dataset.y];return `<span>${over(a[0],a[2])}</span> <span class="an${st.bm&&st.bm.s===z&&st.bm.y===+s.dataset.y?' bm':''}"><i>${AN(+s.dataset.y+1)}</i></span> `}).join('');g.append(d);dots(g,d)}
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const g=e.target,l=g.querySelector('.ovl');if(e.isIntersecting&&!l)layer(g);else if(!e.isIntersecting&&l)l.remove()}),{root:$('qtxt'),rootMargin:'600px 0px'});
 function where(){if(!Q||!$('qrdlg').classList.contains('tjw'))return;const t=$('qtxt'),top=t.getBoundingClientRect().top+40;let c=null;for(const e of t.querySelectorAll('.pg')){if(c&&e.getBoundingClientRect().top>top)break;c=e}
- if(!c)return;const p=+c.dataset.p,a=Q.p[p-1];if(st.pg!==p){st.pg=p;st.py=0}const y=c.querySelector('span[data-y]');$('qpn').textContent=AN(p);$('qjz').textContent='الجزء '+AN(lastAt(Q.j,cur,y?+y.dataset.y+1:a[1]))}
+ if(!c)return;const p=+c.dataset.p;if(st.pg!==p){st.pg=p;st.py=0}$('qpn').textContent=AN(p)}
 // --- Traductions (www/trad/*.json, QuranEnc.com, textes inchangés). Même numérotation que quran.json et quran-warsh.json. ---
 const TR={},TRT={fr:['Traduction','Tafsir','FR + EN','Traduction indisponible.','Traduction : '],en:['Translation','Tafsir','FR + EN','Translation unavailable.','Translation: '],ar:['الترجمة','التفسير','FR + EN','الترجمة غير متاحة.','الترجمة: ']};
 const TRM=()=>localStorage.getItem('zgenda-version')==='traduit',trK=()=>localStorage.getItem('zgenda-trad')||(L()==='ar'?'2':L()),trL=()=>trK()==='2'?['fr','en']:[trK()];
@@ -1353,9 +1368,9 @@ function show(s,keep){vShut();$('qver').innerHTML=vName()+' <i>▾</i>';$('qrdlg
   v.forEach((a,i)=>{const np=pgAt[s+':'+(i+1)];if(np&&i){h+=`</div><div class="pn">${AN(pg)}</div><div class="pg" data-p="${np}">`;pg=np}
    const q=hzAt[s+':'+(i+1)];if(q!==undefined)h+=`<span class="hz"><b>۞</b>${['','ربع ','نصف ','ثلاثة أرباع '][q%4]}الحزب<br>${AN((q>>2)+1)}</span>`;h+=vs(a,i)});
   h+=`</div><div class="pn">${AN(pg)}</div>`}
- const t=$('qtxt');t.innerHTML=h;t.classList.toggle('plain',!st.c);t.classList.toggle('trad',TRM());$('qrdlg').classList.toggle('tjw',!WR);$('qjz').hidden=$('qpn').hidden=!!WR;legend();$('qsel').value=s;
+ const t=$('qtxt');t.innerHTML=h;t.classList.toggle('plain',!st.c);t.classList.toggle('trad',TRM());$('qrdlg').classList.toggle('tjw',!WR);$('qjz').hidden=false;$('qpn').hidden=!!WR;legend();$('qsel').value=s;
  selb();$('qprev').disabled=s<=1;$('qnext').disabled=s>=114;$('qprev').textContent=x.prev;$('qnext').textContent=x.next;
- t.scrollTop=keep?st.y:0;where();document.fonts.load('30px \'KFGQPC Hafs\'','ب').finally(relay);
+ t.scrollTop=keep?st.y:0;where();jLab();document.fonts.load('30px \'KFGQPC Hafs\'','ب').finally(relay);
  if(st.bm&&st.bm.s===s){const e=t.querySelector(`.an[data-y="${st.bm.y}"]`);if(e)e.classList.add('bm')}
  const g=$('qbmgo');if(g)g.onclick=()=>gobm();$('qbmb').hidden=!st.bm;$('qbmb').onclick=()=>gobm();if(!$('qrep').hidden)repFill();mkSt()}
 function gobm(){if(!st.bm)return;if(LV()){bookSee(st.bm.s,st.bm.y,()=>SP(st.bm.s,st.bm.y).forEach(e=>{e.classList.remove('bmf');void e.offsetWidth;e.classList.add('bmf')}));return}if(cur!==st.bm.s||!document.querySelector('#qtxt .an.bm'))show(st.bm.s);
@@ -1385,7 +1400,7 @@ function bookPage(p){if(!p)return bookCover();const WR=RW()&&QW,V=WR?QW.v:Q.v,[s
   h+='</div>'}
  const n=top[0],i=Q.n.indexOf(n)+1,k=RW()?'warsh':'hafs';
  const e=document.createElement('div');e.className='lvp';e.dataset.p=p;
- e.innerHTML=`<div class="lvi">${FR}<i class="ll"></i><i class="ll d"></i><div class="lvt0"><button type="button" class="lvs"><span>${i}. ${n[0]} – ${n[1]}</span><i>▾</i></button><div class="lvr">${[['hafs','حفص'],['warsh','ورش']].map(([c,t])=>`<button type="button" data-rw="${c}"${c===k?' class="on"':''}>${t}</button>`).join('')}</div><span class="lvm">${WR?'':`<span class="lvj">الجزء ${AN(lastAt(Q.j,s0,y0))}</span>`}<span class="lvn">${AN(p)}</span></span><button type="button" class="lvv" aria-haspopup="menu">${vName()} <i>▾</i></button></div><div class="qtxt lvt${st.c?'':' plain'}"><div class="lvc">${h}</div></div></div>`;
+ e.innerHTML=`<div class="lvi">${FR}<i class="ll"></i><i class="ll d"></i><div class="lvt0"><button type="button" class="lvs"><span>${i}. ${n[0]} – ${n[1]}</span><i>▾</i></button><div class="lvr">${[['hafs','حفص'],['warsh','ورش']].map(([c,t])=>`<button type="button" data-rw="${c}"${c===k?' class="on"':''}>${t}</button>`).join('')}</div><button type="button" class="lvm" aria-haspopup="dialog"><span class="lvj">${jName(lastAt(JZ(),s0,y0),lastAt(JZ(),y1>1?s1:s1-1,y1>1?y1-1:999))}</span><span class="lvn">${AN(p)}</span></button><button type="button" class="lvv" aria-haspopup="menu">${vName()} <i>▾</i></button></div><div class="qtxt lvt${st.c?'':' plain'}"><div class="lvc">${h}</div></div></div>`;
  return e}
 const bSize=()=>st.bf||Math.max(st.fs,Math.round(Math.min(40,Math.max(28,bk.offsetWidth*.045))));
 // Taille choisie (Aa). Une page courte est agrandie un peu et ses lignes s'écartent pour remplir la hauteur ; une page longue défile.
@@ -1415,8 +1430,8 @@ async function bookShow(s,keep){cur=s;const WR=RW()&&QW;$('tfs').hidden=true;$('
  if(!st.lvh){st.lvh=1;save();window.__toast&&__toast({fr:'Glissez de gauche à droite pour tourner la page, de bas en haut pour lire la suite.',en:'Swipe from left to right to turn the page.',ar:'اسحب من اليسار إلى اليمين لقلب الصفحة.'}[L()])}}
 // ouvre depuis la couverture la page d'un verset, le verset en vue ; f : le faire briller
 function bookOpen(s,y,f){const p=pgOf(s,y+1),e=bookHave(p),x=e.querySelector(`span[data-s="${s}"][data-y="${y}"]`),t=e.querySelector('.lvt');
- if(!f&&p===st.pg&&st.py)t.scrollTop=st.py;else if(y!==Q.p[p-1][1]-1||s!==Q.p[p-1][0])vPut(x,12);
- const k=t.scrollTop;cur=s;bQ=()=>{if(bP!==p)return;cur=s;st.pg=p;st.py=Math.round(k);st.s=s;st.rd={s,y};save();selb();mkSt();if(f)SP(s,y).forEach(e=>e.classList.add('bmf'))};bookGo(1,p)}
+ if(!f&&p===st.pg&&st.py)t.scrollTop=st.py;else if(y!==Q.p[p-1][1]-1||s!==Q.p[p-1][0])vPut(vHead(x),12);
+ const k=t.scrollTop;cur=s;bQ=()=>{if(bP!==p)return;cur=s;st.pg=p;st.py=Math.round(k);st.s=s;st.rd={s,y};save();selb();mkSt();if(f)SP(s,y).forEach(e=>e.classList.add('bmf'))};bookGo(p<bP?-1:1,p)}
 // to : page à découvrir sous la couverture quand on reprend la lecture
 function bookStart(dir,top,to){if(bT||bBusy)return null;const n=to||bP+dir;if(n<0||n>604||!bEl(bP))return null;
  const o=bEl(bP),e=bookHave(n),fr=dir>0?o:e,un=dir>0?e:o,mk=c=>{const d=document.createElement('div');d.className=c;bk.append(d);return d};
@@ -1447,7 +1462,7 @@ bk.addEventListener('touchend',e=>bUp(e.changedTouches[0].clientX,true));bk.addE
 bk.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)bDown(e.clientX,e.clientY)});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')bMove(e.clientX,e.clientY)});addEventListener('pointerup',e=>{if(e.pointerType==='mouse')bUp(e.clientX,true)});
 bk.addEventListener('click',e=>{if(bT||bBusy||performance.now()-bNo<350)return;const c=q=>e.target.closest(q);if(bP===0){if(c('.crp')){const r=st.rd||{s:Q.p[st.pg-1][0],y:Q.p[st.pg-1][1]-1};bookOpen(r.s,r.y)}else bookGo(1);return}
- if(c('.lvs')){pick();return}if(c('.lvv')){vMenu(c('.lvv'));return}
+ if(c('.lvs')){pick();return}if(c('.lvm')){pick(1);return}if(c('.lvv')){vMenu(c('.lvv'));return}
  const w=c('[data-rw]');if(w){$('qriw').querySelector(`[data-rw="${w.dataset.rw}"]`).click();return}
  const v=c('span[data-y]');if(v){tafsir(+v.dataset.s,+v.dataset.y);return}
  const r=bk.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;if(f<.1)bookGo(1);else if(f>.9)bookGo(-1)});
@@ -1542,8 +1557,8 @@ $('qplay').onclick=()=>{if(QA&&QA.paused&&QA.nat){const h=HL();if(!h||+h.dataset
  QA.onerror=()=>{qstop();qerr()};$('qplay').textContent='■';$('qplay').classList.add('on');qnext()};
 $('qx').addEventListener('click',qstop);$('qsel').addEventListener('change',()=>{qstop();if(!$('qrep').hidden){$('qrfa').value=1;$('qrfb').value=999;repFill()}});['qprev','qnext'].forEach(id=>$(id).addEventListener('click',()=>{qstop();if(!$('qrep').hidden){$('qrfa').value=1;$('qrfb').value=999;repFill()}}));
 $('qcol').addEventListener('contextmenu',e=>e.preventDefault());
-let sy=0,wT=0;const yKeep=()=>{if(!LV()&&$('qrdlg').classList.contains('open')){st.y=$('qtxt').scrollTop;rdKeep();save()}};
-$('qtxt').addEventListener('scroll',()=>{const n=performance.now();if(!dMov||n-wT>400){wT=n;where();mkSt()}clearTimeout(sy);sy=setTimeout(yKeep,300)});
+let sy=0,wT=0;const yKeep=()=>{if(!LV()&&$('qrdlg').classList.contains('open')){st.y=$('qtxt').scrollTop;rdKeep();jLab();save()}};
+$('qtxt').addEventListener('scroll',()=>{const n=performance.now();if(!dMov||n-wT>400){wT=n;where();mkSt();if(n-jT>250)jLab()}clearTimeout(sy);sy=setTimeout(yKeep,300)});
 // --- Version « Défilé » : le texte monte tout seul, doucement. Réglage zgenda-defile : v = vitesse (1 à 10), on = démarre à l'ouverture. ---
 // Le doigt, un verset ouvert, un menu ou la récitation le suspendent ; il reprend ensuite. #qdef le met en pause jusqu'à la prochaine ouverture.
 const DV=[2.5,4,5.5,7,9,12,15,19,24,30]; // lignes par minute : la vitesse suit ainsi la taille des lettres
@@ -2075,6 +2090,7 @@ html #divdlg#divdlg .dvt button.on{background:var(--jau);color:var(--jat)}
 #divdlg .dvra em{display:block;font-style:normal;font-weight:700;color:#1c6f49}
 #divdlg .dvra em.no{color:#a3281f}
 #divdlg#divdlg .dvra>:is(button,.dvrs){flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-width:0;min-height:0;margin:0;padding:0;box-sizing:border-box;border:2px solid #c9961c;border-radius:50%;background:#123f35;color:#f2d27a;font-size:20px;line-height:1;text-decoration:none;cursor:pointer}
+#divdlg#divdlg#divdlg .dvra>.dvet{width:44px;height:44px;border:0;background:none;color:#8a6420;font-size:28px;line-height:1}
 html #divdlg#divdlg .dvra>button.on{background:var(--jau);color:var(--jat)}
 /* Radio en cours, fenêtre fermée : une pastille pour l'arrêter */
 #divrad{position:fixed;z-index:45;left:50%;bottom:calc(74px + calc(env(safe-area-inset-bottom,0px)*.5));transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:80vw;min-height:44px;padding:6px 16px;box-sizing:border-box;border:2px solid #c9961c;border-radius:999px;background:#123f35;color:#f2d27a;font:700 14px/1.2 Spectral,Georgia,Amiri,serif;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}
@@ -2239,7 +2255,9 @@ const W={sr:['Services','Services','خدمات'],
  ra:['Radio','Radio','راديو'],rad:['Votre pays, un autre pays, ou la communauté','Your country, another country, or the community','بلدك أو بلد آخر أو الجالية'],
  pay:['Choisir le pays','Choose the country','اختر البلد'],chg:['Changer de pays','Change country','تغيير البلد'],cpa:['Chercher un pays','Search for a country','ابحث عن بلد'],icp:['Le pays où je suis','The country I am in','البلد الذي أنا فيه'],npa:['Aucun pays trouvé.','No country found.','لم يُعثر على أي بلد.'],
  nps:['Pas encore de journal pour ce pays. Choisissez un autre pays, ou regardez les nouvelles du monde.','No news source for this country yet. Choose another country, or see the world news.','لا يوجد بعد مصدر أخبار لهذا البلد. اختر بلدًا آخر أو تصفح أخبار العالم.'],
- cra:['Chercher une radio','Search for a station','ابحث عن إذاعة'],tou2:['Toutes','All','الكل'],isl:['Coran et islam','Quran and Islam','القرآن والإسلام'],plu:['Afficher plus','Show more','عرض المزيد'],nra:['Aucune radio trouvée.','No station found.','لم يُعثر على أي إذاعة.'],
+ cra:['Un pays ou une radio : Maroc, Coran…','A country or a station: Morocco, Quran…','بلد أو إذاعة: المغرب، القرآن…'],mrd:['Mes radios','My stations','إذاعاتي'],
+ mrv:['Touchez ☆ à côté d’une radio pour la garder ici.','Tap ☆ next to a station to keep it here.','اضغط ☆ بجانب أي إذاعة لحفظها هنا.'],raj:['Ajouter à mes radios','Add to my stations','أضف إلى إذاعاتي'],rot:['Enlever de mes radios','Remove from my stations','احذف من إذاعاتي'],
+ rfi:['Coran, islam, nouvelles et parole seulement. Les radios de musique sont cachées.','Quran, Islam, news and talk only. Music stations are hidden.','القرآن والإسلام والأخبار والحوار فقط. إذاعات الموسيقى مخفية.'],aur:['Autres radios trouvées','Other stations found','إذاعات أخرى'],tou2:['Toutes','All','الكل'],isl:['Coran et islam','Quran and Islam','القرآن والإسلام'],plu:['Afficher plus','Show more','عرض المزيد'],nra:['Aucune radio trouvée.','No station found.','لم يُعثر على أي إذاعة.'],
  rne:['La liste des radios ne répond pas. Vérifiez internet, puis réessayez.','The station list is not responding. Check the internet, then try again.','قائمة الإذاعات لا تستجيب. تحقق من الإنترنت ثم حاول مرة أخرى.'],ree:['Réessayer','Try again','إعادة المحاولة'],
  rbs:['Liste publique Radio Browser, remplie par ses utilisateurs.','Public Radio Browser list, filled in by its users.','قائمة Radio Browser العامة، يملؤها مستخدموها.'],
  rai:['La radio continue quand vous fermez cette fenêtre.','The radio keeps playing when you close this window.','يستمر الراديو عند إغلاق هذه النافذة.'],
@@ -2422,7 +2440,7 @@ async function rss(url){const c=get(FIL,{})[url];if(c&&Date.now()-c.t<FRAIS&&Dat
   if(!a.length)throw 0;const m=get(FIL,{});for(const k in m)if(Date.now()-m[k].t>1728e5)delete m[k];m[url]={t:Date.now(),a};put(FIL,m);return a}
  catch(e){if(c)return c.a;throw e}}
 function age(d){if(!d)return '';const m=Math.min(0,Math.round((d-Date.now())/6e4)),h=Math.round(m/60),j=Math.round(h/24),f=new Intl.RelativeTimeFormat(['fr','en','ar-u-nu-latn'][li()],{numeric:'auto'});return m>-60?f.format(m,'minute'):h>-24?f.format(h,'hour'):f.format(j,'day')}
-/* Pays : celui du téléphone vient de son fuseau horaire (rien n'est envoyé) ; zgenda-pays = {n: pays choisi pour les nouvelles, r: pour les radios} */
+/* Pays : celui du téléphone vient de son fuseau horaire (rien n'est envoyé) ; zgenda-pays = {n: pays choisi pour les nouvelles, r: pour les radios} ; zgenda-radios = [radios gardées dans « Mes radios »] */
 const PY=get('zgenda-pays',{}),SOUVENT='CA MA DZ TN SN FR BE ES US EG TR LB ML CI'.split(' ');
 const drapeau=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))),nomPays=c=>{try{return new Intl.DisplayNames([['fr','en','ar'][li()]],{type:'region'}).of(c)||c}catch(e){return c}};
 const paysIci=()=>load('pays.json').then(P=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return Object.keys(P).find(c=>P[c].split(' ').includes(z))||'CA'});
@@ -2430,7 +2448,7 @@ function sourcesPays({sources,allafrica},c){const S=sources.filter(s=>s.pays===c
  if(a)[['fr',1],['en',2]].forEach(([l,b])=>{if(a[1]&b)S.push({langue:l,nom:`allAfrica – ${l==='fr'?'français':'English'}`,site:`https://${l==='fr'?'fr.':''}allafrica.com/${a[0]}/`,rss:`https://${l==='fr'?'fr.':''}allafrica.com/tools/headlines/rdf/${a[0]}/headlines.rdf`})});return S}
 const bPays=c=>`<button class="dvk pay" data-pays><span aria-hidden="true">${drapeau(c)}</span> <bdi>${esc(nomPays(c))}</bdi> <small>${w('chg')}</small></button>`;
 function choixPays(k){const n=tour;L.innerHTML='';Promise.all([paysIci(),load('pays.json'),load('nouvelles.json')]).then(([ici,P,N])=>{if(n!==tour)return;
- const C=Object.keys(P).filter(c=>k==='r'||sourcesPays(N,c).length),pl=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا'),T=C.map(c=>({c,t:nomPays(c)})).sort((a,b)=>a.t.localeCompare(b.t,['fr','en','ar'][li()]));
+ const C=Object.keys(P).filter(c=>k==='r'||sourcesPays(N,c).length),pl=plat,T=C.map(c=>({c,t:nomPays(c)})).sort((a,b)=>a.t.localeCompare(b.t,['fr','en','ar'][li()]));
  L.innerHTML=`<input class="fai" type="search" id="pcq" placeholder="${w('cpa')}" aria-label="${w('cpa')}" autocomplete="off"><div id="pcl"></div>`;
  const b=({c,t},s='')=>`<button class="dvk pay" data-c="${c}"><span aria-hidden="true">${drapeau(c)}</span> <bdi>${esc(t)}</bdi>${s?` <small>${s}</small>`:''}</button>`,
   liste=q=>{const tt=T.filter(x=>pl(x.t).includes(q)||x.c.toLowerCase()===q),haut=q?[]:[ici,...SOUVENT.filter(c=>c!==ici)].filter(c=>C.includes(c));
@@ -2458,32 +2476,65 @@ function ecoute(s){stopRadio();try{window.__qrStop&&__qrStop();window.__sayStop&
 // Un autre son de l'application (adhan, récitation…) arrête la radio
 const jouer=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(rd&&this!==rd)stopRadio();return jouer.call(this)};
 $('divrad').onclick=stopRadio;
-const ligneRadio=s=>`<div class="dvra" data-r="${esc(s.flux)}" data-n="${esc(tri(s.nom))}">${s.flux?'<button type="button"></button>':lien(s.site,'↗',` class="dvrs" aria-label="${esc(w('si')+' : '+tri(s.nom))}"`)}<div><b dir="auto">${esc(tri(s.nom))}</b><span dir="auto">${esc([s.ville,s.texte].filter(Boolean).map(tri).join(' · '))}</span>${s.site?'<br>'+lien(s.site,w(s.flux?'si':'rs')):''}${s.flux?'<em aria-live="polite"></em>':''}</div></div>`;
-const brancheRadios=R=>{L.querySelectorAll('.dvra button').forEach(b=>b.onclick=()=>{const s=R.find(s=>s.flux===b.parentNode.dataset.r);rc&&rc.flux===s.flux&&rd?stopRadio():ecoute(s)});etat(re)};
-// Annuaire public Radio Browser : seul le code du pays (et le nom cherché) est envoyé. Les adresses http sont écartées : le téléphone refuse de les lire.
-const RBS=['de1','fi1','de2','all'],RBM={};let rt='pays';
-async function annuaire(c,q=''){const k=c+'|'+q;if(RBM[k])return RBM[k];
- for(let j=0;j<RBS.length;j++)try{const r=await fetch(`https://${RBS[j]}.api.radio-browser.info/json/stations/search?countrycode=${c}${q?'&name='+encodeURIComponent(q):''}&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=300`,{signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined,referrerPolicy:'no-referrer'});if(!r.ok)throw r.status;
-   const vus=new Set,R=(await r.json()).map(x=>({nom:String(x.name).replace(/\|/g,'-').replace(/\s+/g,' ').trim().slice(0,70),ville:x.state||'',texte:String(x.tags||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,3).join(', ').replace(/\|/g,'-').slice(0,60),mots:(x.name+' '+x.tags).toLowerCase(),site:/^https?:\/\//.test(x.homepage)?x.homepage:'',flux:x.url_resolved||x.url}))
-    .filter(x=>{const id=x.nom.toLowerCase();return x.nom&&/^https:\/\//.test(x.flux)&&!/\b(adult|erotic|porn|xxx|sex)/.test(x.mots)&&!vus.has(id)&&!vus.has(x.flux)&&vus.add(id)&&vus.add(x.flux)});
-   if(j)RBS.unshift(...RBS.splice(j,1));return RBM[k]=R}catch(e){}
+// Texte simplifié pour comparer : minuscules, sans accents ni voyelles arabes
+const plat=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا');
+const R_ISLAM=/quran|qur'an|koran|kuran|\bcoran|islam|mosqu|masjid|sunna|\bmuslim|musulman|hadith|\bazan\b|\badhan|tilawa|sudais|sodais|afasy|minshawi|husary|diyanet|قران|اسلام|تلاو|الشيخ|السيره|السيرة|الصحابة|اذكار|الفتاوى|الفقهية|الانبياء|رقية|السنة|\btouba\b|al ?fayda|samad+y+a|medina ?baye|nasroulah|porokhane|\blamp fm|al bayane|\bilahi/;
+const R_PAROLE=/\bnews|\btalk\b|\btalk radio|\binfo(s|rmation|rmations|rmacion)?\b|franceinfo|actualite|\bactu\b|\bdebat|\bparole\b|spoken|current affairs|public affairs|\bpolitic|politique|noticias|nachrichten|\bhaber|notizie|nieuws|اخبار|حوار/;
+const R_CONNUE=/france ?info|france culture|\brfi\b|bbc (world service|radio 4|arabic)|cbc radio (one|1)|\bpremiere\b.*(ici|radio-canada)|(ici|radio-canada).*\bpremiere\b|98[.,]5.*(montreal|fm)|qub radio|\bnpr\b|al ?jazeera|الجزيرة|doualiya|الدولية|sky news|rmc\b.*(info|sport)|rtbf la premiere|^radio mars$|^med radio$|deutschlandfunk$/;
+const R_MUSIQUE=/musi[ckq]|muziek|muzik|muzyk|\bhits?\b|hitradio|\bpop\b|rock|jazz|blues|\brap\b|hip.?hop|\brnb\b|r&b|\brb\b|dance|electro|\bedm\b|house|techno|trance|\bcountry\b|folk|oldies|classic|retro|\d0'?s\b|\d0er|lounge|chill|latin|salsa|bachata|reggae|\bsoul\b|funk|metal\b|punk|disco|ambient|\btarab|chaabi|\brai\b|\bsongs?\b|chanson|variete|schlager|\bdj\b|\bmix|top ?\d0|adult contemporary|\bac\b|\bparty|karaoke|opera\b|orchestr|christmas|noel|soundtrack|instrumental|\bindie|alternative|aaa\b|arabesk|turku|slow\b|nostalg|\blove\b|romant|\bgold\b|\bafro|zouk|\bvibes?\b|melod|variety|variet|bollywood|lollywood|polka|france bleu|entertainment|\bgay\b|lgbt|comedy|اغاني|اغان|موسيق|طرب|فن\b/;
+const R_AUTRE=/christ|chretien|jesus|bible|biblical|gospel|church|eglise|catholi|evangel|worship|protestant|\bprayer|adventist|maranatha|orthodox|ministr|messe|\bvatican|hindu|bhakti|buddh|jewish|\bjuive?\b|judai|torah|rabbi|sikh|gurbani|\bcbn\b|religio|spiritual|voice of hope|voix de l.espoir|sawt al ?amal|صوت الامل|adwaa|مسيح|انجيل|كنيس|\b(adult|erotic|porn|sex|xxx|casino|betting|poker|lottery|turf|paranormal|conspiracy)\b/;
+// Une radio de l'annuaire n'est montrée que si elle est musulmane, de nouvelles ou de parole ; dans le doute elle est cachée (demande de Hammou : pas de musique)
+const permise=(nom,tags)=>{const n=plat(nom),t=n+' , '+plat(tags);if(R_AUTRE.test(R_ISLAM.test(t)?t.replace(/religio\w*|spiritual\w*/g,''):t)||R_MUSIQUE.test(n))return false;
+ if(R_ISLAM.test(t))return !R_MUSIQUE.test(t.replace(/\b(classical|folk|country)\b/g,''));return R_CONNUE.test(n)||R_PAROLE.test(t)&&!R_MUSIQUE.test(t)&&!/community (radio|station)|trash|humou?r|alex jones/.test(t)};
+let MR=get('zgenda-radios',[]);const gardee=s=>MR.some(x=>x.flux===s.flux);
+const ligneRadio=s=>`<div class="dvra" data-r="${esc(s.flux)}" data-n="${esc(tri(s.nom))}">${s.flux?'<button type="button"></button>':lien(s.site,'↗',` class="dvrs" aria-label="${esc(w('si')+' : '+tri(s.nom))}"`)}<div><b dir="auto">${esc(tri(s.nom))}</b><span dir="auto">${esc([s.ville,s.texte].filter(Boolean).map(tri).join(' · '))}</span>${s.site?'<br>'+lien(s.site,w(s.flux?'si':'rs')):''}${s.flux?'<em aria-live="polite"></em>':''}</div>${s.flux?'<button type="button" class="dvet"></button>':''}</div>`;
+const brancheRadios=R=>{L.querySelectorAll('.dvra').forEach(d=>{const s=R.find(s=>s.flux===d.dataset.r),e=d.querySelector('.dvet');if(!e)return;
+  d.querySelector('button').onclick=()=>rc&&rc.flux===s.flux&&rd?stopRadio():ecoute(s);
+  const etoile=()=>{const g=gardee(s);e.textContent=g?'★':'☆';e.setAttribute('aria-pressed',g);e.setAttribute('aria-label',w(g?'rot':'raj')+' : '+tri(s.nom))};etoile();
+  e.onclick=()=>{MR=gardee(s)?MR.filter(x=>x.flux!==s.flux):[...MR,{nom:s.nom,ville:s.ville||'',texte:s.texte||'',site:s.site||'',flux:s.flux}];put('zgenda-radios',MR);etoile()}});etat(re)};
+// Annuaire public Radio Browser : seuls le code du pays et les mots cherchés sont envoyés. Les adresses http sont écartées : le téléphone refuse de les lire (Infomaniak offre les mêmes en https).
+const RBS=['de1','fi1','de2','all'],RBM={};let rt=MR.length?'moi':'pays';
+async function demande(k){if(RBM[k])return RBM[k];
+ for(let j=0;j<RBS.length;j++)try{const r=await fetch(`https://${RBS[j]}.api.radio-browser.info/json/stations/search?${k}&hidebroken=true&order=clickcount&reverse=true&limit=300`,{signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined,referrerPolicy:'no-referrer'});if(!r.ok)throw r.status;
+   const R=await r.json();if(j)RBS.unshift(...RBS.splice(j,1));return RBM[k]=R}catch(e){}
  throw 0}
-const ISLAM=/quran|qur'an|coran|kor[ae]n|islam|mosqu|masjid|sunna|muslim|musulman|قرآن|قران|القرآن|إسلام|اسلام|تلاوة/;
-function radio(){const n=tour;L.innerHTML='';Promise.all([load('nouvelles.json'),paysIci()]).then(([{radios},ici])=>{if(n!==tour)return;const pays=PY.r||ici;
- L.innerHTML=`<div class="dvt" role="tablist">${['pays','com'].map(k=>`<button role="tab" aria-selected="${rt===k}" class="${rt===k?'on':''}" data-rt="${k}">${k==='pays'?esc(nomPays(pays)):w('communaute')}</button>`).join('')}</div><div id="rat"></div><div id="ral"></div>`;
- on('[data-rt]',b=>{rt=b.dataset.rt;go('ra')});
- if(rt==='com'){$('ral').innerHTML=`<p class="dvi">${w('rai')}</p>`+radios.map(ligneRadio).join('');return brancheRadios(radios)}
- $('rat').innerHTML=bPays(pays)+`<input class="fai" type="search" placeholder="${w('cra')}" aria-label="${w('cra')}" autocomplete="off"><div id="raf"></div>`;on('[data-pays]',()=>go('pr'));
- let R=[],isl=false,nb=30,q='',att=0;const ch=L.querySelector('.fai');
- const liste=()=>{const m=q.toLowerCase(),I=R.filter(s=>ISLAM.test(s.mots)),F=(isl?I:R).filter(s=>!m||s.mots.includes(m)||s.nom.toLowerCase().includes(m));
-  $('raf').innerHTML=I.length?`<div class="dvt" role="group">${[0,1].map(j=>`<button aria-pressed="${+isl===j}" class="${+isl===j?'on':''}" data-is="${j}">${w(j?'isl':'tou2')}</button>`).join('')}</div>`:'';
-  $('ral').innerHTML=F.slice(0,nb).map(ligneRadio).join('')+(F.length>nb?`<button class="dvk" data-pl>${w('plu')}</button>`:'')+(F.length?'':`<p class="dvi">${w('nra')}</p>`)+`<p class="dvi">${w('rai')}<br><small>${lien('https://www.radio-browser.info/',w('rbs'))}</small></p>`;
-  on('[data-is]',b=>{isl=b.dataset.is==='1';nb=30;liste()});on('[data-pl]',()=>{nb+=40;liste()});brancheRadios(F)};
- const charge=x=>{const a=++att;if(!R.length)$('ral').innerHTML=`<p class="dvi">${w('at')}</p>`;return annuaire(pays,x).then(r=>{if(n!==tour||a!==att)return;R=x?[...R,...r.filter(s=>!R.some(t=>t.flux===s.flux))]:r;liste()}).catch(()=>{if(n!==tour||a!==att||R.length)return;$('ral').innerHTML=`<p class="dvi">${w('rne')}</p><button class="dvk go" data-re>${w('ree')}</button>`;on('[data-re]',()=>charge(''))})};
- let mn=0,grand=false;charge('').then(()=>{grand=R.length>150});
- // Pays aux très nombreuses radios : la recherche interroge aussi l'annuaire
- ch.oninput=()=>{q=ch.value.trim();nb=30;clearTimeout(mn);if(R.length)liste();if(grand&&q.length>2)mn=setTimeout(()=>{if(n===tour)charge(q)},600)}
- }).catch(erreur(n))}
+const trieRadios=A=>{const vus=new Set;return A.flat().map(x=>({nom:String(x.name).replace(/\|/g,'-').replace(/\s+/g,' ').trim().slice(0,70),ville:String(x.state||'').replace(/\|/g,'-'),tags:x.tags||'',langue:String(x.language||'').toLowerCase(),texte:String(x.tags||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,3).join(', ').replace(/\|/g,'-').slice(0,60),site:/^https?:\/\//.test(x.homepage)?x.homepage:'',flux:String(x.url_resolved||x.url).replace(/^http:(\/\/[\w.-]+\.infomaniak\.ch\/)/,'https:$1')}))
+ .filter(x=>{const id=x.nom.toLowerCase();if(!x.nom||!/^https:\/\//.test(x.flux)||vus.has(id)||vus.has(x.flux)||!permise(x.nom,x.tags))return false;x.isl=R_ISLAM.test(plat(x.nom+' , '+x.tags));x.lg=x.langue.includes(['french','english','arabic'][li()]);vus.add(id);vus.add(x.flux);return true})};
+// Les radios dans la langue de l'application passent en premier. Pays aux très nombreuses radios : on demande aussi celles de nouvelles, de parole et d'islam
+async function radiosPays(c){const k='countrycode='+c,A=await demande(k);return trieRadios(A.length<300?[A]:[A,...await Promise.all(['news','talk','islam','quran'].map(t=>demande(k+'&tag='+t).catch(()=>[])))]).sort((a,b)=>b.lg-a.lg)}
+const radiosNom=q=>Promise.all([demande('name='+encodeURIComponent(q)),...(R_ISLAM.test(plat(q))?['tag=quran','tag=islam']:[]).map(t=>demande(t).catch(()=>[]))]).then(trieRadios);
+// Pays cherché, dans les trois langues : « Maroc », « marocaine », « Morocco », « المغرب »
+const AUTREN={usa:'US',america:'US',amerique:'US',امريكا:'US',uk:'GB',angleterre:'GB',england:'GB',انجلترا:'GB',quebec:'CA',كيبك:'CA',كيبيك:'CA',emirats:'AE',الامارات:'AE',palestine:'PS',فلسطين:'PS'};let NOMSP=null;
+function paysCherche(q,codes){NOMSP=NOMSP||codes.flatMap(c=>['fr','en','ar'].map(l=>{try{return [plat(new Intl.DisplayNames([l],{type:'region'}).of(c)).replace(/^ال/,''),c]}catch(e){return ['',c]}})).filter(x=>x[0].length>2);
+ const m=plat(q).replace(/(^|\s)(les|des|de|du|the|radios?|stations?|chaines?|اذاعات|اذاعة|راديو)(?=\s|$)/g,' ').trim(),z=m.replace(/^ال/,'');if(z.length<3)return [];
+ const u=f=>[...new Set(NOMSP.filter(f).sort((a,b)=>a[0].length-b[0].length).map(x=>x[1]))];
+ if(AUTREN[m])return [AUTREN[m]];let r=u(x=>x[0]===z);if(!r.length)r=u(x=>x[0].startsWith(z));
+ if(!r.length&&!/\s/.test(z))r=u(x=>{const t=x[0].replace(/[aeiouyةا]+$/,'');return t.length>3&&z.startsWith(t)}).reverse().slice(0,1);
+ return r.slice(0,4)}
+function radio(){const n=tour;L.innerHTML='';Promise.all([load('nouvelles.json'),paysIci(),load('pays.json')]).then(([{radios},ici,P])=>{if(n!==tour)return;const pays=PY.r||ici;
+ L.innerHTML=`<input class="fai" type="search" id="raq" placeholder="${w('cra')}" aria-label="${w('cra')}" autocomplete="off" enterkeyhint="search"><div id="rat"></div><div id="ral"></div>`;
+ const pied=`<p class="dvi">${w('rai')}<br>${w('rfi')}<br><small>${lien('https://www.radio-browser.info/',w('rbs'))}</small></p>`,attente=`<p class="dvi">${w('at')}</p>`;let att=0,mn=0;
+ // Une liste avec « Coran et islam » et « Afficher plus », dans la case z
+ const liste=(z,R)=>{let isl=false,nb=30;const I=R.filter(s=>s.isl),d=()=>{const F=isl?I:R;
+   z.innerHTML=(I.length&&I.length<R.length?`<div class="dvt" role="group">${[0,1].map(j=>`<button aria-pressed="${+isl===j}" class="${+isl===j?'on':''}" data-is="${j}">${w(j?'isl':'tou2')}</button>`).join('')}</div>`:'')+(F.slice(0,nb).map(ligneRadio).join('')||`<p class="dvi">${w('nra')}</p>`)+(F.length>nb?`<button class="dvk" data-pl>${w('plu')}</button>`:'');
+   z.querySelectorAll('[data-is]').forEach(b=>b.onclick=()=>{isl=b.dataset.is==='1';nb=30;d()});const p=z.querySelector('[data-pl]');if(p)p.onclick=()=>{nb+=40;d()};brancheRadios(tout)};
+  tout.push(...R);d()};
+ let tout=[];
+ const panne=(z,f)=>{z.innerHTML=`<p class="dvi">${w('rne')}</p><button class="dvk go">${w('ree')}</button>`;z.querySelector('button').onclick=f};
+ const onglets=()=>{const a=++att;tout=[];
+  $('rat').innerHTML=`<div class="dvt dvt3" role="tablist">${['moi','pays','com'].map(k=>`<button role="tab" aria-selected="${rt===k}" class="${rt===k?'on':''}" data-rt="${k}">${k==='pays'?esc(nomPays(pays)):w(k==='moi'?'mrd':'communaute')}</button>`).join('')}</div>${rt==='pays'?bPays(pays):''}`;
+  on('[data-rt]',b=>{rt=b.dataset.rt;onglets()});on('[data-pays]',()=>go('pr'));const z=$('ral');
+  if(rt!=='pays'){tout=rt==='com'?radios:MR.slice();z.innerHTML=(tout.length?`<p class="dvi">${w('rai')}</p>`:`<p class="dvi">${w('mrv')}</p>`)+tout.map(ligneRadio).join('');return brancheRadios(tout)}
+  z.innerHTML=attente;radiosPays(pays).then(R=>{if(n!==tour||a!==att)return;z.innerHTML='<div></div>'+pied;liste(z.firstChild,R)}).catch(()=>{if(n===tour&&a===att)panne(z,onglets)})};
+ const cherche=q=>{const a=++att,C=paysCherche(q,Object.keys(P)),c=C[0],z=$('ral');tout=[];$('rat').innerHTML='';z.innerHTML=attente;
+  Promise.all([c?radiosPays(c):[],radiosNom(q)].map(p=>Promise.resolve(p).catch(()=>null))).then(([A,B])=>{if(n!==tour||a!==att)return;if(!A||!B&&!c)return panne(z,()=>cherche(q));
+   const deja=new Set(A.map(s=>s.flux)),X=[...radios.filter(s=>s.flux&&plat(s.nom).includes(plat(q))),...(B||[])].filter(s=>!deja.has(s.flux)&&deja.add(s.flux));
+   z.innerHTML=(c?`<p class="lab"><span aria-hidden="true">${drapeau(c)}</span> <bdi>${esc(nomPays(c))}</bdi></p><div></div>`:'')+(X.length||!c?(c?`<p class="lab">${w('aur')}</p>`:'')+'<div></div>':'')+C.slice(1).map(x=>`<button class="dvk pay" data-q="${esc(nomPays(x))}"><span aria-hidden="true">${drapeau(x)}</span> <bdi>${esc(nomPays(x))}</bdi></button>`).join('')+pied;
+   const D=z.querySelectorAll(':scope>div');if(c)liste(D[0],A);if(X.length||!c)liste(D[D.length-1],X);
+   on('[data-q]',b=>{ch.value=b.dataset.q;cherche(ch.value)})})};
+ const ch=$('raq');ch.oninput=()=>{clearTimeout(mn);const q=ch.value.trim();if(q.length<2){if(!q)onglets();return}mn=setTimeout(()=>{if(n===tour)cherche(q)},600)};
+ ch.onkeydown=e=>{if(e.key==='Enter'){ch.blur();clearTimeout(mn);const q=ch.value.trim();if(q.length>1)cherche(q)}};
+ onglets()}).catch(erreur(n))}
 /* Échecs (ec) et dames (da) : les règles et l'adversaire sont dans plateau.js. zgenda-plateau = {jeu: {m: 'tel' | 'duo', lv, cote: 1 blancs | -1 noirs, cs: coups joués}} */
 const PL=get('zgenda-plateau',{}),plOpt=get('zgenda-plateau-choix',{m:'tel',lv:0,c:0});let plM=null,plW=null,plN=0,plAtt=null,plS=null;
 const moteur=()=>window.PLATEAU?Promise.resolve():plM||(plM=new Promise((ok,non)=>{const e=document.createElement('script');e.src='plateau.js';e.onload=ok;e.onerror=()=>{plM=null;e.remove();non()};document.head.append(e)}));
@@ -3233,10 +3284,17 @@ html body #qrdlg#qrdlg .qtop{display:grid!important;grid-template-columns:auto m
 html:not([data-decor=classique]) body #qrdlg#qrdlg .qtop{width:86%}
 html body #qrdlg#qrdlg .qtop #qriw{grid-area:1/1;order:0}
 html body #qrdlg#qrdlg .qtop #qselb{grid-area:1/2;width:100%;min-width:0;height:42px;order:0;padding:0 10px 0 32px;background-position:9px 50%,0 0,0 0;font-size:14px;line-height:1.3;gap:3px}
-html body #qrdlg#qrdlg.tjw .qtop #qselb{padding-bottom:14px}
+html body #qrdlg#qrdlg .qtop #qselb{padding-bottom:16px}
 #qselb em{font-style:normal}
-html body #qrdlg#qrdlg.tjw .qtop :is(#qjz,#qpn){grid-area:1/2;align-self:end;margin-bottom:4px;font:700 11.5px/1.2 Amiri,serif;order:0;pointer-events:none}
-html body #qrdlg#qrdlg.tjw .qtop #qjz{justify-self:start;margin-left:38px}html body #qrdlg#qrdlg.tjw .qtop #qpn{justify-self:end;margin-right:28px}
+html body #qrdlg#qrdlg .qtop :is(#qjz,#qpn){grid-area:1/2;align-self:end;margin-bottom:4px;font:700 11.5px/1.2 Amiri,serif;order:0;pointer-events:none}
+/* le juz en cours est un bouton : il ouvre la liste des 30 ajza */
+html body #qrdlg#qrdlg .qtop #qjz{all:unset;position:relative;z-index:1;grid-area:1/2;align-self:end;justify-self:start;margin:0 0 3px 34px;padding:0 7px;border-radius:999px;border:1px solid #c9961c;background:#fffaf0;color:#5a3c06;font:700 11.5px/1.25 Amiri,serif;direction:rtl;white-space:nowrap;cursor:pointer}
+#qjz::after{content:"";position:absolute;inset:-9px -8px -8px}#qjz i,.lvj i{font-style:normal;font-size:8px}
+.lvm .lvj{padding:1px 6px;border-radius:999px;border:1px solid #c9961c;background:#fffaf0}
+#qpt{flex:1;display:flex;gap:6px;justify-content:center}html body #qrdlg#qrdlg #qpick #qpt button{all:unset;box-sizing:border-box;cursor:pointer;flex:0 1 130px;height:38px;line-height:36px;text-align:center;border-radius:999px;border:1.5px solid #c9961c;background:#fff6d8;color:#5a3c06;font:700 17px/34px Amiri,Spectral,serif}
+html body #qrdlg#qrdlg #qpick #qpt button[aria-selected=true]{background:var(--jau);color:var(--jat)}
+#qpick .qpl.jz .l small{display:block;font-size:12px}#qpick .qpl.jz .a{font:20px/1.7 'KFGQPC Hafs',Amiri,serif;direction:rtl}#qpick .qpl.jz.wr .a{font:18px/1.9 'Amiri Quran',Amiri,serif}
+html body #qrdlg#qrdlg.tjw .qtop #qpn{justify-self:end;margin-right:28px}
 html body #qrdlg#qrdlg .qtop #qver,.lvv{all:unset;box-sizing:border-box;flex:none;cursor:pointer;white-space:nowrap;height:32px;padding:0 9px;display:flex;align-items:center;gap:3px;border-radius:999px;border:1.5px solid #c9961c;background:radial-gradient(ellipse at 50% 30%,#fff3c4,#f3cf6e);color:#5a3d06;font:700 13.5px/1 Amiri,Spectral,serif}
 html body #qrdlg#qrdlg .qtop #qver{grid-area:1/3;order:0}
 #qver i,.lvv i{font-style:normal;font-size:10px}
@@ -3248,7 +3306,7 @@ html body #qrdlg#qrdlg .qtop #qver{grid-area:1/3;order:0}
 /* arcade zellige, plus étroite : la sourate d'abord, les deux boutons dessous */
 html[data-decor=zellige] body #qrdlg#qrdlg .qtop{width:63%;margin-bottom:2vw;row-gap:4px}
 html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qselb{grid-area:1/1/2/4;justify-self:center;width:72%}
-html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qriw{grid-area:2/1}html[data-decor=zellige] body #qrdlg#qrdlg.tjw .qtop #qjz{grid-area:1/1/2/4;margin-left:calc(14% + 36px)}html[data-decor=zellige] body #qrdlg#qrdlg.tjw .qtop #qpn{grid-area:1/1/2/4;margin-right:calc(14% + 26px)}html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qver{grid-area:2/3}
+html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qriw{grid-area:2/1}html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qjz{grid-area:1/1/2/4;margin-left:calc(14% + 34px)}html[data-decor=zellige] body #qrdlg#qrdlg.tjw .qtop #qpn{grid-area:1/1/2/4;margin-right:calc(14% + 26px)}html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qver{grid-area:2/3}
 @media(max-width:400px){#qselb em{display:none}#qrdlg .qtop #qriw button,.lvr button{padding:0 7px!important;height:28px;min-height:0!important}html body #qrdlg#qrdlg .qtop #qver,.lvv{padding:0 7px}}
 /* Boutons du bas : un seul bouton en étoile dans le coin (#qgear) ouvre et ferme la barre .qnav (classe « nv » sur #qrdlg) ; pendant l'écoute, #qstp arrête la récitation */
 #qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 1px);--gr:max(2px,calc(50vw - 280px))}
@@ -3327,7 +3385,7 @@ html #qrdlg#qrdlg.livre #qpick{background:#fdf5e4!important;padding:calc(var(--s
 .lvt0{position:absolute;z-index:1;direction:ltr;top:calc(var(--st) + 158*var(--u));left:calc(285*var(--u));right:calc(285*var(--u));height:34px;display:flex;align-items:center;justify-content:space-between;gap:3px}
 .lvs{all:unset;box-sizing:border-box;position:absolute;z-index:1;top:calc(-104*var(--u) - 8px);left:calc(110*var(--u));right:calc(110*var(--u));height:calc(84*var(--u) + 16px);display:flex;align-items:center;gap:4px;color:#3b2a08;font:700 max(14px,40*var(--u))/1.2 Amiri,Spectral,serif;cursor:pointer}
 .lvs span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvs i{font-style:normal}
-.lvm{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px/1.15 Amiri,serif;direction:rtl;white-space:nowrap;color:#5a3c06}.lvn{font-size:15px}
+.lvm{all:unset;cursor:pointer;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px/1.15 Amiri,serif;direction:rtl;white-space:nowrap;color:#5a3c06}.lvn{font-size:15px}
 .lvr{display:inline-flex;flex:none;border-radius:999px;padding:2px;background:radial-gradient(ellipse at 50% 30%,#fff3c4,#f3cf6e);border:1.5px solid #c9961c}
 .lvr button{all:unset;cursor:pointer;font:700 15px/1 Amiri,serif;padding:6px 9px;border-radius:999px;color:#5a3d06}.lvr button.on{background:var(--jau);color:var(--jat)}
 #qrdlg#qrdlg#qrdlg .lvt{--lh:calc(var(--qz)*var(--lk,1.8));position:relative;flex:1 1 0;min-height:0;padding:0 calc(134*var(--u) + 2px)!important;margin:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;display:flex;flex-direction:column;font-size:var(--qz);line-height:var(--lh);-webkit-mask-image:none;mask-image:none;color:#0c0c0c;text-shadow:none}
@@ -4400,11 +4458,25 @@ const LIVRES=[
 const RAYONS=[['La vie du Prophète ﷺ et les prophètes','The Prophet ﷺ and the prophets','السيرة وقصص الأنبياء'],['Lecture du Coran et tajwid','Reading the Quran and tajwid','قراءة القرآن والتجويد'],['Confiance en soi et personnalité','Confidence and character','الثقة بالنفس وبناء الشخصية'],['Éducation des enfants','Raising children','تربية الأولاد'],['Hadiths et invocations','Hadith and remembrance','الحديث والأذكار'],['Le cœur et la foi','Heart and faith','القلب والإيمان'],['Contes et sagesse','Tales and wisdom','قصص وحكم'],['École : maths, sciences, français','School: math, science, French','المدرسة: رياضيات وعلوم وفرنسية']],
 /* ordre d'affichage des rayons */
 ORDRE=[0,1,2,3,7,4,5,6];
-/* r : rayon ; g : langues ; w : texte affiché (vt : à acheter, vg : guides officiels gratuits, ec : sites pour l'école ; le rayon École suit les années du Québec) */
+/* r : rayon ; g : langues ; w : texte affiché (vt : à acheter, vg : guides officiels gratuits, vc : cours gratuits en vidéo, ec : sites pour l'école ; le rayon École suit les années du Québec) */
 const VENTE=[{r:2,g:[0,1,2],w:'vt',c:'#5b3a7a',a:'لا تحزن',t:['La Tahzan – Ne sois pas triste','La Tahzan – Don’t Be Sad','لا تحزن'],n:['Aïdh al-Qarni','Aaidh al-Qarni','عائض القرني'],
  l:[[['En français (livre)','In French (book)','بالفرنسية (كتاب)'],'https://www.librairie-sana.com/en/education-et-purification-de-l-ame-livre/3542-ne-sois-pas-triste-dapres-aidh-alquarni-9786035011471.html'],
   [['En anglais (livre numérique EPUB)','In English (EPUB e-book)','بالإنجليزية (كتاب رقمي EPUB)'],'https://iiph.com/product/dont-be-sad-ebook-edition/'],
   [['En arabe (livre)','In Arabic (book)','بالعربية (كتاب)'],'https://www.jarir.com/arabic-books-408774.html']]},
+ {r:1,g:[0],w:'vc',c:'#8a2b2b',a:'تعلّم التجويد',t:['Apprendre le tajwid en vidéo','Learn tajwid on video (in French)','تعلّم التجويد بالفيديو (بالفرنسية)'],n:['4 cours gratuits en français, sur YouTube','4 free courses in French, on YouTube','4 دورات مجانية بالفرنسية على يوتيوب'],
+ l:[[['Cours de tajwid, 22 leçons (Madrassati, Oum Amatillah)','Tajwid course, 22 lessons (Madrassati)','دورة التجويد، 22 درسًا (مدرستي)'],'https://www.youtube.com/playlist?list=PLY-yyI7mDrE8LZxHho8auleRIsQf1jxeF'],
+  [['Le tajwid en français, 30 vidéos courtes (Qourra al-Koutoub)','Tajwid in French, 30 short videos','التجويد بالفرنسية، 30 مقطعًا قصيرًا (قرّاء الكتب)'],'https://www.youtube.com/playlist?list=PLCcxTpqQmDrj3lxA4moKgBtnjqmldj8wM'],
+  [['Le tajwid simplifié, 14 vidéos (français et arabe)','Tajwid simplified, 14 videos (French and Arabic)','التجويد الميسر، 14 مقطعًا (فرنسية وعربية)'],'https://www.youtube.com/playlist?list=PLfQwmKp66ILvdOyhlaQgeEP8Uh6BtlSwD'],
+  [['Lecture Warch : les règles, 17 vidéos (E.F.A.M)','Warsh reading: the rules, 17 videos (E.F.A.M)','رواية ورش: الأحكام، 17 مقطعًا'],'https://www.youtube.com/playlist?list=PLsmsqVMour0UenFiIpDvltkaN2pzpgZY_']]},
+ {r:1,g:[1],w:'vc',c:'#8a2b2b',a:'تعلّم التجويد',t:['Apprendre le tajwid en vidéo (en anglais)','Learn tajwid on video','تعلّم التجويد بالفيديو (بالإنجليزية)'],n:['3 cours gratuits en anglais, sur YouTube','3 free courses in English, on YouTube','3 دورات مجانية بالإنجليزية على يوتيوب'],
+ l:[[['Le tajwid facilement, 23 vidéos (Arabic 101)','Learn Tajweed Easily, 23 videos (Arabic 101)','التجويد بسهولة، 23 مقطعًا (Arabic 101)'],'https://www.youtube.com/playlist?list=PL6TlMIZ5ylgqM4Uuu7iAhIeuSdF0v9yxo'],
+  [['Leçons de trois minutes (Understand Al-Quran)','Three-minute lessons (Understand Al-Quran)','دروس من ثلاث دقائق (Understand Al-Quran)'],'https://www.youtube.com/playlist?list=PL62RQxDpIL7UAWIf4ZHOH5aJIt3YHc7rg'],
+  [['Lecture Warch : les règles, 18 vidéos','Warsh reading: the rules, 18 videos','رواية ورش: الأحكام، 18 مقطعًا'],'https://www.youtube.com/playlist?list=PLEgJ3YziTeKcV_I3lUhswe8dFUU-jId__']]},
+ {r:1,g:[2],w:'vc',c:'#8a2b2b',a:'تعلّم التجويد',t:['Apprendre le tajwid en vidéo (en arabe)','Learn tajwid on video (in Arabic)','تعلّم التجويد بالفيديو'],n:['4 cours gratuits en arabe, sur YouTube','4 free courses in Arabic, on YouTube','4 دورات مجانية على يوتيوب'],
+ l:[[['Le tajwid illustré, 45 épisodes (Dr Ayman Swaid)','Illustrated tajwid, 45 episodes (Dr Ayman Swaid)','شرح كتاب التجويد المصور، 45 حلقة (د. أيمن سويد)'],'https://www.youtube.com/playlist?list=PLJi21Zen45zQ-p3e38-Wb94LhDKIZ7sac'],
+  [['Cours complet de tajwid, 32 vidéos (Faris Antar)','Complete tajwid course, 32 videos (Faris Antar)','دورة التجويد المتكاملة، 32 مقطعًا (فارس عنتر)'],'https://www.youtube.com/playlist?list=PLcgZz-bFmPJHgVT6U5UQ5vv99_HbQWktq'],
+  [['Warch depuis zéro, en darija, 29 vidéos (Zakaria Abou Yahya)','Warsh from zero, in Moroccan Arabic, 29 videos (Zakaria Abu Yahya)','أحكام ورش من الصفر بالدارجة، 29 مقطعًا (زكرياء أبو يحيى)'],'https://www.youtube.com/playlist?list=PL-hdbYR-3nDBEv4RpYx4CVkw9auzd-yMh'],
+  [['Règles du tajwid et lecture Warch (chaîne Koul ma aârif)','Tajwid rules and Warsh reading (Kol ma a3rif channel)','تعلم قواعد التجويد ورواية ورش (قناة كل ما أعرف)'],'https://www.youtube.com/playlist?list=PL7kkwHLp7_TWPLDnJzXfu-le20ATUNeGO']]},
  {r:1,g:[0],w:'vt',c:'#6a4a12',a:'أحكام التجويد',t:['Deux livres de tajwid en français','Two tajwid books in French','كتابان في التجويد بالفرنسية'],n:['Farida Hammouda, Farid Ouyalize','Farida Hammouda, Farid Ouyalize','فريدة حمودة، فريد ويالز'],
  l:[[['Les règles du tajwid selon Hafs (Hammouda)','Tajwid rules, Hafs reading (Hammouda)','أحكام التجويد برواية حفص'],'https://www.librairie-sana.com/en/prod/orientica-method/7681-learn-the-rules-of-tajweed-from-the-noble-quran-according-to-hafs-reading-from-assim-9782356351203.html'],
   [['Le tajwid simplifié, lecture Warch (Ouyalize)','Tajwid simplified, Warsh reading (Ouyalize)','التجويد الميسر برواية ورش'],'https://www.librairie-sana.com/en/prod/tajwid-pronunciation-and-recitation-of-the-holy-quran/10310-tajweed-simplified-reading-warsh-9782356336422.html']]},
@@ -4460,6 +4532,7 @@ const VENTE=[{r:2,g:[0,1,2],w:'vt',c:'#5b3a7a',a:'لا تحزن',t:['La Tahzan �
 const W={b:['Bibliothèque','Library','المكتبة'],
  i:['Lisez sans Internet, et ajoutez vos propres livres.','Read offline, and add your own books.','اقرأ بدون إنترنت، وأضف كتبك الخاصة.'],
  add:['➕ Ajouter un livre','➕ Add a book','➕ إضافة كتاب'],mi:['Mes livres','My books','كتبي'],l3:['en trois langues','in three languages','بثلاث لغات'],lg:[['en français','en anglais','en arabe'],['in French','in English','in Arabic'],['بالفرنسية','بالإنجليزية','بالعربية']],to:['Toutes','All','الكل'],fl:['Langue des livres','Language of the books','لغة الكتب'],ve:['où l’acheter','where to buy it','أماكن الشراء'],
+ vc:['Ces cours sont gratuits et s’ouvrent sur YouTube. Pour la prononciation, faites-vous aussi écouter par un professeur. Il y a d’autres cours en anglais et en arabe : changez la langue en haut de la bibliothèque.','These courses are free and open on YouTube. For pronunciation, also recite to a teacher. There are more courses in French and Arabic: change the language at the top of the library.','هذه الدورات مجانية وتُفتح على يوتيوب. ولإتقان النطق اقرأ أيضًا على معلّم. وهناك دورات أخرى بالفرنسية والإنجليزية: غيّر اللغة في أعلى المكتبة.'],
  vg:['Ces guides officiels sont gratuits. Ils s’ouvrent sur Internet.','These official guides are free. They open on the Internet.','هذه الأدلة الرسمية مجانية، وتُفتح على الإنترنت.'],
  et:['L’école de Misbah','Misbah’s School (in French)','مدرسة مصباح (بالفرنسية)'],en:['Leçons et exercices, sans Internet : maths de 1re année','Lessons and exercises, offline: Grade 1 math','دروس وتمارين بدون إنترنت: رياضيات السنة الأولى'],
  ec:['Ces sites sont gratuits. Ils s’ouvrent sur Internet : avec les plus jeunes, restez à côté.','These sites are free. They open on the Internet, so stay close to younger children.','هذه المواقع مجانية وتُفتح على الإنترنت، فابقوا بجانب الصغار.'],
@@ -4498,7 +4571,7 @@ function liste(){const l=li();lu=null;$('bibdlg').classList.remove('lit');$('bib
  +`<div class="lgf" role="group" aria-label="${w('fl')}">${[['Français',0],['English',1],['العربية',2],[w('to'),3]].map(([t,k])=>`<button type="button" data-bb-l="${k}" aria-pressed="${k===langue()}">${t} <small>${LIVRES.filter(b=>k===3||b.g.includes(k)).length}</small></button>`).join('')}</div>`
  +ORDRE.map(i=>{const r=RAYONS[i],k=langue();let x=LIVRES.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>`<div class="bbl">${ligne(`data-bb="${b.id}"`,b.c,b.a,b.t[l],b.n[l]+' · '+(b.g[2]?w('l3'):w('lg')[b.g[0]]),barre(b.id))}</div>`).join('')+vente(i,k,l);if(i===7)x=`<div class="bbl">${ligne('data-bb-ecole',COUL[0],'مصباح',w('et'),w('en'),'')}</div>`+x;return x&&`<b class="bbt">${r[l]}</b>`+x}).join('')}
 const langue=()=>P.lgf>=0?P.lgf:li();
-const vente=(i,k,l)=>VENTE.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>`<details class="bbv"><summary>${couv(b.c,b.a)}<span class="bbn"><b dir="auto">${esc(b.t[l])}</b><small>${esc(b.n[l])}${b.w==='vt'?' · '+w('ve'):''}</small></span></summary><p>${w(b.w)}</p>${b.l.map(([n,h])=>`<a href="${esc(typeof h==='string'?h:h[l]||h[0])}" target="_blank" rel="noopener">${b.w==='vt'?'🛒':'🔗'} ${esc(n[l])}</a>`).join('')}</details>`).join('');
+const vente=(i,k,l)=>VENTE.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>`<details class="bbv"><summary>${couv(b.c,b.a)}<span class="bbn"><b dir="auto">${esc(b.t[l])}</b><small>${esc(b.n[l])}${b.w==='vt'?' · '+w('ve'):''}</small></span></summary><p>${w(b.w)}</p>${b.l.map(([n,h])=>`<a href="${esc(typeof h==='string'?h:h[l]||h[0])}" target="_blank" rel="noopener">${b.w==='vt'?'🛒':b.w==='vc'?'▶️':'🔗'} ${esc(n[l])}</a>`).join('')}</details>`).join('');
 /* Lecture */
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
 const place=()=>P[lu.id]||(P[lu.id]={c:0,y:0,pc:0});
