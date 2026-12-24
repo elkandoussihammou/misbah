@@ -2062,6 +2062,11 @@ html #divdlg#divdlg .dvt button.on{background:var(--jau);color:var(--jat)}
 #divdlg .dvn h4>span:first-child{flex:1 1 0;min-width:0}
 #divdlg .dvn h4>a{flex:none}
 #divdlg .dvn .dvi{margin:2px;text-align:start}
+#divdlg .pay{text-align:start}
+#divdlg .pay span{font-size:1.25em}
+#divdlg .pay small{margin-inline-start:6px;color:#8a6420;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+#divdlg hr{margin:14px 10%;border:0;border-top:1.5px solid rgba(176,140,60,.7)}
+#divdlg .dvi a{color:inherit}
 #divdlg .dvra{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid rgba(176,140,60,.55);color:#123f35;font:14px/1.35 Spectral,Georgia,serif}
 #divdlg .dvra>div{flex:1 1 0;min-width:0}
 #divdlg .dvra b{display:block;font-size:17px;line-height:1.3}
@@ -2208,7 +2213,8 @@ html:not([data-decor=classique]) #divdlg .dtop{padding-inline:7%}
 <script>
 /* Divertissement : Anachid, Jeux (sudoku, memory), Quiz, Nouvelles et Radio.
    anachid.json : [{"nom":["fr","en","ar"],"lien":chaîne YouTube,"img":…,"avec":[{"titre","lien"}],"sans":[…]}]. « sans » : seulement des titres que la chaîne présente elle-même comme voix seule (sans instruments). Un titre peut porter trois langues : "fr|en|ar".
-   nouvelles.json : « sources » (cat = monde, ici ou communaute ; rss = fil du média) et « radios » (flux = adresse https du direct ; vide : seulement un lien vers le site). « nom », « ville » et « texte » peuvent porter trois langues : "fr|en|ar".
+   pays.json : fuseaux horaires de chaque pays (code à deux lettres), pour deviner le pays du téléphone sans demander sa position.
+   nouvelles.json : « sources » (cat = monde ou communaute, ou bien pays = code du pays ; rss = fil du média), « allafrica » (pays: [nom dans l'adresse, 1 français + 2 anglais]) et « radios » (flux = adresse https du direct ; vide : seulement un lien vers le site). « nom », « ville » et « texte » peuvent porter trois langues : "fr|en|ar".
    mots.json : par langue, [mot, définition courte (16 caractères environ, pour les mots fléchés), définition complète].
    qui.json : « Qui suis-je ? », g = groupe (p prophète, c compagnon, f femme), nom et 3 indices (i), du plus difficile au plus facile, en [fr, en, ar].
    quiz.json : n = niveau (1 à 3), q = question [fr,en,ar], r = réponses (la première est la bonne, elles sont mélangées à l'affichage), e = explication. */
@@ -2225,11 +2231,16 @@ const W={sr:['Services','Services','خدمات'],
  av:['Avec instruments','With instruments','مع آلات'],sa:['Sans instruments','Without instruments','بدون آلات'],
  san:['Des versions que les chanteurs annoncent eux-mêmes sans instruments.','Versions that the singers themselves present as having no instruments.','نسخ يعلن المنشدون أنفسهم أنها بدون آلات.'],
  yt:['Les anachid s’ouvrent sur YouTube, avec internet.','Nasheeds open on YouTube, with internet.','تُفتح الأناشيد في يوتيوب، وتحتاج إلى الإنترنت.'],
- nv:['Nouvelles','News','أخبار'],nvd:['Politique, Québec et Canada, communauté','Politics, Quebec and Canada, community','السياسة، كيبك وكندا، الجالية'],
+ nv:['Nouvelles','News','أخبار'],nvd:['Le monde, votre pays, la communauté','The world, your country, the community','العالم وبلدك والجالية'],
  monde:['Monde','World','العالم'],ici:['Québec et Canada','Quebec & Canada','كيبك وكندا'],communaute:['Communauté','Community','الجالية'],
  nvi:['Les titres viennent directement des médias, avec internet.','Headlines come straight from the media, with internet.','تأتي العناوين مباشرة من وسائل الإعلام، وتحتاج إلى الإنترنت.'],
  at:['Chargement…','Loading…','جارٍ التحميل…'],nve:['Les titres ne peuvent pas s’afficher ici pour le moment.','Headlines cannot be shown here right now.','لا يمكن عرض العناوين هنا حاليًا.'],si:['Ouvrir le site','Open the site','فتح الموقع'],
- ra:['Radio','Radio','راديو'],rad:['Des radios de la communauté, en direct','Community radio stations, live','إذاعات الجالية، بث مباشر'],
+ ra:['Radio','Radio','راديو'],rad:['Votre pays, un autre pays, ou la communauté','Your country, another country, or the community','بلدك أو بلد آخر أو الجالية'],
+ pay:['Choisir le pays','Choose the country','اختر البلد'],chg:['Changer de pays','Change country','تغيير البلد'],cpa:['Chercher un pays','Search for a country','ابحث عن بلد'],icp:['Le pays où je suis','The country I am in','البلد الذي أنا فيه'],npa:['Aucun pays trouvé.','No country found.','لم يُعثر على أي بلد.'],
+ nps:['Pas encore de journal pour ce pays. Choisissez un autre pays, ou regardez les nouvelles du monde.','No news source for this country yet. Choose another country, or see the world news.','لا يوجد بعد مصدر أخبار لهذا البلد. اختر بلدًا آخر أو تصفح أخبار العالم.'],
+ cra:['Chercher une radio','Search for a station','ابحث عن إذاعة'],tou2:['Toutes','All','الكل'],isl:['Coran et islam','Quran and Islam','القرآن والإسلام'],plu:['Afficher plus','Show more','عرض المزيد'],nra:['Aucune radio trouvée.','No station found.','لم يُعثر على أي إذاعة.'],
+ rne:['La liste des radios ne répond pas. Vérifiez internet, puis réessayez.','The station list is not responding. Check the internet, then try again.','قائمة الإذاعات لا تستجيب. تحقق من الإنترنت ثم حاول مرة أخرى.'],ree:['Réessayer','Try again','إعادة المحاولة'],
+ rbs:['Liste publique Radio Browser, remplie par ses utilisateurs.','Public Radio Browser list, filled in by its users.','قائمة Radio Browser العامة، يملؤها مستخدموها.'],
  rai:['La radio continue quand vous fermez cette fenêtre.','The radio keeps playing when you close this window.','يستمر الراديو عند إغلاق هذه النافذة.'],
  ec:['Écouter','Listen','استماع'],ar:['Arrêter','Stop','إيقاف'],di:['En direct','Live','بث مباشر'],rs:['À écouter sur le site de la radio','Listen on the station’s website','الاستماع على موقع الإذاعة'],
  rer:['Cette radio ne répond pas. Essayez son site.','This station is not responding. Try its website.','هذه الإذاعة لا تستجيب. جرّب موقعها.'],
@@ -2283,7 +2294,7 @@ const APPS=[{ic:'🧰',lien:'https://dalilmontreal.ca',nom:['Dalil Montréal','D
  texte:['Trouver un mécanicien, un électricien, un prof… de la communauté, dans le Grand Montréal','Find a mechanic, an electrician, a tutor… from the community, across Greater Montréal','ابحث عن ميكانيكي أو كهربائي أو أستاذ… من الجالية في مونتريال الكبرى']}];
 window.__srvBtn=()=>`<button type="button" class="notb srvb" aria-label="${w('sr')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>`;
 // Chaque page : [titre, page précédente, dessin]
-const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','qm',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio],cr:['cr','je',()=>mots('cr')],cg:['cr','cr',()=>motsGrille('cr')],fl:['fl','je',()=>mots('fl')],fg:['fl','fl',()=>motsGrille('fl')],mm:['mm','je',()=>mots('mm')],mg:['mm','mm',meles],df:['df','menu',defi],qm:['qz','menu',quizMenu],fa:['fa','qm',famille],fq:['fa','fa',familleQ],qs:['qs','qm',quiSuisJe],vr:['vr','qm',verset],vq:['vr','vr',versetQ],ec:['ec','je',()=>plMenu('ec')],eg:['ec','ec',()=>plJeu('ec')],da:['da','je',()=>plMenu('da')],dg:['da','da',()=>plJeu('da')],cl:['cl','je',coloriages],co:['cl','cl',colorie]};
+const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','qm',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio],pn:['pay','nv',()=>choixPays('n')],pr:['pay','ra',()=>choixPays('r')],cr:['cr','je',()=>mots('cr')],cg:['cr','cr',()=>motsGrille('cr')],fl:['fl','je',()=>mots('fl')],fg:['fl','fl',()=>motsGrille('fl')],mm:['mm','je',()=>mots('mm')],mg:['mm','mm',meles],df:['df','menu',defi],qm:['qz','menu',quizMenu],fa:['fa','qm',famille],fq:['fa','fa',familleQ],qs:['qs','qm',quiSuisJe],vr:['vr','qm',verset],vq:['vr','vr',versetQ],ec:['ec','je',()=>plMenu('ec')],eg:['ec','ec',()=>plJeu('ec')],da:['da','je',()=>plMenu('da')],dg:['da','da',()=>plJeu('da')],cl:['cl','je',coloriages],co:['cl','cl',colorie]};
 function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('dvh').textContent=w(V[k][0]);$('dvx').setAttribute('aria-label',w('x'));$('dvb').setAttribute('aria-label',w('b'));$('dvb').textContent='‹';$('dvb').hidden=!V[k][1];V[k][2]();L.scrollTop=0}
 const on=(s,f)=>L.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
 const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${w(d)}</span></button>`;
@@ -2407,21 +2418,36 @@ async function rss(url){const c=get(FIL,{})[url];if(c&&Date.now()-c.t<FRAIS&&Dat
   else{const r=await fetch(url,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});if(!r.ok)throw r.status;x=await r.text()}
   const P=new DOMParser,D=P.parseFromString(String(x).trim(),'text/xml'),v=(e,n)=>{const c=[...e.children].find(c=>c.nodeName===n);return c?c.textContent.trim():''};
   const a=[...D.querySelectorAll('item')].map(e=>({t:P.parseFromString(v(e,'title'),'text/html').body.textContent.trim(),l:v(e,'link'),d:Date.parse(v(e,'pubDate')||v(e,'dc:date'))||0})).filter(e=>e.t&&/^https?:\/\//.test(e.l)).sort((a,b)=>b.d-a.d).slice(0,4);
-  if(!a.length)throw 0;const m=get(FIL,{});m[url]={t:Date.now(),a};put(FIL,m);return a}
+  if(!a.length)throw 0;const m=get(FIL,{});for(const k in m)if(Date.now()-m[k].t>1728e5)delete m[k];m[url]={t:Date.now(),a};put(FIL,m);return a}
  catch(e){if(c)return c.a;throw e}}
 function age(d){if(!d)return '';const m=Math.min(0,Math.round((d-Date.now())/6e4)),h=Math.round(m/60),j=Math.round(h/24),f=new Intl.RelativeTimeFormat(['fr','en','ar-u-nu-latn'][li()],{numeric:'auto'});return m>-60?f.format(m,'minute'):h>-24?f.format(h,'hour'):f.format(j,'day')}
-function nouvelles(){const n=tour,lg=['fr','en','ar'][li()];L.innerHTML='';load('nouvelles.json').then(({sources})=>{if(n!==tour)return;
+/* Pays : celui du téléphone vient de son fuseau horaire (rien n'est envoyé) ; zgenda-pays = {n: pays choisi pour les nouvelles, r: pour les radios} */
+const PY=get('zgenda-pays',{}),SOUVENT='CA MA DZ TN SN FR BE ES US EG TR LB ML CI'.split(' ');
+const drapeau=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))),nomPays=c=>{try{return new Intl.DisplayNames([['fr','en','ar'][li()]],{type:'region'}).of(c)||c}catch(e){return c}};
+const paysIci=()=>load('pays.json').then(P=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return Object.keys(P).find(c=>P[c].split(' ').includes(z))||'CA'});
+function sourcesPays({sources,allafrica},c){const S=sources.filter(s=>s.pays===c),a=allafrica[c];
+ if(a)[['fr',1],['en',2]].forEach(([l,b])=>{if(a[1]&b)S.push({langue:l,nom:`allAfrica – ${l==='fr'?'français':'English'}`,site:`https://${l==='fr'?'fr.':''}allafrica.com/${a[0]}/`,rss:`https://${l==='fr'?'fr.':''}allafrica.com/tools/headlines/rdf/${a[0]}/headlines.rdf`})});return S}
+const bPays=c=>`<button class="dvk pay" data-pays><span aria-hidden="true">${drapeau(c)}</span> <bdi>${esc(nomPays(c))}</bdi> <small>${w('chg')}</small></button>`;
+function choixPays(k){const n=tour;L.innerHTML='';Promise.all([paysIci(),load('pays.json'),load('nouvelles.json')]).then(([ici,P,N])=>{if(n!==tour)return;
+ const C=Object.keys(P).filter(c=>k==='r'||sourcesPays(N,c).length),pl=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا'),T=C.map(c=>({c,t:nomPays(c)})).sort((a,b)=>a.t.localeCompare(b.t,['fr','en','ar'][li()]));
+ L.innerHTML=`<input class="fai" type="search" id="pcq" placeholder="${w('cpa')}" aria-label="${w('cpa')}" autocomplete="off"><div id="pcl"></div>`;
+ const b=({c,t},s='')=>`<button class="dvk pay" data-c="${c}"><span aria-hidden="true">${drapeau(c)}</span> <bdi>${esc(t)}</bdi>${s?` <small>${s}</small>`:''}</button>`,
+  liste=q=>{const tt=T.filter(x=>pl(x.t).includes(q)||x.c.toLowerCase()===q),haut=q?[]:[ici,...SOUVENT.filter(c=>c!==ici)].filter(c=>C.includes(c));
+   $('pcl').innerHTML=(haut.length?haut.map(c=>b(T.find(x=>x.c===c),c===ici?w('icp'):'')).join('')+'<hr>':'')+(tt.map(x=>b(x)).join('')||`<p class="dvi">${w('npa')}</p>`);
+   on('[data-c]',e=>{const c=e.dataset.c;if(c===ici)delete PY[k];else PY[k]=c;put('zgenda-pays',PY);if(k==='n')cat='ici';else rt='pays';go(k==='n'?'nv':'ra')})};
+ liste('');$('pcq').oninput=e=>liste(pl(e.target.value.trim()))}).catch(erreur(n))}
+function nouvelles(){const n=tour,lg=['fr','en','ar'][li()];L.innerHTML='';Promise.all([load('nouvelles.json'),paysIci()]).then(([N,ici])=>{if(n!==tour)return;const pays=PY.n||ici,nomIci=pays==='CA'?w('ici'):nomPays(pays);
  // Les médias dans la langue de l'application passent en premier
- const M=sources.filter(s=>s.cat===cat).sort((a,b)=>(b.langue===lg)-(a.langue===lg));
- L.innerHTML=`<div class="dvt dvt3" role="tablist">${['monde','ici','communaute'].map(k=>`<button role="tab" aria-selected="${cat===k}" class="${cat===k?'on':''}" data-ct="${k}">${w(k)}</button>`).join('')}</div><p class="dvi">${w('nvi')}</p>`
- +M.map(s=>`<div class="dvc dvn"><h4><span dir="auto">${esc(tri(s.nom))}</span>${lien(s.site,w('si'))}</h4><div class="dvl"><p class="dvi">${w('at')}</p></div></div>`).join('');
- on('[data-ct]',b=>{cat=b.dataset.ct;go('nv')});
+ const M=(cat==='ici'?sourcesPays(N,pays):N.sources.filter(s=>s.cat===cat)).sort((a,b)=>(b.langue===lg)-(a.langue===lg));
+ L.innerHTML=`<div class="dvt dvt3" role="tablist">${['monde','ici','communaute'].map(k=>`<button role="tab" aria-selected="${cat===k}" class="${cat===k?'on':''}" data-ct="${k}">${k==='ici'?esc(nomIci):w(k)}</button>`).join('')}</div>${cat==='ici'?bPays(pays):''}<p class="dvi">${w(M.length?'nvi':'nps')}</p>`
+ +M.map(s=>`<div class="dvc dvn"><h4><span dir="auto">${esc(tri(s.nom))}</span>${lien(s.site,w('si'))}</h4><div class="dvl"><p class="dvi">${w('at')}</p></div></div>`).join('')+(M.length?'':`<button class="dvk go" data-ct="monde">${w('monde')}</button>`);
+ on('[data-ct]',b=>{cat=b.dataset.ct;go('nv')});on('[data-pays]',()=>go('pn'));
  M.forEach((s,k)=>{const z=L.querySelectorAll('.dvn .dvl')[k];rss(s.rss).then(a=>{if(n===tour)z.innerHTML=a.map(e=>lien(e.l,`<span dir="auto" lang="${s.langue}">${esc(e.t)}<small dir="auto">${esc(age(e.d))}</small></span>`)).join('')}).catch(()=>{if(n===tour)z.innerHTML=`<p class="dvi">${w('nve')}</p>`})})
- }).catch(()=>{if(n===tour)L.innerHTML=`<p class="dvi">${w('er')}</p>`})}
+ }).catch(erreur(n))}
 /* Radio : rd = lecteur, rc = radio choisie, re = état (at = chargement, di = en direct, rer = erreur) */
 let rd=null,rc=null,re='';
 function etat(e){re=e;const p=$('divrad'),joue=!!rc&&e!=='rer';p.hidden=!joue;if(joue){p.lastChild.textContent=tri(rc.nom);p.setAttribute('aria-label',w('ar')+' : '+tri(rc.nom))}
- if(vue==='ra')L.querySelectorAll('.dvra').forEach(d=>{const moi=!!rc&&d.dataset.r===rc.nom,b=d.querySelector('button'),m=d.querySelector('em');if(!b)return;const on=moi&&joue;b.classList.toggle('on',on);b.textContent=on?'⏹':'▶';b.setAttribute('aria-label',w(on?'ar':'ec')+' : '+tri(d.dataset.r));m.textContent=moi&&e?w(e):'';m.className=e==='rer'?'no':''})}
+ if(vue==='ra')L.querySelectorAll('.dvra').forEach(d=>{const moi=!!rc&&d.dataset.r===rc.flux,b=d.querySelector('button'),m=d.querySelector('em');if(!b)return;const on=moi&&joue;b.classList.toggle('on',on);b.textContent=on?'⏹':'▶';b.setAttribute('aria-label',w(on?'ar':'ec')+' : '+d.dataset.n);m.textContent=moi&&e?w(e):'';m.className=e==='rer'?'no':''})}
 function stopRadio(){const a=rd;rd=null;rc=null;if(a){a.pause();a.removeAttribute('src');a.load()}if(navigator.mediaSession)navigator.mediaSession.metadata=null;etat('')}
 function ecoute(s){stopRadio();try{window.__qrStop&&__qrStop();window.__sayStop&&__sayStop()}catch(e){}
  const a=rd=new Audio;rc=s;const rate=()=>{if(rd===a){clearTimeout(tm);rd=null;a.pause();etat('rer')}},tm=setTimeout(rate,25000);
@@ -2431,10 +2457,32 @@ function ecoute(s){stopRadio();try{window.__qrStop&&__qrStop();window.__sayStop&
 // Un autre son de l'application (adhan, récitation…) arrête la radio
 const jouer=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(rd&&this!==rd)stopRadio();return jouer.call(this)};
 $('divrad').onclick=stopRadio;
-function radio(){const n=tour;L.innerHTML='';load('nouvelles.json').then(({radios})=>{if(n!==tour)return;
- L.innerHTML=`<p class="dvi">${w('rai')}</p>`+radios.map(s=>`<div class="dvra" data-r="${esc(s.nom)}">${s.flux?'<button type="button"></button>':lien(s.site,'↗',` class="dvrs" aria-label="${esc(w('si')+' : '+tri(s.nom))}"`)}<div><b dir="auto">${esc(tri(s.nom))}</b>${esc(tri(s.ville))} · ${esc(tri(s.texte))}<br>${lien(s.site,w(s.flux?'si':'rs'))}${s.flux?'<em aria-live="polite"></em>':''}</div></div>`).join('');
- L.querySelectorAll('.dvra button').forEach(b=>b.onclick=()=>{const s=radios.find(s=>s.nom===b.parentNode.dataset.r);rc===s&&rd?stopRadio():ecoute(s)});etat(re)
- }).catch(()=>{if(n===tour)L.innerHTML=`<p class="dvi">${w('er')}</p>`})}
+const ligneRadio=s=>`<div class="dvra" data-r="${esc(s.flux)}" data-n="${esc(tri(s.nom))}">${s.flux?'<button type="button"></button>':lien(s.site,'↗',` class="dvrs" aria-label="${esc(w('si')+' : '+tri(s.nom))}"`)}<div><b dir="auto">${esc(tri(s.nom))}</b><span dir="auto">${esc([s.ville,s.texte].filter(Boolean).map(tri).join(' · '))}</span>${s.site?'<br>'+lien(s.site,w(s.flux?'si':'rs')):''}${s.flux?'<em aria-live="polite"></em>':''}</div></div>`;
+const brancheRadios=R=>{L.querySelectorAll('.dvra button').forEach(b=>b.onclick=()=>{const s=R.find(s=>s.flux===b.parentNode.dataset.r);rc&&rc.flux===s.flux&&rd?stopRadio():ecoute(s)});etat(re)};
+// Annuaire public Radio Browser : seul le code du pays (et le nom cherché) est envoyé. Les adresses http sont écartées : le téléphone refuse de les lire.
+const RBS=['de1','fi1','de2','all'],RBM={};let rt='pays';
+async function annuaire(c,q=''){const k=c+'|'+q;if(RBM[k])return RBM[k];
+ for(let j=0;j<RBS.length;j++)try{const r=await fetch(`https://${RBS[j]}.api.radio-browser.info/json/stations/search?countrycode=${c}${q?'&name='+encodeURIComponent(q):''}&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=300`,{signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined,referrerPolicy:'no-referrer'});if(!r.ok)throw r.status;
+   const vus=new Set,R=(await r.json()).map(x=>({nom:String(x.name).replace(/\|/g,'-').replace(/\s+/g,' ').trim().slice(0,70),ville:x.state||'',texte:String(x.tags||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,3).join(', ').replace(/\|/g,'-').slice(0,60),mots:(x.name+' '+x.tags).toLowerCase(),site:/^https?:\/\//.test(x.homepage)?x.homepage:'',flux:x.url_resolved||x.url}))
+    .filter(x=>{const id=x.nom.toLowerCase();return x.nom&&/^https:\/\//.test(x.flux)&&!/\b(adult|erotic|porn|xxx|sex)/.test(x.mots)&&!vus.has(id)&&!vus.has(x.flux)&&vus.add(id)&&vus.add(x.flux)});
+   if(j)RBS.unshift(...RBS.splice(j,1));return RBM[k]=R}catch(e){}
+ throw 0}
+const ISLAM=/quran|qur'an|coran|kor[ae]n|islam|mosqu|masjid|sunna|muslim|musulman|قرآن|قران|القرآن|إسلام|اسلام|تلاوة/;
+function radio(){const n=tour;L.innerHTML='';Promise.all([load('nouvelles.json'),paysIci()]).then(([{radios},ici])=>{if(n!==tour)return;const pays=PY.r||ici;
+ L.innerHTML=`<div class="dvt" role="tablist">${['pays','com'].map(k=>`<button role="tab" aria-selected="${rt===k}" class="${rt===k?'on':''}" data-rt="${k}">${k==='pays'?esc(nomPays(pays)):w('communaute')}</button>`).join('')}</div><div id="rat"></div><div id="ral"></div>`;
+ on('[data-rt]',b=>{rt=b.dataset.rt;go('ra')});
+ if(rt==='com'){$('ral').innerHTML=`<p class="dvi">${w('rai')}</p>`+radios.map(ligneRadio).join('');return brancheRadios(radios)}
+ $('rat').innerHTML=bPays(pays)+`<input class="fai" type="search" placeholder="${w('cra')}" aria-label="${w('cra')}" autocomplete="off"><div id="raf"></div>`;on('[data-pays]',()=>go('pr'));
+ let R=[],isl=false,nb=30,q='',att=0;const ch=L.querySelector('.fai');
+ const liste=()=>{const m=q.toLowerCase(),I=R.filter(s=>ISLAM.test(s.mots)),F=(isl?I:R).filter(s=>!m||s.mots.includes(m)||s.nom.toLowerCase().includes(m));
+  $('raf').innerHTML=I.length?`<div class="dvt" role="group">${[0,1].map(j=>`<button aria-pressed="${+isl===j}" class="${+isl===j?'on':''}" data-is="${j}">${w(j?'isl':'tou2')}</button>`).join('')}</div>`:'';
+  $('ral').innerHTML=F.slice(0,nb).map(ligneRadio).join('')+(F.length>nb?`<button class="dvk" data-pl>${w('plu')}</button>`:'')+(F.length?'':`<p class="dvi">${w('nra')}</p>`)+`<p class="dvi">${w('rai')}<br><small>${lien('https://www.radio-browser.info/',w('rbs'))}</small></p>`;
+  on('[data-is]',b=>{isl=b.dataset.is==='1';nb=30;liste()});on('[data-pl]',()=>{nb+=40;liste()});brancheRadios(F)};
+ const charge=x=>{const a=++att;if(!R.length)$('ral').innerHTML=`<p class="dvi">${w('at')}</p>`;return annuaire(pays,x).then(r=>{if(n!==tour||a!==att)return;R=x?[...R,...r.filter(s=>!R.some(t=>t.flux===s.flux))]:r;liste()}).catch(()=>{if(n!==tour||a!==att||R.length)return;$('ral').innerHTML=`<p class="dvi">${w('rne')}</p><button class="dvk go" data-re>${w('ree')}</button>`;on('[data-re]',()=>charge(''))})};
+ let mn=0,grand=false;charge('').then(()=>{grand=R.length>150});
+ // Pays aux très nombreuses radios : la recherche interroge aussi l'annuaire
+ ch.oninput=()=>{q=ch.value.trim();nb=30;clearTimeout(mn);if(R.length)liste();if(grand&&q.length>2)mn=setTimeout(()=>{if(n===tour)charge(q)},600)}
+ }).catch(erreur(n))}
 /* Échecs (ec) et dames (da) : les règles et l'adversaire sont dans plateau.js. zgenda-plateau = {jeu: {m: 'tel' | 'duo', lv, cote: 1 blancs | -1 noirs, cs: coups joués}} */
 const PL=get('zgenda-plateau',{}),plOpt=get('zgenda-plateau-choix',{m:'tel',lv:0,c:0});let plM=null,plW=null,plN=0,plAtt=null,plS=null;
 const moteur=()=>window.PLATEAU?Promise.resolve():plM||(plM=new Promise((ok,non)=>{const e=document.createElement('script');e.src='plateau.js';e.onload=ok;e.onerror=()=>{plM=null;e.remove();non()};document.head.append(e)}));
