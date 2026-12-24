@@ -1,7 +1,6 @@
 /* Maths, 3e année du primaire : nombres jusqu'à 10 000, tables, fractions, mesures, selon la progression du Québec. */
 (()=>{const m=V.mot,{nom,pose,uniq,nb,fr}=V,s=(n,x)=>n>1?x+'s':x,H=l=>`<div class="l">${l}</div>`;
-/* choix de nombres, écrits avec l'espace des milliers */
-const N=(r,l)=>({r:nb(r),c:uniq(l,r).map(nb)});
+const N=V.choix,RECT=V.rect;
 const PR=[['Sami','il'],['Adam','il'],['Lina','elle'],['Yasmine','elle'],['Nour','elle'],['Ilyas','il']],maj=x=>x[0].toUpperCase()+x.slice(1),que=x=>/^[AEIOUY]/.test(x)&&x!=='Yasmine'?'qu’'+x:'que '+x;
 const table=(A,q)=>i=>{const a=UN(A),b=R(2,10),r=a*b;return i%4===3?{q:'Quel nombre est caché ?',d:`${a} fois quelque chose égale ${r}. Quel nombre est caché ?`,v:m(`${a} × ❓ = ${r}`),r:b,p:true,x:`${a} × ${b} = ${r}`}:{q:`${i%2?b:a} × ${i%2?a:b} = ?`,r,...(i<2?{c:uniq([r+a,r-a,r+1,a+b],r)}:{p:true}),x:q(a,b,r)}};
 const tab=l=>V.table([['milliers','centaines','dizaines','unités'],l]);
@@ -150,5 +149,4 @@ COURS('maths-3',{lecons:[
   if(k===2){const j=R(0,2),t=n[0]+n[1]+n[2];return {q:`Combien de chances a-t-on de piger une bille ${C[j][1]} ?`,v,r:`${n[j]} sur ${t}`,c:[...new Set([`${n[(j+1)%3]} sur ${t}`,`${n[j]} sur ${t+1}`,`${t} sur ${n[j]}`])].slice(0,3),x:`${n[j]} ${s(n[j],'bille')} ${s(n[j],C[j][1])} sur ${t} billes en tout.`}}
   return UN([['On lance un dé. Obtenir un nombre pair ou obtenir un 6 : qu’est-ce qui est le plus probable ?','un nombre pair','un 6','les deux pareil',{x:'Il y a 3 nombres pairs : 2, 4 et 6. Il y a un seul 6.'}],['On lance un dé. Obtenir un 2 ou obtenir un 5 : qu’est-ce qui est le plus probable ?','les deux pareil','un 2','un 5'],['On lance deux pièces. Combien de résultats différents y a-t-il ?','4','2','3','6',{x:'Pile pile, pile face, face pile, face face.'}],['On lance un dé. Obtenir un nombre de 1 à 6, c’est…','certain','possible','impossible']])}}
 ]})
-function RECT(a,b){const c=22,w=a*c,h=b*c;return V.svg(w+92,h+38,`<rect x="8" y="26" width="${w}" height="${h}" fill="${V.C}" stroke="${V.B}" stroke-width="3"/><text x="${8+w/2}" y="18" font-size="16" font-weight="700" text-anchor="middle">${a} cm</text><text x="${16+w}" y="${32+h/2}" font-size="16" font-weight="700">${b} cm</text>`,'rectangle')}
 })();

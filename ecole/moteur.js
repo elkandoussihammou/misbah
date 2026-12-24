@@ -8,7 +8,7 @@ const LIV={};const COURS=(id,o)=>{LIV[id]=o};
 let P={};try{P=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
 const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(P))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const T=s=>esc(String(s).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/ ([×÷]) /g,'\u00a0$1\u00a0').replace(/ ([=+−]) (?=[\d{?])/g,' $1\u00a0').replace(/(^|\s)-(?=[a-zà-ÿ])/g,'$1\u2011')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const T=s=>esc(String(s).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/ ([×÷]) /g,'\u00a0$1\u00a0').replace(/ ([=+−]) (?=[\d{?])/g,' $1\u00a0').replace(/(^|\s)-(?=[a-zà-ÿ])/g,'$1\u2011').replace(/(\d) (?=\d{3}(?!\d)|[$%])/g,'$1\u00a0').replace(/\((−?\d+), (−?\d+)\)/g,'($1,\u00a0$2)')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
 /* Voix */
 let hote=null;try{if(parent!==window&&parent.__dire)hote=parent}catch(e){}
 const nat=!!(hote&&hote.Capacitor&&hote.Capacitor.isNativePlatform&&hote.Capacitor.isNativePlatform()),web='speechSynthesis' in window;
@@ -30,7 +30,7 @@ const auto=()=>{if(redis&&lirait())redis()};
 let retour=null;
 const etoile=on=>`<svg viewBox="0 0 24 24" class="${on?'on':'off'}" aria-hidden="true"><path d="M12 1.5l3.1 3h4.4v4.4l3 3.1-3 3.1v4.4h-4.4l-3.1 3-3.1-3H4.5v-4.4l-3-3.1 3-3.1V4.5h4.4z"/></svg>`;
 const etoiles=(n,g)=>`<span class="et${g?' gr':''}" role="img" aria-label="${n} étoile${n>1?'s':''} sur 3">${[0,1,2].map(i=>etoile(i<n)).join('')}</span>`;
-function vue(titre,html,ret,cl){tais();redis=null;$('titre').textContent=titre;document.title=titre+' – L’école de Misbah';retour=ret;$('ret').hidden=!ret;pg.innerHTML=`<div class="c ${cl||''}">${html}</div>`;pg.scrollTop=0;$('son').hidden=!cours;peintSon();return pg.firstChild}
+function vue(titre,html,ret,cl){tais();redis=null;$('titre').textContent=titre.replace(/(^|\s)-(?=[a-zà-ÿ])/g,'$1\u2011');document.title=titre+' – L’école de Misbah';retour=ret;$('ret').hidden=!ret;pg.innerHTML=`<div class="c ${cl||''}">${html}</div>`;pg.scrollTop=0;$('son').hidden=!cours;peintSon();return pg.firstChild}
 const adr=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
 function accueil(){cours=null;an=null;adr('');const g=[...new Set(ANNEES.map(a=>a.g))];
  vue('L’école de Misbah',g.map(x=>`<h2>${x}</h2><div class="annees">${ANNEES.filter(a=>a.g===x).map(a=>`<button type="button" data-a="${a.id}"><b>${T(a.n)}</b><span>${x==='Primaire'?'année':'secondaire'}</span></button>`).join('')}</div>`).join('')+(ANNEES.length<10?'<p class="petit" style="margin-top:14px">Les autres années arrivent bientôt.</p>':'')+pied(),null);
@@ -67,7 +67,7 @@ function quiz(i){const l=i===null?null:cours.lecons[i],qs=l?tire(l,N):MEL(MEL(co
    z.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(fini)return;if(b.dataset.v===String(q.o[p])){lg.insertAdjacentHTML('beforeend',`<span>${T(q.o[p])}</span>`);b.disabled=true;p++;z.querySelectorAll('.faux').forEach(x=>x.classList.remove('faux'));if(p===q.o.length)suite(true)}else{b.classList.add('faux');rates++;if(rates>2){lg.innerHTML=q.o.map(x=>`<span>${T(x)}</span>`).join('');z.lastChild.hidden=true;suite(false)}}})}
   else if(q.p){let s='';const r=String(q.r),ex=[...new Set(r.replace(/[\d\s]/g,''))];z.innerHTML=`<div class="saisie" aria-live="polite">&nbsp;</div><div class="pave">${[1,2,3,4,5,6,7,8,9,ex[0]||'',0,'⌫',...ex.slice(1)].map(x=>x===''?'<span></span>':`<button type="button" data-k="${x}"${x==='⌫'?' aria-label="Effacer"':''}>${x}</button>`).join('')}<button type="button" class="ok">Valider</button></div>`;const a=z.firstChild,voir=()=>a.textContent=s||'\u00a0';
    z.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(fini)return;const x=b.dataset.k;s=x==='⌫'?s.slice(0,-1):s.length<12?s+x:s;voir()});
-   z.querySelector('.ok').onclick=()=>{if(fini||!s)return;if(s===r.replace(/\s/g,'')){z.lastChild.hidden=true;suite(true)}else if(++rates>1){z.lastChild.hidden=true;s=r;voir();suite(false)}else{s='';voir();encore()}}}
+   z.querySelector('.ok').onclick=()=>{if(fini||!s)return;const sz=x=>/,/.test(x)?x.replace(/,?0+$/,''):x;if(sz(s)===sz(r.replace(/\s/g,''))){z.lastChild.hidden=true;suite(true)}else if(++rates>1){z.lastChild.hidden=true;s=r;voir();suite(false)}else{s='';voir();encore()}}}
   else{const c=MEL([q.r,...q.c.slice(0,3)].map(String)),lg=Math.max(...c.map(x=>x.replace(/[{}*]/g,'').length));z.innerHTML=`<div class="rep${lg>16?' un':lg<7?' gros':''}">${c.map(x=>`<button type="button" data-v="${esc(x)}">${T(x)}</button>`).join('')}</div>`;
    const f=()=>z.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.v===String(q.r))b.classList.add('bon')});
    z.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(fini||b.disabled)return;if(b.dataset.v===String(q.r)){f();suite(true)}else{b.classList.add('faux');b.disabled=true;if(++rates>1||c.length<3){f();suite(false)}else encore()}})}

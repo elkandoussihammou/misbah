@@ -38,7 +38,7 @@ const frac=(n,d,rond)=>{if(rond){let p='';for(let i=0;i<d;i++){const a=i*2*Math.
 const regle=(n,max=10,a=0)=>{const s=30;let d=`<rect x="${12+a*s}" y="6" width="${n*s}" height="16" rx="5" fill="${O}" stroke="#8a5a10"/><rect x="2" y="30" width="${max*s+20}" height="38" rx="4" fill="#fff" stroke="${B}" stroke-width="2"/>`;for(let i=0;i<=max;i++){d+=`<path d="M${12+i*s} 30v13" stroke="${T}" stroke-width="2"/><text x="${12+i*s}" y="60" font-size="14" text-anchor="middle">${i}</text>`;if(i<max)for(let k=1;k<10;k++)d+=`<path d="M${12+i*s+k*s/10} 30v${k===5?9:6}" stroke="${T}" stroke-width=".7"/>`}return svg(max*s+24,72,d,'règle')};
 const cubes=n=>{let d=`<rect x="4" y="4" width="${n*28}" height="15" rx="6" fill="${O}" stroke="#8a5a10"/>`;for(let i=0;i<n;i++)d+=`<rect x="${4+i*28}" y="28" width="28" height="28" fill="${C}" stroke="${B}" stroke-width="2"/>`;return svg(n*28+8,60,d,'cubes')};
 const rangees=(e,r,c)=>`<div class="grille" style="grid-template-columns:repeat(${c},auto)">${(`<span>${e}</span>`).repeat(r*c)}</div>`;
-const table=(l,tete=true)=>`<table>${l.map((r,i)=>`<tr>${r.map(x=>tete&&!i?`<th>${x}</th>`:`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const table=(l,tete=true)=>`<table>${l.map(r=>r.map(x=>String(x).replace(/(\d) (?=\d{3}|[$%])/g,'$1\u00a0'))).map((r,i)=>`<tr>${r.map(x=>tete&&!i?`<th>${x}</th>`:`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
 const fin=t=>String(t).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
 const mot=t=>`<span class="mot">${fin(t)}</span>`,lire=t=>`<div class="lecture">${fin(t)}</div>`;
 const NU=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],ND=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
@@ -59,16 +59,35 @@ const repere=(pts,w=6,h=5)=>{const c=38,X=x=>28+x*c,Y=y=>14+(h-y)*c;let d='';for
  for(let y=0;y<=h;y++)d+=`<path d="M${X(0)} ${Y(y)}H${X(w)}" stroke="${y?'#c9b98a':T}" stroke-width="${y?1:2.5}"/>`+(y?`<text x="14" y="${Y(y)+5}" font-size="15" text-anchor="middle">${y}</text>`:'');
  for(const k in pts){const [x,y]=pts[k];d+=`<circle cx="${X(x)}" cy="${Y(y)}" r="6.5" fill="#c0392b"/><text x="${X(x)+15}" y="${Y(y)-8}" font-size="18" font-weight="700" text-anchor="middle" fill="${B}">${k}</text>`}return svg(X(w)+26,Y(0)+28,d,'plan cartésien')};
 const angle=(a,rot=0,car=false)=>{const p=(t,l)=>{t=(t+rot)*Math.PI/180;return `${(80+l*Math.cos(t)).toFixed(1)} ${(80-l*Math.sin(t)).toFixed(1)}`};return svg(160,160,`<path d="M${p(0,72)}L80 80L${p(a,72)}" fill="none" stroke="${B}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`+(car?`<path d="M${p(0,18)}L${p(45,25.5)}L${p(90,18)}" fill="none" stroke="#c0392b" stroke-width="2.5"/>`:`<path d="M${p(0,24)}A24 24 0 0 0 ${p(a,24)}" fill="none" stroke="#c0392b" stroke-width="2.5"/>`),'angle')};
-return {nom,pose,uniq,nb,fr,cases,repere,angle,svg,objets,dix,blocs,droite,figure,solide,horloge,bandes,frac,regle,cubes,rangees,table,mot,lire,FIG:Object.keys(F),SOL:Object.keys(S),B,C,O,T}})();
+/* réponse et mauvais choix numériques, avec l'espace des milliers */
+const choix=(r,l)=>({r:nb(r),c:uniq(l,r).map(nb)});
+const rect=(a,b,u='cm',ec=22)=>{const w=a*ec,h=b*ec;return svg(w+92,h+38,`<rect x="8" y="26" width="${w}" height="${h}" fill="${C}" stroke="${B}" stroke-width="3"/><text x="${8+w/2}" y="18" font-size="16" font-weight="700" text-anchor="middle">${a} ${u}</text><text x="${16+w}" y="${32+h/2}" font-size="16" font-weight="700">${b} ${u}</text>`,'rectangle')};
+/* diagramme à ligne brisée : [[nom, nombre], …] */
+const ligne=(l,max,pas=1,titre='')=>{const H=150,p=52,W=56+l.length*p,y=v=>24+H-v/max*H,x=i=>58+i*p;let d=titre?`<text x="${W/2}" y="13" font-size="14" font-weight="700" text-anchor="middle">${titre}</text>`:'';for(let v=0;v<=max;v+=pas)d+=`<path d="M36 ${y(v)}H${W-4}" stroke="#d9cba0"/><text x="30" y="${y(v)+5}" font-size="13" text-anchor="end">${v}</text>`;
+ d+=`<path d="M${l.map((a,i)=>x(i)+' '+y(a[1])).join('L')}" fill="none" stroke="${B}" stroke-width="3"/>`+l.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a[1])}" r="5" fill="#c0392b"/><text x="${x(i)}" y="${24+H+19}" font-size="13" text-anchor="middle">${a[0]}</text>`).join('');return svg(W,24+H+28,d+`<path d="M36 24V${24+H}H${W-4}" fill="none" stroke="${T}" stroke-width="2"/>`,'diagramme à ligne brisée')};
+/* nombre à virgule : dec(3.5,2) → 3,50 */
+const dec=(x,k)=>{const [a,b]=(k===undefined?String(+x.toFixed(6)):x.toFixed(k)).replace('-','−').split('.');return a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')};
+/* choix de nombres à virgule */
+const choixd=(r,l,k)=>({r:dec(r,k),c:[...new Set(l.map(x=>dec(x,k)))].filter(x=>x!==dec(r,k)).slice(0,3)});
+/* plan à quatre quadrants, de −n à n ; poly : listes de points à relier */
+const plan4=(pts,n=5,poly=[])=>{const c=150/n,X=x=>160+x*c,Y=y=>160-y*c;let d='';for(let k=-n;k<=n;k++)d+=`<path d="M${X(k)} 10V310M10 ${Y(k)}H310" stroke="${k?'#dccfa6':T}" stroke-width="${k?1:2.5}"/>`+(k&&(n<7||k%2===0)?`<text x="${X(k)}" y="${Y(0)+16}" font-size="12" text-anchor="middle">${k<0?'−'+-k:k}</text><text x="${X(0)-6}" y="${Y(k)+4}" font-size="12" text-anchor="end">${k<0?'−'+-k:k}</text>`:'');
+ poly.forEach((p,i)=>d+=`<path d="M${p.map(a=>X(a[0])+' '+Y(a[1])).join('L')}Z" fill="${[C,O][i%2]}" fill-opacity=".7" stroke="${B}" stroke-width="2"/>`);
+ for(const k in pts){const [x,y]=pts[k];d+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="#c0392b"/><text x="${X(x)+13}" y="${Y(y)-8}" font-size="17" font-weight="700" text-anchor="middle" fill="${B}">${k}</text>`}return svg(320,320,d,'plan cartésien')};
+/* diagramme circulaire : [[nom, pourcentage], …] */
+const camembert=l=>{let a=0,d='',lg='';l.forEach(([n,p],i)=>{const b=a+p/50*Math.PI,q=t=>`${(75+66*Math.sin(t)).toFixed(1)} ${(75-66*Math.cos(t)).toFixed(1)}`,k=[B,O,'#3c8a62','#a8484e','#7a5aa0'][i%5];d+=`<path d="M75 75L${q(a)}A66 66 0 ${p>50?1:0} 1 ${q(b)}Z" fill="${k}" stroke="#fff" stroke-width="2"/>`;lg+=`<rect x="160" y="${16+i*30}" width="16" height="16" fill="${k}"/><text x="183" y="${29+i*30}" font-size="15">${n}</text>`;a=b});return svg(300,150,d+lg,'diagramme circulaire')};
+return {plan4,camembert,choix,choixd,dec,rect,ligne,nom,pose,uniq,nb,fr,cases,repere,angle,svg,objets,dix,blocs,droite,figure,solide,horloge,bandes,frac,regle,cubes,rangees,table,mot,lire,FIG:Object.keys(F),SOL:Object.keys(S),B,C,O,T}})();
 /* Hasard */
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),UN=l=>l[R(0,l.length-1)],MEL=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=R(0,i);[l[i],l[j]]=[l[j],l[i]]}return l};
 /* trois mauvaises réponses proches d'un nombre */
 const PRES=(r,e=3,min=0,n=3)=>{const s=new Set();let k=0;while(s.size<n&&k++<200){const x=r+R(-e-Math.floor(k/40),e+Math.floor(k/40));if(x!==r&&x>=min)s.add(x)}return [...s]};
 /* Aides des cours de français : phrases à compléter, à observer, textes à lire, conjugaison */
-const FR=(()=>{const trou=(q,l)=>l.map(([p,r,...c])=>{let x='';if(c[c.length-1]&&typeof c[c.length-1]==='object')x=c.pop().x+' ';return [q,r,...c,{v:V.mot(p),d:q+' '+p,x:x+p.replace('…','**'+r+'**')}]});
+const FR=(()=>{const trou=(q,l)=>l.map(([p,r,...c])=>{let x='';if(c[c.length-1]&&typeof c[c.length-1]==='object')x=c.pop().x+' ';return [q,r,...c,{v:V.mot(p.replace(/… ?,/g,'…,').replace(/… ?\.(?!\.)/g,'…\u00a0.')),d:q+' '+p,x:x+(n=>n>2?r.split(', ').reduce((t,z)=>t.replace('…','**'+z+'**'),p):p.replace('…','**'+r+'**'))(p.split('…').length).replace(/\*\* (?=[.,])/g,'**')}]});
 const lecture=(t,...q)=>q.map(([a,...r])=>[a,...r,{v:V.lire(t.replace(/\*\*(.+?)\*\*/,'<b>$1</b>')),d:a}]);
 const dans=(q,l)=>l.map(([p,r,...c])=>[q,r,...c,{v:V.mot(p),d:q+' '+p}]);
 
+/* mots entre ** en couleur ; vue : une question posée sur chaque phrase */
+const enc=t=>t.replace(/\*\*(.+?)\*\*/g,'<b style="color:#c9961c">$1</b>');
+const vue=(q,l)=>l.map(([p,...r])=>{const y=typeof r[r.length-1]==='object'?r.pop():{};return [q,...r,{v:V.mot(enc(p)),d:q+' '+p.replace(/\*\*/g,''),...y}]});
 /* irréguliers : présent, radical de l'imparfait, du futur, participe passé, du subjonctif (je / nous), avec être */
 const I={'être':['suis es est sommes êtes sont','ét','ser','été'],avoir:['ai as a avons avez ont','av','aur','eu'],aller:['vais vas va allons allez vont','all','ir','allé',1],faire:['fais fais fait faisons faites font','fais','fer','fait'],dire:['dis dis dit disons dites disent','dis','dir','dit'],prendre:['prends prends prend prenons prenez prennent','pren','prendr','pris'],venir:['viens viens vient venons venez viennent','ven','viendr','venu',1],voir:['vois vois voit voyons voyez voient','voy','verr','vu'],pouvoir:['peux peux peut pouvons pouvez peuvent','pouv','pourr','pu'],vouloir:['veux veux veut voulons voulez veulent','voul','voudr','voulu'],devoir:['dois dois doit devons devez doivent','dev','devr','dû'],savoir:['sais sais sait savons savez savent','sav','saur','su'],mettre:['mets mets met mettons mettez mettent','mett','mettr','mis'],partir:['pars pars part partons partez partent','part','partir','parti',1]};
 const SJ={'être':'sois sois soit soyons soyez soient',avoir:'aie aies ait ayons ayez aient',aller:'aille ailles aille allions alliez aillent',faire:'fasse fasses fasse fassions fassiez fassent',pouvoir:'puisse puisses puisse puissions puissiez puissent',savoir:'sache saches sache sachions sachiez sachent',vouloir:'veuille veuilles veuille voulions vouliez veuillent'};
@@ -87,5 +106,5 @@ const etreV=v=>!!(I[v]&&I[v][4]);
 const verbe=(vs,t,autres=[],per=[0,1,2,3,4,5])=>{const v=UN(vs),comp=/composé|parfait$/.test(t)&&t!=='imparfait'&&etreV(v),k=UN(comp?[2,5]:per),f=conj(v,t),r=f[k],que=t.startsWith('subj'),p=['je','tu',comp?'il':UN(['il','elle','on']),'nous','vous',comp?'ils':UN(['ils','elles'])][k],
  pre=que?(k===0||k===1||k===3||k===4?'Il faut que '+p:'Il faut qu’'+p):p[0].toUpperCase()+p.slice(1),dev=k===0&&/^[aeiouêéh]/.test(r)?pre.slice(0,-1)+'’':pre+' ',c=[...new Set([...MEL(autres).map(a=>conj(v,a)[k]),...MEL(f)])].filter(x=>x!==r).slice(0,3);
  return {q:`Conjugue le verbe ${v} : ${t}.`,v:V.mot(dev+'…'),r,c,x:`On écrit « ${dev}**${r}** ».`}};
-const tableau=(...l)=>{const P=['je','tu','il','nous','vous','ils'];return V.table([l.map(x=>x[0]),...P.map((p,k)=>l.map(([v,t])=>{const f=conj(v,t)[k];return !k&&/^[aeiouêéh]/.test(f)?'j’'+f:p+' '+f}))])};
-return {trou,dans,lecture,conj,verbe,tableau}})();
+const tableau=(...l)=>{const P=['je','tu','il','nous','vous','ils'];return V.table([l.map(x=>new Set(l.map(y=>y[0])).size<l.length?`${x[0]}<br>${x[1]}`:x[0]),...P.map((p,k)=>l.map(([v,t])=>{const f=conj(v,t)[k];return !k&&/^[aeiouêéh]/.test(f)?'j’'+f:p+' '+f}))])};
+return {enc,vue,trou,dans,lecture,conj,verbe,tableau}})();
