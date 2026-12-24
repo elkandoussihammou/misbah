@@ -323,8 +323,6 @@ html:not([data-decor=classique]) #qrdlg .qtop select{flex:1 1 100%;height:32px;m
 html:not([data-decor=classique]) #qrdlg .qtop button{min-width:32px;width:auto;height:32px;min-height:32px;padding:0 6px;font-size:14px}
 html:not([data-decor=classique]) #qrdlg :is(.qleg,.qtxt,.qhint,.qsrc){margin-left:var(--ds);margin-right:var(--ds)}
 html:not([data-decor=classique]) #qrdlg .qtxt{background:rgba(255,255,255,.4);border-radius:10px;padding:6px 8px 16px}
-html:not([data-decor=classique]) #qrdlg .qnav{margin:4px var(--qns) 0;flex:0 0 auto}
-html:not([data-decor=classique]) #qrdlg .qnav button{min-height:34px;font-size:13px}
 html:not([data-decor=classique]) #qrdlg .qsrc{font-size:9.5px;line-height:1.25;margin-top:2px;margin-left:var(--qns);margin-right:var(--qns)}
 }
 </style>
@@ -1224,7 +1222,6 @@ window.__prayTimes=times;
 .qtxt .an{color:#a77d0c;font-family:Amiri,serif;font-size:.8em;white-space:nowrap}
 .qtxt .k0{color:#2E8B2A}.qtxt .k1{color:#878178}.qtxt .k2{color:#A97500}.qtxt .k3{color:#E06500}.qtxt .k4{color:#E8281E}.qtxt .k5{color:#9E1B1B}.qtxt .k6{color:#3F97D3}.qtxt .k7{color:#2F6C90}.qtxt .k8{color:#C2187F}.qtxt .k9{color:#7A4FD0}.qtxt .k10{color:#007F86}
 .qtxt.plain span[class^=k]{color:inherit}
-.qnav{display:flex;gap:8px;margin-top:6px}.qnav button{flex:1;min-height:38px;border-radius:10px;border:1px solid #cdbf9e;background:#fff;color:#123f35;font:700 14px Spectral,Georgia,serif;cursor:pointer}
 .qtxt span[data-y]{cursor:pointer;border-radius:6px}.qtxt span[data-y].hl{background:rgba(242,194,48,.28)}
 .qhint{font-size:12px;color:#8a6a1c;text-align:center;padding:2px 0}
 .tfs{position:absolute;left:0;right:0;bottom:0;max-height:62%;display:flex;flex-direction:column;background:#fffdf6;border-top:3px solid #d9a520;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.25);z-index:5}
@@ -1236,14 +1233,20 @@ window.__prayTimes=times;
 .qbox{position:relative}
 .qsrc{font-size:11px;color:#6b6b6b;text-align:center;margin-top:4px}
 </style>
-<div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qgear" type="button" aria-expanded="false" aria-controls="qnav"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg></button><button id="qmk" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" d="M-6-10H6V10L0 5-6 10Z"/></svg><span class="qml" hidden></span></button><button id="qstp" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" fill="#3b1c00" d="M-6-7h4v14h-4zM2-7h4v14h-4z"/></svg></button><button id="qdef" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><path class="ic" fill="#3b1c00" d=""/></svg></button><div class="cbox qbox">
+<div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qret" type="button"></button><button id="qmk" type="button"><span></span></button><div class="cbox qbox">
 <div class="qtop"><select id="qsel" aria-label="Sourate" hidden></select><button id="qselb" class="sjb" type="button" aria-haspopup="dialog"></button><div id="qriw" role="group" aria-label="Riwaya"><button type="button" data-rw="hafs">حفص</button><button type="button" data-rw="warsh">ورش</button></div><button id="qver" type="button" aria-haspopup="menu"></button></div><div id="qvm" role="menu" hidden></div>
-<div class="qleg" id="qleg"></div><div id="qpick" role="dialog" aria-modal="true"><div class="qph"><div id="qpt" role="tablist"></div><button id="qpx" type="button">✕</button></div><div class="qpl" id="qpl"></div></div>
+<div id="qpick" role="dialog" aria-modal="true"><div class="qph"><div id="qpt" role="tablist"></div><button id="qpx" type="button">✕</button></div><div class="qpl" id="qpl"></div></div>
 <div class="qtxt" id="qtxt"></div>
-<div class="qdisp" id="qdisp" hidden><button id="qminus" aria-label="A-">A−</button><span id="qfsv"></span><button id="qplus" aria-label="A+">A+</button><button id="qcol" class="on">🎨</button><button id="qlg" aria-label="?">?</button></div><div class="qdv"><span id="qdvl"></span><button id="qdvm" aria-label="−">−</button><b id="qdvv"></b><button id="qdvp" aria-label="+">+</button></div><div class="qrep" id="qrep" hidden><div><span id="qrl1"></span><select id="qrfa"></select><span id="qrl2"></span><select id="qrfb"></select></div><div><span id="qrl3"></span><select id="qrv"></select><span id="qrl4"></span><select id="qrp"></select></div></div><div class="qnav" id="qnav"><button id="qprev"></button><button id="qplay" aria-label="▶">▶</button><button id="qrbt" aria-label="🔁">🔁</button><button id="qvo" type="button">🎙️</button><button id="qbmb" aria-label="🔖" hidden>🔖</button><button id="qdb" aria-label="Aa">Aa</button><button id="qx" aria-label="×">✕</button><button id="qnext"></button></div>
-<div class="qpb" id="qpb"><button id="qpbr" type="button"></button><button id="qpbv" type="button"></button><button id="qpbs" type="button" aria-label="■">■</button></div>
-<div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfbm" title="🔖">🔖</button><button id="tfp">‹</button><button id="tfn">›</button><button id="tfx">✕</button></div><div class="tfa"><button id="tfpl" type="button"></button><button id="tfvo" type="button"></button></div><div class="tft2" id="tft2"></div><div class="tfb" id="tfb"></div></div>
-<div class="qsrc">Texte et police Hafs : Complexe du roi Fahd (KFGQPC, qurancomplex.gov.sa) via fawazahmed0/quran-api · Tajwid : cpfair/quran-tajweed (CC BY 4.0), couleurs adaptées, râ emphatique calculé par Misbah · Police Warsh : Amiri Quran (OFL) · Tafsir Ibn Kathir (arabe, domaine public) via spa5k/tafsir_api · Texte Warsh : Complexe du roi Fahd (qurancomplex.gov.sa, v8) via fawazahmed0/quran-api · Tajwid Warsh : Quran-Tajweed-Engine (Abubakr Elmallah, MIT) pour taqlîl, badal, lîn, râ et lâm ; règles communes calculées par Misbah · Récitations : everyayah.com<span id="trsrc"></span></div>
+<div hidden><button id="qplay">▶</button><button id="qx">✕</button></div>
+<div class="qpb" id="qpb"><button id="qpbr" type="button"></button><button id="qpbv" type="button"></button><button id="qpbg" type="button">⚙️</button><button id="qpbs" type="button" aria-label="■">■</button></div>
+<div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfbm" title="🔖">🔖</button><button id="tfp">‹</button><button id="tfn">›</button><button id="tfx">✕</button></div><div class="tfw" id="tfw"><div class="tfa"><button id="tfpl" type="button"></button><button id="tfvo" type="button"></button></div>
+<div class="tfo"><div><button id="qminus" type="button">A−</button><span id="qfsv"></span><button id="qplus" type="button">A+</button><button id="qcol" type="button" class="on">🎨</button><button id="qlg" type="button">?</button><button id="qrbt" type="button">🔁</button></div>
+<div class="tfq" id="qrep" hidden><div><span id="qrl1"></span><select id="qrfa"></select><span id="qrl2"></span><select id="qrfb"></select></div><div><span id="qrl3"></span><select id="qrv"></select><span id="qrl4"></span><select id="qrp"></select></div></div>
+<div class="qleg" id="qleg"></div><div class="qsrc">Texte et police Hafs : Complexe du roi Fahd (KFGQPC, qurancomplex.gov.sa) via fawazahmed0/quran-api · Tajwid : cpfair/quran-tajweed (CC BY 4.0), couleurs adaptées, râ emphatique calculé par Misbah · Police Warsh : Amiri Quran (OFL) · Tafsir Ibn Kathir (arabe, domaine public) via spa5k/tafsir_api · Texte Warsh : Complexe du roi Fahd (qurancomplex.gov.sa, v8) via fawazahmed0/quran-api · Tajwid Warsh : Quran-Tajweed-Engine (Abubakr Elmallah, MIT) pour taqlîl, badal, lîn, râ et lâm ; règles communes calculées par Misbah · Récitations : everyayah.com<span id="trsrc"></span></div>
+<div class="qdv"><button id="qdef" type="button"></button><span id="qdvl"></span><button id="qdvm" type="button">−</button><b id="qdvv"></b><button id="qdvp" type="button">+</button></div>
+<div class="tfs2"><button id="qprev" type="button"></button><button id="qnext" type="button"></button></div>
+<div><span class="tfrw" id="tfrw" role="group"><button type="button" data-rw="hafs"></button><button type="button" data-rw="warsh"></button></span><button id="qbmb" type="button" hidden></button><button id="qret2" type="button"></button></div></div>
+<div class="tft2" id="tft2"></div><div class="tfb" id="tfb"></div></div></div>
 </div></div>
 <script>
 (()=>{
@@ -1291,7 +1294,7 @@ function jGo(i){const [s,k]=JZ()[i],y=k-1;if(bT||bBusy)return;qstop();$('tfs').h
  if(LV()){if(pgOf(s,k)===bP){vPut(vHead(SP(s,y)[0]),12);cur=s;st.s=s;st.rd={s,y};save();selb();sh()}else bookOpen(s,y,true);return}
  show(s,false);const go=()=>{if(LV()||cur!==s)return;if(y)vPut(SP(s,y)[0],24);jLab()};go();sh();document.fonts.ready.then(()=>requestAnimationFrame(()=>{go();yKeep()}))}
 // le titre de la sourate quand le verset l'ouvre, sinon le verset
-const RDT={fr:['Écouter','Chercher un lecteur','Aucun lecteur trouvé. Essayez une autre orthographe.','Lecteur : ','Reprendre','Ici, les lecteurs en Warch. Touchez حفص en haut de la page pour avoir tous les autres.','Lecteurs'],en:['Listen','Search a reciter','No reciter found. Try another spelling.','Reciter: ','Resume','These reciters read in Warsh. Tap حفص at the top of the page for all the others.','Reciters'],ar:['استماع','ابحث عن قارئ','لم يُعثر على قارئ. جرّب كتابة أخرى.','القارئ: ','متابعة','هؤلاء القراء برواية ورش. اضغط على حفص أعلى الصفحة لبقية القراء.','القراء']};
+const RDT={fr:['Écouter','Chercher un lecteur','Aucun lecteur trouvé. Essayez une autre orthographe.','Lecteur : ','Reprendre','Ici, les lecteurs en Warch. Pour avoir tous les autres, choisissez Hafs dans Paramètres, « Type de Coran ».'],en:['Listen','Search a reciter','No reciter found. Try another spelling.','Reciter: ','Resume','These reciters read in Warsh. For all the others, choose Hafs in Settings, “Quran type”.'],ar:['استماع','ابحث عن قارئ','لم يُعثر على قارئ. جرّب كتابة أخرى.','القارئ: ','متابعة','هؤلاء القراء برواية ورش. لبقية القراء اختر حفص في الإعدادات، «نوع المصحف».']};
 const rdL=()=>(window.__RECS||[]).filter(r=>r[0].startsWith('warsh/')===RW()),rdCur=()=>{const k=localStorage.getItem('zgenda-recit')||'Alafasy_128kbps';return (window.__RECS||[]).find(r=>r[0]===k)||window.__RECS[0]},rdNm=r=>r[L()==='ar'?2:1];
 // Chercher sans se soucier de l'orthographe : l'arabe sans voyelles ni hamzas ; en lettres latines, seules les consonnes comptent (Soudais = Sudais, Abdelbasset = Abdul Basit)
 const rdAr=t=>t.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0621-\u064A]/g,'');
@@ -1300,13 +1303,13 @@ const rdS=t=>rdLa(t).replace(/ou/g,'u').replace(/(.)\1+/g,'$1');
 function rdFind(q){const l=rdL(),w=q.trim().split(/[\s’'-]+/).filter(Boolean);if(!w.length)return l;
  const f=(k,m)=>l.filter(r=>w.every(t=>{const a=rdAr(t);if(a)return rdAr(r[2]).includes(a);const x=k(t);return x.length>=m?k(r[1]).includes(x):rdS(r[1]).includes(rdS(t))})),a=f(rdS,1);return a.length?a:f(rdK,2)}
 function rdDraw(){const c=rdCur(),l=rdFind($('qrq').value),x=RDT[L()];$('qpl').classList.add('rd');$('qpl').innerHTML=(l.map(r=>`<button type="button" data-rd="${r[0]}" class="${r===c?'on':''}"><b>${r===c?'✓':'🎙️'}</b>${L()==='ar'?`<span class="a">${r[2]}</span>`:`<span class="l">${r[1]}<small>${r[2]}</small></span>`}</button>`).join('')||`<p class="rdn">${x[2]}</p>`)+(RW()?`<p class="rdn">${x[5]}</p>`:'')}
-function rdPick(){nv(false);const x=RDT[L()],l=$('qpl');$('qpt').innerHTML=`<input id="qrq" type="search" autocomplete="off" enterkeyhint="search" placeholder="🔎 ${x[1]}" aria-label="${x[1]}">`;l.classList.remove('jz','wr');rdDraw();$('qrq').oninput=()=>{rdDraw();l.scrollTop=0};$('qpick').classList.add('open');l.scrollTop=0;const c=l.querySelector('.on');if(c)c.scrollIntoView({block:'center'})}
-function rdLab(){const x=RDT[L()],n='🎙️ '+rdNm(rdCur()).replace(/ \((murattal|مرتل)\)/,'');$('tfpl').textContent='▶ '+x[0];$('tfvo').textContent=n+' ▾';$('qpbr').textContent='▶ '+x[4];$('qpbv').textContent=n+' ▾';$('qvo').setAttribute('aria-label',x[6])}
+function rdPick(){const x=RDT[L()],l=$('qpl');$('qpt').innerHTML=`<input id="qrq" type="search" autocomplete="off" enterkeyhint="search" placeholder="🔎 ${x[1]}" aria-label="${x[1]}">`;l.classList.remove('jz','wr');rdDraw();$('qrq').oninput=()=>{rdDraw();l.scrollTop=0};$('qpick').classList.add('open');l.scrollTop=0;const c=l.querySelector('.on');if(c)c.scrollIntoView({block:'center'})}
+function rdLab(){const x=RDT[L()],n='🎙️ '+rdNm(rdCur()).replace(/ \((murattal|مرتل)\)/,'');$('tfpl').textContent='▶ '+x[0];$('tfvo').textContent=n+' ▾';$('qpbr').textContent='▶ '+x[4];$('qpbv').textContent=n+' ▾'}
 function rdSet(k){localStorage.setItem('zgenda-recit',k);rdLab();try{window.__sayUpd&&__sayUpd()}catch(e){}window.__toast&&__toast('🎙️ '+RDT[L()][3]+rdNm(rdCur()));
  if(!QA)return;if(QA.nat){NQ('setBase',{base:recBase(),now:true}).then(nState).catch(()=>{});return}qPz=false;$('qplay').textContent='■';QA.src=window.__recUrl(cur,qy+1);QA.play().catch(()=>qstop())}
-['tfvo','qpbv','qvo'].forEach(i=>$(i).onclick=()=>{if(Q)rdPick()});
-// ▶ dans le panneau d'une ayah : de cette ayah à la fin de la sourate
-$('tfpl').onclick=()=>{qstop();$('qrep').hidden=true;$('qrbt').classList.remove('on');cur=ts;$('tfs').hidden=true;$('qplay').click();UN('hl')};
+['tfvo','qpbv'].forEach(i=>$(i).onclick=()=>{if(Q)rdPick()});
+// ▶ dans le panneau : de cette ayah à la fin de la sourate, ou le passage choisi si 🔁 est ouvert
+$('tfpl').onclick=()=>{qstop();cur=ts;$('tfs').hidden=true;$('qplay').click();$('qrep').hidden=true;$('qrbt').classList.remove('on');UN('hl')};
 // Pendant l'écoute, toucher la page met en pause ; toucher encore reprend
 let qPz=false;const qOn=()=>!!QA&&(QA.nat?!QA.paused:!qPz);
 function qTog(){if(!QA)return;const on=qOn();if(QA.nat){NQ(on?'pause':'resume').then(nState).catch(()=>{});return}qPz=on;if(on)QA.pause();else QA.play().catch(()=>qstop());$('qplay').textContent=on?'▶':'■'}
@@ -1347,7 +1350,7 @@ const VERS=[['livre',{fr:'Livre',en:'Book',ar:'كتاب'}],['defile',{fr:'Défil
 const vKey=()=>{const k=localStorage.getItem('zgenda-version');return VERS.some(v=>v[0]===k)?k:'defile'},vName=()=>VERS.find(v=>v[0]===vKey())[1][L()];
 const vShut=()=>{$('qvm').hidden=true};
 function vMenu(b){const m=$('qvm'),k=vKey(),r=b.getBoundingClientRect();if(!m.hidden){vShut();return}
- m.innerHTML=VERS.map(v=>`<button type="button" role="menuitemradio" aria-checked="${v[0]===k}" data-v="${v[0]}">${v[1][L()]}</button>`).join('')+(window.__hifdOpen?`<button type="button" role="menuitem" class="hf" data-hifd>${{fr:'Hifd al-Qur’an',en:'Hifd al-Qur’an',ar:'حفظ القرآن'}[L()]}</button>`:'');m.hidden=false;
+ m.innerHTML=`<div class="rw" role="group">${[['hafs','حفص'],['warsh','ورش']].map(([r,t])=>`<button type="button" role="menuitemradio" aria-checked="${(r==='warsh')===RW()}" data-rw="${r}">${t}</button>`).join('')}</div>`+VERS.map(v=>`<button type="button" role="menuitemradio" aria-checked="${v[0]===k}" data-v="${v[0]}">${v[1][L()]}</button>`).join('')+(window.__hifdOpen?`<button type="button" role="menuitem" class="hf" data-hifd>${{fr:'Hifd al-Qur’an',en:'Hifd al-Qur’an',ar:'حفظ القرآن'}[L()]}</button>`:'');m.hidden=false;
  m.style.top=r.bottom+4+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px'}
 // premier verset visible à l'écran, dans la version ouverte (null sur la couverture)
 function vTop(){const t=LV()?document.querySelector('#qbk .lvp.on .lvt'):$('qtxt');if(!t)return null;
@@ -1358,31 +1361,24 @@ function vPut(e,d){const q=e&&e.closest('.qtxt');if(q)q.scrollTop+=e.getClientRe
 // st.rd : dernier verset lu, le même pour les trois versions ; « Reprendre la lecture » et l'ouverture y ramènent
 function rdKeep(){const v=vTop();if(v)st.rd=v}
 const rdIs=v=>!!v&&!!st.rd&&v.s===st.rd.s&&v.y===st.rd.y;
-// --- Signet : #qmk. Dans la page, il se pose sur la lecture en cours (le toucher encore l'annule) ; sur la couverture, il dit où il est et y ramène. ---
+// --- Signet : 🔖 du panneau le pose sur l'ayah (le toucher encore l'annule) ; sur la couverture, #qmk dit où il est et y ramène. ---
 let mkOld,mkAt=0;
 const bmName=()=>{const n=Q.n[st.bm.s-1],p=pgOf(st.bm.s,st.bm.y+1);return L()==='ar'?`سورة ${n[0]} · صفحة ${AN(p)}`:`${n[1]} · page ${p}`};
-function mkSt(){if(!Q)return;const b=$('qmk'),c=LV()&&bP===0,m=b.querySelector('.qml'),x=L();let on=!!st.bm;
- if(on&&!c)on=LV()?pgOf(st.bm.s,st.bm.y+1)===bP:SP(st.bm.s,st.bm.y).some(e=>{if(cur!==st.bm.s)return false;const r=e.getBoundingClientRect(),q=$('qtxt').getBoundingClientRect();return r.bottom>q.top&&r.top<q.bottom});
- b.classList.toggle('on',on);m.hidden=!c;m.textContent=st.bm?bmName():{fr:'Signet',en:'Bookmark',ar:'العلامة'}[x];
- b.setAttribute('aria-label',c?{fr:'Aller au signet',en:'Go to bookmark',ar:'اذهب إلى العلامة'}[x]:{fr:'Poser le signet ici',en:'Place the bookmark here',ar:'ضع العلامة هنا'}[x])}
+function mkSt(){if(!Q)return;const b=$('qmk'),x=L();b.firstChild.textContent='🔖 '+(st.bm?bmName():{fr:'Signet',en:'Bookmark',ar:'العلامة'}[x]);
+ b.setAttribute('aria-label',{fr:'Aller au signet',en:'Go to bookmark',ar:'اذهب إلى العلامة'}[x]);$('tfbm').classList.toggle('on',!!st.bm&&st.bm.s===ts&&st.bm.y===ty)}
 function mkSet(v){if(v)st.bm=v;else delete st.bm;save();document.querySelectorAll('#qrdlg .an.bm').forEach(e=>e.classList.remove('bm'));if(v&&(LV()||cur===v.s))SP(v.s,v.y).forEach(e=>e.classList.contains('an')&&e.classList.add('bm'));if(!LV())relay();
- $('qbmb').hidden=!v;$('qbmb').onclick=()=>gobm();const h=document.querySelector('#qtxt .qbm');if(h&&v)h.querySelector('span').textContent={fr:'🔖 Signet : ',en:'🔖 Bookmark : ',ar:'🔖 العلامة : '}[L()]+(L()==='ar'?Q.n[v.s-1][0]+' '+AN(v.y+1):Q.n[v.s-1][1]+' '+v.s+':'+(v.y+1));mkSt()}
-$('qmk').onclick=()=>{if(!Q||bT||bBusy)return;nv(false);const x=L(),say=t=>window.__toast&&__toast(t);
- if(LV()&&bP===0){if(st.bm)bookOpen(st.bm.s,st.bm.y,true);else say({fr:'Pas encore de signet. Pendant la lecture, touchez cette étoile pour le poser.',en:'No bookmark yet. While reading, tap this star to place it.',ar:'لا توجد علامة بعد. أثناء القراءة، اضغط على هذه النجمة لوضعها.'}[x]);return}
- if(mkAt&&performance.now()-mkAt<6000){mkAt=0;mkSet(mkOld);say({fr:'Signet annulé.',en:'Bookmark undone.',ar:'تم التراجع عن العلامة.'}[x]);return}
- const p=document.querySelector(LV()?'#qbk .lvp.on span.pl[data-y]':'#qtxt span.pl[data-y]'),v=p?{s:+p.dataset.s||cur,y:+p.dataset.y}:vTop();if(!v)return;
- mkOld=st.bm;mkAt=performance.now();mkSet(v);SP(v.s,v.y).forEach(e=>{e.classList.remove('bmf');void e.offsetWidth;e.classList.add('bmf')});
- say({fr:'🔖 Signet posé : ',en:'🔖 Bookmark placed: ',ar:'🔖 تم وضع العلامة: '}[x]+bmName()+{fr:'. Touchez encore pour annuler.',en:'. Tap again to undo.',ar:'. اضغط مرة أخرى للتراجع.'}[x])};
+ $('qbmb').hidden=!v;const h=document.querySelector('#qtxt .qbm');if(h&&v)h.querySelector('span').textContent={fr:'🔖 Signet : ',en:'🔖 Bookmark : ',ar:'🔖 العلامة : '}[L()]+(L()==='ar'?Q.n[v.s-1][0]+' '+AN(v.y+1):Q.n[v.s-1][1]+' '+v.s+':'+(v.y+1));mkSt()}
+$('qmk').onclick=()=>{if(!Q||bT||bBusy)return;if(st.bm)bookOpen(st.bm.s,st.bm.y,true);else window.__toast&&__toast({fr:'Pas encore de signet. Pendant la lecture, touchez un verset puis 🔖 pour le poser.',en:'No bookmark yet. While reading, tap a verse then 🔖 to place it.',ar:'لا توجد علامة بعد. أثناء القراءة، اضغط على آية ثم 🔖 لوضعها.'}[L()])};
 // change de version en restant au même verset
 async function vGo(k){vShut();if(!Q||k===vKey())return;if(k==='traduit')await trLoad(trL());window.__qrStop&&__qrStop();
  const {s,y}=vTop()||{s:cur,y:0},head=!LV()&&$('qtxt').scrollTop<40;
  localStorage.setItem('zgenda-version',k);
  if(LV()){st.pg=bP=pgOf(s,y+1);st.py=0;show(s,true);cur=s;st.s=s;selb();if(!head)setTimeout(()=>{const x=SP(s,y)[0],q=x&&x.closest('.lvt');if(q)q.scrollTop+=x.getClientRects()[0].top-q.getBoundingClientRect().top-12},400);return}
  show(s,false);const go=()=>{const q=$('qtxt'),x=q.querySelector(`span[data-y="${y}"]`);if(y&&x)q.scrollTop+=x.getClientRects()[0].top-q.getBoundingClientRect().top-24};go();document.fonts.ready.then(()=>requestAnimationFrame(go))}
-$('qver').onclick=()=>vMenu($('qver'));$('qvm').onclick=e=>{if(e.target.closest('[data-hifd]')){vShut();qstop();__hifdOpen();return}const b=e.target.closest('[data-v]');if(b)vGo(b.dataset.v)};
+$('qver').onclick=()=>vMenu($('qver'));$('qvm').onclick=e=>{if(e.target.closest('[data-hifd]')){vShut();qstop();__hifdOpen();return}const w=e.target.closest('[data-rw]');if(w){vShut();$('qriw').querySelector(`[data-rw="${w.dataset.rw}"]`).click();return}const b=e.target.closest('[data-v]');if(b)vGo(b.dataset.v)};
 addEventListener('pointerdown',e=>{if(!$('qvm').hidden&&!e.target.closest('#qvm,#qver,.lvv'))vShut()},true);
 function show(s,keep){vShut();$('qver').innerHTML=vName()+' <i>▾</i>';$('qrdlg').classList.toggle('livre',LV());dWait(2500);dSync();if(LV())return bookShow(s,keep);
- if(st.s!==s)st.y=0;bookClear();if(RW())delete st.pg;cur=s;$('tfs')&&($('tfs').hidden=true);st.s=s;save();const WR=RW()&&QW,n=Q.n[s-1],v=(WR?QW.v:Q.v)[s-1],x=u();
+ if(st.s!==s)st.y=0;bookClear();if(RW())delete st.pg;cur=s;if(!tfK)$('tfs').hidden=true;st.s=s;save();const WR=RW()&&QW,n=Q.n[s-1],v=(WR?QW.v:Q.v)[s-1],x=u();
  const BMT={fr:['🔖 Signet','Aller','Signet placé ici','Touchez une aya puis 🔖 pour marquer où vous êtes arrivé.'],en:['🔖 Bookmark','Go','Bookmark set here','Tap a verse then 🔖 to mark where you stopped.'],ar:['🔖 العلامة','اذهب','تم وضع العلامة هنا','اضغط على آية ثم 🔖 لتحديد موضع وقوفك.']}[L()];
  let h=(st.bm?`<div class="qbm"><span>${BMT[0]} : ${L()==='ar'?Q.n[st.bm.s-1][0]+' '+AN(st.bm.y+1):Q.n[st.bm.s-1][1]+' '+st.bm.s+':'+(st.bm.y+1)}</span><button id="qbmgo">${BMT[1]}</button></div>`:`<div class="qhint">${BMT[3]}</div>`)+`<div class="qhint">${x.hint}</div><div class="qh">سُورَةُ ${n[0]}<small>${n[1]} · ${n[2]} · ${n[3]} ${x.ay} · ${n[4]==='Meccan'?x.mk:x.md}<br>${WR?'رواية ورش عن نافع':'رواية حفص عن عاصم'}</small></div>${WR&&s!==1&&s!==9?`<div class="qbs">${ayah(QW.v[0][0][0],QW.v[0][0][1])}</div>`:''}`;
  const vs=(a,i)=>`<span data-y="${i}">${ayah(a[0],a[1])}</span> <span class="an" data-y="${i}">${WR?'﴿'+AN(i+1)+'﴾':'<i>'+AN(i+1)+'</i>'}</span> `;
@@ -1398,10 +1394,10 @@ function show(s,keep){vShut();$('qver').innerHTML=vName()+' <i>▾</i>';$('qrdlg
    const q=hzAt[s+':'+(i+1)];if(q!==undefined)h+=`<span class="hz"><b>۞</b>${['','ربع ','نصف ','ثلاثة أرباع '][q%4]}الحزب<br>${AN((q>>2)+1)}</span>`;h+=vs(a,i)});
   h+=`</div><div class="pn">${AN(pg)}</div>`}
  const t=$('qtxt');t.innerHTML=h;t.classList.toggle('plain',!st.c);t.classList.toggle('trad',TRM());$('qrdlg').classList.toggle('tjw',!WR);legend();$('qsel').value=s;
- selb();$('qprev').disabled=s<=1;$('qnext').disabled=s>=114;$('qprev').textContent=x.prev;$('qnext').textContent=x.next;
+ selb();$('qprev').disabled=s<=1;$('qnext').disabled=s>=114;
  t.scrollTop=keep?st.y:0;where();jLab();document.fonts.load(WR?"30px 'Amiri Quran'":"30px 'KFGQPC Hafs'",'ب').finally(relay);
  if(st.bm&&st.bm.s===s){const e=t.querySelector(`.an[data-y="${st.bm.y}"]`);if(e)e.classList.add('bm')}
- const g=$('qbmgo');if(g)g.onclick=()=>gobm();$('qbmb').hidden=!st.bm;$('qbmb').onclick=()=>gobm();if(!$('qrep').hidden)repFill();mkSt()}
+ const g=$('qbmgo');if(g)g.onclick=()=>gobm();$('qbmb').hidden=!st.bm;if(!$('qrep').hidden)repFill();mkSt()}
 function gobm(){if(!st.bm)return;if(LV()){bookSee(st.bm.s,st.bm.y,()=>SP(st.bm.s,st.bm.y).forEach(e=>{e.classList.remove('bmf');void e.offsetWidth;e.classList.add('bmf')}));return}if(cur!==st.bm.s||!document.querySelector('#qtxt .an.bm'))show(st.bm.s);
  const go=smooth=>{const t=$('qtxt'),e=t.querySelector(`span[data-y="${st.bm.y}"]:not(.an)`);if(!e)return;const r=e.getBoundingClientRect(),q=t.getBoundingClientRect();
   t.scrollTo({top:t.scrollTop+(r.top-q.top)-(q.height/2)+r.height/2,behavior:smooth?'smooth':'auto'});};
@@ -1429,7 +1425,7 @@ function bookPage(p){if(!p)return bookCover();const WR=RW()&&QW,V=WR?QW.v:Q.v,[s
   h+='</div>'}
  const n=top[0],i=Q.n.indexOf(n)+1,k=RW()?'warsh':'hafs';
  const e=document.createElement('div');e.className='lvp';e.dataset.p=p;
- e.innerHTML=`<div class="lvi">${FR}<div class="lvt0"><button type="button" class="lvs"><span>${i}. ${n[0]} – ${n[1]}</span><i>▾</i></button><div class="lvr">${[['hafs','حفص'],['warsh','ورش']].map(([c,t])=>`<button type="button" data-rw="${c}"${c===k?' class="on"':''}>${t}</button>`).join('')}</div><button type="button" class="lvm sjb" aria-haspopup="dialog">${sjb(jName(lastAt(JZ(),s0,y0),lastAt(JZ(),y1>1?s1:s1-1,y1>1?y1-1:999)),p)}</button><button type="button" class="lvv" aria-haspopup="menu">${vName()} <i>▾</i></button></div><div class="qtxt lvt${st.c?'':' plain'}"><div class="lvc">${h}</div></div></div>`;
+ e.innerHTML=`<div class="lvi">${FR}<div class="lvt0"><button type="button" class="lvs"><span>${i}. ${n[0]} – ${n[1]}</span><i>▾</i></button><button type="button" class="lvm sjb" aria-haspopup="dialog">${sjb(jName(lastAt(JZ(),s0,y0),lastAt(JZ(),y1>1?s1:s1-1,y1>1?y1-1:999)),p)}</button><button type="button" class="lvv" aria-haspopup="menu">${vName()} <i>▾</i></button></div><div class="qtxt lvt${st.c?'':' plain'}"><div class="lvc">${h}</div></div></div>`;
  return e}
 const bSize=()=>st.bf||Math.max(st.fs,Math.round(Math.min(40,Math.max(28,bk.offsetWidth*.045))));
 // Taille choisie (Aa). Une page courte est agrandie un peu et ses lignes s'écartent pour remplir la hauteur ; une page longue défile.
@@ -1446,13 +1442,13 @@ function bookSet(p){
  if(p&&!(p===1&&bP===0&&st.pg>1)){if(st.pg!==p)st.py=0;st.pg=p}bP=p;$('qrdlg').classList.toggle('cov',!p);if(p<2){const o=bEl(0);o&&!o.classList.contains('on')&&p&&o.remove()}
  for(const e of [...bk.children]){if(!e.dataset.p||Math.abs(e.dataset.p-p)>1){e.remove();continue}e.classList.toggle('on',+e.dataset.p===p);e.classList.remove('un');e.style.clipPath='';if(+e.dataset.p!==p&&+e.dataset.p)e.querySelector('.lvt').scrollTop=0}
  bookHave(p).classList.add('on');clearTimeout(bIdle);bIdle=setTimeout(()=>{if(bT||bBusy)return;[p+1,p-1].forEach(n=>n>=0&&n<605&&bookHave(n))},60);
- $('qprev').disabled=p>=604;$('qnext').disabled=p<=0;if(!p){['qdisp','qrep'].forEach(i=>$(i).hidden=true);['qdb','qrbt'].forEach(i=>$(i).classList.remove('on'));$('qleg').classList.remove('show');mkSt();return}
+ $('qprev').disabled=p>=604;$('qnext').disabled=p<=0;if(!p){$('tfs').hidden=true;mkSt();return}
  const a=Q.p[p-1],z=Q.p[p]||[115,1];
  // la sourate en cours reste celle choisie si elle est sur cette page, sinon la première de la page
  if(!(cur>=a[0]&&(cur<z[0]||(cur===z[0]&&z[1]>1))))cur=a[0];st.s=cur;if(st.pg===p&&!(st.rd&&pgOf(st.rd.s,st.rd.y+1)===p))st.rd={s:a[0],y:a[1]-1};save();$('qsel').value=cur;selb();mkSt();
  if(!$('qrep').hidden)repFill()}
-async function bookShow(s,keep){cur=s;const WR=RW()&&QW;$('tfs').hidden=true;$('qtxt').textContent='';$('qrdlg').classList.toggle('tjw',!WR);legend();
- $('qprev').textContent='‹';$('qnext').textContent='›';$('qbmb').hidden=!st.bm;$('qbmb').onclick=()=>gobm();
+async function bookShow(s,keep){cur=s;const WR=RW()&&QW;if(!tfK)$('tfs').hidden=true;$('qtxt').textContent='';$('qrdlg').classList.toggle('tjw',!WR);legend();
+ $('qbmb').hidden=!st.bm;
  const p=keep===undefined?pgOf(s,1):bP,py=keep!==undefined&&p===st.pg&&st.py||0;bP=p;
  const f=WR?"30px 'Amiri Quran'":"30px 'KFGQPC Hafs'";try{await Promise.all([document.fonts.load(f,'ب'),document.fonts.load('30px Amiri','ب')])}catch(e){}
  if(!LV()||bP!==p)return;bookClear();bP=p||-1;bookSet(p);if(p)bEl(p).querySelector('.lvt').scrollTop=py;
@@ -1481,7 +1477,7 @@ function bookHear(){if(!LV()||!QA||bT||bBusy||bG||!(QA.duration>0))return;const 
 const bX=x=>-x;
 function bDown(x,y,e){if(bT||bBusy)return;bG={x,y,t:performance.now(),drag:false}}
 function bMove(x,y){const g=bG;if(!g)return false;const dx=bX(x-g.x),dy=y-g.y;
- if(!g.drag){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.1)return false;if(!bookStart(dx<0?1:-1,g.y<innerHeight/2)){bG=null;return false}g.drag=true;UN('hl')}
+ if(!g.drag){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.1)return false;if(!bookStart(dx<0?1:-1,g.y<innerHeight/2)){bG=null;return false}g.drag=true;$('tfs').hidden=true;UN('hl')}
  if(!bT)return true;bookAt(Math.min(1,Math.max(0,(bT.dir>0?-dx:dx)/(bT.W*.95))),dy*.5);return true}
 function bUp(x,ok){const g=bG;bG=null;if(!g||!g.drag||!bT)return;const dx=bX(x-g.x),v=(bT.dir>0?-dx:dx)/Math.max(1,performance.now()-g.t);g.drag&&(bNo=performance.now());bookEnd(ok&&(bT.p>.3||(v>.35&&Math.abs(dx)>30)),650)}
 let bNo=0;
@@ -1492,23 +1488,28 @@ bk.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)bDow
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')bMove(e.clientX,e.clientY)});addEventListener('pointerup',e=>{if(e.pointerType==='mouse')bUp(e.clientX,true)});
 bk.addEventListener('click',e=>{if(bT||bBusy||performance.now()-bNo<350)return;const c=q=>e.target.closest(q);if(bP===0){if(c('.crp')){const r=st.rd||{s:Q.p[st.pg-1][0],y:Q.p[st.pg-1][1]-1};bookOpen(r.s,r.y)}else bookGo(1);return}
  if(c('.lvs')){pick();return}if(c('.lvm')){pick(pT);return}if(c('.lvv')){vMenu(c('.lvv'));return}
- const w=c('[data-rw]');if(w){$('qriw').querySelector(`[data-rw="${w.dataset.rw}"]`).click();return}
  const v=c('span[data-y]');if(v){tafsir(+v.dataset.s,+v.dataset.y);return}
- const r=bk.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;if(f<.1)bookGo(1);else if(f>.9)bookGo(-1)});
+ const r=bk.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;if(f<.1||f>.9){$('tfs').hidden=true;bookGo(f<.1?1:-1)}else tfPage()});
 document.addEventListener('keydown',e=>{if(!LV()||!$('qrdlg').classList.contains('open')||!/^Arrow(Left|Right)$/.test(e.key)||e.target.tagName==='SELECT')return;e.stopPropagation();bookGo(e.key==='ArrowLeft'?1:-1)});
 let bR=0;addEventListener('resize',()=>{clearTimeout(bR);bR=setTimeout(()=>{if(LV()&&Q&&$('qrdlg').classList.contains('open'))bookShow(cur,true)},150)});
-const TF={};let ts=0,ty=0;
-async function tafsir(sur,y){ts=sur;ty=y;const x=u(),sh=$('tfs'),b=$('tfb');sh.hidden=false;
+// Le panneau #tfs réunit tous les boutons. Il s'ouvre en touchant un verset, ou un autre endroit de la page (premier verset visible).
+const TF={};let ts=0,ty=0,tfK=false;
+const tfPage=()=>{if(!$('tfs').hidden){$('tfx').click();return}const v=vTop();if(v)tafsir(v.s,v.y)};
+const HR={fr:['Hafs','Warch','Aller au signet','Retour','Boutons du Coran','Répéter','Couleurs du tajwid','Sens des couleurs','‹ Sourate précédente','Sourate suivante ›'],en:['Hafs','Warsh','Go to bookmark','Back','Quran buttons','Repeat','Tajweed colours','Colour key','‹ Previous surah','Next surah ›'],ar:['حفص','ورش','إلى العلامة','رجوع','أزرار القرآن','تكرار','ألوان التجويد','معاني الألوان','السورة السابقة','السورة التالية']};
+function tfLab(){const x=HR[L()];$('tfrw').querySelectorAll('button').forEach((b,i)=>{b.textContent=x[i];const o=(b.dataset.rw==='warsh')===RW();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+ $('qbmb').textContent='🔖 '+x[2];$('qret').textContent=$('qret2').textContent='🏠 '+x[3];$('qprev').textContent=x[8];$('qnext').textContent=x[9];$('qpbg').setAttribute('aria-label',x[4]);['qrbt','qcol','qlg'].forEach((i,k)=>$(i).setAttribute('aria-label',x[5+k]));fsv()}
+async function tafsir(sur,y){const same=ts===sur&&ty===y;ts=sur;ty=y;const x=u(),sh=$('tfs'),b=$('tfb');sh.hidden=false;
  const hl=()=>{UN('hl');const e=SP(sur,y)[0];e&&e.classList.add('hl')};if(LV()){cur=sur;bookSee(sur,y,hl)}else{UN('hl');if(sur===cur)hl()}
  const tb=st.tt||(L()==='ar'?'tf':'tr'),tr=tb==='tr',at=()=>ts===sur&&ty===y&&tb===(st.tt||(L()==='ar'?'tf':'tr'));
- rdLab();$('tft').textContent=`${tr?'':x.tf+' · '}${Q.n[sur-1][0]} ${AN(y+1)}`;b.classList.toggle('tr',tr);
+ rdLab();tfLab();mkSt();if(!$('qrep').hidden&&!same){cur=sur;$('qrfa').value=y+1;repFill()}if(!same)$('tfw').scrollTop=0;$('tft').textContent=`${tr?'':x.tf+' · '}${Q.n[sur-1][0]} ${AN(y+1)}`;b.classList.toggle('tr',tr);
  $('tft2').innerHTML=['tr','tf'].map((k,i)=>`<button type="button" data-tt="${k}"${k===tb?' class="on"':''}>${TRT[L()][i]}</button>`).join('')+(tr?'<i></i>'+[['fr','FR'],['en','EN'],['2',TRT[L()][2]]].map(([k,n])=>`<button type="button" data-tk="${k}"${k===trK()?' class="on"':''}>${n}</button>`).join(''):'');
- if(tr){const l=trL();if(l.some(k=>!TR[k])){b.textContent='…';await trLoad(l);if(!at())return}b.innerHTML=trHtml(sur,y,true);b.scrollTop=0;if(LV()&&!bT&&!bBusy)bookTo(sur,y);return}
+ if(tr){const l=trL();if(l.some(k=>!TR[k])){b.textContent='…';await trLoad(l);if(!at())return}b.innerHTML=trHtml(sur,y,true);if(LV()&&!bT&&!bBusy)bookTo(sur,y);return}
  if(!TF[sur]){b.textContent=x.tl;try{TF[sur]=await (await fetch('tafsir/'+sur+'.json')).json()}catch(e){if(at())b.textContent=u().err;return}if(!at())return}
  const d=TF[sur],gi=d.m[y];let a=d.m.indexOf(gi)+1,z=d.m.lastIndexOf(gi)+1;
  const t=esc(d.g[gi]).replace(/\[\[(.*?)\]\]/g,'<span class="fn">[$1]</span>');
- b.innerHTML=(a!==z?`<span class="rg">${x.rg.replace('{a}',a).replace('{b}',z)}</span>`:'')+t;b.scrollTop=0;if(LV()&&!bT&&!bBusy)bookTo(sur,y)}
-$('tfbm').onclick=()=>{st.bm={s:ts,y:ty};save();const k=$('qtxt').scrollTop;show(cur,false);$('qtxt').scrollTop=k;window.__toast&&__toast(({fr:'🔖 Signet placé : ',en:'🔖 Bookmark set: ',ar:'🔖 تم وضع العلامة: '})[L()]+(L()==='ar'?Q.n[ts-1][0]+' '+AN(ty+1):Q.n[ts-1][1]+' '+ts+':'+(ty+1)))};
+ b.innerHTML=(a!==z?`<span class="rg">${x.rg.replace('{a}',a).replace('{b}',z)}</span>`:'')+t;if(LV()&&!bT&&!bBusy)bookTo(sur,y)}
+$('tfbm').onclick=()=>{const x=L(),say=t=>window.__toast&&__toast(t);if(mkAt&&performance.now()-mkAt<6000&&st.bm&&st.bm.s===ts&&st.bm.y===ty){mkAt=0;mkSet(mkOld);say({fr:'Signet annulé.',en:'Bookmark undone.',ar:'تم التراجع عن العلامة.'}[x]);return}
+ mkOld=st.bm;mkAt=performance.now();mkSet({s:ts,y:ty});say({fr:'🔖 Signet posé : ',en:'🔖 Bookmark placed: ',ar:'🔖 تم وضع العلامة: '}[x]+bmName()+{fr:'. Touchez encore pour annuler.',en:'. Tap again to undo.',ar:'. اضغط مرة أخرى للتراجع.'}[x])};
 $('tft2').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tt){st.tt=b.dataset.tt;save();tafsir(ts,ty)}else{localStorage.setItem('zgenda-trad',b.dataset.tk);trApply().then(()=>tafsir(ts,ty))}};
 // langue de la traduction changée : le Coran traduit est réécrit, sur le même verset
 async function trApply(){if(!TRM()||!Q||!$('qrdlg').classList.contains('open'))return;await trLoad(trL());const t=$('qtxt'),o=t.getBoundingClientRect().top,f=()=>[...t.querySelectorAll('.tv')],i=f().findIndex(e=>e.getBoundingClientRect().bottom>o+20),d=i<0?0:f()[i].getBoundingClientRect().top;
@@ -1516,8 +1517,8 @@ async function trApply(){if(!TRM()||!Q||!$('qrdlg').classList.contains('open'))r
 window.__qrTrad=trApply;
 $('tfx').onclick=()=>{$('tfs').hidden=true;UN('hl')};
 $('tfn').onclick=()=>{const n=Q.n[ts-1][3];if(ty+1<n)tafsir(ts,ty+1)};$('tfp').onclick=()=>{if(ty>0)tafsir(ts,ty-1)};
-$('qtxt').addEventListener('click',e=>{const sp=e.target.closest('[data-y]');if(sp)tafsir(cur,+sp.dataset.y)});
-async function open(){dRun=!!DS.on;dDown=false;nv(false);$('qrdlg').classList.add('open');document.documentElement.style.setProperty('--qfs',st.fs+'px');$('qcol').classList.toggle('on',!!st.c);legend();
+$('qtxt').addEventListener('click',e=>{const sp=e.target.closest('[data-y]');if(sp)tafsir(cur,+sp.dataset.y);else if(Q&&!e.target.closest('button,a'))tfPage()});
+async function open(){dRun=!!DS.on;dDown=false;tfLab();$('qrdlg').classList.add('open');document.documentElement.style.setProperty('--qfs',st.fs+'px');$('qcol').classList.toggle('on',!!st.c);legend();
  if(!Q){const m=$('qtxt');$('qrdlg').classList.remove('livre');m.textContent=u().load;try{Q=await (await fetch('quran.json')).json();marks()}catch(e){$('qtxt').textContent=u().err;return}}
  if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){QW=null}}
  if(TRM())await trLoad(trL());
@@ -1527,25 +1528,26 @@ async function open(){dRun=!!DS.on;dDown=false;nv(false);$('qrdlg').classList.ad
 // Données partagées avec la rubrique Hifd al-Qur'an
 window.__qrData=async()=>{if(!Q){Q=await (await fetch('quran.json')).json();marks()}if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){QW=null}}return {Q,QW:RW()?QW:null,pgAt}};
 window.__qrSens=async(s,y)=>{await trLoad(trL());return trHtml(s,y-1,true)};
-window.__qrRiwaya=async()=>{if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){}}if(Q&&$('qrdlg').classList.contains('open')){const k=$('qtxt').scrollTop;show(cur,false);$('qtxt').scrollTop=k}};
+window.__qrRiwaya=async()=>{if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){}}if(Q&&$('qrdlg').classList.contains('open')){const k=$('qtxt').scrollTop,o=!$('tfs').hidden;tfK=o;const w=show(cur,LV()?true:false);tfK=false;$('qtxt').scrollTop=k;await w;if(o)tafsir(ts,Math.min(ty,(RW()&&QW?QW.v:Q.v)[ts-1].length-1))}};
 const close=()=>{vShut();yKeep();$('qrdlg').classList.remove('open')};
 $('qx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&$('qrdlg').classList.contains('open'))close()});
 $('qsel').onchange=e=>show(+e.target.value);
 $('qprev').onclick=()=>LV()?bookGo(1):cur>1&&show(cur-1);$('qnext').onclick=()=>LV()?bookGo(-1):cur<114&&show(cur+1);
-const bookZoom=d=>{const r=vTop();st.bf=Math.max(18,Math.min(46,bSize()+d));st.py=0;save();bookShow(cur,true).then(()=>{if(r&&LV()&&bP===pgOf(r.s,r.y+1)&&(r.y!==Q.p[bP-1][1]-1||r.s!==Q.p[bP-1][0]))vPut(SP(r.s,r.y)[0],12)})};
+const bookZoom=d=>{const r=vTop(),o=tfK=!$('tfs').hidden;st.bf=Math.max(18,Math.min(46,bSize()+d));st.py=0;save();const w=bookShow(cur,true);tfK=false;w.then(()=>{if(o){const e=SP(ts,ty)[0];if(e){e.classList.add('hl');bookTo(ts,ty)}return}if(r&&LV()&&bP===pgOf(r.s,r.y+1)&&(r.y!==Q.p[bP-1][1]-1||r.s!==Q.p[bP-1][0]))vPut(SP(r.s,r.y)[0],12)})};
 $('qplus').onclick=()=>{if(LV())return bookZoom(2);st.fs=Math.min(48,st.fs+2);save();document.documentElement.style.setProperty('--qfs',st.fs+'px');relay()};
 $('qminus').onclick=()=>{if(LV())return bookZoom(-2);st.fs=Math.max(16,st.fs-2);save();document.documentElement.style.setProperty('--qfs',st.fs+'px');relay()};
 $('qcol').onclick=()=>{st.c=st.c?0:1;save();$('qcol').classList.toggle('on',!!st.c);document.querySelectorAll('#qrdlg .qtxt').forEach(e=>e.classList.toggle('plain',!st.c))};
 $('qlg').onclick=()=>$('qleg').classList.toggle('show');
 const fsv=()=>{const e=$('qfsv');if(e)e.textContent=LV()?bSize():st.fs};
-// Étoile du coin : montre ou cache la barre des boutons ; un appui sur la page la referme
-const nv=on=>{$('qrdlg').classList.toggle('nv',on);$('qgear').setAttribute('aria-expanded',on);$('qgear').setAttribute('aria-label',{fr:'Boutons du Coran',en:'Quran buttons',ar:'أزرار القرآن'}[L()])};
-$('qgear').onclick=()=>nv(!$('qrdlg').classList.contains('nv'));
-[$('qtxt'),bk].forEach(e=>e.addEventListener('click',ev=>{if(!QA||performance.now()-bNo<350||ev.target.closest('.lvt0,button,a'))return;ev.stopPropagation();ev.preventDefault();if($('qrdlg').classList.contains('nv')){nv(false);return}qTog()},true));
-[$('qtxt'),bk].forEach(e=>e.addEventListener('click',()=>nv(false),true));['qplay','qbmb','qx'].forEach(i=>$(i).addEventListener('click',()=>nv(false)));
-$('qstp').onclick=()=>$('qplay').click();
-new MutationObserver(()=>{const p=$('qplay').textContent==='▶',z=p&&$('qplay').classList.contains('on');$('qrdlg').classList.toggle('pz',z);if(z)rdLab();$('qstp').querySelector('.ic').setAttribute('d',p?'M-5-8 8 0-5 8Z':'M-6-6H6V6H-6Z');$('qstp').setAttribute('aria-label',{fr:p?'Reprendre':'Arrêter',en:p?'Resume':'Stop',ar:p?'متابعة':'إيقاف'}[L()])}).observe($('qplay'),{childList:true,characterData:true,subtree:true});
-$('qdb').onclick=()=>{const d=$('qdisp');d.hidden=!d.hidden;$('qdb').classList.toggle('on',!d.hidden);fsv()};
+// Pendant l'écoute, toucher la page met en pause ou reprend ; si le panneau est ouvert, il se ferme d'abord
+[$('qtxt'),bk].forEach(e=>e.addEventListener('click',ev=>{if(!QA||performance.now()-bNo<350||ev.target.closest('.lvt0,button,a'))return;ev.stopPropagation();ev.preventDefault();if(!$('tfs').hidden){$('tfx').click();return}qTog()},true));
+$('qbmb').onclick=()=>{$('tfx').click();qstop();gobm()};
+// ⚙️ de la barre de pause : le panneau, sur l'ayah en cours
+$('qpbg').onclick=()=>tafsir(cur,qy);
+// Retour : ferme le Coran et montre l'accueil de l'application
+['qret','qret2'].forEach(i=>$(i).onclick=()=>{$('qx').click();window.__accueil&&__accueil()});
+$('tfrw').onclick=e=>{const b=e.target.closest('[data-rw]');if(b)$('qriw').querySelector(`[data-rw="${b.dataset.rw}"]`).click()};
+new MutationObserver(()=>{const p=$('qplay').textContent==='▶',z=p&&$('qplay').classList.contains('on');$('qrdlg').classList.toggle('pz',z);if(z)rdLab()}).observe($('qplay'),{childList:true,characterData:true,subtree:true});
 ['qplus','qminus'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(fsv,0)));
 window.__qrSetFs=v=>{st.fs=v;save();document.documentElement.style.setProperty('--qfs',st.fs+'px')};
 let QA=null,qy=0,qvr=0,qpr=0;
@@ -1554,7 +1556,7 @@ const rt=()=>RT[L()]||RT.fr,RN=[1,2,3,5,7,10];
 function repFill(){const n=Q?Q.n[cur-1][3]:7,o=k=>Array.from({length:n},(_,i)=>`<option value="${i+1}"${i+1===k?' selected':''}>${L()==='ar'?AN(i+1):i+1}</option>`).join('');const a=+$('qrfa').value||1,b=+$('qrfb').value||n;
  $('qrfa').innerHTML=o(Math.min(a,n));$('qrfb').innerHTML=o(b>n||b<a?n:b);const t=rt();['qrl1','qrl2','qrl3','qrl4'].forEach((id,i)=>$(id).textContent=t[i]);
  const vr=$('qrv').value||'1',pr=$('qrp').value||'1';$('qrv').innerHTML=RN.map(k=>`<option value="${k}">×${L()==='ar'?AN(k):k}</option>`).join('');$('qrp').innerHTML=RN.map(k=>`<option value="${k}">×${L()==='ar'?AN(k):k}</option>`).join('')+`<option value="0">∞ ${t[5]}</option>`;$('qrv').value=vr;$('qrp').value=pr}
-$('qrbt').onclick=()=>{const r=$('qrep');r.hidden=!r.hidden;$('qrbt').classList.toggle('on',!r.hidden);if(!r.hidden){const hl=HL();repFill();if(hl){$('qrfa').value=+hl.dataset.y+1;repFill()}}};
+$('qrbt').onclick=()=>{const r=$('qrep');r.hidden=!r.hidden;$('qrbt').classList.toggle('on',!r.hidden);if(!r.hidden){cur=ts;repFill();$('qrfa').value=ty+1;repFill()}};
 $('qrfa').onchange=()=>{if(+$('qrfb').value<+$('qrfa').value)$('qrfb').value=$('qrfa').value};$('qrfb').onchange=()=>{if(+$('qrfb').value<+$('qrfa').value)$('qrfa').value=$('qrfb').value};
 // Dans l'application Android, un service joue les versets : il continue écran éteint. La page ne fait que le suivre.
 const NQ=(()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.nativePromise&&C.addListener?(m,o)=>C.nativePromise('Quran',m,o||{}):null})();
@@ -1606,7 +1608,7 @@ function dTick(n){dRaf=0;const t=$('qtxt');if(!dRun||!dMode||!$('qrdlg').classLi
  dMov=!busy&&!end&&n>=dHold;if(!dMov){dY=dSet=y;return}
  dY+=DV[DS.v-1]/60*dLh*dt;t.scrollTop=dY;dSet=t.scrollTop;if(n-dSv>3000){dSv=n;yKeep()}}
 function dSync(){const d=$('qrdlg');dMode=!!Q&&vKey()==='defile';d.classList.toggle('dfl',dMode);dLh=parseFloat(getComputedStyle($('qtxt')).lineHeight)||56;
- $('qdef').querySelector('.ic').setAttribute('d',dRun?'M-6-7h4v14h-4zM2-7h4v14h-4z':'M0-10 8-1H3V9H-3V-1H-8Z');
+ $('qdef').textContent={fr:dRun?'⏸ Arrêter':'▶ Défiler',en:dRun?'⏸ Stop':'▶ Scroll',ar:dRun?'⏸ إيقاف':'▶ تمرير'}[L()];
  $('qdef').setAttribute('aria-label',{fr:dRun?'Arrêter le défilement':'Faire défiler le texte',en:dRun?'Stop scrolling':'Scroll the text',ar:dRun?'إيقاف التمرير':'تمرير النص'}[L()]);
  $('qdvl').textContent={fr:'Vitesse',en:'Speed',ar:'السرعة'}[L()];$('qdvv').textContent=L()==='ar'?AN(DS.v):DS.v;
  if(dRun&&dMode&&d.classList.contains('open')&&!dRaf){dT=performance.now();dY=dSet=$('qtxt').scrollTop;dRaf=requestAnimationFrame(dTick)}}
@@ -1622,7 +1624,7 @@ bar.innerHTML='<button id="qrb"><span aria-hidden="true">📖</span><span></span
 main.after(bar);
 const qb=$('qrb');qb.onclick=open;
 function lbl(){qb.lastChild.textContent=u().b}lbl();
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lang button'))setTimeout(()=>{lbl();if($('qrdlg').classList.contains('open')&&Q){legend();(TRM()?trLoad(trL()):Promise.resolve()).then(()=>show(cur,true))}},50)});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lang button'))setTimeout(()=>{lbl();tfLab();if($('qrdlg').classList.contains('open')&&Q){legend();(TRM()?trLoad(trL()):Promise.resolve()).then(()=>show(cur,true))}},50)});
 })();
 </script>
 <style>
@@ -1700,7 +1702,7 @@ html body #ddlg#ddlg.nv>#dmenu{display:flex}
 [dir=rtl] :is(.dnote,.dk .wn){font-family:Amiri,serif;font-size:15.5px}
 </style>
 <div class="cdlg" id="ddlg" role="dialog" aria-modal="true"><div class="cbox dbox"><b id="dttl" hidden></b>
-<div class="dlist" id="dlist"></div>
+<button type="button" class="tsopen" id="dtop"><img src="img/tasbih-logo.webp" alt=""><b></b></button><div class="dlist" id="dlist"></div>
 </div><button id="dgear" type="button" aria-expanded="false" aria-controls="dmenu"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg></button>
 <div id="dmenu"><div class="dtabs" id="dtabs" role="tablist"><button role="tab" data-t="adk"></button><button role="tab" data-t="dua"></button><button type="button" id="dtas"></button></div><div class="dcats" id="dcats"></div><div class="dtrl" id="dtrl"></div><div class="drem" id="drem" hidden></div><div class="dact"><button id="dbell" aria-expanded="false" aria-controls="drem"></button><button id="dreset"></button><button id="dx"></button></div></div></div>
 <script>
@@ -1745,9 +1747,9 @@ function menu(){const m=MB[L()];$('dtas').textContent=TS[li()];$('dtas').onclick
  $('dtrl').innerHTML=[...(L()==='ar'?[['0','ع']]:[]),['fr','FR'],['en','EN'],['2','FR + EN']].map(([k,n])=>`<button data-tk="${k}" class="${k===TK()?'on':''}" aria-pressed="${k===TK()}">${n}</button>`).join('');
  $('dtrl').querySelectorAll('button').forEach(b=>b.onclick=()=>{localStorage.setItem('zgenda-trad-adk',b.dataset.tk);nv(false);draw2()})}
 function draw(){$('dttl').textContent=u().t;cats();menu();const c=ALL.find(x=>x.k===cat),x=u();
- $('dlist').innerHTML=`<button type="button" class="tsopen"><img src="img/tasbih-logo.webp" alt=""><span><b>${TS[li()]}</b><i>${TD[li()]}</i></span></button><h3 class="dh dcur">${c.i} ${c.t[li()]}</h3>`+(c.st?hd(c.h[0])+`<ol class="dst">${c.st.map(o=>`<li>${NL().map(l=>`<p lang="${l}">${o.t[LI[l]]}</p>`).join('')}<span class="src">${src(o.s)}</span></li>`).join('')}</ol>`+hd(c.h[1]):'')+(c.m?`<div class="dnote">${NL().map(l=>`<p lang="${l}">${c.m[LI[l]]}</p>`).join('')}</div>`:'')+c.l.map((d,i)=>{const left=cnt[i]==null?d.n:cnt[i];const tr=TL().map(l=>`<div class="tr" lang="${l}">${l==='en'?d.e:d.f}</div>`).join('');
+ $('dlist').innerHTML=`<h3 class="dh dcur">${c.i} ${c.t[li()]}</h3>`+(c.st?hd(c.h[0])+`<ol class="dst">${c.st.map(o=>`<li>${NL().map(l=>`<p lang="${l}">${o.t[LI[l]]}</p>`).join('')}<span class="src">${src(o.s)}</span></li>`).join('')}</ol>`+hd(c.h[1]):'')+(c.m?`<div class="dnote">${NL().map(l=>`<p lang="${l}">${c.m[LI[l]]}</p>`).join('')}</div>`:'')+c.l.map((d,i)=>{const left=cnt[i]==null?d.n:cnt[i];const tr=TL().map(l=>`<div class="tr" lang="${l}">${l==='en'?d.e:d.f}</div>`).join('');
   return `<div class="dk${left===0?' done':''}"><div class="ar">${d.a}</div>${tr}${d.w?NL().map(l=>`<div class="wn" lang="${l}">⚠︎ ${d.w[LI[l]]}</div>`).join(''):''}<div class="ft"><span class="src">${src(d.s)}</span>${isDu()&&d.n===1?'':`<button class="cnt${left===0?' done':''}" data-i="${i}" title="${x.tap}">${left===0?x.done:'× '+AN(left)}</button>`}</div></div>`}).join('');
- $('dlist').querySelector('.tsopen').onclick=()=>__tasOpen();
+ {const b=$('dtop');b.querySelector('b').textContent=TS[li()];b.setAttribute('aria-label',TS[li()]+' : '+TD[li()]);b.onclick=()=>__tasOpen()}
  $('dlist').querySelectorAll('.cnt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=c.l[i];const left=cnt[i]==null?d.n:cnt[i];if(left>0){cnt[i]=left-1;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}draw2(i)}})
  const sel=$('dcats').querySelector('.on');sel&&sel.scrollIntoView({inline:'center',block:'nearest'})}
 function draw2(i){const top=$('dlist').scrollTop;draw();$('dlist').scrollTop=top}
@@ -2283,7 +2285,7 @@ const W={sr:['Services','Services','خدمات'],
  monde:['Monde','World','العالم'],ici:['Québec et Canada','Quebec & Canada','كيبك وكندا'],communaute:['Communauté','Community','الجالية'],
  nvi:['Les titres viennent directement des médias, avec internet.','Headlines come straight from the media, with internet.','تأتي العناوين مباشرة من وسائل الإعلام، وتحتاج إلى الإنترنت.'],
  at:['Chargement…','Loading…','جارٍ التحميل…'],nve:['Les titres ne peuvent pas s’afficher ici pour le moment.','Headlines cannot be shown here right now.','لا يمكن عرض العناوين هنا حاليًا.'],si:['Ouvrir le site','Open the site','فتح الموقع'],
- ra:['Radio','Radio','راديو'],rad:['Votre pays, un autre pays, ou la communauté','Your country, another country, or the community','بلدك أو بلد آخر أو الجالية'],
+ ra:['Radio','Radio','راديو'],bib:['Bibliothèque','Library','المكتبة'],bibd:['Livres, cours de tajwid, école','Books, tajwid lessons, school','كتب ودروس تجويد ومدرسة'],rad:['Votre pays, un autre pays, ou la communauté','Your country, another country, or the community','بلدك أو بلد آخر أو الجالية'],
  pay:['Choisir le pays','Choose the country','اختر البلد'],chg:['Changer de pays','Change country','تغيير البلد'],cpa:['Chercher un pays','Search for a country','ابحث عن بلد'],icp:['Le pays où je suis','The country I am in','البلد الذي أنا فيه'],npa:['Aucun pays trouvé.','No country found.','لم يُعثر على أي بلد.'],
  nps:['Pas encore de journal pour ce pays. Choisissez un autre pays, ou regardez les nouvelles du monde.','No news source for this country yet. Choose another country, or see the world news.','لا يوجد بعد مصدر أخبار لهذا البلد. اختر بلدًا آخر أو تصفح أخبار العالم.'],
  cra:['Un pays ou une radio : Maroc, Coran…','A country or a station: Morocco, Quran…','بلد أو إذاعة: المغرب، القرآن…'],mrd:['Mes radios','My stations','إذاعاتي'],
@@ -2348,7 +2350,7 @@ const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],j
 function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('dvh').textContent=w(V[k][0]);$('dvx').setAttribute('aria-label',w('x'));$('dvb').setAttribute('aria-label',w('b'));$('dvb').textContent='‹';$('dvb').hidden=!V[k][1];V[k][2]();L.scrollTop=0}
 const on=(s,f)=>L.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
 const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${w(d)}</span></button>`;
-function menu(){L.innerHTML=`<p class="dvi">${w('i')}</p>`+carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad');on('[data-go]',b=>go(b.dataset.go))}
+function menu(){L.innerHTML=`<p class="dvi">${w('i')}</p>`+carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad')+carte('bib','📚','bib','bibd');on('[data-go]',b=>b.dataset.go==='bib'?$('bibb').click():go(b.dataset.go))}
 function services(){const i=li();L.innerHTML=`<p class="dvi">${w('sri')}</p>`+APPS.map(a=>`<a class="dvm" href="${esc(a.lien)}" target="_blank" rel="noopener"><i aria-hidden="true">${a.ic}</i><span><b>${esc(a.nom[i])}</b>${esc(a.texte[i])}</span></a>`).join('')+`<p class="dvi">${w('srn')}</p>`}
 const JX=[['ec','♟️','ec','ecd'],['da','⚫','da','dad'],['cr','✏️','cr','crd'],['fl','➡️','fl','fld'],['mm','🔎','mm','mmd'],['su','🔢','su','sud'],['me','🃏','me','med'],['cl','🎨','cl','cld']];
 function jeux(){const C=J=>J.map(j=>carte(...j)).join('');L.innerHTML=(window.__perso?__perso.jeux():'')+C(JX);on('[data-go]',b=>go(b.dataset.go));
@@ -2928,8 +2930,8 @@ const lg=()=>(A&&A.lang)||'fr',li=()=>({fr:0,en:1,ar:2})[lg()]||0;
 const W={
  txt:['🔠 Texte et affichage','🔠 Text and display','🔠 النص والعرض'],
  pg:['Page','Page','الصفحة'],vs:['Verset','Verse','الآية'],hd:['Hadith','Hadith','الحديث'],qr:['Coran','Quran','القرآن'],
- dfa:['⬆️ Le texte monte tout seul','⬆️ Text scrolls by itself','⬆️ النص يصعد تلقائيًا'],oui:['Oui','Yes','نعم'],dfv:['Vitesse','Speed','السرعة'],dfn:['Pour « Texte à défiler ». Touchez l’étoile en bas à gauche du Coran pour arrêter ou reprendre. L’écran reste allumé pendant le défilement.','For “Scrolling text”. Tap the star at the bottom left of the Quran to stop or resume. The screen stays on while scrolling.','لنسخة «نص متتابع». اضغط على النجمة أسفل يسار المصحف للإيقاف أو المتابعة. تبقى الشاشة مضاءة أثناء التمرير.'],
- show:['Afficher','Show','إظهار'],ver:['📖 Version du Coran','📖 Quran version','📖 نسخة القرآن'],vdf:['📜 Texte à défiler','📜 Scrolling text','📜 نص متتابع'],vlv:['📖 Livre à feuilleter','📖 Page-turning book','📖 مصحف يُتصفح'],vtr:['🌍 Coran traduit','🌍 Translated Quran','🌍 قرآن مترجم'],vtl:['Langue de la traduction','Translation language','لغة الترجمة'],vt2:['Les deux','Both','كلتاهما'],vtn:['Coran traduit : la traduction est écrite sous chaque verset. Dans les autres versions, touchez un verset pour la lire.','Translated Quran: the translation is written under each verse. In the other versions, tap a verse to read it.','قرآن مترجم: الترجمة مكتوبة تحت كل آية. في النسختين الأخريين اضغط على الآية لقراءتها.'],vno:['Livre : glissez de gauche à droite pour tourner la page, de bas en haut pour lire la suite de la page. Taille des lettres : bouton Aa, puis A− ou A+.','Book: swipe from left to right to turn the page, upwards to read the rest of the page. Letter size: Aa button, then A− or A+.','المصحف: اسحب من اليسار إلى اليمين لقلب الصفحة، ومن الأسفل إلى الأعلى لإكمالها. حجم الخط: زر Aa ثم A− أو A+.'],riw:['Lecture du Coran','Quran reading','رواية القرآن'],tr:['Traduction','Translation','الترجمة'],th:['Thème du jour','Theme of the day','موضوع اليوم'],
+ dfa:['⬆️ Le texte monte tout seul','⬆️ Text scrolls by itself','⬆️ النص يصعد تلقائيًا'],oui:['Oui','Yes','نعم'],dfv:['Vitesse','Speed','السرعة'],dfn:['Pour « Texte à défiler ». Touchez la page du Coran, puis ⏸ pour arrêter ou ▶ pour reprendre. L’écran reste allumé pendant le défilement.','For “Scrolling text”. Tap the Quran page, then ⏸ to stop or ▶ to resume. The screen stays on while scrolling.','لنسخة «نص متتابع». اضغط على صفحة المصحف ثم ⏸ للإيقاف أو ▶ للمتابعة. تبقى الشاشة مضاءة أثناء التمرير.'],
+ show:['Afficher','Show','إظهار'],ver:['📖 Type de Coran','📖 Quran type','📖 نوع المصحف'],vdf:['📜 Texte à défiler','📜 Scrolling text','📜 نص متتابع'],vlv:['📖 Livre à feuilleter','📖 Page-turning book','📖 مصحف يُتصفح'],vtr:['🌍 Coran traduit','🌍 Translated Quran','🌍 قرآن مترجم'],vtl:['Langue de la traduction','Translation language','لغة الترجمة'],vt2:['Les deux','Both','كلتاهما'],vtn:['Coran traduit : la traduction est écrite sous chaque verset. Dans les autres versions, touchez un verset pour la lire.','Translated Quran: the translation is written under each verse. In the other versions, tap a verse to read it.','قرآن مترجم: الترجمة مكتوبة تحت كل آية. في النسختين الأخريين اضغط على الآية لقراءتها.'],vno:['Livre : glissez de gauche à droite pour tourner la page, de bas en haut pour lire la suite de la page. Taille des lettres : touchez la page, puis A− ou A+.','Book: swipe from left to right to turn the page, upwards to read the rest of the page. Letter size: tap the page, then A− or A+.','المصحف: اسحب من اليسار إلى اليمين لقلب الصفحة، ومن الأسفل إلى الأعلى لإكمالها. حجم الخط: اضغط على الصفحة ثم A− أو A+.'],riw:['Lecture','Reading','الرواية'],tr:['Traduction','Translation','الترجمة'],th:['Thème du jour','Theme of the day','موضوع اليوم'],
  nuit:['🌙 Mode nuit','🌙 Night mode','🌙 الوضع الليلي'],n0:['Non','Off','لا'],n1:['Après Maghrib','After Maghrib','بعد المغرب'],n2:['Toujours','Always','دائمًا'],
  nnote:['L’écran devient plus sombre de Maghrib jusqu’à Fajr.','The screen gets darker from Maghrib until Fajr.','تصبح الشاشة أغمق من المغرب حتى الفجر.'],
  rec:['🎙️ Récitateur du Coran','🎙️ Quran reciter','🎙️ القارئ'],rnone:['Voix du téléphone (sans récitation)','Phone voice (no recitation)','صوت الهاتف (بدون تلاوة)'],
@@ -3077,19 +3079,18 @@ window.__setPlus=(box,L,redraw)=>{const secs=[...box.querySelectorAll(':scope>se
  const tz=+(localStorage.getItem('zgenda-tz')||1),fzv=LS.g('zgenda-fzv',1),fzh=LS.g('zgenda-fzh',1),qfs=(LS.g('zgenda-coran',{}).fs)||26,sh=LS.g('zgenda-show',{});
  const rng=(id,lab,min,max,st,v)=>`<div class="row px"><span class="pl">${lab}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"></div>`;
  const t=sec(w('txt'),rng('pxpg',w('pg'),.8,1.4,.05,tz)+rng('pxvs',w('vs'),.7,1.4,.05,fzv)+rng('pxhd',w('hd'),.7,1.4,.05,fzh)+rng('pxqr',w('qr'),16,48,2,qfs)+
-  `<div class="row"><span>${w('show')} :</span>${tog('tr',sh.tr!==0)}${tog('hd',sh.hd!==0)}${tog('th',sh.th!==0)}</div>`+
-  `<div class="row"><span>${w('riw')} :</span>${[['hafs','Hafs – حفص'],['warsh','Warsh – ورش']].map(([k,n])=>`<button class="b${(localStorage.getItem('zgenda-riwaya')||'hafs')===k?' on':''}" data-rw="${k}">${n}</button>`).join('')}</div>`);
+  `<div class="row"><span>${w('show')} :</span>${tog('tr',sh.tr!==0)}${tog('hd',sh.hd!==0)}${tog('th',sh.th!==0)}</div>`);
  const old=secs.find(s=>s.querySelector('#stz'));if(old)old.replaceWith(t);else box.insertBefore(t,x(3)||null);
  $('pxpg').oninput=e=>{localStorage.setItem('zgenda-tz',e.target.value);document.documentElement.style.setProperty('--tz',e.target.value)};
  $('pxvs').oninput=e=>{LS.s('zgenda-fzv',+e.target.value);applyView()};$('pxhd').oninput=e=>{LS.s('zgenda-fzh',+e.target.value);applyView()};
  $('pxqr').oninput=e=>{const v=+e.target.value;if(window.__qrSetFs)__qrSetFs(v);else{const c=LS.g('zgenda-coran',{});c.fs=v;LS.s('zgenda-coran',c)}};
- t.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{const k=b.dataset.rw;localStorage.setItem('zgenda-riwaya',k);const r=localStorage.getItem('zgenda-recit');const isW=r&&r.startsWith('warsh/');
-  if(k==='warsh'&&!isW)localStorage.setItem('zgenda-recit','warsh/warsh_Abdul_Basit_128kbps');if(k==='hafs'&&isW)localStorage.setItem('zgenda-recit','Alafasy_128kbps');window.__qrBase&&__qrBase();window.__qrRiwaya&&__qrRiwaya();redraw()});
  t.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const s=LS.g('zgenda-show',{}),k=b.dataset.tg;s[k]=s[k]===0?1:0;LS.s('zgenda-show',s);applyView();redraw()});
  // Version du Coran : le choix ouvre tout de suite la version choisie
  const vv=localStorage.getItem('zgenda-version'),vk=vv==='livre'||vv==='traduit'?vv:'defile',tk=localStorage.getItem('zgenda-trad')||(A.lang==='ar'?'2':A.lang==='en'?'en':'fr');
  const DF=__qrDefile.get();
- const vs=sec(w('ver'),`<div class="row">${[['defile','vdf'],['traduit','vtr'],['livre','vlv']].map(([k,n])=>`<button class="b${vk===k?' on':''}" data-vq="${k}">${w(n)}</button>`).join('')}</div><div class="row"><span>${w('vtl')} :</span>${[['fr','Français'],['en','English'],['2',w('vt2')]].map(([k,n])=>`<button class="b${tk===k?' on':''}" data-tl="${k}">${n}</button>`).join('')}</div><div class="row"><span>${w('dfa')} :</span>${[[1,'oui'],[0,'n0']].map(([k,n])=>`<button class="b${DF.on===k?' on':''}" data-df="${k}">${w(n)}</button>`).join('')}</div><div class="row px dfv"><span class="pl">${w('dfv')}</span><input type="range" id="pxdf" min="1" max="10" step="1" value="${DF.v}" aria-label="${w('dfv')}"><b id="pxdn">${AN(DF.v)}</b></div><p class="note">${w('dfn')}</p><p class="note">${w('vtn')}</p><p class="note">${w('vno')}</p>`);
+ const vs=sec(w('ver'),`<div class="row"><span>${w('riw')} :</span>${[['hafs','Hafs – حفص'],['warsh','Warsh – ورش']].map(([k,n])=>`<button class="b${(localStorage.getItem('zgenda-riwaya')||'hafs')===k?' on':''}" data-rw="${k}">${n}</button>`).join('')}</div><div class="row">${[['defile','vdf'],['traduit','vtr'],['livre','vlv']].map(([k,n])=>`<button class="b${vk===k?' on':''}" data-vq="${k}">${w(n)}</button>`).join('')}</div><div class="row"><span>${w('vtl')} :</span>${[['fr','Français'],['en','English'],['2',w('vt2')]].map(([k,n])=>`<button class="b${tk===k?' on':''}" data-tl="${k}">${n}</button>`).join('')}</div><div class="row"><span>${w('dfa')} :</span>${[[1,'oui'],[0,'n0']].map(([k,n])=>`<button class="b${DF.on===k?' on':''}" data-df="${k}">${w(n)}</button>`).join('')}</div><div class="row px dfv"><span class="pl">${w('dfv')}</span><input type="range" id="pxdf" min="1" max="10" step="1" value="${DF.v}" aria-label="${w('dfv')}"><b id="pxdn">${AN(DF.v)}</b></div><p class="note">${w('dfn')}</p><p class="note">${w('vtn')}</p><p class="note">${w('vno')}</p>`);
+ vs.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{const k=b.dataset.rw;localStorage.setItem('zgenda-riwaya',k);const r=localStorage.getItem('zgenda-recit');const isW=r&&r.startsWith('warsh/');
+  if(k==='warsh'&&!isW)localStorage.setItem('zgenda-recit','warsh/warsh_Abdul_Basit_128kbps');if(k==='hafs'&&isW)localStorage.setItem('zgenda-recit','Alafasy_128kbps');window.__qrBase&&__qrBase();window.__qrRiwaya&&__qrRiwaya();redraw()});
  vs.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{__qrDefile.auto(+b.dataset.df);redraw()});
  vs.querySelector('#pxdf').oninput=e=>{__qrDefile.speed(+e.target.value);vs.querySelector('#pxdn').textContent=AN(+e.target.value)};
  vs.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{localStorage.setItem('zgenda-trad',b.dataset.tl);window.__qrTrad&&__qrTrad();redraw()});
@@ -3195,23 +3196,8 @@ html[data-notr] .book .body .txt .tr{display:none!important}
 html[data-nohd] .book .body .txt .hdb{display:none!important}
 html[data-noth] .book .body .txt .tht{display:none!important}
 html[data-nuit] body::after{content:"";position:fixed;inset:0;background:rgba(8,6,0,.42);pointer-events:none;z-index:2147483000}
-#qrdlg .qnav #qbmb[hidden]{display:none}
-#qrdlg .qnav #qprev,#qrdlg .qnav #qnext{flex:0 0 34px;min-width:34px;padding:0;font-size:22px;line-height:1}
-#qrdlg .qnav{justify-content:center}
-#qrdlg .qnav #qdb{flex:0 0 40px;min-width:40px;padding:0;font:700 15px Spectral,Georgia,serif}
-#qrdlg .qnav #qx{flex:0 0 34px;min-width:34px;padding:0;font-size:16px}
-#qrdlg .qnav #qdb.on{background:var(--jau);color:var(--jat)}
-#qdisp{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px var(--qns,13%) 0;flex:0 0 auto}
-#qdisp[hidden]{display:none}
-#qdisp button{height:34px;min-width:44px;border-radius:10px;border:1px solid #cdbf9e;background:#fff;color:#123f35;font:700 15px Spectral,Georgia,serif}
-#qdisp button.on{background:var(--jau);color:var(--jat)}
-#qdisp #qfsv{min-width:26px;text-align:center;font:700 14px Spectral,Georgia,serif;color:#123f35}
-#qrdlg .qnav{gap:5px!important}
-#qrdlg .qnav #qplay,#qrdlg .qnav #qrbt,#qrdlg .qnav #qbmb{flex:0 0 34px;min-width:34px;font-size:16px;padding:0}
 /* Coran : page plus large et plus haute (les crédits passent dans « ? »). */
 html:not([data-decor=classique]):not([data-decor=zellige]) #qrdlg{--ds:8vw;--db:2.5vw}
-html:not([data-decor=classique]) #qrdlg .qsrc{display:none}
-html:not([data-decor=classique]) #qrdlg #qleg.show~.qsrc{display:block}
 html:not([dir=rtl]) #qtxt :is(.qhint,.qbm){direction:ltr}
 /* Coran : le texte est posé directement sur l'arcade, sans cadre ni fond. */
 html:not([data-decor=classique]) #qrdlg .qtxt{background:transparent!important;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(transparent 0,#000 14px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent 0,#000 14px,#000 calc(100% - 18px),transparent)}
@@ -3254,7 +3240,6 @@ html:not([data-decor=classique]) #qrdlg .qtxt{color:#1e1608;text-shadow:0 0 6px 
 #qtxt span.bmf{animation:bmf 2.2s ease-out}
 @keyframes bmf{0%,40%{background:rgba(201,150,28,.45)}100%{background:transparent}}
 #tfbm{font-size:15px}
-#qrdlg .qnav #qrbt.on{background:var(--jau);color:var(--jat)}
 #qrep{margin:4px var(--qns,13%) 0;padding:6px 8px;border:1px solid #cdbf9e;border-radius:10px;background:#fffdf5;font:14px Spectral,Georgia,serif;color:#123f35;display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
 #qrep[hidden]{display:none}
 #qrep div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -3279,10 +3264,7 @@ html:not([data-decor=classique]) #cdlg .cdet{border-top:1px solid rgba(176,140,6
 <script>(function w(n){const c=document.getElementById('cclock'),a=document.getElementById('achb');if(!c||!a){if(n<100)setTimeout(()=>w(n+1),100);return}if(c.parentNode.classList.contains('ctop'))return;const d=document.createElement('div');d.className='ctop';c.before(d);d.append(c,a)})(0)</script>
 <style id="coran-boutons-verts">
 /* Coran : boutons du bas en vert clair, barre descendue au plus bas */
-#qrdlg .qnav button{background:rgba(255,214,90,.38)!important;border:1px solid rgba(201,150,28,.6)!important;color:#3b1c00!important;box-shadow:none!important;-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
-#qrdlg .qnav #qdb.on,#qrdlg .qnav #qrbt.on{background:var(--jau)!important;color:var(--jat)!important}
 html:not([data-decor=classique]):not([data-decor=zellige]) #qrdlg{--db:0px}
-html:not([data-decor=classique]) #qrdlg .qnav{margin-bottom:3px!important}
 </style>
 <style id="adhkar-fondu-reglages-or">
 /* Adhkar fondus dans l'arcade, comme le Coran */
@@ -3303,12 +3285,10 @@ html:not([data-decor=classique]) #ddlg .dk .cnt:not(.done){background:var(--jau)
 @media(min-width:701px){.bdgrow .bdg img{height:62px!important;max-width:75px!important}}
 </style>
 <style id="coran-riwaya">
-/* Coran : bouton حفص / ورش dans la page de lecture */
+/* Coran : #qriw change de lecture (حفص / ورش) ; il n'est plus affiché, le choix est dans Réglages « Type de Coran » et dans le menu de #qver */
 #qrdlg .qtop{display:flex!important;flex-wrap:wrap!important;align-items:center;justify-content:center;gap:6px}
 
-#qriw{display:inline-flex;flex:none;border-radius:999px;padding:2px;background:radial-gradient(ellipse at 50% 30%,#fff3c4,#f3cf6e);border:1.5px solid #c9961c;box-shadow:0 0 10px rgba(255,200,80,.55)}
-#qriw button{all:unset;cursor:pointer;font:700 15px/1 Amiri,serif;padding:6px 9px;border-radius:999px;color:#5a3d06}
-#qriw button.on{background:var(--jau);color:var(--jat);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+#qriw{display:none!important}
 </style>
 <script>(function(){const g=document.getElementById('qriw');if(!g)return;
 const paint=()=>{const k=localStorage.getItem('zgenda-riwaya')||'hafs';g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.rw===k))};
@@ -3321,7 +3301,7 @@ paint();new MutationObserver(paint).observe(document.getElementById('qrdlg'),{at
 /* Coran Hafs : texte tajwid sur lignes réglées, pages du moushaf de Médine, dans l'arcade choisie */
 @font-face{font-family:'KFGQPC Hafs';src:url(fonts/kfgqpc-hafs.woff2) format('woff2');font-display:block}
 #qrdlg.tjw{--qz:var(--qfs,26px);--lh:calc(var(--qz)*2.05)}
-#qrdlg.tjw #qriw{order:2}#qrdlg.tjw #qselb{order:0}#qrdlg.tjw .qtop{direction:ltr}
+#qrdlg.tjw #qselb{order:0}#qrdlg.tjw .qtop{direction:ltr}
 #qrdlg#qrdlg.tjw .qtxt{padding:6px 0 16px;color:#0c0c0c;text-shadow:none;font-family:'KFGQPC Hafs','Amiri Quran',serif;font-size:var(--qz);line-height:var(--lh);position:relative}
 #qrdlg.tjw .pg{padding:0 26px 0 11px;text-align:justify;background:linear-gradient(to top,rgba(150,110,40,.38) 1.5px,transparent 1.5px) 0 0/100% var(--lh);border-top:1.5px solid rgba(150,110,40,.38)}
 #qrdlg .qtxt .pg{position:relative}
@@ -3360,14 +3340,13 @@ html:not([data-decor=classique]) #qdlg .qrow{width:100%;min-width:0;margin:0}
 html:not([data-decor=classique]) #qdlg .qrow>*{background:rgba(255,255,255,.35)!important;color:#123f35!important;border:1px solid rgba(176,140,60,.6)!important;box-shadow:none!important;min-width:0;min-height:44px;padding:2px 6px;font-size:14px;line-height:1.2}
 </style>
 <style id="coran-haut">
-/* Haut de la page de lecture : حفص / ورش à l'extrémité gauche, version (livre, défilé…) à l'extrémité droite, sourate au milieu avec le juz et la page */
-html body #qrdlg#qrdlg .qtop{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:0 5px;align-items:center;direction:ltr;width:auto}
+/* Haut de la page de lecture : « Sourate · Juz » large, et à droite la version (livre, défilé…) */
+html body #qrdlg#qrdlg .qtop{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:0 7px;align-items:center;direction:ltr;width:auto}
 html:not([data-decor=classique]) body #qrdlg#qrdlg .qtop{width:92%}
-html body #qrdlg#qrdlg .qtop #qriw{grid-area:1/1;order:0}
-html body #qrdlg#qrdlg .qtop #qselb{grid-area:1/2;justify-self:center;width:100%;max-width:300px;order:0}
-/* « Sourate · Juz » : vert et or, au centre, pour qu'on le voie avant les deux petits boutons des extrémités */
-html body #qrdlg#qrdlg .sjb{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;height:48px;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap;border-radius:999px;border:2px solid #e9b949;background:radial-gradient(ellipse at 50% 20%,#1f7a5c,#0f4d3a 75%);box-shadow:0 0 12px rgba(255,190,60,.75),0 1px 3px rgba(0,0,0,.35);color:#fff3c4;font-family:Amiri,Spectral,serif}
-html body #qrdlg#qrdlg .sjb b{font-size:18px;line-height:1.15;color:#ffe08a}.sjb i{font-style:normal;font-size:.75em}
+html body #qrdlg#qrdlg .qtop #qselb{grid-area:1/1;width:100%;order:0}
+/* « Sourate · Juz » : le jaune et le bord des deux anciennes étoiles du bas, comme « Retour » */
+html body #qrdlg#qrdlg .sjb{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;height:48px;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap;border-radius:999px;border:2px solid #a8640a;background:#ffd147;box-shadow:0 1px 3px rgba(40,25,0,.45);color:#3b1c00;font-family:Amiri,Spectral,serif}
+html body #qrdlg#qrdlg .sjb b{font-size:18px;line-height:1.15;color:#3b1c00}.sjb i{font-style:normal;font-size:.75em}
 html body #qrdlg#qrdlg .sjb small{display:flex;gap:3px;max-width:100%;font-size:13px;line-height:1.2}html body #qrdlg#qrdlg .sjb small span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center}
 html[dir=rtl] .sjb{direction:rtl}
 #qpt{flex:1;display:flex;gap:6px;justify-content:center}html body #qrdlg#qrdlg #qpick #qpt button{all:unset;box-sizing:border-box;cursor:pointer;flex:0 1 130px;height:38px;line-height:36px;text-align:center;border-radius:999px;border:1.5px solid #c9961c;background:#fff6d8;color:#5a3c06;font:700 17px/34px Amiri,Spectral,serif}
@@ -3375,62 +3354,50 @@ html body #qrdlg#qrdlg #qpick #qpt button[aria-selected=true]{background:var(--j
 #qpick .qpl.rd .l{font-size:15.5px;line-height:1.25;color:#3b2a08;white-space:normal}#qpick .qpl.rd .l small{display:block;font:15px/1.35 Amiri,serif;color:#6b5320;overflow:hidden;text-overflow:ellipsis}#qpick .qpl.rd .a{margin-inline-start:0;order:2}
 #qpick .qpl.jz .l small{display:block;font-size:12px}#qpick .qpl.jz .a{font:20px/1.7 'KFGQPC Hafs',Amiri,serif;direction:rtl}#qpick .qpl.jz.wr .a{font:18px/1.9 'Amiri Quran',Amiri,serif}
 html body #qrdlg#qrdlg .qtop #qver,.lvv{all:unset;box-sizing:border-box;flex:none;cursor:pointer;white-space:nowrap;height:32px;padding:0 9px;display:flex;align-items:center;gap:3px;border-radius:999px;border:1.5px solid #c9961c;background:radial-gradient(ellipse at 50% 30%,#fff3c4,#f3cf6e);color:#5a3d06;font:700 13.5px/1 Amiri,Spectral,serif}
-html body #qrdlg#qrdlg .qtop #qver{grid-area:1/3;order:0}
+html body #qrdlg#qrdlg .qtop #qver{grid-area:1/2;order:0}
 #qver i,.lvv i{font-style:normal;font-size:10px}
 #qvm{position:fixed;z-index:10040;display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:14px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 6px 18px rgba(60,40,0,.35);pointer-events:auto}#qvm[hidden]{display:none}
 #qvm button{all:unset;cursor:pointer;min-width:96px;box-sizing:border-box;padding:11px 14px;border-radius:9px;text-align:center;font:700 16px/1.1 Amiri,Spectral,serif;color:#5a3d06}
 /* Hifd al-Qur'an : un raccourci vers sa page, pas une version de lecture */
 #qvm button.hf{border-top:1px solid rgba(201,150,28,.7);border-radius:0 0 9px 9px;padding-top:13px;white-space:nowrap}
+#qvm .rw{display:flex;gap:5px;direction:ltr;padding-bottom:7px;border-bottom:1px solid rgba(201,150,28,.7)}#qvm .rw button{flex:1;min-width:0;padding:10px 12px;font-size:18px}
 #qvm button[aria-checked=true]{background:var(--jau);color:var(--jat)}
 /* arcade zellige, plus étroite : la sourate d'abord, les deux boutons dessous */
-html[data-decor=zellige] body #qrdlg#qrdlg .qtop{width:63%;margin-bottom:2vw;row-gap:4px}
-html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qselb{grid-area:1/1/2/4;justify-self:center;width:72%}
-html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qriw{grid-area:2/1}html[data-decor=zellige] body #qrdlg#qrdlg .qtop #qver{grid-area:2/3}
-@media(max-width:400px){#qrdlg .qtop #qriw button{padding:0 7px!important;height:28px;min-height:0!important}html body #qrdlg#qrdlg .qtop #qver,.lvv{padding:0 7px}}
-/* Boutons du bas : un seul bouton en étoile dans le coin (#qgear) ouvre et ferme la barre .qnav (classe « nv » sur #qrdlg) ; pendant l'écoute, #qstp arrête la récitation */
-#qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 1px);--gr:max(2px,calc(50vw - 280px))}
-#qrdlg.livre{--gr:calc(50vw - var(--fw)/2 + 1px)}
-html body #qrdlg#qrdlg>:is(#qgear,#qstp,#qdef,#qmk){width:44px!important;background:none!important;border-radius:0!important}
-#qgear,#qstp,#qdef,#qmk{all:unset;position:fixed;z-index:6;bottom:var(--gb);right:var(--gr);height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 3px rgba(40,25,0,.45))}
-#qgear svg,#qstp svg,#qdef svg,#qmk svg{display:block;width:100%;height:100%;transition:transform .25s}
-:is(#qgear,#qstp,#qdef,#qmk):focus-visible{outline:2px solid #c9961c;border-radius:50%}
-#qrdlg.nv #qgear svg{transform:rotate(45deg)}#qrdlg.nv #qgear .st{fill:#a8431f}#qrdlg.nv #qgear .ic{stroke:#fff3c4}
-#qstp{right:calc(var(--gr) + 46px);display:none}#qrdlg:has(#qplay.on) #qstp{display:block}
-/* #qdef : défilement automatique (version « Défilé »), dans l'autre coin ; sa vitesse est avec les boutons du bas et dans les Réglages */
-#qdef{right:auto;left:var(--gr);display:none}#qrdlg.dfl:not(:has(#qplay.on)) #qdef{display:block}
-/* la vitesse est là dès qu'on touche l'étoile des réglages */
-.qdv{display:none;align-items:center;justify-content:center;gap:8px;font:700 16px Amiri,Spectral,serif;color:#123f35}.qdv b{min-width:24px;text-align:center;font-size:18px}
-html body #qrdlg#qrdlg.dfl.nv .qdv{display:flex;position:fixed;z-index:6;bottom:calc(var(--gb) + 112px);right:calc(var(--gr) + 3px);padding:6px 10px;border-radius:14px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 5px 16px rgba(60,40,0,.35);direction:ltr}
-#qrdlg:has(#tfs:not([hidden])) .qdv{display:none!important}
-.qdv button{width:46px;height:42px;border-radius:12px;border:1.5px solid #d9b65c;background:#fffdf5;color:#123f35;font:700 22px/1 Spectral,serif;cursor:pointer}
+html[data-decor=zellige] body #qrdlg#qrdlg .qtop{width:63%;margin-bottom:2vw}
+/* En bas de la page : « Retour » (#qret) ; tous les autres boutons sont dans le panneau #tfs, qui s'ouvre en touchant la page */
+#qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 3px);--gr:max(4px,calc(50vw - 280px))}
+#qrdlg.livre{--gr:calc(50vw - var(--fw)/2 + 4px)}
+html body #qrdlg#qrdlg>:is(#qret,#qmk){all:unset;box-sizing:border-box;position:fixed;z-index:6;bottom:var(--gb);left:var(--gr);width:auto!important;height:40px;padding:0 14px;border-radius:999px!important;border:1.5px solid #a8640a!important;background:#ffd147!important;color:#3b1c00;font:700 16px/37px Spectral,Amiri,serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 4px rgba(40,25,0,.45)}
+:is(#qret,#qmk):focus-visible{outline:2px solid #123f35!important}
+/* sur la couverture, l'endroit du signet, qui y ramène */
+html body #qrdlg#qrdlg>#qmk{display:none;left:auto;right:var(--gr);max-width:calc(var(--fw) - 126px);overflow:hidden;text-overflow:ellipsis;font-size:14px}html body #qrdlg#qrdlg.cov>#qmk{display:block}
+/* réglages du panneau */
+.tfw{overflow-y:auto;min-height:0;flex:1 1 auto}.tfw .tfb{overflow:visible}.tfw .tft2{position:sticky;top:0;background:#fffdf6;z-index:1}.tfs#tfs{max-height:68%}
+.tfo{display:flex;flex-direction:column;gap:7px;padding:7px 10px;border-bottom:1px solid #eadfbf;direction:ltr;font:700 15px Spectral,Amiri,serif;color:#123f35}
+.tfo>div{display:flex;align-items:center;gap:6px}.tfo>div:last-child{flex-wrap:wrap}.tfo>div:last-child>*{min-width:max-content}.tfs2 button{font-size:14px!important}.tfw .tft2{flex-wrap:wrap}.tfw .tft2 button{flex:none}.tfo>div[hidden],.tfo [hidden]{display:none}
+.tfo button{flex:1 1 auto;min-width:40px;height:40px;min-height:40px;padding:0 8px;border-radius:11px;border:1.5px solid #d9b65c;background:#fff6d8;color:#3b1c00;font:700 15px Spectral,Amiri,serif;white-space:nowrap;cursor:pointer}
+.tfo button.on{background:var(--jau);color:var(--jat)}.tfo #qcol:not(.on){filter:grayscale(1);opacity:.6}.tfo button:disabled{opacity:.4}
+.tfo #qfsv,.tfo #qdvv{min-width:24px;text-align:center;font-size:17px}
+.tfo .tfrw{display:flex;flex:1 1 auto}.tfo .tfrw button{border-radius:11px 0 0 11px}.tfo .tfrw button+button{border-radius:0 11px 11px 0;border-left:0}
+.tfo>.tfq{flex-direction:column;align-items:stretch}.tfq>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tfq select{height:36px;border-radius:9px;border:1px solid #cdbf9e;background:#fff;color:#123f35;font:700 15px Spectral,serif}
+.tfo>.qleg{display:none;border:0;padding:2px}.tfo>.qleg.show{display:flex;flex-wrap:wrap}.tfo>.qsrc.qsrc{display:none;margin:0!important}.tfo>.qleg.show+.qsrc.qsrc{display:block}
+.tfo>.qdv{display:none}#qrdlg.dfl .tfo>.qdv{display:flex}#qrdlg.livre .tfs2{display:none}
+#tfbm.on{background:#c0272f;border-color:#7a0f16}
+#qrdlg#qrdlg:is(:has(#tfs:not([hidden])),:has(#qpick.open))>:is(#qret,#qmk){display:none!important}
 /* les messages passent au-dessus des boutons du bas */
-body:has(#qrdlg.open) .toast{bottom:190px;pointer-events:none}
+body:has(#qrdlg.open) .toast{bottom:190px;pointer-events:none}body:has(#qrdlg.open #tfs:not([hidden])) .toast{bottom:auto;top:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 100px)}
 /* lecteur : panneau d'une ayah, et petite barre pendant la pause */
 .tfa{display:flex;gap:8px;padding:8px 10px 2px}.tfa button,.qpb button{height:42px;min-height:42px;padding:0 12px;border-radius:999px;border:1.5px solid #c9961c;background:#fff6d8;color:#5a3c06;font:700 15px Amiri,Spectral,serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tfa #tfpl,.qpb #qpbr{flex:none;background:radial-gradient(ellipse at 50% 20%,#1f7a5c,#0f4d3a 75%);color:#ffe08a;font-size:16px}.tfa #tfvo,.qpb #qpbv{flex:1 1 auto;min-width:0}
-.qpb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + 50px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:999px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 5px 16px rgba(60,40,0,.4);pointer-events:auto}.qpb #qpbs{flex:none;width:42px;padding:0}
-#qrdlg.pz:not(.nv):not(:has(#tfs:not([hidden]))):not(:has(#qpick.open)) .qpb{display:flex}#qrdlg#qrdlg.pz #qstp{display:none}
+.qpb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + 50px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:999px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 5px 16px rgba(60,40,0,.4);pointer-events:auto}.qpb :is(#qpbs,#qpbg){flex:none;width:42px;padding:0}
+#qrdlg.pz:not(:has(#tfs:not([hidden]))):not(:has(#qpick.open)) .qpb{display:flex}
 html body #qrdlg#qrdlg #qpick #qrq{all:unset;box-sizing:border-box;flex:1;min-width:0;height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #c9961c;background:#fffdf5;color:#3b2a08;font:600 16px Spectral,Amiri,serif}.rdn{margin:10px 8px;text-align:center;font:600 15px/1.4 Spectral,Amiri,serif;color:#5a3c06}
-#qrdlg#qrdlg:is(:has(#tfs:not([hidden])),:has(#qpick.open)) :is(#qgear,#qstp,#qdef,#qmk){display:none}
-#qrdlg#qrdlg.dfl #qmk{left:calc(var(--gr) + 46px)}
-/* signet : étoile du coin gauche ; ruban vide, ou rouge quand le signet est sur la page ; sur la couverture, l'endroit marqué est écrit à côté */
-#qrdlg #qmk{right:auto;left:var(--gr)}#qmk .ic{fill:none;stroke:#3b1c00;stroke-width:2.4;stroke-linejoin:round}#qmk.on .ic{fill:#c0272f;stroke:#7a0f16}
-html body #qrdlg#qrdlg.cov>#qmk{display:flex;align-items:center;width:auto!important;max-width:calc(var(--fw) - 100px)}#qrdlg.cov>#qmk{direction:ltr}#qrdlg.cov #qmk svg{flex:none;width:44px}
-.qml{margin-left:-14px;padding:5px 13px 5px 20px;border-radius:0 999px 999px 0;border:1.5px solid #e9c868;background:#05251a;color:#fbe7a6;font:700 13.5px/1.25 Spectral,Amiri,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}.qml[hidden]{display:none}#qmk svg{position:relative;z-index:1}
-html body #qrdlg#qrdlg .qnav{position:fixed;z-index:6;bottom:calc(var(--gb) + 49px);right:calc(var(--gr) + 3px);left:auto;width:auto;margin:0!important;padding:6px;display:none;gap:4px!important;direction:ltr;border-radius:14px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 5px 16px rgba(60,40,0,.35)}
-html body #qrdlg#qrdlg.nv .qnav{display:flex}#qrdlg:has(#tfs:not([hidden])) .qnav{display:none!important}
-html body #qrdlg#qrdlg .qnav button{flex:none!important;width:min(43px,(100vw - 60px)/8);min-width:0!important;height:44px;padding:0!important;background:#fffdf5!important;border-color:#d9b65c!important}
-html body #qrdlg#qrdlg .qnav :is(#qdb,#qrbt,#qplay).on{background:var(--jau)!important;color:var(--jat)!important}
-html body #qrdlg#qrdlg :is(.qdisp,.qrep):not([hidden]){position:fixed;z-index:6;bottom:calc(var(--gb) + 112px);right:calc(var(--gr) + 3px);left:auto;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;margin:0!important;padding:6px 8px;border-radius:14px;background:#fff6d8;border:1.5px solid #c9961c}
-#qrdlg:not(.nv) :is(.qdisp,.qrep){display:none!important}html body #qrdlg#qrdlg.dfl :is(.qdisp,.qrep):not([hidden]){bottom:calc(var(--gb) + 172px)}
-
 html body #qrdlg#qrdlg:not(.livre) #qtxt{margin-bottom:max(7.5vw,36px)}
 html[data-decor=zellige] body #qrdlg#qrdlg:not(.livre) #qtxt{margin-bottom:19vw}
 @media(min-width:701px){html[data-decor=classique] body #qrdlg#qrdlg:not(.livre) #qtxt{margin-bottom:44px}}
 html[data-decor=zellige] body #qrdlg#qrdlg:not(.livre){--db:0px}
 html[data-decor=classique] body #qrdlg#qrdlg:not(.livre){padding-bottom:max(2px,calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px))}
 html[data-decor=classique] body #qrdlg#qrdlg:not(.livre)>.qbox{padding-bottom:2px!important}
-html[data-decor=classique] #qrdlg:not(:has(#qleg.show)) .qsrc{display:none}
 </style>
 <style id="coran-traduit">
 /* Traduction : onglets du panneau, et version « Coran traduit » */
@@ -3456,12 +3423,8 @@ html #qrdlg#qrdlg.livre #qpick{background:#fdf5e4!important;padding:calc(var(--s
 #qbk{display:none}
 #qrdlg.livre #qbk{display:block;position:absolute;top:0;bottom:0;left:50%;width:var(--fw);margin-left:calc(var(--fw)/-2);transform:scaleX(-1);touch-action:pan-y;overflow:hidden;z-index:0;user-select:none;-webkit-user-select:none}
 #qrdlg.livre>.qbox{position:relative;z-index:1;pointer-events:none;background:transparent!important;box-shadow:none!important;height:100%}
-#qrdlg.livre>.qbox>:is(.qnav,.qdisp,.qrep,.qleg,.tfs,#qpick){pointer-events:auto}
+#qrdlg.livre>.qbox>:is(.tfs,#qpick){pointer-events:auto}
 #qrdlg.livre :is(.qtop,#qtxt){visibility:hidden}
-#qrdlg.livre .qleg.show{position:absolute;left:0;right:0;bottom:calc(var(--sb) + max(46px,140*var(--u)));z-index:3}
-#qrdlg.livre .qsrc{display:none!important}
-#qrdlg.livre #qleg.show~.qsrc{display:block!important;position:absolute;left:0;right:0;bottom:calc(var(--sb) + 320*var(--u));z-index:2;margin:0 calc(50vw - var(--fw)/2 + 150*var(--u))!important;padding:6px 10px;border-radius:12px;background:#fffdf5;border:1px solid #cdbf9e}
-#qrdlg.livre .qleg.show{bottom:auto;top:max(130px,34%);margin:0 calc(50vw - var(--fw)/2 + 150*var(--u))!important;padding:8px 10px;border-radius:12px;background:#fffdf5;border:1px solid #cdbf9e}
 .lvp{position:absolute;inset:0;visibility:hidden;z-index:1}
 .lvp.on{visibility:visible;z-index:3}.lvp.un{visibility:visible;z-index:1}
 .lvsh,.lvfl{position:absolute;inset:0;pointer-events:none;z-index:2}.lvfl{z-index:4}
@@ -3471,17 +3434,13 @@ html #qrdlg#qrdlg.livre #qpick{background:#fdf5e4!important;padding:calc(var(--s
 .lvi .bb{bottom:var(--sb);height:calc(624*var(--u));background-image:url(img/livre-bordure-bas.webp)}
 .lvi .bm{top:calc(var(--st) + 424*var(--u) - .5px);bottom:calc(var(--sb) + 624*var(--u) - .5px);background-image:url(img/livre-bordure-milieu.webp);background-size:100% calc(488*var(--u));background-repeat:no-repeat round}
 /* une petite lampe de Misbah en haut de chaque côté */
-.lvt0{position:absolute;z-index:1;direction:ltr;top:calc(var(--st) + 150*var(--u));left:calc(160*var(--u));right:calc(160*var(--u));height:46px;display:flex;align-items:center;justify-content:space-between;gap:3px}
+.lvt0{position:absolute;z-index:1;direction:ltr;top:calc(var(--st) + 150*var(--u));left:calc(160*var(--u));right:calc(160*var(--u));height:46px;display:flex;align-items:center;justify-content:space-between;gap:7px}
 .lvs{all:unset;box-sizing:border-box;position:absolute;z-index:1;top:calc(-96*var(--u) - 8px);left:calc(235*var(--u));right:calc(235*var(--u));height:calc(84*var(--u) + 16px);display:flex;align-items:center;gap:4px;color:#3b2a08;font:700 max(14px,40*var(--u))/1.2 Amiri,Spectral,serif;cursor:pointer}
 .lvs span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvs i{font-style:normal}
-html body #qrdlg#qrdlg .lvm{flex:1 1 0;height:46px;padding:0 4px}html body #qrdlg#qrdlg .lvm b{font-size:clamp(14px,4.9vw,21px)}html body #qrdlg#qrdlg .lvm small{font-size:clamp(11px,3.4vw,14px)}html[dir=rtl] body #qrdlg#qrdlg .lvm b{font-size:clamp(14px,4.4vw,19px)}
-/* Hafs / Warch et la version, aux deux extrémités ; la zone touchée déborde un peu */
-html body #qrdlg#qrdlg .qtop #qriw button{padding:0 5px!important;font-size:13.5px!important;height:30px;min-width:0!important;line-height:30px!important}
-html body #qrdlg#qrdlg .lvr button{padding:0 clamp(4px,1.7vw,9px)!important;font-size:clamp(13px,3.9vw,17px)!important;height:34px;line-height:34px!important}
-html body #qrdlg#qrdlg .lvv{height:40px;padding:0 clamp(5px,2vw,11px)!important;font-size:clamp(12.5px,3.7vw,16px)!important}
-html body #qrdlg#qrdlg .qtop #qver{padding:0 6px!important;font-size:12.5px!important}.lvv,html body .lvr button{position:relative}.lvv::after,.lvr button::after{content:"";position:absolute;inset:-6px 0}
-.lvr{display:inline-flex;flex:none;border-radius:999px;padding:2px;background:radial-gradient(ellipse at 50% 30%,#fff3c4,#f3cf6e);border:1.5px solid #c9961c}
-.lvr button{all:unset;cursor:pointer;font:700 15px/1 Amiri,serif;padding:6px 9px;border-radius:999px;color:#5a3d06}.lvr button.on{background:var(--jau);color:var(--jat)}
+html body #qrdlg#qrdlg .lvm{flex:1 1 0;height:46px;padding:0 4px}html body #qrdlg#qrdlg .lvm b{font-size:clamp(16px,5vw,21px);line-height:1.1}html body #qrdlg#qrdlg .lvm small{font-size:clamp(12px,3.4vw,14px);line-height:1.15}
+/* la version, à droite ; la zone touchée déborde un peu */
+html body #qrdlg#qrdlg .lvv,html body #qrdlg#qrdlg .qtop #qver{height:44px;padding:0 clamp(9px,3.4vw,18px)!important;font-size:clamp(14px,4.3vw,19px)!important}
+.lvv{position:relative}.lvv::after{content:"";position:absolute;inset:-6px 0}
 #qrdlg#qrdlg#qrdlg .lvt{--lh:calc(var(--qz)*var(--lk,1.8));position:relative;flex:1 1 0;min-height:0;padding:0 calc(134*var(--u) + 2px)!important;margin:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;display:flex;flex-direction:column;font-size:var(--qz);line-height:var(--lh);-webkit-mask-image:none;mask-image:none;color:#0c0c0c;text-shadow:none}
 #qrdlg .lvt::-webkit-scrollbar{display:none}
 #qrdlg#qrdlg#qrdlg .lvt.sc{-webkit-mask-image:linear-gradient(transparent 0,#000 10px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(transparent 0,#000 10px,#000 calc(100% - 34px),transparent)}
@@ -3513,7 +3472,6 @@ html body #qrdlg#qrdlg .qtop #qver{padding:0 6px!important;font-size:12.5px!impo
 .cv .crp{all:unset;cursor:pointer;display:block;text-align:center;padding:5px 18px;border-radius:999px;border:1.5px solid #e9c868;background:#05251a;color:#fbe7a6;font:700 15px/1.25 Spectral,Amiri,serif}
 .cv .crp small{display:block;font-weight:400;font-size:12.5px;opacity:.9}
 @container (min-aspect-ratio:62/100){.ck>i{display:none!important}.cx{inset:0;background:url(img/livre-couverture.webp) center/contain no-repeat}.cx .ct{visibility:hidden}.cx .cm{background:none}.cb{position:absolute;bottom:3%}}
-#qrdlg.livre.cov .qnav button:not(#qprev,#qx,#qbmb,#qnext){display:none}
 </style>
 <style id="prieres-fondu">
 /* Awqat Salat fondus dans l'arcade, comme le Coran */
@@ -4005,14 +3963,14 @@ html body #tasdlg#tasdlg #tstap:focus-visible{outline:2px solid #ffdf8a;outline-
 /* écran large : les bords de l'image se fondent */
 @media(min-width:601px){#tstap .r{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
 /* Entrée dans la page Adkar */
-html body #ddlg#ddlg .tsopen{display:flex;align-items:center;justify-content:center;gap:14px;width:min(290px,96%)!important;height:auto;margin:14px auto 12px;padding:6px 18px 6px 6px;border-radius:999px;border:2px solid #e9b63c;background:linear-gradient(100deg,#0a3a20,#03190e)!important;color:#ffdf8a;box-shadow:0 0 14px rgba(255,190,60,.6),0 3px 8px rgba(40,25,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
-[dir=rtl] #ddlg#ddlg#ddlg .tsopen{padding:6px 6px 6px 18px}
-#ddlg .tsopen img{flex:none;width:84px;height:84px;border-radius:50%;border:1.5px solid #e9b63c}
-#ddlg .tsopen span{flex:1;display:flex;flex-direction:column;align-items:center}
-#ddlg .tsopen b{font:700 29px/1.15 Spectral,Georgia,serif}#ddlg .tsopen i{font:14px/1.3 Spectral,Georgia,serif;color:#f1e3b8}
-[dir=rtl] #ddlg .tsopen b{font:700 32px/1.4 Amiri,serif}[dir=rtl] #ddlg .tsopen i{font:17px/1.3 Amiri,serif}
-@media(max-width:380px){#ddlg#ddlg#ddlg .tsopen{gap:8px;padding-inline-end:12px}#ddlg .tsopen img{width:62px;height:62px}#ddlg#ddlg .tsopen b{font-size:23px}#ddlg#ddlg .tsopen i{font-size:12.5px;white-space:nowrap}}
-#ddlg .tsopen:active{transform:scale(.97)}
+/* Petit bouton Tasbih : fixé dans le haut de l'arcade, au-dessus du texte ; en décor classique, en tête du cadre */
+html body #ddlg#ddlg .tsopen{--th:clamp(34px,10.5vw,48px);flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:max-content!important;height:var(--th);box-sizing:border-box;margin:0 auto 4px;padding:2px 16px 2px 2px;border-radius:999px;border:1.5px solid #e9b63c;background:linear-gradient(100deg,#0a3a20,#03190e)!important;color:#ffdf8a;box-shadow:0 0 9px rgba(255,190,60,.5),0 2px 5px rgba(40,25,0,.3);cursor:pointer;-webkit-tap-highlight-color:transparent}
+[dir=rtl] #ddlg#ddlg#ddlg .tsopen{padding:2px 2px 2px 16px}
+html:not([data-decor=classique]) body #ddlg#ddlg .tsopen{position:absolute;z-index:2;margin:0;left:50%;top:calc(var(--dt) - var(--th) + 2px);transform:translateX(-50%)}
+#ddlg .tsopen img{flex:none;height:100%;aspect-ratio:1;border-radius:50%}
+#ddlg .tsopen b{font:700 clamp(17px,5vw,22px)/1 Spectral,Georgia,serif}
+[dir=rtl] #ddlg .tsopen b{font:700 clamp(19px,5.6vw,25px)/1.2 Amiri,serif}
+#ddlg .tsopen:active{filter:brightness(1.25)}
 </style>
 <div class="cdlg" id="tasdlg" role="dialog" aria-modal="true"><div class="cbox dbox"><div class="tsh"><div class="tsi" id="tsi"></div><button id="tsx">✕</button></div>
 <button type="button" id="tstap"><span><span class="a" id="tsar" lang="ar"></span><span class="f" id="tsfr"></span></span><span class="r" id="tss" aria-hidden="true"><img src="img/tasbih-fond.webp" alt=""><canvas id="tscv"></canvas><img class="dv" src="img/tasbih-devant.webp" alt=""><img class="pp" src="img/tasbih-pompon.webp" alt=""></span><span class="n"><b id="tsn"></b><i id="tso"></i></span></button>
@@ -4265,7 +4223,7 @@ paint();setTimeout(load,1200);
 })();
 </script>
 <style id="accueil-telephone">
-/* Misbah comme écran d'accueil du téléphone : une étoile entre l'écoute et la langue, en face de la Bibliothèque, ouvre l'accueil habituel du téléphone. Elle n'existe que si la personne l'a activé dans les réglages. */
+/* Misbah comme écran d'accueil du téléphone : un bouton rangé dans l'étoile des réglages (style « accueil-haut ») ouvre l'accueil habituel du téléphone. Elle n'existe que si la personne l'a activé dans les réglages. */
 header .ctl #telb{position:absolute;left:0;top:50%;width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;margin:-80px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--etoile) center/100% 100% no-repeat!important;color:var(--zt)!important;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));cursor:pointer}
 [dir=rtl] header .ctl #telb{left:auto;right:0}
 @media(max-width:370px){header .ctl #telb{width:40px!important;height:40px!important;margin-top:-78px!important}}
@@ -4277,9 +4235,9 @@ header .ctl #telb:active{transform:scale(.92)}
 <script>
 (()=>{const $=i=>document.getElementById(i),A=window.__A,CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.nativePromise);
 if(!NAT||!A)return;
-const T={fr:{h:'🏠 Écran d’accueil du téléphone',p:'Le bouton Accueil du téléphone ouvre Misbah. Une étoile en haut de la page ouvre l’accueil habituel, avec vos applications.',on:'Mettre Misbah en écran d’accueil',is:'✓ Misbah est l’écran d’accueil de ce téléphone.',off:'Remettre l’accueil d’origine',b:'Applications du téléphone',no:'Misbah n’a pas été choisi : l’accueil du téléphone n’a pas changé.'},
-en:{h:'🏠 Phone home screen',p:'The phone’s Home button opens Misbah. A star at the top of the page opens the usual home screen, with your apps.',on:'Make Misbah the home screen',is:'✓ Misbah is this phone’s home screen.',off:'Restore the original home screen',b:'Phone apps',no:'Misbah was not chosen: the phone’s home screen has not changed.'},
-ar:{h:'🏠 الشاشة الرئيسية للهاتف',p:'زر الشاشة الرئيسية في الهاتف يفتح مصباح. ونجمة في أعلى الصفحة تفتح الشاشة الرئيسية المعتادة مع تطبيقاتك.',on:'اجعل مصباح الشاشة الرئيسية',is:'✓ مصباح هو الشاشة الرئيسية لهذا الهاتف.',off:'إرجاع الشاشة الرئيسية الأصلية',b:'تطبيقات الهاتف',no:'لم يتم اختيار مصباح: لم تتغير الشاشة الرئيسية للهاتف.'}};
+const T={fr:{h:'🏠 Écran d’accueil du téléphone',p:'Le bouton Accueil du téléphone ouvre Misbah. Pour retrouver l’accueil habituel et vos applications, touchez l’étoile des réglages en haut de la page.',on:'Mettre Misbah en écran d’accueil',is:'✓ Misbah est l’écran d’accueil de ce téléphone.',off:'Remettre l’accueil d’origine',b:'Applications du téléphone',no:'Misbah n’a pas été choisi : l’accueil du téléphone n’a pas changé.'},
+en:{h:'🏠 Phone home screen',p:'The phone’s Home button opens Misbah. To get back to the usual home screen and your apps, tap the settings star at the top of the page.',on:'Make Misbah the home screen',is:'✓ Misbah is this phone’s home screen.',off:'Restore the original home screen',b:'Phone apps',no:'Misbah was not chosen: the phone’s home screen has not changed.'},
+ar:{h:'🏠 الشاشة الرئيسية للهاتف',p:'زر الشاشة الرئيسية في الهاتف يفتح مصباح. وللعودة إلى الشاشة الرئيسية المعتادة وتطبيقاتك اضغط على نجمة الإعدادات في أعلى الصفحة.',on:'اجعل مصباح الشاشة الرئيسية',is:'✓ مصباح هو الشاشة الرئيسية لهذا الهاتف.',off:'إرجاع الشاشة الرئيسية الأصلية',b:'تطبيقات الهاتف',no:'لم يتم اختيار مصباح: لم تتغير الشاشة الرئيسية للهاتف.'}};
 const u=()=>T[A.lang]||T.fr,PH=m=>CAP.nativePromise('PhoneHome',m,{});
 let active=false,refuse=false;
 const b=document.createElement('button');b.id='telb';b.type='button';b.hidden=true;
@@ -4483,7 +4441,7 @@ addEventListener('perso',()=>{if(refais&&$('setdlg').classList.contains('open'))
 })();
 </script>
 <style id="biblio">
-/* Bibliothèque : une étoile entre le son et la météo (mêmes mesures que #metb) */
+/* Bibliothèque : ouverte depuis Divertissement, qui appuie sur #bibb (caché, voir « accueil-haut ») */
 header .ctl #bibb{position:absolute;right:0;top:50%;width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;margin:-80px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--etoile) center/100% 100% no-repeat!important;color:var(--zt)!important;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));cursor:pointer;-webkit-tap-highlight-color:transparent}
 [dir=rtl] header .ctl #bibb{right:auto;left:0}
 header .ctl #bibb svg{width:21px;height:21px}
@@ -4862,6 +4820,64 @@ html body header:is(header,#x) :is(#sayBig,#snd,.ctl #lgb,.ctl #prev,.ctl #next,
 .notb{box-shadow:0 0 1.2cqw .3cqw rgba(255,205,70,.8),0 .7cqw .8cqw rgba(60,30,0,.45),inset 0 .5cqw .8cqw rgba(255,255,255,.8),inset 0 -1.1cqw 1.7cqw rgba(165,75,0,.6)!important}
 .mawb:active,.notb:active{filter:brightness(.94)}
 </style>
+<style id="accueil-haut">
+/* Haut de l'accueil : les lampes et le nom, puis une seule ligne : l'étoile des réglages (#accr), Prières et la météo (#metb).
+   Les autres boutons restent dans l'en-tête, cachés ; ceux du panneau #accm appuient dessus. */
+html body header:is(header,#x) :is(#sayBig,#snd,.lang,#lgb,#prev,#next,#telb,#bibb),html body header:is(header,#x)>#badgesTop#badgesTop{display:none!important}
+/* La place du soleil du Coran reste vide : les lampes, le nom et Prières ne bougent pas */
+html body header:is(header,#x)>#ttl#ttl{flex:1 1 100%!important;margin-top:84px!important}
+@media(min-width:701px){html body header:is(header,#x)>#ttl#ttl{margin-top:50px!important}}
+html body header:is(header,#x) .ctl :is(#accr,#metb){position:absolute;top:50%;width:50px!important;height:50px!important;margin:-25px 0 0!important}
+html body header:is(header,#x) .ctl #metb svg{width:29px;height:29px}
+html body header:is(header,#x) .ctl #accr{all:unset;box-sizing:border-box;position:absolute;top:50%;left:0;right:auto;background:none!important;box-shadow:none!important;border:0!important;width:50px;height:50px;margin:-25px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1.5px 0 #8f5c17) drop-shadow(0 1px 0 #5a3508) drop-shadow(0 4px 3px rgba(0,0,0,.45))}
+html[dir=rtl] body header:is(header,#x) .ctl #accr{left:auto;right:0}
+html body header:is(header,#x) .ctl #accr:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
+#accr svg{display:block;width:100%;height:100%;transition:transform .25s}
+#accr[aria-expanded=true] svg{transform:rotate(45deg)}#accr[aria-expanded=true] .st{fill:#a8431f}#accr[aria-expanded=true] .ic{stroke:#fff3c4}
+#accm{position:fixed;z-index:70;left:10px;width:min(330px,calc(100vw - 20px));box-sizing:border-box;display:none;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;padding:12px;border-radius:18px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 8px 26px rgba(0,0,0,.6)}
+#accm.open{display:grid}
+[dir=rtl] #accm{left:auto;right:10px}
+html body #accm#accm button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:5px 10px;border-radius:14px;border:1.5px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 16px/1.2 Spectral,Georgia,serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #accm#accm button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+html body #accm#accm button:active{filter:brightness(.92)}
+html body #accm#accm button:disabled{opacity:.5;cursor:default}
+html body #accm#accm button[hidden]{display:none}
+#accm button i{font-style:normal;font-size:20px;line-height:1}
+#accm .lg{grid-column:1/-1;display:flex;gap:8px}html body #accm#accm .lg button{flex:1 1 0;padding-inline:4px}
+html body #accm#accm .lg button:not([aria-pressed=true]),html body #accm#accm button.off{background:rgba(0,0,0,.28);color:#ffe9ae;border-color:#b98a2a}
+html body #accm#accm .tout{grid-column:1/-1}
+[dir=rtl] #accm#accm#accm button{font-family:Amiri,serif;font-size:18px}
+</style>
+<script>
+(()=>{const $=i=>document.getElementById(i),A=window.__A,ctl=document.querySelector('header .ctl');if(!ctl||!A)return;const li=()=>({fr:0,en:1,ar:2})[A.lang]||0;
+// [clé, dessin, nom, bouton de l'en-tête à appuyer, le panneau reste ouvert]
+const B=[['cor','📖',['Coran','Quran','القرآن'],()=>$('qrb')],
+ ['say','▶️',['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig')],['snd','🔊',['Son des pages','Page sound','صوت الصفحات'],()=>$('snd'),1],
+ ['pre','◀',['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),1],['sui','▶',['Jour suivant','Next day','اليوم التالي'],()=>$('next'),1],
+ ['tel','📱',['Applications du téléphone','Phone apps','تطبيقات الهاتف'],()=>$('telb')]],
+ STOP=['Arrêter la lecture','Stop reading','أوقف القراءة'],SON=[['Son des pages : oui','Page sound: on','صوت الصفحات: نعم'],['Son des pages : non','Page sound: off','صوت الصفحات: لا']],REG=['Réglages','Settings','الإعدادات'],TOUS=['Tous les réglages','All settings','كل الإعدادات'];
+const b=document.createElement('button');b.type='button';b.id='accr';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','accm');b.innerHTML=`<svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg>`;ctl.append(b);
+const m=document.createElement('div');m.id='accm';m.setAttribute('role','dialog');
+m.innerHTML=B.map(([k,ic])=>`<button type="button" data-ac="${k}"${k==='tel'||k==='cor'?' class="tout"':''}><i aria-hidden="true">${ic}</i><span></span></button>`).join('')+'<div class="lg" role="group" aria-label="Langue / Language / اللغة">'+[['ar','العربية'],['fr','Français'],['en','English']].map(([l,n])=>`<button type="button" data-al="${l}" lang="${l}">${n}</button>`).join('')+'</div><button type="button" class="tout" data-ac="tous"><i aria-hidden="true">⚙️</i><span></span></button>';document.body.append(m);
+const x=k=>m.querySelector(`[data-ac=${k}]`);
+function paint(){const i=li(),s=$('sayBig'),lit=s.getAttribute('aria-pressed')==='true',son=$('snd').getAttribute('aria-pressed')==='true';b.setAttribute('aria-label',REG[i]);m.setAttribute('aria-label',REG[i]);
+ B.forEach(([k,,n])=>x(k).lastChild.textContent=n[i]);x('tous').lastChild.textContent=TOUS[i];
+ x('say').lastChild.textContent=(lit?STOP:B[1][2])[i];x('say').firstChild.textContent=lit?'⏹️':'▶️';x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
+ x('snd').lastChild.textContent=SON[son?0:1][i];x('snd').firstChild.textContent=son?'🔊':'🔇';x('snd').classList.toggle('off',!son);x('tel').hidden=!$('telb')||$('telb').hidden;
+ // En arabe les flèches suivent le sens de lecture
+ x('pre').firstChild.textContent=i===2?'▶':'◀';x('sui').firstChild.textContent=i===2?'◀':'▶';
+ m.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.al===A.lang))}
+const ouvre=o=>{if(o){paint();const y=b.getBoundingClientRect().bottom+8;m.style.top=y+'px';m.style.maxHeight=innerHeight-y-10+'px'}m.classList.toggle('open',o)};
+new MutationObserver(()=>b.setAttribute('aria-expanded',m.classList.contains('open'))).observe(m,{attributes:true,attributeFilter:['class']});
+b.onclick=()=>ouvre(!m.classList.contains('open'));
+m.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.al){document.querySelector(`header .lang [data-l=${t.dataset.al}]`).click();return void setTimeout(paint,60)}
+ if(t.dataset.ac==='tous'){ouvre(false);return $('setb').click()}
+ const d=B.find(d=>d[0]===t.dataset.ac);if(!d[4])ouvre(false);d[3]().click();if(d[4])setTimeout(paint,60)};
+document.addEventListener('pointerdown',e=>{if(m.classList.contains('open')&&!e.target.closest('#accm,#accr'))ouvre(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){ouvre(false);b.focus({preventScroll:true});e.stopImmediatePropagation()}},true);
+addEventListener('resize',()=>ouvre(false));
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint()})();
+</script>
 <style id="site-web">
 /* Ajouté par outils/site-web.py : seulement sur le site web, pas dans l'application Android. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
