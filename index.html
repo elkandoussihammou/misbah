@@ -2147,6 +2147,34 @@ html #divdlg#divdlg.plein #dvl{-webkit-mask:none;mask:none;padding-block:4px 10p
 #divdlg .mow .ok{background:#bfe6c6;text-decoration:line-through}
 [dir=rtl] #divdlg#divdlg :is(.dvd,.mo>*,.mo .df button,.mob,.mok button,.mol button,.mol h4){font-family:Amiri,serif}
 [dir=rtl] #divdlg#divdlg .mo .df button{font-size:max(8px,calc(var(--mc,30px)*.2))}
+/* Échecs et dames */
+#divdlg .pla{position:relative;direction:ltr;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));width:var(--pl,100%);aspect-ratio:1;margin:6px auto;border:5px solid #5b3a17;border-radius:8px;box-sizing:border-box;box-shadow:0 3px 10px rgba(60,35,5,.35);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#divdlg#divdlg .pla>button{position:relative;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:#f3e2bb;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#divdlg#divdlg .pla>button.n{background:#b88746}
+#divdlg#divdlg .pla.dam>button.n{background:#8a5a2b}
+#divdlg .pla>button.d::before,#divdlg .pla>button.sel::before,#divdlg .pla>button.ech::before{content:"";position:absolute;inset:0;background:rgba(255,214,60,.5)}
+#divdlg .pla>button.sel::before{background:rgba(70,170,90,.62)}
+#divdlg .pla>button.ech::before{background:radial-gradient(circle,rgba(225,30,20,.95),rgba(225,30,20,.25) 72%)}
+#divdlg .pla>button.peut::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px #ffd147}
+#divdlg .pla>button.but::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(18,75,45,.75);box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+#divdlg .pla>button.but.pr::after{width:88%;height:88%;background:none;box-shadow:inset 0 0 0 4px rgba(190,30,20,.85)}
+#divdlg .pla img{position:relative;z-index:1;width:94%;height:94%;pointer-events:none}
+#divdlg .pion{position:relative;z-index:1;width:80%;height:80%;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,#fffaf0 0 38%,#e4d3aa 40% 46%,#fdf3da 48%);border:2px solid #a98a4e;box-shadow:0 3px 0 #b79a5f,0 4px 5px rgba(0,0,0,.45)}
+#divdlg .pion.b{background:radial-gradient(circle,#2f3b38 0 38%,#0c1412 40% 46%,#26312e 48%);border-color:#060b0a;box-shadow:0 3px 0 #050908,0 4px 5px rgba(0,0,0,.5)}
+#divdlg .pion.r::after{content:"★";color:#b3261e;font:700 calc(var(--pl,320px)*.062)/1 serif}
+#divdlg .pion.b.r::after{color:#ffd147}
+#divdlg .cou{direction:ltr;display:flex;align-items:center;gap:0;min-height:26px;padding:0 4px;color:#8a6420;font:700 15px/1 Spectral,serif}
+#divdlg .cou img{width:22px;height:22px;margin-inline-end:-7px}
+#divdlg .cou .pion{flex:none;width:17px;height:17px;border-width:1px;margin-inline-end:-5px;box-shadow:none}
+#divdlg .cou bdi{margin-inline-start:14px}
+#divdlg .pst{margin:2px 4px;min-height:26px;color:#123f35;font:700 17px/1.35 Spectral,Georgia,serif;text-align:center}
+#divdlg .pro{display:flex;justify-content:center;gap:8px;margin:4px 0}
+#divdlg#divdlg .pro button{width:58px;height:58px;padding:4px;border:2px solid #c9961c;border-radius:12px;background:#fff;cursor:pointer}
+#divdlg .pro img{width:100%;height:100%}
+#divdlg .reg{margin:14px 6px;color:#123f35;font:15px/1.5 Spectral,Georgia,serif}
+#divdlg .reg p{margin:0 0 6px}
+#divdlg .lab{margin:12px 4px 4px;color:#8a6420;font:700 15px/1.3 Spectral,Georgia,serif;text-align:center}
+[dir=rtl] #divdlg#divdlg :is(.pst,.reg,.lab){font-family:Amiri,serif;font-size:17px}
 /* Défi du jour, quiz en famille, verset, coloriage */
 #divdlg .dvd{margin:6px 0;padding:10px 12px;border:1.5px solid #c9961c;border-radius:14px;background:rgba(255,246,214,.8);color:#123f35;font:700 17px/1.45 Spectral,Georgia,serif;text-align:center}
 #divdlg .dvd p{margin:0 0 6px}#divdlg .dvd p:last-child{margin:0}
@@ -2192,7 +2220,7 @@ const W={sr:['Services','Services','خدمات'],
  sol:['Divertis-\nsement','Leisure','ترفيه'],t:['Divertissement','Leisure','ترفيه'],x:['Fermer','Close','إغلاق'],b:['Retour','Back','رجوع'],
  i:['Un moment agréable et utile, en famille.','A pleasant and useful moment, with the family.','وقت ممتع ومفيد مع العائلة.'],
  an:['Anachid','Nasheeds','أناشيد'],and:['Avec ou sans instruments','With or without instruments','مع آلات أو بدون آلات'],
- je:['Jeux','Games','ألعاب'],jed:['Mots croisés, mots fléchés, sudoku… sans internet','Crosswords, arrow words, sudoku… offline','كلمات متقاطعة وسودوكو وغيرها، بلا إنترنت'],
+ je:['Jeux','Games','ألعاب'],jed:['Échecs, dames, mots croisés, sudoku… sans internet','Chess, draughts, crosswords, sudoku… offline','شطرنج وضامة وكلمات متقاطعة وسودوكو… بلا إنترنت'],
  qz:['Quiz','Quiz','مسابقة'],qzd:['Prophètes, Coran, vie du Prophète ﷺ','Prophets, Quran, life of the Prophet ﷺ','الأنبياء والقرآن والسيرة النبوية'],
  av:['Avec instruments','With instruments','مع آلات'],sa:['Sans instruments','Without instruments','بدون آلات'],
  san:['Des versions que les chanteurs annoncent eux-mêmes sans instruments.','Versions that the singers themselves present as having no instruments.','نسخ يعلن المنشدون أنفسهم أنها بدون آلات.'],
@@ -2215,6 +2243,17 @@ const W={sr:['Services','Services','خدمات'],
  qs:['Qui suis-je ?','Who am I?','من أنا؟'],qsd:['Deviner un prophète ou un compagnon avec des indices','Guess a prophet or a companion from clues','خمّن النبي أو الصحابي من التلميحات'],qsi:['Un autre indice','Another clue','تلميح آخر'],qsp:['Moins il faut d’indices, plus on gagne de points : 3, 2 ou 1.','The fewer the clues, the more points you win: 3, 2 or 1.','كلما قلّت التلميحات زادت النقاط: 3 أو 2 أو 1.'],
  vr:['Complète le verset','Complete the verse','أكمل الآية'],vrd:['Retrouver le mot qui manque','Find the missing word','ابحث عن الكلمة الناقصة'],vrl:[['Facile : petites sourates','Moyen : juz Amma, Al-Moulk, Ya-Sin…','Difficile : tout le Coran'],['Easy: short surahs','Medium: Juz Amma, Al-Mulk, Ya-Sin…','Hard: the whole Quran'],['سهل: قصار السور','متوسط: جزء عم والملك ويس…','صعب: القرآن كله']],
  cl:['Coloriage','Colouring','تلوين'],cld:['Mosquée, lanterne, zellige… pour les enfants','Mosque, lantern, zellige… for children','مسجد وفانوس وزليج… للأطفال'],cln:[['Mosquée','Lanterne','Zellige','Lune et étoiles','Oasis','Thé à la menthe'],['Mosque','Lantern','Zellige','Moon and stars','Oasis','Mint tea'],['مسجد','فانوس','زليج','هلال ونجوم','واحة','شاي بالنعناع']],an2:['Annuler','Undo','تراجع'],te:['Tout effacer','Clear all','مسح الكل'],go2:['Gomme','Eraser','ممحاة'],cou:['Couleur','Colour','لون'],
+ ec:['Échecs','Chess','الشطرنج'],ecd:['Contre le téléphone ou à deux','Against the phone or with a friend','ضد الهاتف أو مع صديق'],
+ da:['Dames','Draughts','الضامة'],dad:['Règles espagnoles et marocaines','Spanish and Moroccan rules','القواعد الإسبانية والمغربية'],
+ dar:[['Le pion avance d’une case en diagonale. Il prend vers l’avant seulement.','La dame va aussi loin qu’elle veut, dans les quatre sens.','La prise est obligatoire. Il faut prendre le plus de pièces possible ; à égalité, le plus de dames.','Le pion qui arrive au bout devient dame, et le coup s’arrête.','On perd quand on n’a plus de pièces ou plus de coup possible. Partie nulle : la même position trois fois, ou 40 coups chacun sans prise ni pion joué.'],
+  ['A man moves one square diagonally forward. It captures forward only.','A king moves as far as it wants, in all four directions.','Capturing is compulsory. You must take the most pieces; if equal, the most kings.','A man that reaches the last row becomes a king, and the move ends.','You lose when you have no pieces or no move left. Draw: the same position three times, or 40 moves each with no capture and no man moved.'],
+  ['يتقدم البيدق خانة واحدة بشكل قطري، ويأكل إلى الأمام فقط.','تتحرك الضامة إلى أي مسافة في الاتجاهات الأربعة.','الأكل إجباري. يجب أكل أكبر عدد من القطع، وعند التساوي أكبر عدد من الضامات.','البيدق الذي يصل إلى آخر صف يصير ضامة وتنتهي النقلة.','يخسر من لم تبق له قطع أو نقلات. التعادل: الوضع نفسه ثلاث مرات، أو 40 نقلة لكل لاعب دون أكل ولا تحريك بيدق.']],
+ pt:['Contre le téléphone','Against the phone','ضد الهاتف'],p2:['À deux','Two players','لاعبان'],ni:['Niveau','Level','المستوى'],ac:['Je joue avec','I play as','ألعب بـ'],bl:['Blancs','White','الأبيض'],no:['Noirs','Black','الأسود'],ha:['Hasard','Random','عشوائي'],
+ np:['Nouvelle partie','New game','لعبة جديدة'],cp:['Continuer la partie','Continue the game','متابعة اللعبة'],av2:['À vous de jouer','Your turn','دورك'],tr:['Le téléphone réfléchit…','The phone is thinking…','الهاتف يفكر…'],tb:['Aux blancs de jouer','White to play','دور الأبيض'],tn:['Aux noirs de jouer','Black to play','دور الأسود'],
+ ech:['Échec au roi !','Check!','كش ملك!'],obl:['Prise obligatoire','You must capture','الأكل إجباري'],tou:['Tourner','Flip board','قلب الرقعة'],prm:['Choisissez la pièce','Choose the piece','اختر القطعة'],
+ vg:['Bravo, vous avez gagné !','Well done, you won!','أحسنت، لقد فزت!'],vp:['Le téléphone a gagné. Essayez encore !','The phone won. Try again!','فاز الهاتف. حاول مرة أخرى!'],gb:['Les blancs ont gagné !','White wins!','فاز الأبيض!'],gn:['Les noirs ont gagné !','Black wins!','فاز الأسود!'],nul:['Partie nulle','Draw','تعادل'],
+ f_mat:['Échec et mat','Checkmate','كش مات'],f_pat:['Pat : plus aucun coup possible','Stalemate: no legal move','لا توجد نقلة ممكنة'],f_pauvre:['Pas assez de pièces pour gagner','Not enough pieces to win','القطع لا تكفي للفوز'],f_cinquante:['50 coups sans prise ni pion joué','50 moves without a capture or pawn move','50 نقلة دون أكل ولا تحريك بيدق'],f_quarante:['40 coups sans prise ni pion joué','40 moves without a capture or a man moved','40 نقلة دون أكل ولا تحريك بيدق'],f_trois:['La même position trois fois','The same position three times','الوضع نفسه ثلاث مرات'],f_prises:['Toutes les pièces sont prises','All the pieces are captured','أُكلت كل القطع'],f_bloque:['Plus aucun coup possible','No move left','لا توجد نقلة ممكنة'],
+ pi:[['','pion','cavalier','fou','tour','dame','roi'],['','pawn','knight','bishop','rook','queen','king'],['','بيدق','حصان','فيل','قلعة','وزير','ملك']],
  cr:['Mots croisés','Crossword','كلمات متقاطعة'],crd:['Trouver les mots avec les définitions','Find the words from the clues','اكتشف الكلمات من التعريفات'],
  fl:['Mots fléchés','Arrow words','كلمات مسهمة'],fld:['Les définitions sont dans la grille','The clues are inside the grid','التعريفات داخل الشبكة'],
  mm:['Mots mêlés','Word search','البحث عن الكلمات'],mmd:['Retrouver les mots cachés dans la grille','Find the words hidden in the grid','ابحث عن الكلمات المخفية في الشبكة'],
@@ -2244,13 +2283,13 @@ const APPS=[{ic:'🧰',lien:'https://dalilmontreal.ca',nom:['Dalil Montréal','D
  texte:['Trouver un mécanicien, un électricien, un prof… de la communauté, dans le Grand Montréal','Find a mechanic, an electrician, a tutor… from the community, across Greater Montréal','ابحث عن ميكانيكي أو كهربائي أو أستاذ… من الجالية في مونتريال الكبرى']}];
 window.__srvBtn=()=>`<button type="button" class="notb srvb" aria-label="${w('sr')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>`;
 // Chaque page : [titre, page précédente, dessin]
-const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','qm',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio],cr:['cr','je',()=>mots('cr')],cg:['cr','cr',()=>motsGrille('cr')],fl:['fl','je',()=>mots('fl')],fg:['fl','fl',()=>motsGrille('fl')],mm:['mm','je',()=>mots('mm')],mg:['mm','mm',meles],df:['df','menu',defi],qm:['qz','menu',quizMenu],fa:['fa','qm',famille],fq:['fa','fa',familleQ],qs:['qs','qm',quiSuisJe],vr:['vr','qm',verset],vq:['vr','vr',versetQ],cl:['cl','je',coloriages],co:['cl','cl',colorie]};
-function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfm]g$|^co$/.test(k));$('dvh').textContent=w(V[k][0]);$('dvx').setAttribute('aria-label',w('x'));$('dvb').setAttribute('aria-label',w('b'));$('dvb').textContent='‹';$('dvb').hidden=!V[k][1];V[k][2]();L.scrollTop=0}
+const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','qm',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio],cr:['cr','je',()=>mots('cr')],cg:['cr','cr',()=>motsGrille('cr')],fl:['fl','je',()=>mots('fl')],fg:['fl','fl',()=>motsGrille('fl')],mm:['mm','je',()=>mots('mm')],mg:['mm','mm',meles],df:['df','menu',defi],qm:['qz','menu',quizMenu],fa:['fa','qm',famille],fq:['fa','fa',familleQ],qs:['qs','qm',quiSuisJe],vr:['vr','qm',verset],vq:['vr','vr',versetQ],ec:['ec','je',()=>plMenu('ec')],eg:['ec','ec',()=>plJeu('ec')],da:['da','je',()=>plMenu('da')],dg:['da','da',()=>plJeu('da')],cl:['cl','je',coloriages],co:['cl','cl',colorie]};
+function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('dvh').textContent=w(V[k][0]);$('dvx').setAttribute('aria-label',w('x'));$('dvb').setAttribute('aria-label',w('b'));$('dvb').textContent='‹';$('dvb').hidden=!V[k][1];V[k][2]();L.scrollTop=0}
 const on=(s,f)=>L.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
 const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${w(d)}</span></button>`;
 function menu(){L.innerHTML=`<p class="dvi">${w('i')}</p>`+carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad');on('[data-go]',b=>go(b.dataset.go))}
 function services(){const i=li();L.innerHTML=`<p class="dvi">${w('sri')}</p>`+APPS.map(a=>`<a class="dvm" href="${esc(a.lien)}" target="_blank" rel="noopener"><i aria-hidden="true">${a.ic}</i><span><b>${esc(a.nom[i])}</b>${esc(a.texte[i])}</span></a>`).join('')+`<p class="dvi">${w('srn')}</p>`}
-function jeux(){L.innerHTML=carte('cr','✏️','cr','crd')+carte('fl','➡️','fl','fld')+carte('mm','🔎','mm','mmd')+carte('su','🔢','su','sud')+carte('me','🃏','me','med')+carte('cl','🎨','cl','cld');on('[data-go]',b=>go(b.dataset.go))}
+function jeux(){L.innerHTML=carte('ec','♟️','ec','ecd')+carte('da','⚫','da','dad')+carte('cr','✏️','cr','crd')+carte('fl','➡️','fl','fld')+carte('mm','🔎','mm','mmd')+carte('su','🔢','su','sud')+carte('me','🃏','me','med')+carte('cl','🎨','cl','cld');on('[data-go]',b=>go(b.dataset.go))}
 /* Anachid */
 function anachid(){const n=tour;L.innerHTML='';load('anachid.json').then(M=>{if(n!==tour)return;const i=li(),a=(h,l)=>/^https:\/\//.test(h)?`<a href="${esc(h)}" target="_blank" rel="noopener">${l}</a>`:'';
  L.innerHTML=`<div class="dvt" role="tablist">${['avec','sans'].map((k,j)=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-tb="${k}">${w(j?'sa':'av')}</button>`).join('')}</div><p class="dvi">${tab==='sans'?w('san')+' ':''}${w('yt')}</p>`
@@ -2396,6 +2435,50 @@ function radio(){const n=tour;L.innerHTML='';load('nouvelles.json').then(({radio
  L.innerHTML=`<p class="dvi">${w('rai')}</p>`+radios.map(s=>`<div class="dvra" data-r="${esc(s.nom)}">${s.flux?'<button type="button"></button>':lien(s.site,'↗',` class="dvrs" aria-label="${esc(w('si')+' : '+tri(s.nom))}"`)}<div><b dir="auto">${esc(tri(s.nom))}</b>${esc(tri(s.ville))} · ${esc(tri(s.texte))}<br>${lien(s.site,w(s.flux?'si':'rs'))}${s.flux?'<em aria-live="polite"></em>':''}</div></div>`).join('');
  L.querySelectorAll('.dvra button').forEach(b=>b.onclick=()=>{const s=radios.find(s=>s.nom===b.parentNode.dataset.r);rc===s&&rd?stopRadio():ecoute(s)});etat(re)
  }).catch(()=>{if(n===tour)L.innerHTML=`<p class="dvi">${w('er')}</p>`})}
+/* Échecs (ec) et dames (da) : les règles et l'adversaire sont dans plateau.js. zgenda-plateau = {jeu: {m: 'tel' | 'duo', lv, cote: 1 blancs | -1 noirs, cs: coups joués}} */
+const PL=get('zgenda-plateau',{}),plOpt=get('zgenda-plateau-choix',{m:'tel',lv:0,c:0});let plM=null,plW=null,plN=0,plAtt=null,plS=null;
+const moteur=()=>window.PLATEAU?Promise.resolve():plM||(plM=new Promise((ok,non)=>{const e=document.createElement('script');e.src='plateau.js';e.onload=ok;e.onerror=()=>{plM=null;e.remove();non()};document.head.append(e)}));
+// Le téléphone réfléchit à part (Worker) pour que l'écran reste vivant ; sinon, sur place
+function reflechit(k,p,lv,cles,cb){const n=++plN,t0=Date.now(),fini=c=>setTimeout(()=>{if(n===plN)cb(c)},Math.max(0,550-Date.now()+t0)),ici=()=>setTimeout(()=>{if(n===plN)fini(PLATEAU[k].pense(p,Math.min(lv,1),cles))},60);plAtt={n,fini,ici};
+ try{if(!plW){plW=new Worker('plateau.js');plW.onmessage=e=>{if(plAtt&&plAtt.n===e.data.n){const a=plAtt;plAtt=null;a.fini(e.data.c)}};plW.onerror=()=>{plW=0;const a=plAtt;plAtt=null;a&&a.ici()}}plW.postMessage({n,jeu:k,p,niveau:lv,cles})}catch(e){plAtt=null;ici()}}
+const plSuite=(k,cs)=>{const J=PLATEAU[k],P=[J.debut()];cs.forEach(c=>P.push(J.joue(P[P.length-1],c)));return {P,K:P.map(J.cle)}};
+function plMenu(k){const n=tour;plN++;L.innerHTML='';moteur().then(()=>{if(n!==tour)return;const G=PL[k];let cours=false;if(G&&G.cs.length)try{const s=plSuite(k,G.cs);cours=!PLATEAU[k].fin(s.P[s.P.length-1],s.K)}catch(e){delete PL[k]}
+ const onglets=(a,o,v)=>`<div class="dvt dvt3" role="tablist">${o.map(([x,t])=>`<button role="tab" aria-selected="${v===x}" class="${v===x?'on':''}" data-${a}="${x}">${t}</button>`).join('')}</div>`,o=plOpt;
+ L.innerHTML=(cours?`<button class="dvk go" data-cp>${w('cp')}</button><p class="lab">${w('np')}</p>`:'')+onglets('m',[['tel',w('pt')],['duo',w('p2')]],o.m)
+  +(o.m==='tel'?`<p class="lab">${w('ni')}</p>`+onglets('lv',w('lv').map((t,j)=>[j,t]),o.lv)+`<p class="lab">${w('ac')}</p>`+onglets('c',[[1,w('bl')],[-1,w('no')],[0,w('ha')]],o.c):'')
+  +`<button class="dvk${cours?'':' go'}" data-np style="margin-top:16px">${w('np')}</button>`+(k==='da'?`<div class="reg">${w('dar').map(t=>`<p>• ${t}</p>`).join('')}</div>`:'');
+ const maj=f=>b=>{f(b.dataset);put('zgenda-plateau-choix',o);const y=L.scrollTop;plMenu(k);L.scrollTop=y},g=k==='ec'?'eg':'dg';on('[data-m]',maj(d=>o.m=d.m));on('[data-lv]',maj(d=>o.lv=+d.lv));on('[data-c]',maj(d=>o.c=+d.c));
+ on('[data-cp]',()=>go(g));on('[data-np]',()=>{PL[k]={m:o.m,lv:o.lv,cote:o.m==='duo'?1:o.c||(Math.random()<.5?1:-1),cs:[]};put('zgenda-plateau',PL);go(g)})}).catch(erreur(n))}
+function plJeu(k){const n=tour,G=PL[k];if(!G)return go(k);plN++;L.innerHTML='';moteur().then(()=>{if(n!==tour)return;const J=PLATEAU[k],ec=k==='ec',tel=G.m==='tel',img=q=>`<img src="img/echecs/${'?pnbrqk'[Math.abs(q)]}${q>0?'l':'d'}.svg" alt="">`,
+  piece=q=>ec?img(q):`<span class="pion${q<0?' b':''}${Math.abs(q)===2?' r':''}"></span>`;
+ let S=plSuite(k,G.cs),vire=G.cote<0,sel=-1,C=[],fin=null,pense=false,promo=null,anim=null;
+ // Aux dames, une rafle se joue étape par étape : pas = cases déjà touchées
+ let pas=[];const depart=c=>ec?c[0]:c.c[0],arrivee=c=>ec?c[1]:c.c[c.c.length-1],etapes=c=>ec?[c[0],c[1]]:c.c,p=()=>S.P[S.P.length-1];
+ const suivantes=()=>C.filter(c=>pas.every((x,j)=>etapes(c)[j]===x));
+ const fait=c=>{anim=etapes(c);G.cs.push(c);put('zgenda-plateau',PL);S.P.push(J.joue(p(),c));S.K.push(J.cle(p()));sel=-1;pas=[];promo=null;tourne()};
+ const tourne=()=>{if(n!==tour)return;fin=J.fin(p(),S.K);C=fin?[]:J.coups(p());pense=!fin&&tel&&p().t!==G.cote;dessine();if(pense)reflechit(k,p(),G.lv,S.K,c=>{if(n===tour&&c){pense=false;fait(c)}})};
+ const touche=i=>{if(fin||pense)return;const b=p().b,s=p().t;if(promo){promo=null;sel=-1;pas=[];return dessine()}
+  if(sel>=0){const M=suivantes().filter(c=>etapes(c)[pas.length]===i);if(M.length){if(ec){if(M.length>1){promo=M;return dessine()}return fait(M[0])}
+    pas.push(i);const f=c=>arrivee(c)+'|'+c.x.slice().sort().join();if(M.every(c=>f(c)===f(M[0])))return fait(M[0]);return dessine()}}
+  if(b[i]*s>0&&C.some(c=>depart(c)===i)&&i!==sel){sel=i;pas=[i]}else{sel=-1;pas=[]}dessine()};
+ function dessine(){const b=p().b.slice(),s=p().t,der=G.cs.length?etapes(G.cs[G.cs.length-1]):[],M=sel>=0?suivantes():[],buts=new Set(M.map(c=>etapes(c)[pas.length])),rafle=!ec&&C.length&&C[0].x.length&&!pense,peut=new Set(rafle&&sel<0?C.map(depart):[]);
+  const ici=pas.length>1?pas[pas.length-1]:sel;if(pas.length>1){b[ici]=b[sel];b[sel]=0}
+  const ordre=[...Array(64).keys()];if(vire)ordre.reverse();const noir=i=>ec?((i>>3)+i)%2===1:((i>>3)+(i&7))%2===0,echec=ec&&!fin&&J.echec(p())||fin&&fin.m==='mat';
+  const nomP=q=>q?', '+(ec?w('pi')[Math.abs(q)]:w('da'))+' '+w(q>0?'bl':'no'):'';
+  // Pièces prises et avantage, comptés par rapport au début
+  const tot={};S.P[0].b.forEach(q=>q&&(tot[q]=(tot[q]||0)+1));p().b.forEach(q=>q&&(tot[q]=(tot[q]||0)-1));const pertes=c=>ec?[5,4,3,2,1].flatMap(t=>Array(Math.max(0,tot[t*c]||0)).fill(t*c)):Array(12-p().b.filter(q=>q*c>0).length).fill(c),VAL=[0,1,3,3,5,9,0],av=ec?p().b.reduce((t,q)=>t+Math.sign(q)*VAL[Math.abs(q)],0):0;
+  const ligne=c=>`<div class="cou">${pertes(-c).map(piece).join('')}${av*c>0?`<bdi>+${av*c}</bdi>`:''}</div>`,bas=vire?-1:1;
+  const etat=fin?(fin.g?tel?w(fin.g===G.cote?'vg':'vp'):w(fin.g>0?'gb':'gn'):w('nul'))+`<br><small>${w('f_'+fin.m)}</small>`:promo?w('prm'):pense?w('tr'):(echec?w('ech')+' ':rafle?w('obl')+'. ':'')+(tel?w('av2'):w(s>0?'tb':'tn'));
+  L.innerHTML=`${ligne(-bas)}<div class="pla${ec?'':' dam'}">${ordre.map(i=>`<button data-i="${i}" class="${[noir(i)?'n':'',der.includes(i)?'d':'',i===ici&&sel>=0?'sel':'',buts.has(i)?'but'+(b[i]&&i!==ici||ec&&M.some(c=>c[1]===i&&p().e===i&&Math.abs(b[c[0]])===1)?' pr':''):'',peut.has(i)?'peut':'',echec&&b[i]===6*s?'ech':''].join(' ')}" aria-label="${'abcdefgh'[i&7]}${8-(i>>3)}${nomP(b[i])}">${b[i]?piece(b[i]):''}</button>`).join('')}</div>${ligne(bas)}<div class="pst" aria-live="polite">${etat}</div>`
+   +(promo?`<div class="pro">${promo.map((c,j)=>`<button data-pro="${j}" aria-label="${w('pi')[c[2]]}">${img(c[2]*s)}</button>`).join('')}</div>`:'')
+   +(fin?`<button class="dvk go" data-np>${w('np')}</button>`:'')+`<div class="dvr"><button class="dvk" data-u${G.cs.length>(tel&&G.cote<0?1:0)?'':' disabled'}>${w('an2')}</button><button class="dvk" data-v>${w('tou')}</button></div>`;
+  const B=L.querySelector('.pla');plS=()=>{const h=L.clientHeight-[...L.children].filter(e=>e!==B&&!e.matches('.dvr')).reduce((t,e)=>t+e.offsetHeight,0)-L.querySelector('.dvr').offsetHeight-26;B.style.setProperty('--pl',Math.max(220,Math.min(L.clientWidth-4,h))+'px')};plS();
+  if(anim){const a=anim;anim=null;const z=B.querySelector(`[data-i="${a[a.length-1]}"]`),e=z.firstElementChild;if(e&&e.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const r=z.getBoundingClientRect();z.style.zIndex=3;e.animate(a.map(i=>{const q=B.querySelector(`[data-i="${i}"]`).getBoundingClientRect();return {transform:`translate(${q.left-r.left}px,${q.top-r.top}px)`}}),{duration:200*(a.length-1),easing:'ease-in-out'}).onfinish=()=>z.style.zIndex=''}}
+  on('[data-i]',b=>touche(+b.dataset.i));on('[data-pro]',b=>fait(promo[+b.dataset.pro]));on('[data-v]',()=>{vire=!vire;dessine()});on('[data-np]',()=>go(k));
+  // Annuler : contre le téléphone, revient à mon coup précédent
+  on('[data-u]',()=>{plN++;do{G.cs.pop();S.P.pop();S.K.pop()}while(tel&&G.cs.length&&p().t!==G.cote);put('zgenda-plateau',PL);sel=-1;pas=[];promo=null;tourne()})}
+ tourne()}).catch(erreur(n))}
+addEventListener('resize',()=>{if(plS&&/^[ed]g$/.test(vue)&&L.querySelector('.pla'))plS()});
 /* Question à choix, commune au défi, au quiz en famille, à « Qui suis-je ? » et au verset.
    o = {tete, q: énoncé (html), r: réponses en texte (la première est la bonne), e: explication (html), c: classe des boutons, rep(bonne): appelé une fois, bas: html sous les réponses, sv: [texte, action] du bouton suivant} */
 function choix(o){L.innerHTML=`${o.tete||''}<div class="dvd">${o.q}</div>${mix(o.r.map((_,k)=>k)).map(k=>`<button class="dvk ${o.c||''}" data-r="${k}">${esc(o.r[k])}</button>`).join('')}<div class="dve" aria-live="polite">${o.bas||''}</div>`;
