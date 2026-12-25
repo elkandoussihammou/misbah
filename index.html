@@ -3370,6 +3370,8 @@ html[data-decor=zellige] body #qrdlg#qrdlg .qtop{margin-bottom:max(2vw,8px)}
 #qrdlg.livre{--rh:clamp(17px,70*var(--u),26px);--gb:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}
 html body #qrdlg#qrdlg>#qret{--rh:28px;all:unset;position:fixed;z-index:6;bottom:var(--gb);left:var(--etx);width:var(--rh)!important;height:var(--rh);background:none!important;border-radius:0!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body #qrdlg#qrdlg.livre>#qret{--rh:clamp(26px,104*var(--u),44px);left:calc(50vw - var(--fw)/2 + 82*var(--u) - var(--rh)/2);bottom:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}
+/* Sur la couverture, l'étoile dorée se perdait dans le cadre doré : elle y est rouge, maison ivoire */
+#qrdlg.livre.cov>#qret path:first-child{fill:#b3141f;stroke:#fff1c4;stroke-width:2.6}#qrdlg.livre.cov>#qret path:last-child{fill:#fff8e3}
 #qret svg{display:block;width:100%;height:100%}#qret::after{content:"";position:absolute;inset:-14px -14px -6px -6px}#qret:focus-visible{outline:2px solid #123f35!important}
 /* Panneau du Coran : le même que celui des réglages de l'accueil (#accm), fond brun, bord et boutons dorés ; la traduction et le tafsir gardent une page claire */
 .tfs#tfs{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 8px);width:min(520px,calc(100vw - 16px));max-height:66vh;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:7px;border-radius:16px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 6px 18px rgba(0,0,0,.5);color:#ffe9ae;direction:ltr}
