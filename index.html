@@ -1303,6 +1303,8 @@ const LCW=[...LC,'#C2187F','#7A4FD0','#007F86'];
 const L=()=>T[A.lang]?A.lang:'fr',u=()=>T[L()];
 let QW=null;const RW=()=>localStorage.getItem('zgenda-riwaya')==='warsh';
 let Q=null,cur=1,st={s:1,y:0,fs:26,c:1};try{Object.assign(st,JSON.parse(localStorage.getItem('zgenda-coran')||'{}'))}catch(e){}
+// Une fois : les couleurs du Hafs, éteintes pendant l'essai du Warch en couleurs, sont rallumées. Ensuite le choix fait avec 🎨 est gardé.
+try{if(!localStorage.getItem('zgenda-coul')){st.c=1;localStorage.setItem('zgenda-coran',JSON.stringify(st));localStorage.setItem('zgenda-coul','1')}}catch(e){}
 const save=()=>{try{localStorage.setItem('zgenda-coran',JSON.stringify(st))}catch(e){}};
 const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
@@ -1581,7 +1583,7 @@ $('qprev').onclick=()=>LV()?bookGo(1):cur>1&&show(cur-1);$('qnext').onclick=()=>
 const bookZoom=d=>{const r=vTop(),o=tfK=!$('tfs').hidden;st.bf=Math.max(18,Math.min(46,bSize()+d));st.py=0;save();const w=bookShow(cur,true);tfK=false;w.then(()=>{if(o){const e=SP(ts,ty)[0];if(e){e.classList.add('hl');bookTo(ts,ty)}return}if(r&&LV()&&bP===pgOf(r.s,r.y+1)&&(r.y!==Q.p[bP-1][1]-1||r.s!==Q.p[bP-1][0]))vPut(SP(r.s,r.y)[0],12)})};
 $('qplus').onclick=()=>{if(LV())return bookZoom(2);st.fs=Math.min(48,st.fs+2);save();document.documentElement.style.setProperty('--qfs',st.fs+'px');relay()};
 $('qminus').onclick=()=>{if(LV())return bookZoom(-2);st.fs=Math.max(16,st.fs-2);save();document.documentElement.style.setProperty('--qfs',st.fs+'px');relay()};
-$('qcol').onclick=()=>{st.c=st.c?0:1;save();$('qcol').classList.toggle('on',!!st.c);document.querySelectorAll('#qrdlg .qtxt').forEach(e=>e.classList.toggle('plain',!st.c))};
+$('qcol').onclick=()=>{st.c=st.c?0:1;save();$('qcol').classList.toggle('on',!!st.c);document.querySelectorAll('#qrdlg .qtxt').forEach(e=>e.classList.toggle('plain',!st.c));window.__toast&&__toast('🎨 '+{fr:['Couleurs du tajwid éteintes','Couleurs du tajwid allumées'],en:['Tajweed colours off','Tajweed colours on'],ar:['ألوان التجويد مطفأة','ألوان التجويد مفعّلة']}[L()][st.c])};
 $('qlg').onclick=()=>$('qleg').classList.toggle('show');
 const fsv=()=>{const e=$('qfsv');if(e)e.textContent=LV()?bSize():st.fs};
 // Pendant l'écoute, toucher la page met en pause ou reprend ; si le panneau est ouvert, il se ferme d'abord
