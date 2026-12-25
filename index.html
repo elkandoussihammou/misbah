@@ -278,6 +278,8 @@ html:not([data-decor=classique]) .book .top .hj{text-align:center;line-height:1.
 html:not([data-decor=classique]) .book .top .hj{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 2.2cqw;margin-left:-6cqw;margin-right:-6cqw;align-self:stretch}
 html:not([data-decor=classique]) .book .top .hj>:is(.ar,.fr){white-space:nowrap}
 html:not([data-decor=classique]) .book .top .hj .evs{flex:0 0 100%;max-width:100%}
+.proch{display:block;width:max-content;max-width:100%;margin:5px auto 0;padding:3px 10px;min-height:32px;border:1.5px solid #c9961c;border-radius:999px;background:#fff6d8;color:#123f35;font:min(16px,4.1cqw)/1.3 Spectral,Georgia,serif;white-space:nowrap;cursor:pointer;position:relative}
+.proch[hidden]{display:none}.proch::after{content:"";position:absolute;inset:-6px}[dir=rtl] .proch{font:min(17px,4.4cqw)/1.4 Amiri,serif}html[data-decor=classique] .proch{font-size:min(13px,3.2cqw);padding:2px 8px;min-height:28px;margin-inline-end:0}.proch:active{transform:scale(.97)}.proch:focus-visible{outline:2px solid #123f35;outline-offset:2px}
 html:not([data-decor=classique]) .book .top .hj .ar{color:var(--arc-or);font-size:min(16px,4.2cqw)}
 html:not([data-decor=classique]) .book .top .hj .fr{color:var(--arc-doux);font-size:min(13px,3.4cqw)}
 html:not([data-decor=classique]) .book .top .evs{margin:1px auto 0;max-width:100%}
@@ -415,7 +417,7 @@ function page(i,live){
   if(!D||i<0||i>=N)return '<div class="in"></div>';
   const u=UI[lang],li=LI[lang],o=D.days[i],t=D.texts[o.t],d=dateOf(i),h=o.h,ev=evOf(h);
   const hjAr=h[0]+' '+HM.ar[h[1]-1]+' '+h[2]+' هـ',hjL=lang==='ar'?'':h[0]+' '+HM[lang][h[1]-1]+' '+h[2]+(lang==='en'?' AH':'');
-  return `<svg class="frame" viewBox="0 0 700 1000" preserveAspectRatio="none" aria-hidden="true"><use href="#arch"/></svg><div class="in"><div class="top"><div><div class="num">${d.getDate()}</div><div class="wd"><b>${wdf.format(d)}</b>${mf.format(d)}</div></div><div class="hj"><div class="ar">${hjAr}</div><div class="fr">${hjL}</div>${ev?`<div class="evs${ev[3]?' f':''}">${lang==='ar'?ev[2]:ev[li]}</div>`:''}</div>${window.__mawBtn&&o.th?__mawBtn(i):''}${window.__divBtn&&o.th?__divBtn(i):''}</div>`+
+  return `<svg class="frame" viewBox="0 0 700 1000" preserveAspectRatio="none" aria-hidden="true"><use href="#arch"/></svg><div class="in"><div class="top"><div><div class="num">${d.getDate()}</div><div class="wd"><b>${wdf.format(d)}</b>${mf.format(d)}</div></div><div class="hj"><div class="ar">${hjAr}</div><div class="fr">${hjL}</div>${ev?`<div class="evs${ev[3]?' f':''}">${lang==='ar'?ev[2]:ev[li]}</div>`:''}${window.__proBtn?__proBtn(i):''}</div>${window.__mawBtn&&o.th?__mawBtn(i):''}${window.__divBtn&&o.th?__divBtn(i):''}</div>`+
   (typeof pBtns==='function'?pBtns(i,t,ev?`<div class="ev${ev[3]?' f':''}"><span${lang==='ar'?' class="ar"':''}>${lang==='ar'?ev[2]:ev[li]}</span></div>`:''):'')+
   `<div class="body">`+(o.th&&D.themes&&o.t2!=null?themed(o,t,li):`<div class="txt"><p class="ar">${esc(t.ar).replace(/ \/ /g,'<br>').replace(/ \.\.\. /g,'<span class="hem"></span>')}</p>`+(lang==='ar'?'':`<p class="tr">« ${esc(lang==='fr'?t.fr:t.en)} »</p>`)+`<div class="ref">${ref(t)}</div></div>`)+
   `<div class="foot"><span>${u.day} ${(()=>{const d=dateOf(i),y=d.getFullYear();return Math.round((d-new Date(y,0,1,12))/864e5)+1+' / '+(y%4?365:366)})()}</span><span>${t.k==='q'?u.trq:u.trh}</span></div></div>${window.__notBtn?__notBtn(i):''}${window.__srvBtn?__srvBtn():''}</div>`;
@@ -680,7 +682,7 @@ addEventListener('keydown',e=>{if(open&&e.key==='Escape')hide()});
 $q('qb').onclick=show;
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setTimeout(fill,0));
 fill();
-window.__qibla={bearing,dist};window.__qSet=p=>{pos=p;save();$q('qcity').value=p.c==null?'':p.c};
+window.__qibla={bearing,dist};window.__qSet=p=>{pos=p;save();window.__proMaj&&setTimeout(__proMaj);$q('qcity').value=p.c==null?'':p.c};
 })();
 </script>
 <script>
@@ -1156,7 +1158,7 @@ async function arm(){const pl=place(),now=new Date(),list=[],ad=[],n=N[L()],x=u(
  // Toujours tout annuler avant de programmer : cancelAll efface aussi les adhans
  try{await LN('requestPermissions').catch(()=>{});await cancelAll();if(useAd)await AD('schedule',{items:ad});if(list.length||!useAd)await LN('schedule',{notifications:list}).catch(e=>{if(!useAd)throw e});return true}catch(e){return false}}
 // Sous le bouton : la prochaine alerte, ou ce qui bloque
-const PA={fr:{o:'Alertes désactivées. Touchez le bouton jaune pour les activer.',n:'✓ Prochaine alerte : {p}, {h}',s:'Ouvrir les paramètres du téléphone',b:'Adhan de Misbah',t:'🔔 Essai : faire sonner l’adhan dans 1 minute',tw:'L’adhan sonnera à {h}. Laissez la page ouverte, écran allumé, et montez le son.',v:'🔇 Le volume « Alarme » du téléphone est à zéro : l’adhan ne s’entendra pas. Montez-le dans Paramètres > Sons.',ex:'⚠️ Android bloque les alarmes à l’heure exacte.',ba:'🔋 Si l’adhan ne sonne pas, mettez la batterie de Misbah sur « Sans restriction ».',lo:'Dernier adhan : {h}, il a sonné ✓',le:'Dernier adhan : {h}, le téléphone l’a bloqué ({e})'},en:{o:'Alerts are off. Tap the yellow button to turn them on.',n:'✓ Next alert: {p}, {h}',s:'Open the phone settings',b:'Misbah adhan',t:'🔔 Test: play the adhan in 1 minute',tw:'The adhan will play at {h}. Keep the page open with the screen on, and turn the volume up.',v:'🔇 The phone’s “Alarm” volume is at zero: you will not hear the adhan. Raise it in Settings > Sounds.',ex:'⚠️ Android is blocking exact alarms.',ba:'🔋 If the adhan does not play, set Misbah’s battery to “Unrestricted”.',lo:'Last adhan: {h}, it played ✓',le:'Last adhan: {h}, blocked by the phone ({e})'},ar:{o:'التنبيهات متوقفة. المس الزر الأصفر لتفعيلها.',n:'✓ التنبيه القادم: {p}، {h}',s:'فتح إعدادات الهاتف',b:'أذان مصباح',t:'🔔 تجربة: تشغيل الأذان بعد دقيقة',tw:'سيُرفع الأذان في {h}. اترك الصفحة مفتوحة والشاشة مضاءة وارفع الصوت.',v:'🔇 مستوى صوت «المنبه» في الهاتف صفر: لن تسمع الأذان. ارفعه من الإعدادات > الأصوات.',ex:'⚠️ أندرويد يمنع المنبهات في وقتها الدقيق.',ba:'🔋 إذا لم يُرفع الأذان، فاجعل بطارية مصباح «غير مقيدة».',lo:'آخر أذان: {h}، تم ✓',le:'آخر أذان: {h}، منعه الهاتف ({e})'}};
+const PA={fr:{o:'Alertes désactivées. Touchez le bouton jaune pour les activer.',n:'✓ Prochaine alerte : {p}, {h}',s:'Ouvrir les paramètres du téléphone',b:'Adhan de Misbah',t:'🔔 Essai : faire sonner l’adhan dans 1 minute',tw:'L’adhan sonnera à {h}. Laissez la page ouverte, écran allumé, et montez le son.',v:'🔇 Le volume « Alarme » du téléphone est à zéro : l’adhan ne s’entendra pas. Montez-le dans Paramètres > Sons.',ex:'⚠️ Android bloque les alarmes à l’heure exacte.',ba:'🔋 Si l’adhan ne sonne pas, mettez la batterie de Misbah sur « Sans restriction ».',lo:'Dernier adhan : {h}, il a sonné ✓',le:'Dernier adhan : {h}, le téléphone l’a bloqué ({e})',fi:{fini:'Dernier son : joué jusqu’au bout ({s} s) ✓',bouton:'Dernier son : arrêté par le bouton de la notification après {s} s',page:'Dernier son : arrêté depuis cette page après {s} s',encours:'⚠️ Dernier son : coupé, le téléphone a fermé Misbah',x:'⚠️ Dernier son : coupé par le téléphone après {s} s ({e})'}},en:{o:'Alerts are off. Tap the yellow button to turn them on.',n:'✓ Next alert: {p}, {h}',s:'Open the phone settings',b:'Misbah adhan',t:'🔔 Test: play the adhan in 1 minute',tw:'The adhan will play at {h}. Keep the page open with the screen on, and turn the volume up.',v:'🔇 The phone’s “Alarm” volume is at zero: you will not hear the adhan. Raise it in Settings > Sounds.',ex:'⚠️ Android is blocking exact alarms.',ba:'🔋 If the adhan does not play, set Misbah’s battery to “Unrestricted”.',lo:'Last adhan: {h}, it played ✓',le:'Last adhan: {h}, blocked by the phone ({e})',fi:{fini:'Last sound: played to the end ({s} s) ✓',bouton:'Last sound: stopped from the notification after {s} s',page:'Last sound: stopped from this page after {s} s',encours:'⚠️ Last sound: cut off, the phone closed Misbah',x:'⚠️ Last sound: cut off by the phone after {s} s ({e})'}},ar:{o:'التنبيهات متوقفة. المس الزر الأصفر لتفعيلها.',n:'✓ التنبيه القادم: {p}، {h}',s:'فتح إعدادات الهاتف',b:'أذان مصباح',t:'🔔 تجربة: تشغيل الأذان بعد دقيقة',tw:'سيُرفع الأذان في {h}. اترك الصفحة مفتوحة والشاشة مضاءة وارفع الصوت.',v:'🔇 مستوى صوت «المنبه» في الهاتف صفر: لن تسمع الأذان. ارفعه من الإعدادات > الأصوات.',ex:'⚠️ أندرويد يمنع المنبهات في وقتها الدقيق.',ba:'🔋 إذا لم يُرفع الأذان، فاجعل بطارية مصباح «غير مقيدة».',lo:'آخر أذان: {h}، تم ✓',le:'آخر أذان: {h}، منعه الهاتف ({e})',fi:{fini:'آخر صوت: اكتمل حتى النهاية ({s} ث) ✓',bouton:'آخر صوت: أُوقف من الإشعار بعد {s} ث',page:'آخر صوت: أُوقف من هذه الصفحة بعد {s} ث',encours:'⚠️ آخر صوت: انقطع لأن الهاتف أغلق مصباح',x:'⚠️ آخر صوت: قطعه الهاتف بعد {s} ث ({e})'}}};
 function nextAl(){const pl=place(),now=new Date(),n=N[L()];for(let k=0;k<3;k++){const t=times(new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,12),pl,S.m);
  for(let j=0;j<6;j++){if(j===1||!S.p[j])continue;for(const at of S.adv?[new Date(t[j]-S.adv*60000),...(adOf(j)?[t[j]]:[])]:[t[j]])if(at>now)return PA[L()].n.replace('{p}',n[j]).replace('{h}',(k?new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long'}).format(at)+' ':'')+hm(at))}}return ''}
 async function alState(){const m=$('pmsg');if(!m||!NAT)return;if(!S.on){m.textContent=PA[L()].o;return}
@@ -1165,6 +1167,7 @@ async function alState(){const m=$('pmsg');if(!m||!NAT)return;if(!S.on){m.textCo
 async function chk(){const e=$('pchk');if(!e||!NAT)return;let c;try{c=await AD0('status')}catch(z){return}if($('pchk')!==e)return;const p=PA[L()];e.textContent='';
  const li=(t,w)=>{const d=document.createElement('div');d.textContent=t+' ';if(w){const b=document.createElement('button');b.textContent=p.s;b.onclick=()=>CAP.nativePromise('Reminder','openAppSettings',{what:w}).catch(()=>{});d.append(b)}e.append(d)};
  if(c.lastAt)li((c.last==='ok'?p.lo:p.le).replace('{h}',new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',hour:'2-digit',minute:'2-digit'}).format(c.lastAt)).replace('{e}',String(c.last).slice(0,90)));
+ if(c.fin)li((p.fi[c.fin]||p.fi.x).replace('{s}',c.finSec).replace('{e}',String(c.fin).slice(0,40)));
  if(c.volume===0)li(p.v);if(c.exact===false)li(p.ex,'exact');if(c.battery===false)li(p.ba,'app')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wrap.classList.contains('open'))chk()});
 function denied(m){m.textContent=u().deny+' ';const b=document.createElement('button');b.textContent=PA[L()].s;b.onclick=()=>CAP.nativePromise('Reminder','openAppSettings',{what:'notif'}).catch(()=>{});m.append(b)}
@@ -1199,7 +1202,7 @@ function wireAd(){const x=u(),msg=()=>$('pmsg');chk();
   const ok=document.createElement('button');ok.className='add';ok.textContent='✓';box.append(inp,ok);inp.focus();
   ok.onclick=()=>{const r=new FileReader();r.onload=async()=>{try{const data=String(r.result).split(',')[1];const res=await AD0('save',{data,ext});
     S.mu.push({n:(inp.value||def).trim()||def,p:res.path});S[to]=res.path;save();draw();$('pmsg').textContent=x.saved;adOn()}catch(err){$('pmsg').textContent=String(err&&err.message||err)}};r.readAsDataURL(f)}}}
-function draw(){const box=$('cpr'),fj=FJ[L()];if(!box||!A.D)return;wrap.querySelector('.pnav').hidden=iqv;if(iqv)return drawIq(box);const x=u(),n=N[L()],pl=place(),d=selDay(),t=times(d,pl,S.m);
+function draw(){const box=$('cpr'),fj=FJ[L()];if(!box||!A.D)return;window.__proMaj&&__proMaj();wrap.querySelector('.pnav').hidden=iqv;if(iqv)return drawIq(box);const x=u(),n=N[L()],pl=place(),d=selDay(),t=times(d,pl,S.m);
  const y=uq(),qc=j=>{if(!I.on)return '';if(j===1)return '<span></span>';const q=iqama(t,j);return q?`<span class="t q">${hm(q)}</span>`:`<button type="button" class="qv" data-qe="${j}" aria-label="${esc(y.en.replace('{p}',iqName(t,j)))}">–</button>`};
  const miss=I.on&&t.some((p,j)=>j!==1&&!iqama(t,j)),mq=MQ.find(m=>km(m,pl)<40),hh=H();
  let rows=I.on?`<span></span><span></span><span class="ph">${y.a}</span><span class="ph">${y.i}</span>`:'';t.forEach((p,j)=>{rows+=j===1?`<span></span><span class="rise">${n[j]}</span><span class="t rise">${hm(p)}</span>${qc(j)}`:`<input type="checkbox" data-j="${j}" ${S.p[j]?'checked':''} aria-label="${n[j]}"><span>${I.on?iqName(t,j):n[j]}</span><span class="t">${hm(p)}</span>${qc(j)}`});
@@ -1229,15 +1232,28 @@ let pd=null;selDay=()=>{if(pd)return pd;const n=new Date();return new Date(n.get
 const mv=k=>{const d=new Date(selDay());d.setDate(d.getDate()+k);pd=d;draw()};
 $('pprev').onclick=()=>mv(document.documentElement.dir==='rtl'?1:-1);$('pnext').onclick=()=>mv(document.documentElement.dir==='rtl'?-1:1);
 $('ptoday').onclick=()=>{pd=null;draw()};
-const open=()=>{pd=null;iqv=false;lbl();wrap.classList.add('open');draw()},close=()=>{wrap.classList.remove('open');if(playing){playing='';AD0('stop').catch(()=>{})}}; // seulement « Écouter » : l'adhan de l'heure continue
+const open=()=>{pd=null;iqv=false;lbl();wrap.classList.add('open');draw()},close=e=>{wrap.classList.remove('open');if(playing&&e&&e.isTrusted){playing='';AD0('stop').catch(()=>{})}}; // seulement « Écouter », et seulement si la personne ferme elle-même la page : un retour automatique à l'accueil ne coupe rien
 window.__lieu=place;
 // Ville choisie dans « Où êtes-vous ? » : la méthode de calcul suit le pays, sauf si la personne l'a choisie elle-même (S.mm)
 window.__prVille=k=>{if(!S.mm&&M[k]){S.m=k;S.mm=0}save();draw();if(S.on&&NAT)arm()};window.__prHeures=()=>{const n=N[L()];return times(new Date(),place(),S.m).map((t,j)=>[n[j],hm(t)]).filter((x,j)=>j!==1)};
 window.__iqOpen=()=>{open();iqv=true;draw()};window.__iqOn=()=>I.on;
-hb.onclick=open;$('pclose').onclick=close;wrap.addEventListener('click',e=>{if(e.target===wrap)close()});
+hb.onclick=open;$('pclose').onclick=close;wrap.addEventListener('click',e=>{if(e.target===wrap)close(e)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('open'))close()});
 if(S.on&&NAT)setTimeout(arm,3000); // prolonge les alertes à chaque ouverture
 window.__prayTimes=times;
+/* Accueil : la prochaine prière et le temps qui reste, sous la date du jour. La toucher ouvre Prières.
+   Sans ville choisie hors du Québec, les heures seraient fausses : on propose de choisir la ville. */
+{const X={fr:{a:'{p} à {h}',m:'dans {n} min',r:'dans {h} h {n}',s:'maintenant',v:'Choisir ma ville',l:'Prochaine prière'},en:{a:'{p} at {h}',m:'in {n} min',r:'in {h} h {n}',s:'now',v:'Choose my city',l:'Next prayer'},ar:{a:'{p} {h}',m:'بعد {n} د',r:'بعد {h} س {n} د',s:'الآن',v:'اختيار مدينتي',l:'الصلاة القادمة'}};
+const auj=()=>{const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5)};
+const suite=()=>{const n=new Date(),pl=place(),nm=N[L()];for(let k=0;k<2;k++){const t=times(new Date(n.getFullYear(),n.getMonth(),n.getDate()+k,12),pl,S.m);for(let j=0;j<6;j++)if(j!==1&&t[j]-n>-59999)return{p:nm[j],h:hm(t[j]),n:Math.max(0,Math.ceil((t[j]-n)/60000))}}return null};
+const txt=()=>{const y=X[L()]||X.fr;if(window.__villeManque&&__villeManque())return `<b>📍 ${y.v}</b>`;const q=suite();if(!q)return '';
+ const r=q.n<1?y.s:q.n<60?y.m.replace('{n}',q.n):y.r.replace('{h}',Math.floor(q.n/60)).replace('{n}',String(q.n%60).padStart(2,'0'));return `<b>${y.a.replace('{p}',q.p).replace('{h}',`<bdi>${q.h}</bdi>`)}</b> <span>${r}</span>`};
+window.__proBtn=i=>`<button type="button" class="proch" data-pro="${i}"${i===auj()?'':' hidden'}>${i===auj()?txt():''}</button>`;
+window.__proMaj=()=>{const a=auj();document.querySelectorAll('.proch').forEach(b=>{const o=+b.dataset.pro===a,t=o?txt():'';b.hidden=!t;if(b.__t!==t){b.__t=t;b.innerHTML=t}})};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.proch');if(!b)return;if(window.__villeManque&&__villeManque())__ville();else open()});
+// Misbah resté ouvert après minuit sur la page du jour : passer à la page du nouveau jour, avec sa prière
+let vu=auj();const veille=()=>{if(document.hidden)return;const a=auj();if(a!==vu&&!document.querySelector('[role=dialog].open')){const p=vu;vu=a;if(A.cur===p||A.cur+1===p&&!document.body.classList.contains('single'))$('today').click()}__proMaj()};
+setInterval(veille,10000);document.addEventListener('visibilitychange',veille);window.__rerender&&__rerender()}
 })();
 </script>
 
@@ -4396,8 +4412,8 @@ html .pjr.pjr>button.pjetl[aria-pressed=true]{background:#2f8f55;border-color:#1
 .pjres .pjr small.nv{color:#7a5a18;font-style:italic}
 [dir=rtl] .pjres .pjr small.nv{font-style:normal}
 /* La fenêtre « Ajouter » : une grande barre, comme Google */
-#perdlg .pjq{min-height:54px;padding-inline:46px 14px;border-radius:999px;border-width:2px;box-shadow:0 2px 10px rgba(120,80,10,.22);font-size:17px;background:#fffdf4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a6420' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 14px 50%/23px no-repeat}
-[dir=rtl] #perdlg .pjq{background-position:calc(100% - 14px) 50%}
+:is(#perdlg,#bibdlg) .pjq{min-height:54px;padding-inline:46px 14px;border-radius:999px;border-width:2px;box-shadow:0 2px 10px rgba(120,80,10,.22);font-size:17px;background:#fffdf4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a6420' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 14px 50%/23px no-repeat}
+[dir=rtl] :is(#perdlg,#bibdlg) .pjq{background-position:calc(100% - 14px) 50%}
 #perdlg .pjs.dvt{margin:6px 0 8px}
 .pjg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
 #perdlg#perdlg .pjg button{min-height:44px;margin:0;padding:4px 16px;border:1.5px solid rgba(201,150,28,.7);border-radius:999px;background:rgba(255,255,255,.5);color:#123f35;font:700 15px/1.2 Spectral,Georgia,Amiri,serif;cursor:pointer}
@@ -4536,7 +4552,7 @@ const Q_JNON=/casino|\bslots?\b|poker|\bbets?\b|betting|blackjack|roulette|jackp
 // Des podcasts contre l'islam ou d'une autre religion se rangent parfois sous « Islam »
 const Q_CONTRE=/apostat|\bex.?(musulman|muslim)|(leaving|left|quitter|critique.{0,8}) (l.)?islam|islam critique|murtad|\bchrist|\bjesus|\bbible|gospel|church|eglise|evangel|catholi|\bbaha.?i\b|ahmadiyya|atheis|athee|ملحد|مرتد|مسيح|انجيل/;
 const memo={};
-async function apple(p){const pays=(navigator.language||'').split('-')[1]||'',ou=/^(CA|US|FR|GB|BE|CH|DE|ES|IT|NL|AE|SA|EG|TN|DZ|MA|QA|KW|TR|SN)$/.test(pays)?pays:['FR','US','AE'][li()],k=new URLSearchParams({...p,country:ou,limit:40})+'';
+async function apple(p){const pays=(navigator.language||'').split('-')[1]||'',ou=/^(CA|US|FR|GB|BE|CH|DE|ES|IT|NL|AE|SA|EG|TN|DZ|MA|QA|KW|TR|SN)$/.test(pays)?pays:['FR','US','AE'][li()],k=new URLSearchParams({...p,country:p.country||ou,limit:40})+'';
  if(memo[k])return memo[k];
  // Apple refuse parfois la première demande (403) et répond à la suivante : on essaie trois fois
  for(let i=0;;i++){const r=await fetch('https://itunes.apple.com/search?'+k,{cache:i?'reload':'default',signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined,referrerPolicy:'no-referrer'});
@@ -4572,6 +4588,7 @@ function fenetre(k,ins){const B=$('perl'),choix=ins==='sans'?'sans':'avec';conte
  B.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{e.value=b.textContent;e.oninput()});
  $('perdlg').classList.add('open');B.scrollTop=0;if(!e.value)e.focus({preventScroll:true})}
 window.__perso.garde=()=>{gardeQ=true};
+window.__perso.outils={apple,plat,plusieurs,Q_CONTRE,ANDROID,lk};
 window.__perso.barre=(boite,k,o)=>{const e=document.createElement('input'),z=document.createElement('div');let tour=0,att=0;if(!gardeQ)mots[k]='';gardeQ=false;
  e.type='search';e.className='pjq';e.autocomplete='off';e.enterKeyHint='search';e.maxLength=80;e.placeholder=w('q'+k);e.setAttribute('aria-label',w('q'+k));e.value=mots[k];z.className='pjres';boite.prepend(e,z);
  e.after(...boite.querySelectorAll(':scope>.dvt'));
@@ -4637,6 +4654,10 @@ header .ctl #bibb:active{transform:scale(.92)}
 #bibdlg .bbv[open]>summary::after{content:"▴"}
 #bibdlg .bbv p{margin:8px 0}
 #bibdlg .bbv a{display:flex;align-items:center;min-height:42px;margin-top:6px;padding:4px 12px;box-sizing:border-box;border:1px solid rgba(201,150,28,.6);border-radius:12px;background:rgba(255,214,90,.42);color:#3b1c00;font-weight:700;text-decoration:none}
+#bibdlg .pjq{margin:4px 0 10px}
+#bibdlg .pjres .pjr img{width:46px;height:66px;border-radius:3px 7px 7px 3px;object-fit:cover}
+#bibdlg .pjy{flex-wrap:wrap}
+#bibdlg .pjy a{flex:1 1 40%}
 #bibdlg .pje{color:#a3261c;font:700 14.5px/1.4 Spectral,Georgia,Amiri,serif}
 /* Lecture : page pleine, sans décor */
 html #bibdlg#bibdlg.lit{background:#0f3b31!important;padding:0!important}
@@ -4831,6 +4852,13 @@ const VENTE=[{r:2,g:[0,1,2],w:'vt',c:'#5b3a7a',a:'لا تحزن',t:['La Tahzan �
 const W={b:['Bibliothèque','Library','المكتبة'],
  i:['Lisez sans Internet, et ajoutez vos propres livres.','Read offline, and add your own books.','اقرأ بدون إنترنت، وأضف كتبك الخاصة.'],
  add:['➕ Ajouter un livre','➕ Add a book','➕ إضافة كتاب'],mi:['Mes livres','My books','كتبي'],l3:['en trois langues','in three languages','بثلاث لغات'],lg:[['en français','en anglais','en arabe'],['in French','in English','in Arabic'],['بالفرنسية','بالإنجليزية','بالعربية']],to:['Toutes','All','الكل'],fl:['Langue des livres','Language of the books','لغة الكتب'],ve:['où l’acheter','where to buy it','أماكن الشراء'],
+ q:['Chercher un livre, un auteur','Search for a book or author','ابحث عن كتاب أو مؤلف'],lo:['Dans la bibliothèque','In the library','في المكتبة'],oi:['Livres trouvés sur Internet','Books found online','كتب من الإنترنت'],re:['Recherche…','Searching…','جارٍ البحث…'],
+ ri:['Rien trouvé ici. Essayez ci-dessous.','Nothing found here. Try below.','لا توجد نتائج هنا. جرّب أدناه.'],eh:['La recherche ne répond pas. Réessayez dans une minute, ou essayez ci-dessous.','The search is not responding. Try again in a minute, or try below.','البحث لا يستجيب. حاول بعد دقيقة، أو جرّب أدناه.'],
+ aj:['Ajouter','Add','إضافة'],ak:['✓ Ajouté','✓ Added','✓ أُضيف'],aa:['Ajouter à mes livres','Add to my books','أضف إلى كتبي'],ae:['Enlever de mes livres','Remove from my books','احذف من كتبي'],
+ ou:[['Apple Livres','Apple Books','كتب Apple'],['Google Play Livres','Google Play Books','كتب Google Play']],
+ no:['« Ajouter » garde le lien dans « Mes livres ». Le livre s’ouvre dans {}, où beaucoup sont payants. Misbah n’a pas vérifié ces livres.','“Add” keeps the link in “My books”. The book opens in {}, where many must be bought. Misbah has not checked these books.','«إضافة» تحفظ الرابط في «كتبي». يُفتح الكتاب في {}، وكثير منها مدفوع. لم يراجع مصباح هذه الكتب.'],src:['Résultats du catalogue public d’Apple. Seuls les mots cherchés sont envoyés.','Results from Apple’s public catalogue. Only the words you search for are sent.','النتائج من دليل Apple العام. تُرسل كلمات البحث فقط.'],
+ pl:['Chercher plus loin','Search further','البحث في مواقع أخرى'],ih:['Livres islamiques gratuits (IslamHouse)','Free Islamic books (IslamHouse)','كتب إسلامية مجانية (دار الإسلام)'],gb:['Google Livres','Google Books','كتب Google'],au2:['Livres audio (YouTube)','Audiobooks (YouTube)','كتب صوتية (يوتيوب)'],pp:['Livres sur Google Play','Books on Google Play','كتب على Google Play'],
+ ha:['Quand vous avez trouvé, copiez le lien ou téléchargez le fichier, revenez ici et touchez « Ajouter un livre ».','Once you have found it, copy the link or download the file, come back here and tap “Add a book”.','عندما تجد الكتاب، انسخ الرابط أو نزّل الملف، ثم عد إلى هنا واضغط «إضافة كتاب».'],
  vc:['Ces cours sont gratuits et s’ouvrent sur YouTube. Pour la prononciation, faites-vous aussi écouter par un professeur. Il y a d’autres cours en anglais et en arabe : changez la langue en haut de la bibliothèque.','These courses are free and open on YouTube. For pronunciation, also recite to a teacher. There are more courses in French and Arabic: change the language at the top of the library.','هذه الدورات مجانية وتُفتح على يوتيوب. ولإتقان النطق اقرأ أيضًا على معلّم. وهناك دورات أخرى بالفرنسية والإنجليزية: غيّر اللغة في أعلى المكتبة.'],
  vg:['Ces guides officiels sont gratuits. Ils s’ouvrent sur Internet.','These official guides are free. They open on the Internet.','هذه الأدلة الرسمية مجانية، وتُفتح على الإنترنت.'],
  et:['L’école de Misbah','Misbah’s School (in French)','مدرسة مصباح (بالفرنسية)'],en:['Leçons et exercices, sans Internet : maths et français, tout le primaire, de la 1re à la 6e année','Lessons and exercises, offline: math and French, Grades 1 to 6','دروس وتمارين بدون إنترنت: رياضيات وفرنسية، السنوات الأولى إلى السادسة'],
@@ -4863,14 +4891,49 @@ const barre=id=>{const p=P[id];return p&&p.pc>0?`<span class="bbp"><i style="wid
 const couv=(c,t)=>`<span class="bbc" style="--c:${c}" aria-hidden="true">${esc(t)}</span>`;
 const ligne=(at,c,cv,t,n,b)=>`<button type="button" class="bbo" ${at}>${couv(c,cv)}<span class="bbn"><b dir="auto">${esc(t)}</b><small dir="auto">${esc(n)}</small>${b}</span></button>`;
 const COUL=['#2d5d4c','#1f4f86','#7a2f2f','#6a4a12','#5b3a7a'],GENRE={pdf:'PDF',epub:'EPUB',txt:'TXT',lien:'🔗'};
+const carteM=(m,i)=>`<div class="bbl">${m.type==='lien'?`<a class="bbo" href="${esc(lien(m.lien))}" target="_blank" rel="noopener">${couv(COUL[i%5],m.titre.slice(0,26))}<span class="bbn"><b dir="auto">${esc(m.titre)}</b><small dir="auto">${esc([m.auteur,GENRE.lien].filter(Boolean).join(' · '))}</small></span></a>`:ligne(`data-bb-mien="${esc(m.id)}"`,COUL[i%5],m.titre.slice(0,26),m.titre,[m.auteur,GENRE[m.type]].filter(Boolean).join(' · '),barre(m.id))}<button type="button" class="bbe" data-bb-ed="${esc(m.id)}" aria-label="${esc(w('mo')+' : '+m.titre)}">✎</button></div>`;
+const carteL=(b,l)=>`<div class="bbl">${ligne(`data-bb="${b.id}"`,b.c,b.a,b.t[l],b.n[l]+' · '+(b.g[2]?w('l3'):w('lg')[b.g[0]]),barre(b.id))}</div>`;
+const carteE=()=>`<div class="bbl">${ligne('data-bb-ecole',COUL[0],'مصباح',w('et'),w('en'),'')}</div>`;
 function liste(){const l=li();lu=null;$('bibdlg').classList.remove('lit');$('bibf').className='';$('bibh').textContent=w('b');$('bibx').setAttribute('aria-label',['Retour à Divertissement','Back to Leisure','العودة إلى الترفيه'][l]);
- $('bibl').innerHTML=`<p class="bbi">${w('i')}</p><button type="button" class="pjb" data-bb-add>${w('add')}</button>`
+ $('bibl').innerHTML=`<input type="search" class="pjq" id="bibq" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="${w('q')}" aria-label="${w('q')}"><div class="pjres" id="bibr" aria-live="polite"></div><p class="bbi">${w('i')}</p><button type="button" class="pjb" data-bb-add>${w('add')}</button>`
  +(panne?`<p class="pje">${w('e8')}</p>`:'')
- +(miens.length?`<b class="bbt">${w('mi')}</b>`+miens.map((m,i)=>`<div class="bbl">${m.type==='lien'?`<a class="bbo" href="${esc(lien(m.lien))}" target="_blank" rel="noopener">${couv(COUL[i%5],m.titre.slice(0,26))}<span class="bbn"><b dir="auto">${esc(m.titre)}</b><small dir="auto">${esc([m.auteur,GENRE.lien].filter(Boolean).join(' · '))}</small></span></a>`:ligne(`data-bb-mien="${esc(m.id)}"`,COUL[i%5],m.titre.slice(0,26),m.titre,[m.auteur,GENRE[m.type]].filter(Boolean).join(' · '),barre(m.id))}<button type="button" class="bbe" data-bb-ed="${esc(m.id)}" aria-label="${esc(w('mo')+' : '+m.titre)}">✎</button></div>`).join(''):'')
+ +(miens.length?`<b class="bbt">${w('mi')}</b>`+miens.map(carteM).join(''):'')
  +`<div class="lgf" role="group" aria-label="${w('fl')}">${[['Français',0],['English',1],['العربية',2],[w('to'),3]].map(([t,k])=>`<button type="button" data-bb-l="${k}" aria-pressed="${k===langue()}">${t} <small>${LIVRES.filter(b=>k===3||b.g.includes(k)).length}</small></button>`).join('')}</div>`
- +ORDRE.map(i=>{const r=RAYONS[i],k=langue();let x=LIVRES.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>`<div class="bbl">${ligne(`data-bb="${b.id}"`,b.c,b.a,b.t[l],b.n[l]+' · '+(b.g[2]?w('l3'):w('lg')[b.g[0]]),barre(b.id))}</div>`).join('')+vente(i,k,l);if(i===7)x=`<div class="bbl">${ligne('data-bb-ecole',COUL[0],'مصباح',w('et'),w('en'),'')}</div>`+x;return x&&`<b class="bbt">${r[l]}</b>`+x}).join('')}
+ +ORDRE.map(i=>{const r=RAYONS[i],k=langue();let x=LIVRES.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>carteL(b,l)).join('')+vente(i,k,l);if(i===7)x=carteE()+x;return x&&`<b class="bbt">${r[l]}</b>`+x}).join('');recherche()}
 const langue=()=>P.lgf>=0?P.lgf:li();
-const vente=(i,k,l)=>VENTE.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>`<details class="bbv"><summary>${couv(b.c,b.a)}<span class="bbn"><b dir="auto">${esc(b.t[l])}</b><small>${esc(b.n[l])}${b.w==='vt'?' · '+w('ve'):''}</small></span></summary><p>${w(b.w)}</p>${b.l.map(([n,h])=>`<a href="${esc(typeof h==='string'?h:h[l]||h[0])}" target="_blank" rel="noopener">${b.w==='vt'?'🛒':b.w==='vc'?'▶️':'🔗'} ${esc(n[l])}</a>`).join('')}</details>`).join('');
+const vente=(i,k,l)=>VENTE.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>carteV(b,l)).join('');
+const carteV=(b,l)=>`<details class="bbv"><summary>${couv(b.c,b.a)}<span class="bbn"><b dir="auto">${esc(b.t[l])}</b><small>${esc(b.n[l])}${b.w==='vt'?' · '+w('ve'):''}</small></span></summary><p>${w(b.w)}</p>${b.l.map(([n,h])=>`<a href="${esc(typeof h==='string'?h:h[l]||h[0])}" target="_blank" rel="noopener">${b.w==='vt'?'🛒':b.w==='vc'?'▶️':'🔗'} ${esc(n[l])}</a>`).join('')}</details>`;
+/* Chercher un livre : d'abord dans la bibliothèque, puis dans le catalogue public d'Apple, comme pour les jeux et les anachid (outils partagés : __perso.outils).
+   Sont cachés : romans d'amour et érotiques, magie, livres d'autres religions ou contre l'islam. Dans le doute, on cache. */
+const B_GENRE=/romance|sentimenta|erotic|erotiq|sexualit|lgbt|occult|esot|astrolog|\btarot|horror|horreur|paranormal|vampire|christian|\bbible|biblique|judai|hindou|hindu|buddh|bouddh|mormon|catholi|protestant|غراميه|رومانسي|مسيحي/;
+const B_CRU=/\bsex(uel|uelle|uels|ual|y)?\b|sexualit|erotic|erotiq|libertin|orgasm|\bdesire?s?\b.{0,30}(corps|body)/;
+const B_NON=/\bsex|faire l.amour|mak(e|ing) love|\bsade\b|libertin|orgasm|\bnude|\bjuif|\bjuive|jewish|\brabbi|before the exile|erotic|erotiq|porn|kamasutra|sensuel|coquin|\bbdsm|\btarot|horoscope|astrolog|sorcell|witch|\bvoodoo|\bcasino|poker|\bbible|mitsva|\btorah|talmud|kabbal|gospel|ahmadi|mirza (ghulam|bashir|masroor|tahir)|zafrulla|islam international pub|harun yahya|salman rushdie|charlie hebdo|جنسي|السحر|الابراج/;
+const B_MOTS=/^(livres?|books?|ebooks?|pdf|epub|gratuits?|free|telecharger|download|lire|read|auteur|author|de|du|des|d|l|la|le|les|un|une|et|en|sur|pour|the|of|for|and|in|an?|on|to|كتاب|كتب|الكتاب|مجانا|مجاني|تحميل|في|من|عن|على)$/;
+let quoi='',tourQ=0,attQ=0;const trouve={};
+async function surNet(q){if(trouve[q])return trouve[q];const o=__perso.outils,pl=o.plat,M=pl(q).split(/[\s,;:.!?'’"«»()-]+/).filter(m=>m&&!B_MOTS.test(m)).map(m=>m.replace(/^ال(?=...)/,'')),t=M.length?M:[pl(q)],c=(navigator.language||'').split('-')[1]||'';
+ const pays=/[\u0600-\u06ff]/.test(q)?'US':/^(CA|US|FR|GB|BE|CH|DE|ES|IT|NL)$/.test(c)?c:['FR','US','US'][li()],vus=new Set;
+ const L=await o.plusieurs([q],{media:'ebook',explicit:'No',country:pays});
+ return trouve[q]=L.map((x,i)=>{const n=pl(x.trackName+' '+x.artistName),d=pl(x.description||'');return {x,i,n,d,k:t.filter(m=>n.includes(m)).length||((x.genreIds||[]).includes('10109')&&t.every(m=>d.includes(m))?.5:0),g:pl((x.genres||[]).join(' '))}})
+  .filter(({x,n,d,k,g},_,T)=>{const cle=pl(x.trackName)+'|'+pl(x.artistName);if(!k||k<Math.max(...T.map(y=>y.k))/2&&k!==.5||B_CRU.test(d)||x.kind!=='ebook'||!lien(x.trackViewUrl)||B_GENRE.test(g)||B_NON.test(n)||o.Q_CONTRE.test(n)||(x.genreIds||[]).some(i=>/^(9003|10043|10105|10107|10110)$/.test(i))||vus.has(cle))return false;vus.add(cle);return true})
+  .sort((a,b)=>b.k-a.k||a.i-b.i).slice(0,30).map(({x})=>({t:x.trackName,n:x.artistName,p:o.ANDROID?'':x.price===0?['Gratuit','Free','مجاني'][li()]:x.formattedPrice||'',img:x.artworkUrl100,
+   // Apple Livres n'existe pas sur Android : le livre trouvé s'ouvre dans Google Play, à son nom
+   h:o.ANDROID?'https://play.google.com/store/search?c=books&q='+encodeURIComponent([...x.trackName].slice(0,70).join('')+' '+[...x.artistName].slice(0,40).join('')):lien(x.trackViewUrl)}))}
+function dedans(q){const pl=__perso.outils.plat,l=li(),M=pl(q).split(/\s+/).filter(Boolean),ok=(...t)=>{t=pl(t.flat(3).join(' '));return M.every(m=>t.includes(m))};
+ // Les titres d'abord, puis le reste du rayon qui porte ce nom
+ const a=[],b=[],met=(x,r,h)=>{if(ok(...x))a.push(h());else if(ok(...x,RAYONS[r]))b.push(h())};
+ miens.forEach((m,i)=>{if(ok(m.titre,m.auteur||''))a.push(carteM(m,i))});
+ for(const i of ORDRE){LIVRES.forEach(x=>x.r===i&&met([x.t,x.n,x.a],i,()=>carteL(x,l)));if(i===7)met([W.et,W.en],7,carteE);VENTE.forEach(x=>x.r===i&&met([x.t,x.n,x.a,x.l.map(y=>y[0])],i,()=>carteV(x,l)))}
+ return a.concat(b)}
+function recherche(){const e=$('bibq'),z=$('bibr');e.value=quoi;e.oninput=()=>va(650);e.onkeydown=v=>{if(v.key==='Enter')e.blur()};
+ async function va(t){quoi=e.value;const q=quoi.trim(),n=++tourQ,l=li(),o=__perso.outils;clearTimeout(attQ);e.classList.toggle('on',q.length>1);if(q.length<2){if(z.innerHTML){z.innerHTML='';if(sale){sale=false;liste();$('bibq').focus()}}return}
+  const g=(h)=>'https://www.google.com/search?safe=active&q='+encodeURIComponent(h),D=dedans(q),bas=`<b class="pjt">${w('pl')}</b><div class="pjy">${(o.ANDROID?[['https://play.google.com/store/search?c=books&q='+encodeURIComponent(q),'pp']]:[]).concat([[g(q+' site:islamhouse.com'),'ih'],[g(q)+'&tbm=bks','gb'],['https://www.youtube.com/results?search_query='+encodeURIComponent(q+' '+['livre audio','audiobook','كتاب صوتي'][l]),'au2']]).map(([h,k])=>o.lk(h,w(k))).join('')}</div><p class="pjn">${w('ha')}</p><button type="button" class="pjb" data-bb-add>${w('add')}</button>`;
+  let tout=false,branche=null;const page=m=>{z.innerHTML=(D.length?`<b class="pjt">${w('lo')}</b>`+D.slice(0,tout?99:4).join('')+(tout||D.length<6?D.slice(4,tout?0:5).join(''):`<button type="button" class="pjb" data-tout>+ ${D.length-4}</button>`):'')+`<b class="pjt">${w('oi')}</b>`+m+bas;const v=z.querySelector('[data-tout]');if(v)v.onclick=()=>{tout=true;const y=$('bibl').scrollTop;page(m);if(branche)branche();$('bibl').scrollTop=y}};
+  let L=trouve[q];if(!L){page(`<p class="pjn">${w('re')}</p>`);await new Promise(f=>attQ=setTimeout(f,t));if(n!==tourQ)return;try{L=await surNet(q)}catch(x){}if(n!==tourQ||!e.isConnected)return}
+  page(!L?`<p class="pjn">${w('eh')}</p>`:!L.length?`<p class="pjn">${w('ri')}</p>`:L.map((x,i)=>`<div class="pjr"><a href="${esc(x.h)}" target="_blank" rel="noopener">${/^https:/.test(x.img||'')?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<bdi>${esc(x.t)}<small>${esc([x.n,x.p].filter(Boolean).join(' · '))}</small></bdi></a><button type="button" class="pjetl" data-i="${i}"></button></div>`).join('')+`<p class="pjn">${w('no').replace('{}',W.ou[o.ANDROID?1:0][l])}<br><small>${w('src')}</small></p>`);
+  branche=()=>z.querySelectorAll('.pjetl').forEach(b=>{const x=L[+b.dataset.i],mis=()=>miens.find(m=>m.type==='lien'&&m.lien===lien(x.h)),peint=()=>{const m=!!mis();b.textContent=w(m?'ak':'aj');b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',w(m?'ae':'aa')+' : '+x.t)};peint();
+   b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const m=mis();try{await tx('readwrite',s=>{if(m)s.delete(m.id);else s.put({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:Date.now(),type:'lien',titre:x.t.slice(0,160),auteur:x.n.slice(0,100),lien:lien(x.h)})});await charge();sale=true;peint()}catch(y){b.textContent='⚠';b.setAttribute('aria-label',w('e6'))}b.disabled=false}});branche()}
+ if(quoi.trim().length>1)va(0)}
+let sale=false;
 /* Lecture */
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
 const place=()=>P[lu.id]||(P[lu.id]={c:0,y:0,pc:0});
@@ -4957,7 +5020,7 @@ const bouton=document.createElement('button');bouton.type='button';bouton.id='bi
 const nomme=()=>{bouton.title=w('b');bouton.setAttribute('aria-label',w('b'))};nomme();document.querySelector('header .ctl').append(bouton);
 new MutationObserver(nomme).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('#bibb,[data-bb-ecole],[data-bb],[data-bb-mien],[data-bb-ed],[data-bb-add],[data-bb-c],[data-bb-l]');if(!t)return;const d=t.dataset;if('bbEcole' in d)return ecole();
- if(t.id==='bibb'){await charge();liste();$('bibl').scrollTop=0;$('bibdlg').classList.add('open')}
+ if(t.id==='bibb'){await charge();quoi='';sale=false;liste();$('bibl').scrollTop=0;$('bibdlg').classList.add('open')}
  else if(d.bb)fourni(d.bb);else if(d.bbMien)mien(d.bbMien);else if(d.bbC)chapitre(+d.bbC,0);else if(d.bbL){P.lgf=+d.bbL;garde();const y=$('bibl').scrollTop;liste();$('bibl').scrollTop=y;document.querySelector(`[data-bb-l="${P.lgf}"]`).focus({preventScroll:true})}else forme(d.bbEd)});
 $('bibx').onclick=quitte;$('bibs').onclick=sommaire;$('bibm').onclick=()=>zoom(-1);$('bibp').onclick=()=>zoom(1);
 const pas=s=>{if(!lu||!lu.pret)return;const p=place();if(lu.som)return;if(lu.pdf){const i=Math.min(lu.boites.length-1,Math.max(0,p.c+s));vaPage(i,0)}else if(lu.ch[p.c+s])chapitre(p.c+s,0)};
@@ -5113,7 +5176,7 @@ const plat=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0
 const d=document.createElement('div');d.id='vildlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','vilt');document.body.append(d);
 let prem=false,num=0,att=0;
 const ferme=()=>{num++;clearTimeout(att);fini();d.classList.remove('open')};
-function choisir(p,m,nom){num++;clearTimeout(att);fini();window.__qSet(p);window.__prVille(m);const u=x();
+function choisir(p,m,nom){num++;clearTimeout(att);fini();window.__qSet(p);window.__prVille(m);window.__proMaj&&__proMaj();const u=x();
  d.innerHTML=`<div><h2 id="vilt">✓ ${esc(nom||window.__lieu().name)}</h2><p>${u.t}</p><div class="vilh">${window.__prHeures().map(([n,h])=>`<span>${n}</span><b>${h}</b>`).join('')}</div><button type="button" id="vilok">${u.ok}</button><button type="button" class="non" id="vilc">${u.c}</button></div>`;
  $('vilok').onclick=ferme;$('vilc').onclick=()=>ouvre(prem);$('vilok').focus({preventScroll:true});d.scrollTop=0}
 async function cherche(v){const n=++num,u=x(),q=plat(v),r=$('vilr'),m=$('vilm');if(q.length<2){r.innerHTML='';m.textContent='';return}
@@ -5135,7 +5198,7 @@ function ouvre(p){prem=p;num++;const u=x();d.dir=A.lang==='ar'?'rtl':'ltr';d.lan
  $('vili').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(att);cherche(e.target.value);e.target.blur()}};
  $('vilg').onclick=()=>{const m=$('vilm'),n=++num;if(!navigator.geolocation){m.textContent=x().d;return}m.textContent=x().s;
   navigator.geolocation.getCurrentPosition(q=>{if(n===num)choisir({lat:+q.coords.latitude.toFixed(3),lon:+q.coords.longitude.toFixed(3),c:null},parFuseau(TZ),x().m)},()=>{if(n===num&&$('vilm')===m)m.textContent=x().d},{enableHighAccuracy:false,timeout:15000,maximumAge:3600000})}}
-window.__ville=()=>ouvre(false);window.__villeFin=()=>{if(!d.classList.contains('open'))return false;ferme();return true};
+window.__villeManque=()=>{if(ICI)return false;try{const p=JSON.parse(G('zgenda-qibla')||'null');return !p||p.lat==null}catch(e){return true}};window.__ville=()=>ouvre(false);window.__proMaj&&__proMaj();window.__villeFin=()=>{if(!d.classList.contains('open'))return false;ferme();return true};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open')){e.stopImmediatePropagation();ferme()}},true);
 let pos=null;try{pos=JSON.parse(G('zgenda-qibla')||'null')}catch(e){}
 if((!pos||pos.lat==null)&&(G(K)==='?'||G(K)===null&&!ICI))ouvre(true)})();
