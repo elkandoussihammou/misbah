@@ -1001,9 +1001,12 @@ const tais=()=>{if(window.__qrStop)__qrStop();autres.forEach(a=>{if(!a.paused)a.
 // En mémoire plutôt que par adresse : Safari ne lit pas un son servi par la copie hors ligne
 const urls={};
 const charge=p=>urls[p]=urls[p]||(async()=>{const r=LIVRES[p]?await fetch(LIVRES[p]):await(await caches.open(CACHE)).match(p);if(!r||!r.ok)throw new Error('adhan');return URL.createObjectURL(await r.blob())})().catch(e=>{delete urls[p];throw e});
-async function lance(src,quoi){joue=quoi;try{const u=await src;if(joue!==quoi)return;if(quoi==='adhan')tais();au.src=u;await au.play()}catch(e){if(joue===quoi)joue=null;throw e}}
-function arrete(){joue=null;au.pause()}
-au.onended=()=>{const q=joue;joue=null;if(q==='adhan')ferme();else if(q==='essai'){for(const i of ['ptest','pfjt']){const b=document.getElementById(i);if(b&&b.textContent.startsWith('■'))b.click()}}};
+// L'écran reste allumé le temps de l'adhan : en veille, le téléphone peut couper la page
+let tenu=null;const lache=()=>{if(tenu)tenu.release().catch(()=>{});tenu=null};
+async function tiens(){lache();try{const v=await navigator.wakeLock.request('screen');if(joue==='adhan'||joue==='essai')tenu=v;else v.release().catch(()=>{})}catch(e){}}
+async function lance(src,quoi){joue=quoi;try{const u=await src;if(joue!==quoi)return;if(quoi==='adhan')tais();au.src=u;await au.play();if(quoi!=='note')tiens()}catch(e){if(joue===quoi)joue=null;throw e}}
+function arrete(){joue=null;au.pause();lache()}
+au.onended=()=>{const q=joue;joue=null;lache();if(q==='adhan')ferme();else if(q==='essai'){for(const i of ['ptest','pfjt']){const b=document.getElementById(i);if(b&&b.textContent.startsWith('■'))b.click()}}};
 
 let carte=null;
 const ferme=()=>{if(carte)carte.remove();carte=null};
@@ -1185,7 +1188,7 @@ function wireAd(){const x=u(),msg=()=>$('pmsg');chk();
   try{await LN('requestPermissions').catch(()=>{});const r=await AD0('test',{sec:60,path:S.ad||ADM,title:'🕌 '+PA[L()].b,body:place().name});msg().textContent=PA[L()].tw.replace('{h}',new Intl.DateTimeFormat(A.LOC[L()],{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(r.at));chk()}catch(e){msg().textContent=String(e&&e.message||e)}};
  [['ptest','padh'],['pfjt','pfjh']].forEach(([b,s])=>$(b).onclick=async()=>{if(!NAT){msg().textContent=x.adweb;return}
   const o=playing;if(o){playing='';AD0('stop').catch(()=>{});$('ptest').textContent=$('pfjt').textContent=x.test;if(o===s)return}
-  const v=$(s).value==='='?S.ad:$(s).value;if(!v)return;try{await AD0('play',{path:v});playing=s;$(b).textContent=x.stop}catch(e){}});
+  const v=$(s).value==='='?S.ad:$(s).value;if(!v)return;try{await AD0('play',{path:v,title:'🕌 '+(s==='pfjh'?FJ[L()].h:x.ad)});playing=s;$(b).textContent=x.stop}catch(e){}});
  [['pdel','padh'],['pfjd','pfjh']].forEach(([b,s])=>$(b).onclick=()=>{const v=$(s).value;if(!S.mu.some(a=>a.p===v))return;S.mu=S.mu.filter(a=>a.p!==v);if(S.ad===v)S.ad='';if(S.fj===v)S.fj=FJM;save();if(NAT)AD0('remove',{path:v}).catch(()=>{});draw();if(S.on&&NAT)arm()});
  document.querySelectorAll('#cpr .wk button[data-w]').forEach(bt=>bt.onclick=async()=>{if(!NAT){msg().textContent=x.adweb;return}const w=WC.find(z=>z.k===bt.dataset.w);bt.disabled=true;bt.textContent=x.getting;
   try{const r=await AD0('download',{url:w.u});S.mu.push({n:w.n[li()],p:r.path,w:w.k});S.ad=r.path;save();draw();$('pmsg').textContent=x.saved;if(S.on)arm()}catch(e){bt.disabled=false;bt.textContent=x.get;msg().textContent=x.fail}});
@@ -1226,7 +1229,7 @@ let pd=null;selDay=()=>{if(pd)return pd;const n=new Date();return new Date(n.get
 const mv=k=>{const d=new Date(selDay());d.setDate(d.getDate()+k);pd=d;draw()};
 $('pprev').onclick=()=>mv(document.documentElement.dir==='rtl'?1:-1);$('pnext').onclick=()=>mv(document.documentElement.dir==='rtl'?-1:1);
 $('ptoday').onclick=()=>{pd=null;draw()};
-const open=()=>{pd=null;iqv=false;lbl();wrap.classList.add('open');draw()},close=()=>{wrap.classList.remove('open');try{AD0('stop').catch(()=>{})}catch(e){}};
+const open=()=>{pd=null;iqv=false;lbl();wrap.classList.add('open');draw()},close=()=>{wrap.classList.remove('open');if(playing){playing='';AD0('stop').catch(()=>{})}}; // seulement « Écouter » : l'adhan de l'heure continue
 window.__lieu=place;
 // Ville choisie dans « Où êtes-vous ? » : la méthode de calcul suit le pays, sauf si la personne l'a choisie elle-même (S.mm)
 window.__prVille=k=>{if(!S.mm&&M[k]){S.m=k;S.mm=0}save();draw();if(S.on&&NAT)arm()};window.__prHeures=()=>{const n=N[L()];return times(new Date(),place(),S.m).map((t,j)=>[n[j],hm(t)]).filter((x,j)=>j!==1)};
