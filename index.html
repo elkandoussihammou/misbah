@@ -1224,28 +1224,25 @@ window.__prayTimes=times;
 .qtxt.plain span[class^=k]{color:inherit}
 .qtxt span[data-y]{cursor:pointer;border-radius:6px}.qtxt span[data-y].hl{background:rgba(242,194,48,.28)}
 .qhint{font-size:12px;color:#8a6a1c;text-align:center;padding:2px 0}
-.tfs{position:absolute;left:0;right:0;bottom:0;max-height:62%;display:flex;flex-direction:column;background:#fffdf6;border-top:3px solid #d9a520;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.25);z-index:5}
 .tfs[hidden]{display:none}
-.tfh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #eadfbf}.tfh b small{display:block;font-weight:400;font-size:13px;line-height:1.2}.tfh b{flex:1;color:#123f35;font:700 15px Amiri,Spectral,serif}
-.tfh button{width:32px;height:32px;min-height:32px;border-radius:8px;border:1px solid #cdbf9e;background:#fff;color:#123f35;font:700 15px Spectral,serif;cursor:pointer}
 .tfb{overflow:auto;padding:8px 12px 16px;direction:rtl;text-align:justify;font:18px/1.9 Amiri,serif;color:#1b1b1b;white-space:pre-line;-webkit-user-select:text;user-select:text}
 .tfb .fn{font-size:.72em;color:#8b8b8b}.tfb .rg{display:block;direction:ltr;text-align:center;font:12.5px Spectral,serif;color:#8a6a1c;margin-bottom:6px;white-space:normal}
 .qbox{position:relative}
 .qsrc{font-size:11px;color:#6b6b6b;text-align:center;margin-top:4px}
 </style>
-<div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qret" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><path fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round" d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/><path fill="#3b1c00" d="M0-12 12.5-.5H9V10H2.8V3.2H-2.8V10H-9V-.5H-12.5Z"/></svg></button><button id="qmk" type="button"><span></span></button><div class="cbox qbox">
+<div class="cdlg" id="qrdlg" role="dialog" aria-modal="true"><div id="qbk"></div><button id="qret" type="button"><svg viewBox="-24 -24 48 48" aria-hidden="true"><path fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round" d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/><path fill="#3b1c00" d="M0-12 12.5-.5H9V10H2.8V3.2H-2.8V10H-9V-.5H-12.5Z"/></svg></button><div class="cbox qbox">
 <div class="qtop"><select id="qsel" aria-label="Sourate" hidden></select><button id="qselb" class="sjb" type="button" aria-haspopup="dialog"></button><div id="qriw" role="group" aria-label="Riwaya"><button type="button" data-rw="hafs">حفص</button><button type="button" data-rw="warsh">ورش</button></div><button id="qver" type="button" aria-haspopup="menu"></button></div><div id="qvm" role="menu" hidden></div>
 <div id="qpick" role="dialog" aria-modal="true"><div class="qph"><div id="qpt" role="tablist"></div><button id="qpx" type="button">✕</button></div><div class="qpl" id="qpl"></div></div>
 <div class="qtxt" id="qtxt"></div>
 <div hidden><button id="qplay">▶</button><button id="qx">✕</button></div>
 <div class="qpb" id="qpb"><button id="qpbr" type="button"></button><button id="qpbv" type="button"></button><button id="qpbg" type="button">⚙️</button><button id="qpbs" type="button" aria-label="■">■</button></div>
-<div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfbm" title="🔖">🔖</button><button id="tfp">‹</button><button id="tfn">›</button><button id="tfx">✕</button></div><div class="tfw" id="tfw"><div class="tfa"><button id="tfpl" type="button"></button><button id="tfvo" type="button"></button></div>
-<div class="tfo"><div><button id="qminus" type="button">A−</button><span id="qfsv"></span><button id="qplus" type="button">A+</button><button id="qcol" type="button" class="on">🎨</button><button id="qlg" type="button">?</button><button id="qrbt" type="button">🔁</button></div>
+<div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfp" type="button">‹</button><button id="tfn" type="button">›</button></div><button id="tfx" type="button" aria-label="✕">✕</button><div class="tfw" id="tfw"><div class="tfo"><div><button id="tfpl" type="button"></button><button id="tfvo" type="button"></button><button id="qrbt" type="button"></button><button id="tfbm" type="button"></button></div>
+<div><button id="qminus" type="button">A−</button><span id="qfsv"></span><button id="qplus" type="button">A+</button><button id="qcol" type="button" class="on"></button><button id="qlg" type="button"></button><button id="qbmb" type="button" hidden></button></div>
 <div class="tfq" id="qrep" hidden><div><span id="qrl1"></span><select id="qrfa"></select><span id="qrl2"></span><select id="qrfb"></select></div><div><span id="qrl3"></span><select id="qrv"></select><span id="qrl4"></span><select id="qrp"></select></div></div>
 <div class="qleg" id="qleg"></div><div class="qsrc">Texte et police Hafs : Complexe du roi Fahd (KFGQPC, qurancomplex.gov.sa) via fawazahmed0/quran-api · Tajwid : cpfair/quran-tajweed (CC BY 4.0), couleurs adaptées, râ emphatique calculé par Misbah · Police Warsh : Amiri Quran (OFL) · Tafsir Ibn Kathir (arabe, domaine public) via spa5k/tafsir_api · Texte Warsh : Complexe du roi Fahd (qurancomplex.gov.sa, v8) via fawazahmed0/quran-api · Tajwid Warsh : Quran-Tajweed-Engine (Abubakr Elmallah, MIT) pour taqlîl, badal, lîn, râ et lâm ; règles communes calculées par Misbah · Récitations : everyayah.com<span id="trsrc"></span></div>
 <div class="qdv"><button id="qdef" type="button"></button><span id="qdvl"></span><button id="qdvm" type="button">−</button><b id="qdvv"></b><button id="qdvp" type="button">+</button></div>
 <div class="tfs2"><button id="qprev" type="button"></button><button id="qnext" type="button"></button></div>
-<div><span class="tfrw" id="tfrw" role="group"><button type="button" data-rw="hafs"></button><button type="button" data-rw="warsh"></button></span><button id="qbmb" type="button" hidden></button><button id="qret2" type="button"></button></div></div>
+<div><span class="tfrw" id="tfrw" role="group"><button type="button" data-rw="hafs"></button><button type="button" data-rw="warsh"></button></span><button id="qret2" type="button"></button></div></div>
 <div class="tft2" id="tft2"></div><div class="tfb" id="tfb"></div></div></div>
 </div></div>
 <script>
@@ -1303,7 +1300,9 @@ function rdFind(q){const l=rdL(),w=q.trim().split(/[\s’'-]+/).filter(Boolean);
  const f=(k,m)=>l.filter(r=>w.every(t=>{const a=rdAr(t);if(a)return rdAr(r[2]).includes(a);const x=k(t);return x.length>=m?k(r[1]).includes(x):rdS(r[1]).includes(rdS(t))})),a=f(rdS,1);return a.length?a:f(rdK,2)}
 function rdDraw(){const c=rdCur(),l=rdFind($('qrq').value),x=RDT[L()];$('qpl').classList.add('rd');$('qpl').innerHTML=(l.map(r=>`<button type="button" data-rd="${r[0]}" class="${r===c?'on':''}"><b>${r===c?'✓':'🎙️'}</b>${L()==='ar'?`<span class="a">${r[2]}</span>`:`<span class="l">${r[1]}<small>${r[2]}</small></span>`}</button>`).join('')||`<p class="rdn">${x[2]}</p>`)+(RW()?`<p class="rdn">${x[5]}</p>`:'')}
 function rdPick(){const x=RDT[L()],l=$('qpl');$('qpt').innerHTML=`<input id="qrq" type="search" autocomplete="off" enterkeyhint="search" placeholder="🔎 ${x[1]}" aria-label="${x[1]}">`;l.classList.remove('jz','wr');rdDraw();$('qrq').oninput=()=>{rdDraw();l.scrollTop=0};$('qpick').classList.add('open');l.scrollTop=0;const c=l.querySelector('.on');if(c)c.scrollIntoView({block:'center'})}
-function rdLab(){const x=RDT[L()],n='🎙️ '+rdNm(rdCur()).replace(/ \((murattal|مرتل)\)/,'');$('tfpl').textContent='▶ '+x[0];$('tfvo').textContent=n+' ▾';$('qpbr').textContent='▶ '+x[4];$('qpbv').textContent=n+' ▾'}
+// un bouton du panneau : l'icône, puis le mot dessous
+const tfBt=(id,i,n)=>{$(id).innerHTML=`<i aria-hidden="true">${i}</i><span></span>`;$(id).lastChild.textContent=n};
+function rdLab(){const x=RDT[L()],n='🎙️ '+rdNm(rdCur()).replace(/ \((murattal|مرتل)\)/,'');tfBt('tfpl','▶️',x[0]);tfBt('tfvo','🎙️',rdNm(rdCur()).replace(/ \((murattal|مرتل)\)/,'')+' ▾');$('qpbr').textContent='▶ '+x[4];$('qpbv').textContent=n+' ▾'}
 function rdSet(k){localStorage.setItem('zgenda-recit',k);rdLab();try{window.__sayUpd&&__sayUpd()}catch(e){}window.__toast&&__toast('🎙️ '+RDT[L()][3]+rdNm(rdCur()));
  if(!QA)return;if(QA.nat){NQ('setBase',{base:recBase(),now:true}).then(nState).catch(()=>{});return}qPz=false;$('qplay').textContent='■';QA.src=window.__recUrl(cur,qy+1);QA.play().catch(()=>qstop())}
 ['tfvo','qpbv'].forEach(i=>$(i).onclick=()=>{if(Q)rdPick()});
@@ -1363,14 +1362,14 @@ function vPut(e,d){const q=e&&e.closest('.qtxt');if(q)q.scrollTop+=e.getClientRe
 // st.rd : dernier verset lu, le même pour les trois versions ; « Reprendre la lecture » et l'ouverture y ramènent
 function rdKeep(){const v=vTop();if(v)st.rd=v}
 const rdIs=v=>!!v&&!!st.rd&&v.s===st.rd.s&&v.y===st.rd.y;
-// --- Signet : 🔖 du panneau le pose sur l'ayah (le toucher encore l'annule) ; sur la couverture, #qmk dit où il est et y ramène. ---
+// --- Signet : 🔖 du panneau le pose sur l'ayah (le toucher encore l'annule) ; sur la couverture, « Signet » (.cbm) dit où il est et y ramène. ---
 let mkOld,mkAt=0;
 const bmName=()=>{const n=Q.n[st.bm.s-1],p=pgOf(st.bm.s,st.bm.y+1);return L()==='ar'?`سورة ${n[0]} · صفحة ${AN(p)}`:`${n[1]} · page ${p}`};
-function mkSt(){if(!Q)return;const b=$('qmk'),x=L();b.firstChild.textContent='🔖 '+(st.bm?bmName():{fr:'Signet',en:'Bookmark',ar:'العلامة'}[x]);
- b.setAttribute('aria-label',{fr:'Aller au signet',en:'Go to bookmark',ar:'اذهب إلى العلامة'}[x]);$('tfbm').classList.toggle('on',!!st.bm&&st.bm.s===ts&&st.bm.y===ty)}
+const cbIn=()=>`🔖 ${{fr:'Aller au signet',en:'Go to bookmark',ar:'اذهب إلى العلامة'}[L()]}<small>${st.bm?bmName():{fr:'Pas encore posé',en:'Not placed yet',ar:'لم توضع بعد'}[L()]}</small>`;
+function mkSt(){if(!Q)return;const c=document.querySelector('#qbk .cbm');if(c)c.innerHTML=cbIn();$('tfbm').classList.toggle('on',!!st.bm&&st.bm.s===ts&&st.bm.y===ty)}
 function mkSet(v){if(v)st.bm=v;else delete st.bm;save();document.querySelectorAll('#qrdlg .an.bm').forEach(e=>e.classList.remove('bm'));if(v&&(LV()||cur===v.s))SP(v.s,v.y).forEach(e=>e.classList.contains('an')&&e.classList.add('bm'));if(!LV())relay();
  $('qbmb').hidden=!v;const h=document.querySelector('#qtxt .qbm');if(h&&v)h.querySelector('span').textContent={fr:'🔖 Signet : ',en:'🔖 Bookmark : ',ar:'🔖 العلامة : '}[L()]+(L()==='ar'?Q.n[v.s-1][0]+' '+AN(v.y+1):Q.n[v.s-1][1]+' '+v.s+':'+(v.y+1));mkSt()}
-$('qmk').onclick=()=>{if(!Q||bT||bBusy)return;if(st.bm)bookOpen(st.bm.s,st.bm.y,true);else window.__toast&&__toast({fr:'Pas encore de signet. Pendant la lecture, touchez un verset puis 🔖 pour le poser.',en:'No bookmark yet. While reading, tap a verse then 🔖 to place it.',ar:'لا توجد علامة بعد. أثناء القراءة، اضغط على آية ثم 🔖 لوضعها.'}[L()])};
+const cbGo=()=>{if(st.bm)bookOpen(st.bm.s,st.bm.y,true);else window.__toast&&__toast({fr:'Pas encore de signet. Pendant la lecture, touchez un verset puis 🔖 pour le poser.',en:'No bookmark yet. While reading, tap a verse then 🔖 to place it.',ar:'لا توجد علامة بعد. أثناء القراءة، اضغط على آية ثم 🔖 لوضعها.'}[L()])};
 // change de version en restant au même verset
 async function vGo(k){vShut();if(!Q||k===vKey())return;if(k==='traduit')await trLoad(trL());window.__qrStop&&__qrStop();
  const {s,y}=vTop()||{s:cur,y:0},head=!LV()&&$('qtxt').scrollTop<40;
@@ -1416,8 +1415,8 @@ let bP=0;
 function bookClear(){bT=null;bBusy=false;bG=null;clearTimeout(bIdle);bk.textContent=''}
 // Couverture : dessin dans le bloc de style « coran-couverture » (images www/img/livre-couverture*.webp)
 const FR='<i class="bm"></i><i class="bh"></i><i class="bb"></i>';
-function bookCover(){const e=document.createElement('div'),q=st.pg>1&&st.pg,n=q&&Q.n[(st.s&&q===pgOf(st.s,1)?st.s:Q.p[q-1][0])-1],l=L();e.className='lvp cv';e.dataset.p=0;
- e.innerHTML=`<div class="lvi"><div class="ck">${FR}<div class="cx"><div class="cm" role="img" aria-label="القرآن الكريم – Le Coran – The Holy Quran"></div><div class="ct"></div><div class="cb">${q?`<button type="button" class="crp">${{fr:'Reprendre la lecture',en:'Resume reading',ar:'متابعة القراءة'}[l]}<small>${l==='ar'?`سورة ${n[0]} · صفحة ${AN(q)}`:`${n[1]} · page ${q}`}</small></button>`:''}</div></div></div></div>`;return e}
+function bookCover(){const e=document.createElement('div'),q=st.pg,n=q&&Q.n[(st.s&&q===pgOf(st.s,1)?st.s:Q.p[q-1][0])-1],l=L();e.className='lvp cv';e.dataset.p=0;
+ e.innerHTML=`<div class="lvi"><div class="ck">${FR}<div class="cx"><div class="cm" role="img" aria-label="القرآن الكريم – Le Coran – The Holy Quran"></div><div class="ct"></div><div class="cb">${q?`<button type="button" class="crp">${{fr:'Reprendre la lecture',en:'Resume reading',ar:'متابعة القراءة'}[l]}<small>${l==='ar'?`سورة ${n[0]} · صفحة ${AN(q)}`:`${n[1]} · page ${q}`}</small></button>`:''}<button type="button" class="crp cbm">${cbIn()}</button></div></div></div></div>`;return e}
 function bookPage(p){if(!p)return bookCover();const WR=RW()&&QW,V=WR?QW.v:Q.v,[s0,y0]=Q.p[p-1],[s1,y1]=Q.p[p]||[115,1];let h='',top=[];
  for(let s=s0;s<=s1&&s<=114;s++){const a=s===s0?y0:1,z=s===s1?y1-1:V[s-1].length;if(z<a)continue;top.push(Q.n[s-1]);
   if(a===1){h+=`<div class="lvh"><span>سُورَةُ ${Q.n[s-1][0]}</span></div>`;if(s!==1&&s!==9)h+=`<div class="lvb">${ayah(V[0][0][0],V[0][0][1])}</div>`}
@@ -1488,7 +1487,7 @@ bk.addEventListener('touchmove',e=>{const t=e.touches[0];if(bMove(t.clientX,t.cl
 bk.addEventListener('touchend',e=>bUp(e.changedTouches[0].clientX,true));bk.addEventListener('touchcancel',e=>bUp(e.changedTouches[0].clientX,false));
 bk.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)bDown(e.clientX,e.clientY)});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')bMove(e.clientX,e.clientY)});addEventListener('pointerup',e=>{if(e.pointerType==='mouse')bUp(e.clientX,true)});
-bk.addEventListener('click',e=>{if(bT||bBusy||performance.now()-bNo<350)return;const c=q=>e.target.closest(q);if(bP===0){if(c('.crp')){const r=st.rd||{s:Q.p[st.pg-1][0],y:Q.p[st.pg-1][1]-1};bookOpen(r.s,r.y)}else bookGo(1);return}
+bk.addEventListener('click',e=>{if(bT||bBusy||performance.now()-bNo<350)return;const c=q=>e.target.closest(q);if(bP===0){if(c('.cbm'))cbGo();else if(c('.crp')){const r=st.rd||{s:Q.p[st.pg-1][0],y:Q.p[st.pg-1][1]-1};bookOpen(r.s,r.y)}else if(!c('.cb'))bookGo(1);return}
  if(c('.lvs')){pick();return}if(c('.lvm')){pick(pT);return}if(c('.lvv')){vMenu(c('.lvv'));return}
  const v=c('span[data-y]');if(v){tafsir(+v.dataset.s,+v.dataset.y);return}
  const r=bk.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;if(f<.1||f>.9){$('tfs').hidden=true;bookGo(f<.1?1:-1)}else tfPage()});
@@ -1497,9 +1496,9 @@ let bR=0;addEventListener('resize',()=>{clearTimeout(bR);bR=setTimeout(()=>{if(L
 // Le panneau #tfs réunit tous les boutons. Il s'ouvre en touchant un verset, ou un autre endroit de la page (premier verset visible).
 const TF={};let ts=0,ty=0,tfK=false;
 const tfPage=()=>{if(!$('tfs').hidden){$('tfx').click();return}const v=vTop();if(v)tafsir(v.s,v.y)};
-const HR={fr:['Hafs','Warch','Aller au signet','Retour','Boutons du Coran','Répéter','Couleurs du tajwid','Sens des couleurs','‹ Sourate précédente','Sourate suivante ›'],en:['Hafs','Warsh','Go to bookmark','Back','Quran buttons','Repeat','Tajweed colours','Colour key','‹ Previous surah','Next surah ›'],ar:['حفص','ورش','إلى العلامة','رجوع','أزرار القرآن','تكرار','ألوان التجويد','معاني الألوان','السورة السابقة','السورة التالية']};
+const HR={fr:['Hafs','Warch','Au signet','Retour','Boutons du Coran','Répéter','Couleurs','Légende','‹ Sourate précédente','Sourate suivante ›','Signet'],en:['Hafs','Warsh','Bookmark','Back','Quran buttons','Repeat','Colours','Key','‹ Previous surah','Next surah ›','Mark here'],ar:['حفص','ورش','للعلامة','رجوع','أزرار القرآن','تكرار','الألوان','المفتاح','السورة السابقة','السورة التالية','علامة']};
 function tfLab(){const x=HR[L()];$('tfrw').querySelectorAll('button').forEach((b,i)=>{b.textContent=x[i];const o=(b.dataset.rw==='warsh')===RW();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
- $('qbmb').textContent='🔖 '+x[2];$('qret').setAttribute('aria-label',x[3]);$('qret2').textContent='🏠 '+x[3];$('qprev').textContent=x[8];$('qnext').textContent=x[9];$('qpbg').setAttribute('aria-label',x[4]);['qrbt','qcol','qlg'].forEach((i,k)=>$(i).setAttribute('aria-label',x[5+k]));fsv()}
+ tfBt('qbmb','📍',x[2]);tfBt('tfbm','🔖',x[10]);tfBt('qret2','🏠',x[3]);$('qret').setAttribute('aria-label',x[3]);$('qprev').textContent=x[8];$('qnext').textContent=x[9];$('qpbg').setAttribute('aria-label',x[4]);tfBt('qrbt','🔁',x[5]);tfBt('qcol','🎨',x[6]);tfBt('qlg','?',x[7]);fsv()}
 async function tafsir(sur,y){const same=ts===sur&&ty===y;ts=sur;ty=y;const x=u(),sh=$('tfs'),b=$('tfb');sh.hidden=false;
  const hl=()=>{UN('hl');const e=SP(sur,y)[0];e&&e.classList.add('hl')};if(LV()){cur=sur;bookSee(sur,y,hl)}else{UN('hl');if(sur===cur)hl()}
  const tb=st.tt||(L()==='ar'?'tf':'tr'),tr=tb==='tr',at=()=>ts===sur&&ty===y&&tb===(st.tt||(L()==='ar'?'tf':'tr'));
@@ -1524,8 +1523,8 @@ async function open(){dRun=!!DS.on;dDown=false;tfLab();$('qrdlg').classList.add(
  if(!Q){const m=$('qtxt');$('qrdlg').classList.remove('livre');m.textContent=u().load;try{Q=await (await fetch('quran.json')).json();marks()}catch(e){$('qtxt').textContent=u().err;return}}
  if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){QW=null}}
  if(TRM())await trLoad(trL());
- sel();if(st.rd&&(!Q.v[st.rd.s-1]||!Q.v[st.rd.s-1][st.rd.y]))delete st.rd;const rd=st.rd&&{...st.rd};if(LV()){if(rd){const p=pgOf(rd.s,rd.y+1);if(st.pg!==p){st.pg=p;st.py=0}}if(!st.pg&&st.bm)st.pg=pgOf(st.bm.s,st.bm.y+1);// à la dernière page lue ; la couverture ne s'ouvre que la première fois
-  bP=st.pg||(QA?pgOf(st.s||1,1):0);show(st.s||1,true)}
+ sel();if(st.rd&&(!Q.v[st.rd.s-1]||!Q.v[st.rd.s-1][st.rd.y]))delete st.rd;const rd=st.rd&&{...st.rd};if(LV()){if(rd){const p=pgOf(rd.s,rd.y+1);if(st.pg!==p){st.pg=p;st.py=0}}if(!st.pg&&st.bm)st.pg=pgOf(st.bm.s,st.bm.y+1);// toujours sur la couverture, avec « Reprendre la lecture » (dernière page lue) et le signet ; pendant une récitation, sur sa page
+  bP=QA?st.pg||pgOf(st.s||1,1):0;show(st.s||1,true)}
  else if(rd){show(rd.s,true);const go=()=>{if(LV()||cur!==rd.s||!$('qrdlg').classList.contains('open'))return;st.rd=rd;const v=vTop();if((rd.y||st.y>40)&&!rdIs(v))vPut(SP(rd.s,rd.y)[0],24)};go();document.fonts.ready.then(()=>requestAnimationFrame(go))}
  else if(st.bm){gobm()}else show(st.s||1,true);mkSt();nAt='';nSync()}
 // Données partagées avec la rubrique Hifd al-Qur'an
@@ -3242,7 +3241,6 @@ html:not([data-decor=classique]) #qrdlg .qtxt{color:#1e1608;text-shadow:0 0 6px 
 #qtxt .an.bm{background:#fff1c9;border-radius:8px}
 #qtxt span.bmf{animation:bmf 2.2s ease-out}
 @keyframes bmf{0%,40%{background:rgba(201,150,28,.45)}100%{background:transparent}}
-#tfbm{font-size:15px}
 #qrep{margin:4px var(--qns,13%) 0;padding:6px 8px;border:1px solid #cdbf9e;border-radius:10px;background:#fffdf5;font:14px Spectral,Georgia,serif;color:#123f35;display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
 #qrep[hidden]{display:none}
 #qrep div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -3367,33 +3365,46 @@ html body #qrdlg#qrdlg .qtop #qver{order:0}
 #qvm button[aria-checked=true]{background:var(--jau);color:var(--jat)}
 html[data-decor=zellige] body #qrdlg#qrdlg .qtop{margin-bottom:max(2vw,8px)}
 /* Coin du bas : #qret, petite étoile avec une maison, à la taille de l'ornement du coin (retour à l'accueil) ; tous les autres boutons sont dans le panneau #tfs, qui s'ouvre en touchant la page */
-#qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 2px);--gr:max(48px,calc(50vw - 230px));--rh:18px}
-#qrdlg.livre{--rh:clamp(17px,70*var(--u),26px);--gb:calc(var(--sb) + 86*var(--u) - var(--rh)/2);--gr:calc(50vw - var(--fw)/2 + 160*var(--u))}
-html body #qrdlg#qrdlg>:is(#qret,#qmk){all:unset;box-sizing:border-box;position:fixed;z-index:6;bottom:var(--gb);left:var(--gr);width:auto!important;height:var(--rh);padding:0 8px;border-radius:999px!important;border:1px solid #c9961c!important;background:#fdf3d6!important;color:#5a3c06;font:700 12px/calc(var(--rh) - 2px) Spectral,Amiri,serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:is(#qret,#qmk)::after{content:"";position:absolute;inset:-16px -12px -8px}#qmk span{display:block;overflow:hidden;text-overflow:ellipsis}
-:is(#qret,#qmk):focus-visible{outline:2px solid #123f35!important}
-/* sur la couverture, l'endroit du signet, qui y ramène */
-html body #qrdlg#qrdlg>#qmk{display:none;left:auto;right:var(--gr);max-width:calc(var(--fw)*.44)}html body #qrdlg#qrdlg.cov>#qmk{display:block}
-html body #qrdlg#qrdlg>#qret{--rh:28px;left:max(3px,calc(50vw - 280px));width:var(--rh)!important;padding:0;border:0!important;background:none!important}html body #qrdlg#qrdlg.livre>#qret{--rh:clamp(26px,104*var(--u),44px);left:calc(50vw - var(--fw)/2 + 82*var(--u) - var(--rh)/2);bottom:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}#qret svg{display:block;width:100%;height:100%}#qret::after{inset:-14px -14px -6px -6px}
-/* réglages du panneau */
-.tfw{overflow-y:auto;min-height:0;flex:1 1 auto}.tfw .tfb{overflow:visible}.tfw .tft2{position:sticky;top:0;background:#fffdf6;z-index:1}.tfs#tfs{max-height:68%}
-.tfo{display:flex;flex-direction:column;gap:7px;padding:7px 10px;border-bottom:1px solid #eadfbf;direction:ltr;font:700 15px Spectral,Amiri,serif;color:#123f35}
-.tfo>div{display:flex;align-items:center;gap:6px}.tfo>div:last-child{flex-wrap:wrap}.tfo>div:last-child>*{min-width:max-content}.tfs2 button{font-size:14px!important}.tfw .tft2{flex-wrap:wrap}.tfw .tft2 button{flex:none}.tfo>div[hidden],.tfo [hidden]{display:none}
-.tfo button{flex:1 1 auto;min-width:40px;height:40px;min-height:40px;padding:0 8px;border-radius:11px;border:1.5px solid #d9b65c;background:#fff6d8;color:#3b1c00;font:700 15px Spectral,Amiri,serif;white-space:nowrap;cursor:pointer}
-.tfo button.on{background:var(--jau);color:var(--jat)}.tfo #qcol:not(.on){filter:grayscale(1);opacity:.6}.tfo button:disabled{opacity:.4}
-.tfo #qfsv,.tfo #qdvv{min-width:24px;text-align:center;font-size:17px}
-.tfo .tfrw{display:flex;flex:1 1 auto}.tfo .tfrw button{border-radius:11px 0 0 11px}.tfo .tfrw button+button{border-radius:0 11px 11px 0;border-left:0}
+#qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 2px);--rh:18px}
+#qrdlg.livre{--rh:clamp(17px,70*var(--u),26px);--gb:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}
+html body #qrdlg#qrdlg>#qret{--rh:28px;all:unset;position:fixed;z-index:6;bottom:var(--gb);left:max(3px,calc(50vw - 280px));width:var(--rh)!important;height:var(--rh);background:none!important;border-radius:0!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #qrdlg#qrdlg.livre>#qret{--rh:clamp(26px,104*var(--u),44px);left:calc(50vw - var(--fw)/2 + 82*var(--u) - var(--rh)/2);bottom:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}
+#qret svg{display:block;width:100%;height:100%}#qret::after{content:"";position:absolute;inset:-14px -14px -6px -6px}#qret:focus-visible{outline:2px solid #123f35!important}
+/* Panneau du Coran : le même que celui des réglages de l'accueil (#accm), fond brun, bord et boutons dorés ; la traduction et le tafsir gardent une page claire */
+.tfs#tfs{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 8px);width:min(520px,calc(100vw - 16px));max-height:66vh;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:7px;border-radius:16px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 6px 18px rgba(0,0,0,.5);color:#ffe9ae;direction:ltr}
+.tfs#tfs[hidden]{display:none}
+.tfh{flex:none;display:flex;align-items:center;gap:6px;padding:0 30px 0 6px}
+.tfh b{flex:1;min-width:0;font:700 16px/1.25 Amiri,Spectral,serif;color:#fff3cf}.tfh b small{font-weight:400;font-size:13px;color:#ffe9ae;margin-inline-start:9px;white-space:nowrap;display:inline-block}html[dir=rtl] .tfh b{direction:rtl}
+.tfw{flex:0 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;border-radius:11px}
+.tfo{flex:none;display:flex;flex-direction:column;gap:6px;font:700 15px Spectral,Amiri,serif}
+.tfo>div{display:flex;align-items:center;gap:6px}.tfo>div[hidden],.tfo [hidden]{display:none!important}
+html body #qrdlg#qrdlg .tfs button{all:unset;flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:44px;padding:0 3px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 clamp(11px,3.1vw,13.5px)/1.15 Spectral,Georgia,serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tfs button i{font-style:normal;font-size:16px;line-height:1}.tfs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html[dir=rtl] body #qrdlg#qrdlg .tfs button{font-family:Amiri,serif;font-size:clamp(12.5px,3.6vw,15.5px)}
+html body #qrdlg#qrdlg .tfs button:focus-visible{outline:2px solid #fff;outline-offset:-2px}html body #qrdlg#qrdlg .tfs button:active{filter:brightness(.92)}html body #qrdlg#qrdlg .tfs button:disabled{opacity:.5;cursor:default}
+/* éteint ou non choisi : brun, comme les langues du panneau de l'accueil */
+html body #qrdlg#qrdlg .tfs :is(.tfrw button,.tft2 button,#qcol):not(.on){background:rgba(0,0,0,.28);color:#ffe9ae;border-color:#b98a2a}
+html body #qrdlg#qrdlg .tfs :is(#qrbt,#tfbm).on{box-shadow:inset 0 0 0 2.5px #7a4300}
+html body #qrdlg#qrdlg .tfs #tfvo{flex-grow:2.1}
+html body #qrdlg#qrdlg .tfs :is(#qminus,#qplus,#qdvm,#qdvp){font-size:18px}html body #qrdlg#qrdlg .tfs :is(#qminus,#qplus){flex-grow:.62}@media(max-width:345px){html body #qrdlg#qrdlg .tfs button{padding:0 1px}.tfo .tfrw,.tfo>div,.tft2.tft2{gap:4px}}
+html body #qrdlg#qrdlg .tfh button{flex:none;width:44px;height:32px;font-size:20px}
+html body #qrdlg#qrdlg .tfs #tfx{position:absolute;top:-15px;right:-3px;width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid #d9ad45;background:var(--zc);color:#ffe9ae;font:700 16px/1 Spectral,Georgia,serif}#tfx::after{content:"";position:absolute;inset:-8px -6px -2px}
+.tfo :is(#qfsv,#qdvv){flex:none;min-width:26px;text-align:center;font-size:17px;color:#fff3cf}
+.tfo .tfrw{display:flex;flex:2 1 0;gap:6px}
+html body #qrdlg#qrdlg .tfs :is(.tfrw,.tfs2) button,html body #qrdlg#qrdlg .tfs :is(#qdef,#qret2){height:38px;flex-direction:row;gap:5px;font-size:clamp(12.5px,3.4vw,14.5px)}
+.tfo>.qdv{display:none}#qrdlg.dfl .tfo>.qdv{display:flex}html body #qrdlg#qrdlg .tfs .qdv button{height:38px}html body #qrdlg#qrdlg .tfs #qdef{flex-grow:1.8}#qrdlg.livre .tfs2{display:none}
+.tfo>:is(.tfq,.qleg,.qsrc){box-sizing:border-box;margin:0!important;padding:8px 10px;border-radius:11px;background:#fffdf6;color:#123f35}
 .tfo>.tfq{flex-direction:column;align-items:stretch}.tfq>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tfq select{height:36px;border-radius:9px;border:1px solid #cdbf9e;background:#fff;color:#123f35;font:700 15px Spectral,serif}
-.tfo>.qleg{display:none;border:0;padding:2px}.tfo>.qleg.show{display:flex;flex-wrap:wrap}.tfo>.qsrc.qsrc{display:none;margin:0!important}.tfo>.qleg.show+.qsrc.qsrc{display:block}
-.tfo>.qdv{display:none}#qrdlg.dfl .tfo>.qdv{display:flex}#qrdlg.livre .tfs2{display:none}
-#tfbm.on{background:#c0272f;border-color:#7a0f16}
-#qrdlg#qrdlg:is(:has(#tfs:not([hidden])),:has(#qpick.open))>:is(#qret,#qmk){display:none!important}
+.tfo>.qleg{display:none;border:0}.tfo>.qleg.show{display:flex;flex-wrap:wrap}.tfo>.qsrc.qsrc{display:none}.tfo>.qleg.show+.qsrc.qsrc{display:block}
+.tft2{position:sticky;top:0;z-index:1;flex:none;display:flex;gap:6px;background:var(--zc)}.tft2 i{display:none}
+html body #qrdlg#qrdlg .tft2 button{height:34px;padding:0 6px}html body #qrdlg#qrdlg .tft2 button[data-tt]{flex-grow:1.7}
+.tfw .tfb{flex:none;overflow:visible;border-radius:11px;background:#fffdf6}
+#qrdlg#qrdlg:is(:has(#tfs:not([hidden])),:has(#qpick.open))>#qret{display:none!important}
 /* les messages passent au-dessus des boutons du bas */
 body:has(#qrdlg.open) .toast{bottom:190px;pointer-events:none}body:has(#qrdlg.open #tfs:not([hidden])) .toast{bottom:auto;top:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 100px)}
 /* lecteur : panneau d'une ayah, et petite barre pendant la pause */
-.tfa{display:flex;gap:8px;padding:8px 10px 2px}.tfa button,.qpb button{height:42px;min-height:42px;padding:0 12px;border-radius:999px;border:1.5px solid #c9961c;background:#fff6d8;color:#5a3c06;font:700 15px Amiri,Spectral,serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tfa #tfpl,.qpb #qpbr{flex:none;background:radial-gradient(ellipse at 50% 20%,#1f7a5c,#0f4d3a 75%);color:#ffe08a;font-size:16px}.tfa #tfvo,.qpb #qpbv{flex:1 1 auto;min-width:0}
-.qpb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + var(--rh) + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:999px;background:#fff6d8;border:1.5px solid #c9961c;box-shadow:0 5px 16px rgba(60,40,0,.4);pointer-events:auto}.qpb :is(#qpbs,#qpbg){flex:none;width:42px;padding:0}
+.qpb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + var(--rh) + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:16px;background:var(--zc);border:1.5px solid #d9ad45;box-shadow:0 6px 18px rgba(0,0,0,.5);pointer-events:auto}
+.qpb button{flex:none;height:42px;min-height:42px;min-width:42px;padding:0 11px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 15px Amiri,Spectral,serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qpb #qpbv{flex:0 1 auto;min-width:0}
 #qrdlg.pz:not(:has(#tfs:not([hidden]))):not(:has(#qpick.open)) .qpb{display:flex}
 html body #qrdlg#qrdlg #qpick #qrq{all:unset;box-sizing:border-box;flex:1;min-width:0;height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #c9961c;background:#fffdf5;color:#3b2a08;font:600 16px Spectral,Amiri,serif}.rdn{margin:10px 8px;text-align:center;font:600 15px/1.4 Spectral,Amiri,serif;color:#5a3c06}
 html body #qrdlg#qrdlg:not(.livre) #qtxt{margin-bottom:max(7.5vw,36px)}
@@ -3405,9 +3416,6 @@ html[data-decor=classique] body #qrdlg#qrdlg:not(.livre)>.qbox{padding-bottom:2p
 </style>
 <style id="coran-traduit">
 /* Traduction : onglets du panneau, et version « Coran traduit » */
-.tft2{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid #eadfbf;direction:ltr}.tft2 i{flex:1}
-.tft2 button{height:32px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #cdbf9e;background:#fff;color:#123f35;font:700 14px Spectral,Amiri,serif;cursor:pointer;white-space:nowrap}
-.tft2 button[data-tk]{padding:0 9px;font-size:13px}.tft2 button.on{background:var(--jau);border-color:#c9961c;color:var(--jat)}
 .tfb.tr{direction:ltr;text-align:start;font:17px/1.6 Spectral,Georgia,serif}
 .trt+.trt,.trby+.trt{margin-top:12px}.trn{margin-top:8px;padding-top:6px;border-top:1px dashed #d9c795;font-size:.84em;color:#4d4433}
 .trby{margin-top:4px;font-size:12px;color:#7a5a14}
@@ -3472,9 +3480,9 @@ html body #qrdlg#qrdlg .lvv,html body #qrdlg#qrdlg .qtop #qver{position:relative
 .cx :is(.cm,.ct){flex:none;width:calc(764*var(--c));background:0 0/100% 100% no-repeat}
 .cx .cm{height:calc(909*var(--c));background-image:url(img/livre-couverture-medaillon.webp)}
 .cx .ct{height:calc(368*var(--c));background-image:url(img/livre-couverture-titres.webp)}
-.cb:empty{display:none}
-.cv .crp{all:unset;cursor:pointer;display:block;text-align:center;padding:5px 18px;border-radius:999px;border:1.5px solid #e9c868;background:#05251a;color:#fbe7a6;font:700 15px/1.25 Spectral,Amiri,serif}
-.cv .crp small{display:block;font-weight:400;font-size:12.5px;opacity:.9}
+.cb{display:flex;justify-content:center;gap:clamp(4px,2vw,8px);max-width:calc(100% - 170*var(--c))}@media(max-width:345px){html body .cv .crp{padding:5px 6px;font-size:11.5px}html body .cv .crp small{font-size:10.5px}}
+.cv .crp{all:unset;box-sizing:border-box;cursor:pointer;flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap;padding:5px clamp(8px,2.8vw,16px);border-radius:999px;border:1.5px solid #e9c868;background:#05251a;color:#fbe7a6;font:700 clamp(12px,3.5vw,15px)/1.3 Spectral,Amiri,serif}
+.cv .crp small{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:clamp(11px,3vw,12.5px);opacity:.9}
 @container (min-aspect-ratio:62/100){.ck>i{display:none!important}.cx{inset:0;background:url(img/livre-couverture.webp) center/contain no-repeat}.cx .ct{visibility:hidden}.cx .cm{background:none}.cb{position:absolute;bottom:3%}}
 </style>
 <style id="prieres-fondu">
@@ -3927,46 +3935,42 @@ window.__araSec=sec=>{const s=sec('🔤 '+w('t'),`<p class="note" style="margin-
 })();
 </script>
 <style id="tasbih">
-/* Tasbih : compteur de dhikr, ouvert depuis la page Adkar. La lampe entourée du chapelet remplit l'écran (images www/img/tasbih-*, faites par outils/tasbih/decoupe.py) ; toute la zone compte. Les réglages sont rangés dans l'étoile (#tsgear ouvre #tsmenu, classe « nv » sur #tasdlg). */
-html body #tasdlg#tasdlg{padding:0!important;background:linear-gradient(#02140c,#042013 40%,#041a0d 75%,#020d06)!important}
+/* Tasbih : compteur de dhikr, ouvert depuis la page Adkar. L'arcade, la lampe et le chapelet remplissent l'écran (images www/img/tasbih-*, faites par outils/tasbih/decoupe.py) ; toute la zone compte. Le dhikr et le nombre sont posés dans l'arcade, dans le repère de l'image : --s = taille à l'écran d'un pixel de l'image, --oy = haut de l'image, --ox = son bord gauche. Les réglages sont rangés dans l'étoile (#tsgear ouvre #tsmenu, classe « nv » sur #tasdlg) ; #tshome ramène à l'accueil. */
+html body #tasdlg#tasdlg{padding:0!important;background:#03190e!important}
 html body #tasdlg#tasdlg::before,html body #tasdlg#tasdlg::after{display:none!important}
-html body #tasdlg#tasdlg>.cbox{--sb:max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px));position:relative;width:min(640px,100%)!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0 auto!important;box-sizing:border-box;overflow:hidden!important;background:none!important;border:0!important;box-shadow:none!important;padding:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 6px) 0 var(--sb)!important}
+html body #tasdlg#tasdlg>.cbox{--sb:max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px));position:relative;width:min(100%,68vh)!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0 auto!important;box-sizing:border-box;overflow:hidden!important;background:none!important;border:0!important;border-radius:0;box-shadow:none!important;padding:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 6px) 0 var(--sb)!important}
 #tasdlg .tsh{flex:none;position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px 0 12px}[dir=rtl] #tasdlg .tsh{padding:0 12px 0 8px}
-#tasdlg .tsi{flex:1;display:flex;flex-wrap:wrap;gap:0 14px;white-space:nowrap;font:min(14px,3.5vw)/1.3 Spectral,Georgia,serif;color:#e6d39c}
-html body #tasdlg#tasdlg button:not(#tstap,#tsgear){flex:none;min-width:0!important;min-height:38px;height:auto;margin:0;border:1.5px solid #b98a2a;border-radius:999px;background:rgba(4,34,18,.72)!important;color:#ffe9ae;font:700 14.5px/1.2 Spectral,Georgia,serif;padding:3px 13px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#tasdlg .tsi{display:flex;flex-wrap:wrap;gap:0 12px;white-space:nowrap;margin-inline-end:auto;padding:5px 12px;border-radius:16px;background:rgba(3,30,16,.82);font:min(14px,3.5vw)/1.3 Spectral,Georgia,serif;color:#f0dda6}
+html body #tasdlg#tasdlg button:not(#tstap,#tsgear,#tshome,.tsf){flex:none;min-width:0!important;min-height:38px;height:auto;margin:0;border:1.5px solid #b98a2a;border-radius:999px;background:rgba(4,34,18,.72)!important;color:#ffe9ae;font:700 14.5px/1.2 Spectral,Georgia,serif;padding:3px 13px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 html body #tasdlg#tasdlg #tsx{width:36px!important;height:34px;min-height:34px!important;padding:0}
-html body #tasdlg#tasdlg#tasdlg#tasdlg .tsf{position:absolute;z-index:2;width:42px!important;height:42px;padding:0 0 4px;font-size:30px;line-height:1;top:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 48px)}
-#tsp{inset-inline-start:8px}#tsq{inset-inline-end:8px}[dir=rtl] .tsf{transform:scaleX(-1)}
-html body #tasdlg#tasdlg #tsm{position:absolute;z-index:2;left:8px;bottom:calc(var(--sb) + 8px);height:42px;padding:0 13px;font-size:14px}#tsm:disabled{opacity:.4}[dir=rtl] #tasdlg#tasdlg #tsm{font-family:Amiri,serif;font-size:17px}
-html body #tasdlg#tasdlg #tsgear{all:unset;position:absolute;z-index:4;right:6px;bottom:calc(var(--sb) + 5px);width:48px!important;height:48px;background:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 4px #000)}
+html body #tasdlg#tasdlg .tsf{all:unset;position:absolute;z-index:2;width:44px!important;height:44px;margin:-24px -22px 0;top:calc(var(--oy)*1px + 405px*var(--s));background:none!important;color:#f3cf7a;text-align:center;font:34px/38px Spectral,Georgia,serif;text-shadow:0 1px 4px #000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #tasdlg#tasdlg .tsf:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
+:is(html:not([dir=rtl]) #tasdlg#tasdlg#tasdlg#tasdlg #tsp,[dir=rtl] #tasdlg#tasdlg#tasdlg#tasdlg #tsq){left:calc(var(--ox)*1px + 328px*var(--s))}:is(html:not([dir=rtl]) #tasdlg#tasdlg#tasdlg#tasdlg #tsq,[dir=rtl] #tasdlg#tasdlg#tasdlg#tasdlg #tsp){left:calc(var(--ox)*1px + 702px*var(--s))}[dir=rtl] #tasdlg#tasdlg#tasdlg#tasdlg .tsf{transform:scaleX(-1)}
+html body #tasdlg#tasdlg #tsm{position:absolute;z-index:2;left:54px;bottom:calc(var(--sb) + 8px);height:38px;padding:0 13px;font-size:14px}#tsm:disabled{opacity:.6}[dir=rtl] #tasdlg#tasdlg #tsm{font-family:Amiri,serif;font-size:17px}
+html body #tasdlg#tasdlg #tsgear{all:unset;position:absolute;z-index:4;right:6px;bottom:calc(var(--sb) + 5px);width:44px!important;height:44px;background:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 4px #000)}
+html body #tasdlg#tasdlg #tshome{all:unset;position:absolute;z-index:4;left:8px;bottom:calc(var(--sb) + 8px);width:38px!important;height:38px;background:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 4px #000)}
+#tshome svg{display:block;width:100%;height:100%}#tshome::after{content:"";position:absolute;inset:-8px -4px -8px -8px}html body #tasdlg#tasdlg #tshome:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
 #tsgear svg{display:block;width:100%;height:100%;transition:transform .25s}#tasdlg.nv #tsgear svg{transform:rotate(45deg)}#tasdlg.nv #tsgear .st{fill:#a8431f}#tasdlg.nv #tsgear .ic{stroke:#fff3c4}
 html body #tasdlg#tasdlg #tsgear:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
 #tsmenu{position:absolute;z-index:3;right:8px;left:8px;bottom:calc(var(--sb) + 60px);display:none;flex-direction:column;gap:12px;max-height:calc(100% - 130px);overflow:auto;box-sizing:border-box;padding:12px;border-radius:18px;border:1.5px solid #b98a2a;background:rgba(3,26,14,.95);box-shadow:0 6px 22px #000}
 #tasdlg.nv #tsmenu{display:flex}
 #tsmenu>*{flex:none;display:flex;gap:6px}#tsmenu .tsc{flex-wrap:wrap}#tsmenu :is(.tsg,.tsa) button{flex:1 1 0!important;padding:3px 4px!important}
 html #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button.on{background:linear-gradient(#ffdc6e,#e9ac2c)!important;color:#3b1c00;border-color:#ffe9ae}
-html body #tasdlg#tasdlg #tstap{all:unset;position:relative;box-sizing:border-box;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;width:100%!important;background:none!important;cursor:pointer;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html body #tasdlg#tasdlg #tstap{all:unset;position:absolute;inset:0;box-sizing:border-box;overflow:hidden;width:100%!important;background:none!important;cursor:pointer;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 html body #tasdlg#tasdlg #tstap:focus-visible{outline:2px solid #ffdf8a;outline-offset:-3px;border-radius:18px}
-#tstap>span:not(.r){position:relative;z-index:1}#tstap>span:first-child{max-width:calc(100% - 108px)}
-#tstap .a{display:block;direction:rtl;font:29px/1.55 'Amiri Quran',Amiri,serif;color:#fff3cf;text-shadow:0 1px 5px #000}
-#tstap .f{display:block;font:15px/1.25 Spectral,Georgia,serif;color:#e8dcb8;text-shadow:0 1px 3px #000}
-/* l'image entière a pour largeur --sw ; le milieu de l'anneau est à 590 px sur 1254 */
-#tstap .r{position:absolute;left:calc(50% - var(--sw,300px)*.4705);bottom:0;width:var(--sw,300px);height:calc(var(--sw,300px)*1.3158)}
+#tstap .t{position:absolute;z-index:1;left:calc(var(--ox)*1px + 285px*var(--s));width:calc(460px*var(--s));top:calc(var(--oy)*1px + 158px*var(--s));height:calc(216px*var(--s));display:flex;flex-direction:column;align-items:center;justify-content:center}
+#tstap .a{display:block;direction:rtl;font:calc(104px*var(--s)*var(--kt,1))/1.62 'Amiri Quran',Amiri,serif;margin-bottom:max(.2em,6px);text-wrap:balance;color:#ffe6a6;text-shadow:0 1px 5px #000}
+#tstap .f{display:block;font:max(12px,calc(48px*var(--s)*var(--kt,1)))/1.18 Spectral,Georgia,serif;color:#f6d893;text-shadow:0 1px 3px #000;text-wrap:balance}
+#tstap .r{position:absolute;pointer-events:none;left:calc(var(--ox)*1px);top:calc(var(--oy)*1px - 250px*var(--s));width:calc(1024px*var(--s));height:calc(2056px*var(--s))}
 #tstap .r>*{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
-#tstap .r>img:first-child{-webkit-mask:linear-gradient(transparent,#000 8%,#000 90%,transparent);mask:linear-gradient(transparent,#000 8%,#000 90%,transparent)}
-#tstap .r>.dv{left:30.303%;top:22.424%;width:49.761%}
-#tstap .r>.pp{left:34.689%;top:63.152%;width:51.037%}
-#tstap .n{display:flex;flex-direction:column;align-items:center;color:#ffd970;text-shadow:0 2px 6px #000,0 0 18px rgba(255,190,60,.35)}
-#tstap .n b{font:700 calc(var(--nt,78px)*var(--nz,1))/1 Spectral,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
-#tstap .n i{font:700 16px/1.25 Spectral,Georgia,serif;color:#e9c878}
+#tstap .r>canvas{left:10.742%;top:52.043%;width:79.102%;height:22.374%}
+#tstap .r>.dv{left:33.203%;top:51.07%;width:46.875%}
+#tstap .n{position:absolute;z-index:1;left:calc(var(--ox)*1px + 126px*var(--s));width:calc(290px*var(--s));top:calc(var(--oy)*1px + 675px*var(--s));transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;color:#ffe09a;text-shadow:0 2px 6px #000}
+#tstap .n b{font:700 calc(136px*var(--s)*var(--nz,1))/1 Spectral,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+#tstap .n i{font:700 max(13px,calc(44px*var(--s)))/1.25 Spectral,Georgia,serif;font-variant-numeric:lining-nums;color:#f3cf86}
 #tstap.fin .n b{color:#fff6d0}
-/* peu de hauteur : le nombre se met à gauche du verre de la lampe */
-#tstap.cote>.n{position:absolute!important;left:0;width:36%;top:calc(100% - var(--sw)*1.16);padding:8px 0;background:radial-gradient(closest-side,rgba(2,16,9,.85),rgba(2,16,9,.6) 60%,transparent)}
-[dir=rtl] #tasdlg#tasdlg#tasdlg #tsmenu button,[dir=rtl] #tasdlg .tsi,[dir=rtl] #tstap .n i{font-family:Amiri,serif;font-size:17px}
+[dir=rtl] #tasdlg#tasdlg#tasdlg #tsmenu button,[dir=rtl] #tasdlg .tsi{font-family:Amiri,serif;font-size:17px}[dir=rtl] #tstap .n i{font-family:Amiri,serif}
 [dir=rtl] #tstap .n b{font-family:Amiri,serif}
-@media(max-height:680px){#tstap .a{font-size:23px;line-height:1.45}#tstap .f{font-size:13px}}
-/* écran large : les bords de l'image se fondent */
-@media(min-width:601px){#tstap .r{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
 /* Entrée dans la page Adkar */
 /* Petit bouton Tasbih : fixé dans le haut de l'arcade, au-dessus du texte ; en décor classique, en tête du cadre */
 html body #ddlg#ddlg .tsopen{--th:clamp(34px,10.5vw,48px);flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:max-content!important;height:var(--th);box-sizing:border-box;margin:0 auto 4px;padding:2px 16px 2px 2px;border-radius:999px;border:1.5px solid #e9b63c;background:linear-gradient(100deg,#0a3a20,#03190e)!important;color:#ffdf8a;box-shadow:0 0 9px rgba(255,190,60,.5),0 2px 5px rgba(40,25,0,.3);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3978,14 +3982,14 @@ html:not([data-decor=classique]) body #ddlg#ddlg .tsopen{position:absolute;z-ind
 #ddlg .tsopen:active{filter:brightness(1.25)}
 </style>
 <div class="cdlg" id="tasdlg" role="dialog" aria-modal="true"><div class="cbox dbox"><div class="tsh"><div class="tsi" id="tsi"></div><button id="tsx">✕</button></div>
-<button type="button" id="tstap"><span><span class="a" id="tsar" lang="ar"></span><span class="f" id="tsfr"></span></span><span class="r" id="tss" aria-hidden="true"><img src="img/tasbih-fond.webp" alt=""><canvas id="tscv"></canvas><img class="dv" src="img/tasbih-devant.webp" alt=""><img class="pp" src="img/tasbih-pompon.webp" alt=""></span><span class="n"><b id="tsn"></b><i id="tso"></i></span></button>
-<button type="button" class="tsf" id="tsp">‹</button><button type="button" class="tsf" id="tsq">›</button><button type="button" id="tsm"></button>
+<button type="button" id="tstap"><span class="t"><span class="a" id="tsar" lang="ar"></span><span class="f" id="tsfr"></span></span><span class="r" id="tss" aria-hidden="true"><img src="img/tasbih-fond.webp" alt=""><canvas id="tscv"></canvas><img class="dv" src="img/tasbih-devant.webp" alt=""></span><span class="n"><b id="tsn"></b><i id="tso"></i></span></button>
+<button type="button" class="tsf" id="tsp">‹</button><button type="button" class="tsf" id="tsq">›</button><button type="button" id="tshome"><svg viewBox="-24 -24 48 48" aria-hidden="true"><path fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round" d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/><path fill="#3b1c00" d="M0-12 12.5-.5H9V10H2.8V3.2H-2.8V10H-9V-.5H-12.5Z"/></svg></button><button type="button" id="tsm"></button>
 <button type="button" id="tsgear" aria-expanded="false" aria-controls="tsmenu"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg></button>
 <div id="tsmenu"><div class="tsc" id="tsc"></div><div class="tsg" id="tsg"></div><div class="tsa"><button id="tsv"></button><button id="tsz"></button></div></div></div></div>
 <script>
 /* Tasbih. Sauvé dans zgenda-tasbih : k = dhikr choisi, g = objectif (0 = libre), v = vibration, c = compte de chaque dhikr, d / j = jour et total du jour. */
 (()=>{const $=i=>document.getElementById(i),A=window.__A,li=()=>({fr:0,en:1,ar:2})[A.lang]||0,KEY='zgenda-tasbih';
-const W={t:['📿 Tasbih','📿 Tasbih','📿 التسبيح'],x:['Fermer','Close','إغلاق'],z:['↺ Zéro','↺ Reset','↺ تصفير'],u:['↶ Annuler','↶ Undo','↶ تراجع'],ul:['Annuler la dernière touche','Undo the last touch','التراجع عن آخر لمسة'],von:['📳 Oui','📳 On','📳 نعم'],voff:['📴 Non','📴 Off','📴 لا'],vl:['Vibreur','Vibration','الاهتزاز'],
+const W={t:['📿 Tasbih','📿 Tasbih','📿 التسبيح'],x:['Fermer','Close','إغلاق'],h:['Retour à l’accueil','Back to home','العودة إلى الرئيسية'],z:['↺ Zéro','↺ Reset','↺ تصفير'],u:['↶ Annuler','↶ Undo','↶ تراجع'],ul:['Annuler la dernière touche','Undo the last touch','التراجع عن آخر لمسة'],von:['📳 Oui','📳 On','📳 نعم'],voff:['📴 Non','📴 Off','📴 لا'],vl:['Vibreur','Vibration','الاهتزاز'],
  lib:['Libre','Free','حر'],p:['Dhikr précédent','Previous dhikr','الذكر السابق'],q:['Dhikr suivant','Next dhikr','الذكر التالي'],b:['Boutons du tasbih','Tasbih buttons','أزرار التسبيح'],tap:['Touchez pour compter','Tap to count','اضغط للعد'],tr:['Tours','Rounds','الدورات'],to:['Total','Total','المجموع'],j:['Aujourd’hui','Today','اليوم']};
 const Z=[
  {k:'subhan',n:['Subhan Allah','Subhan Allah','سبحان الله'],a:'سُبْحَانَ اللَّهِ',t:['Gloire à Allah','Glory be to Allah']},
@@ -4003,38 +4007,41 @@ if(!Z.some(z=>z.k===S.k))S.k='subhan';if(![33,100,1000,0].includes(S.g))S.g=33;i
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},w=k=>W[k][li()],N=n=>li()===2?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n),
  day=()=>{const d=new Date(),t=[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');if(S.d!==t){S.d=t;S.j=0}},
  vib=p=>{if(S.v)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}},cnt=()=>S.c[S.k]||0;
-/* Le chapelet autour de la lampe. L'image est en couches : le fond sans perles, les perles dessinées ici, puis le corps de la lampe et le pompon par-dessus.
-   Les perles suivent une ellipse posée sur le velours, dans le repère de l'image d'origine (1254 px de large, HS de haut) ; elles grossissent vers l'avant. La place 0, devant, reste vide : à chaque toucher une perle la traverse et toutes les autres avancent d'une place.
+/* Le chapelet autour de la lampe. L'image est en couches : le fond sans perles, les perles dessinées ici, puis la lampe et la tête du chapelet (qui ne bougent pas) par-dessus.
+   Les perles suivent une ellipse posée sur le tapis, dans le repère de l'image d'origine (1024 × 1536) ; elles grossissent vers l'avant. La place 0, devant, reste vide : à chaque toucher une perle la traverse et toutes les autres avancent d'une place.
    Rien ne tourne quand on ne touche pas. */
-const HS=1650,EX=590,EY=840,RX=462,RY=245,NV=26,cv=$('tscv'),cx=cv.getContext('2d'),IMG=new Image();IMG.src='img/tasbih-perles.webp';
+const IW=1024,IH=1536,X0=110,Y0=820,CW=810,CH=460,EX=511,EY=1045,RX=333,RY=160,NV=25,cv=$('tscv'),cx=cv.getContext('2d'),IMG=new Image();IMG.src='img/tasbih-perles.webp';
 let pos=0,cible=0,raf=0;
 // VO : 260 points à pas égal (en diamètres de perle, vus à plat) depuis le trou, vers la gauche ; MIL : place cachée derrière la lampe
-const VO=(()=>{const pt=a=>{const y=EY+RY*Math.cos(a);return [EX-RX*Math.sin(a),y,45+(y-EY+RY)/(2*RY)*21]},a0=.2,L=[0],A=[];let q=pt(a0);
+const VO=(()=>{const pt=a=>{const y=EY+RY*Math.cos(a);return [EX-RX*Math.sin(a),y,32.5+(y-EY+RY)/(2*RY)*12.5]},a0=.16,L=[0],A=[];let q=pt(a0);
  for(let i=1;i<=1440;i++){const n=pt(a0+i/1440*2*Math.PI);L.push(L[i-1]+Math.hypot(n[0]-q[0],(n[1]-q[1])/.6)/(n[2]+q[2]));q=n}
  for(let k=0,i=0;k<NV*10;k++){const v=k/(NV*10)*L[1440];while(L[i+1]<v)i++;A.push(pt(a0+(i+(v-L[i])/(L[i+1]-L[i]))/1440*2*Math.PI))}return A})(),
  MIL=Math.round(VO.reduce((m,p,i)=>p[1]<VO[m][1]?i:m,0)/10);
 function place(u){const v=((u*10)%VO.length+VO.length)%VO.length,i=Math.floor(v),t=v-i,a=VO[i],b=VO[(i+1)%VO.length];return a.map((n,k)=>n+(b[k]-n)*t)}
-function peins(){const zone=$('tstap'),b=zone.getBoundingClientRect();if(!b.width||!IMG.complete||!IMG.naturalWidth)return;
-// l'anneau (de 60 à 1120 px sur l'image) remplit la largeur de l'écran ; sw = largeur de l'image entière, HS = hauteur de la scène (lampe et pompon)
- const tx=zone.querySelector('.a').parentNode.offsetHeight,lb=b.width/1060*1254,cote=b.height-tx-lb*HS/1254<62;zone.classList.toggle('cote',cote);
- const sw=Math.round(Math.min(lb,(b.height-(cote?tx-8:tx+62))*1254/HS,900)),d=Math.min(2.5,devicePixelRatio||1),W=Math.round(sw*d),libre=b.height-tx-sw*(HS-25)/1254;
- zone.style.setProperty('--sw',sw+'px');zone.style.setProperty('--nt',(cote?50:Math.max(44,Math.min(92,libre-24)))+'px');
- if(cv.width!==W){cv.width=W;cv.height=Math.round(W*HS/1254)}const e=W/1254;cx.setTransform(e,0,0,e,0,0);cx.clearRect(0,0,1254,HS);
+// pose l'image : l'intérieur de l'arcade remplit la largeur, les boutons tombent sur la frise du haut et le carrelage du bas ; puis réduit le dhikr s'il est long
+function pose(){const zone=$('tstap'),D=$('tasdlg'),b=zone.getBoundingClientRect();if(!b.width)return;const h=$('tsx').parentNode,haut=h.offsetTop+h.offsetHeight+4,W=b.width,H=b.height;
+ const s=Math.max(Math.min(W/860,(H-haut-52)/IH),Math.min(W/IW,H/1440),H/2050),libre=H-IH*s,oy=Math.min(Math.max(libre*.5,Math.min(haut,libre)),250*s);
+ for(const [k,v] of [['s',s],['ox',(W-IW*s)/2],['oy',Math.max(oy,H-(IH+270)*s)]])D.style.setProperty('--'+k,v);
+ const t=zone.querySelector('.t');let k=1;const trop=()=>[...t.children].reduce((n,e)=>n+e.offsetHeight,$('tsar').offsetHeight*.1+3)>t.clientHeight||t.scrollWidth>t.clientWidth;
+ do{zone.style.setProperty('--kt',k)}while(trop()&&(k-=.05)>.4);
+ const w=Math.round(CW*s*Math.min(2.5,devicePixelRatio||1));if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW)}peins()}
+function peins(){if(!cv.width||!IMG.complete||!IMG.naturalWidth)return;
+ const e=cv.width/CW;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.setTransform(e,0,0,e,-X0*e,-Y0*e);
  const n=Math.ceil(pos-1e-6),q=1-(n-pos),or=S.g%100===0&&S.g?10:11,L=[];
  // perle n en train de passer ; n-1, n-2… déjà comptées, à gauche ; n+1, n+2… à droite. Les deux files se rejoignent derrière la lampe.
  for(let j=-(NV-MIL-1);j<=MIL;j++){const i=n-j,u=j===0?-1+2*q:j>0?j+q:j-1+q;if(u>MIL||u<=MIL-NV)continue;L.push([...place(u),i,u])}
  L.sort((a,b)=>a[1]-b[1]);
- cx.strokeStyle='#3a2408';cx.lineWidth=12;cx.lineCap='round';cx.beginPath();for(let u=-1;u<=1.01;u+=.125){const p=place(u);u===-1?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1])}cx.stroke();cx.strokeStyle='#c98f36';cx.lineWidth=5;cx.stroke();
+ cx.strokeStyle='#3a2408';cx.lineWidth=8;cx.lineCap='round';cx.beginPath();for(let u=-1;u<=1.01;u+=.125){const p=place(u);u===-1?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1])}cx.stroke();cx.strokeStyle='#d9a549';cx.lineWidth=3.5;cx.stroke();
  const f=(k,x,y,rx,ry=rx)=>cx.drawImage(IMG,k*160,0,160,160,x-rx,y-ry,2*rx,2*ry);
  for(const [x,y,r] of L)f(3,x,y+r*.8,r*1.6,r*.75);
- for(const [x,y,r,i,u] of L){const s=r*1.05;
+ for(const [x,y,r,i,u] of L){const s=r*1.03;
   if(i%or===0){const p=place(u-.3),v=place(u+.3);let a=Math.atan2(v[1]-p[1],v[0]-p[0]);if(a>Math.PI/2)a-=Math.PI;if(a<-Math.PI/2)a+=Math.PI;cx.save();cx.translate(x,y);cx.rotate(a);f(2,0,0,s*1.04);cx.restore()}
-  else{const m=Math.min(1,Math.max(0,(800-y)/150));f(0,x,y,s);if(m){cx.globalAlpha=m;f(1,x,y,s);cx.globalAlpha=1}}}}
+  else{const m=Math.min(1,Math.max(0,(985-y)/90));f(0,x,y,s);if(m){cx.globalAlpha=m;f(1,x,y,s);cx.globalAlpha=1}}}}
 function but(n,net){cible=n;if(net||Math.abs(n-pos)>3.5||matchMedia('(prefers-reduced-motion:reduce)').matches)pos=n;if(raf)return;let t0=performance.now();
  const pas=t=>{const dt=Math.min(50,t-t0);t0=t;const e=cible-pos;pos=Math.abs(e)<.004?cible:pos+e*(1-Math.exp(-dt/(G?28:65)));peins();raf=pos===cible?0:requestAnimationFrame(pas)};raf=requestAnimationFrame(pas)}
-new ResizeObserver(()=>{if(!raf)peins()}).observe(cv);IMG.onload=peins;
+new ResizeObserver(pose).observe($('tstap'));document.fonts&&document.fonts.ready.then(pose);IMG.onload=peins;
 function num(){day();const n=cnt(),g=S.g,m=g&&n?(n-1)%g+1:0;
- $('tsn').textContent=N(g?m:n);$('tstap').style.setProperty('--nz',Math.min(1,3.4/String(g?m:n).length));$('tso').textContent=g?'/ '+N(g):'';$('tstap').classList.toggle('fin',!!g&&m===g);
+ $('tsn').textContent=N(g?m:n);$('tstap').style.setProperty('--nz',Math.min(1,2.5/String(g?m:n).length));$('tso').textContent=g?'/ '+N(g):'';$('tstap').classList.toggle('fin',!!g&&m===g);
  but(n);
  $('tsi').innerHTML=[...(g?[[w('tr'),Math.floor(n/g)],[w('to'),n]]:[]),[w('j'),S.j]].map(([t,v])=>`<span>${t} : ${N(v)}</span>`).join('');
  $('tstap').setAttribute('aria-label',`${w('tap')} : ${N(n)}`);$('tsz').textContent=w('z');$('tsm').disabled=!H.length&&!n}
@@ -4042,11 +4049,11 @@ function draw(){const i=li(),z=Z.find(z=>z.k===S.k);
  $('tasdlg').setAttribute('aria-label',w('t'));$('tsx').setAttribute('aria-label',w('x'));
  $('tsc').innerHTML=Z.map(z=>`<button data-k="${z.k}" class="${z.k===S.k?'on':''}" aria-pressed="${z.k===S.k}">${z.n[i]}</button>`).join('');
  $('tsc').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.k!==b.dataset.k){garde();S.k=b.dataset.k}nv(false);save();draw()});
- for(const [k,l] of [['tsp','p'],['tsq','q'],['tsgear','b']])$(k).setAttribute('aria-label',w(l));
+ for(const [k,l] of [['tshome','h'],['tsp','p'],['tsq','q'],['tsgear','b']])$(k).setAttribute('aria-label',w(l));
  $('tsar').textContent=z.a;$('tsar').style.display=z.a?'':'none';$('tsfr').textContent=z.t[i]||'';
  $('tsg').innerHTML=[33,100,1000,0].map(g=>`<button data-g="${g}" class="${g===S.g?'on':''}" aria-pressed="${g===S.g}">${g?N(g):w('lib')}</button>`).join('');
  $('tsg').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.g!==+b.dataset.g){garde();S.g=+b.dataset.g}nv(false);save();draw()});
- $('tsm').textContent=w('u');$('tsm').setAttribute('aria-label',w('ul'));$('tsv').textContent=w(S.v?'von':'voff');$('tsv').setAttribute('aria-label',w('vl'));$('tsv').setAttribute('aria-pressed',!!S.v);$('tsv').hidden=!navigator.vibrate;num();peins()}
+ $('tsm').textContent=w('u');$('tsm').setAttribute('aria-label',w('ul'));$('tsv').textContent=w(S.v?'von':'voff');$('tsv').setAttribute('aria-label',w('vl'));$('tsv').setAttribute('aria-pressed',!!S.v);$('tsv').hidden=!navigator.vibrate;num();pose()}
 // H : états d'avant chaque touche (compte, zéro, dhikr, objectif, vibreur) ; « Annuler » revient au dernier
 const garde=()=>{day();H.push({k:S.k,g:S.g,v:S.v,d:S.d,j:S.j,c:{...S.c}});if(H.length>300)H.shift()};
 const nv=on=>{$('tasdlg').classList.toggle('nv',on);$('tsgear').setAttribute('aria-expanded',on)};
@@ -4071,7 +4078,7 @@ $('tsm').onclick=()=>{const o=H.pop();nv(false);day();if(o){const j=o.d===S.d?o.
 $('tsz').onclick=()=>{if(cnt()){garde();S.c[S.k]=0;save();num()}nv(false)};
 $('tsv').onclick=()=>{garde();S.v=S.v?0:1;save();draw();vib(40)};
 const open=()=>{nv(false);$('tasdlg').classList.add('open');draw()},close=()=>$('tasdlg').classList.remove('open');window.__tasOpen=open;
-$('tsx').onclick=close;
+$('tsx').onclick=close;$('tshome').onclick=()=>{close();window.__accueil?__accueil():document.querySelectorAll('[role=dialog].open').forEach(d=>d.classList.remove('open'))};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tasdlg').classList.contains('open')){close();e.stopImmediatePropagation()}},true);
 })();
 </script>
@@ -4239,7 +4246,13 @@ header .ctl #telb:active{transform:scale(.92)}
 </style>
 <script>
 (()=>{const $=i=>document.getElementById(i),A=window.__A,CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.nativePromise);
-if(!NAT||!A)return;
+if(!A)return;
+/* Page du jour : on ferme les fenêtres ouvertes, puis on revient à aujourd'hui (la récitation en cours continue) */
+const jour=()=>{const n=new Date(),i=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5);if(A.cur!==i&&A.cur+(innerWidth>=900?1:0)!==i)$('today').click()};
+window.__accueil=()=>{const ec=document.getElementById('ecodlg');if(ec){window.__sayStop&&__sayStop();ec.remove()}for(const [d,x] of [['depm','dmx'],['shdlg','shx']])if($(d)&&$(d).classList.contains('open'))$(x).click();
+ for(let k=0;k<2||(k<8&&document.querySelector('[role=dialog].open'));k++)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+ document.querySelectorAll('[role=dialog].open').forEach(d=>d.classList.remove('open'));jour()};
+if(!NAT)return;
 const T={fr:{h:'🏠 Écran d’accueil du téléphone',p:'Le bouton Accueil du téléphone ouvre Misbah. Pour retrouver l’accueil habituel et vos applications, touchez l’étoile des réglages en haut de la page.',on:'Mettre Misbah en écran d’accueil',is:'✓ Misbah est l’écran d’accueil de ce téléphone.',off:'Remettre l’accueil d’origine',b:'Applications du téléphone',no:'Misbah n’a pas été choisi : l’accueil du téléphone n’a pas changé.'},
 en:{h:'🏠 Phone home screen',p:'The phone’s Home button opens Misbah. To get back to the usual home screen and your apps, tap the settings star at the top of the page.',on:'Make Misbah the home screen',is:'✓ Misbah is this phone’s home screen.',off:'Restore the original home screen',b:'Phone apps',no:'Misbah was not chosen: the phone’s home screen has not changed.'},
 ar:{h:'🏠 الشاشة الرئيسية للهاتف',p:'زر الشاشة الرئيسية في الهاتف يفتح مصباح. وللعودة إلى الشاشة الرئيسية المعتادة وتطبيقاتك اضغط على نجمة الإعدادات في أعلى الصفحة.',on:'اجعل مصباح الشاشة الرئيسية',is:'✓ مصباح هو الشاشة الرئيسية لهذا الهاتف.',off:'إرجاع الشاشة الرئيسية الأصلية',b:'تطبيقات الهاتف',no:'لم يتم اختيار مصباح: لم تتغير الشاشة الرئيسية للهاتف.'}};
@@ -4252,11 +4265,6 @@ const ctl=document.querySelector('header .ctl');if(!ctl)return;ctl.append(b);
 b.onclick=()=>PH('openPhone').catch(()=>{});
 const paint=()=>{b.hidden=!active};
 const load=()=>PH('status').then(r=>{active=!!(r&&r.active);paint()}).catch(()=>{});
-/* Page du jour : on ferme les fenêtres ouvertes, puis on revient à aujourd'hui (la récitation en cours continue) */
-const jour=()=>{const n=new Date(),i=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5);if(A.cur!==i&&A.cur+(innerWidth>=900?1:0)!==i)$('today').click()};
-window.__accueil=()=>{const ec=document.getElementById('ecodlg');if(ec)ec.remove();for(const [d,x] of [['depm','dmx'],['shdlg','shx']])if($(d)&&$(d).classList.contains('open'))$(x).click();
- for(let k=0;k<2;k++)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
- document.querySelectorAll('[role=dialog].open').forEach(d=>d.classList.remove('open'));jour()};
 /* L'écran d'accueil reste ouvert des jours entiers : la page passe seule au jour suivant */
 let vu=new Date().toDateString();
 const minuit=()=>{const t=new Date().toDateString();if(t===vu||document.querySelector('[role=dialog].open'))return;vu=t;if(active)jour()};
@@ -4886,6 +4894,20 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')
 addEventListener('resize',()=>ouvre(false));
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint()})();
 </script>
+<style id="maison">
+/* Place gardée pour la maison là où le bas de page est occupé */
+#bibdlg.lit #bibf.on{padding-left:42px;padding-right:42px}
+#ecodlg::after{content:"";flex:none;height:32px;background:#fbf5e4}
+html #divdlg#divdlg.plein>.cbox{padding-bottom:calc(34px + max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)))!important}
+html[data-decor=classique] #depm{padding-bottom:calc(34px + max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)))}
+/* Bouton maison : dans toutes les pages, au coin du bas à gauche, il ramène à l'accueil. Le Coran (#qret) et le Tasbih ont le leur. */
+#mais{all:unset;position:fixed;z-index:10090;display:none;left:max(3px,calc(50vw - 320px));bottom:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 2px);width:28px;height:28px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 2px rgba(40,25,0,.4))}
+#mais svg{display:block;width:100%;height:100%}#mais::after{content:"";position:absolute;inset:-14px -14px -4px -6px}#mais:focus-visible{outline:2px solid #123f35;border-radius:50%}
+body:has(:is(#pdlg,#cdlg,#qdlg,#ddlg,#achdlg,#setdlg,#depm,#mawdlg,#divdlg,#notdlg,#hfdlg,#aradlg,#metdlg,#perdlg,#bibdlg,#livdlg).open,#ecodlg):not(:has(:is(#tasdlg,#shdlg).open)) #mais{display:block}
+</style>
+<button id="mais" type="button"></button>
+<script>(()=>{const b=document.getElementById('mais'),n=()=>b.setAttribute('aria-label',{fr:'Retour à l’accueil',en:'Back to home',ar:'العودة إلى الرئيسية'}[(window.__A&&__A.lang)||'fr']);
+b.append(document.querySelector('#qret svg').cloneNode(true));n();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lang button'))setTimeout(n,60)});b.onclick=()=>__accueil()})()</script>
 <style id="site-web">
 /* Ajouté par outils/site-web.py : seulement sur le site web, pas dans l'application Android. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
