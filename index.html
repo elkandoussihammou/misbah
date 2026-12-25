@@ -971,7 +971,7 @@ if(dlg&&clk){const box=document.createElement('div');box.className='calm';box.id
 /* Ajouté par outils/site-web.py : fait sonner l'adhan et les alertes tant que la page est ouverte.
    Le bloc « prières » parle au téléphone par CAP.nativePromise ; sur le site, c'est ce remplaçant qui répond. */
 window.__webCap=(()=>{
-const DEF='misbah',SON='adhan.mp3',CACHE='misbah-adhan',RETARD=120000; // plus de 2 min après l'heure (page endormie), on ne sonne plus
+const DEF='misbah',SON='adhan.mp3',LIVRES={misbah:SON,'misbah-fajr':'adhan-fajr.mp3'},CACHE='misbah-adhan',RETARD=120000; // plus de 2 min après l'heure (page endormie), on ne sonne plus
 const T={fr:{stop:'Arrêter l’adhan',ecoute:'▶ Écouter l’adhan',ok:'Fermer',veille:'Garder l’écran allumé',veilleOn:'✓ Écran gardé allumé',refus:'Ce téléphone refuse de garder l’écran allumé.',
   pc:'Fermée, la page ne sonne pas.',ios:'Fermée ou écran éteint, la page ne sonne pas : l’iPhone ne le permet pas.',and:'Fermée ou écran éteint, la page ne sonne pas. Pour cela, il faut l’application Misbah pour Android : demandez-la à la personne qui vous a envoyé ce lien.'},
  en:{stop:'Stop the adhan',ecoute:'▶ Play the adhan',ok:'Close',veille:'Keep the screen on',veilleOn:'✓ Screen kept on',refus:'This phone refuses to keep the screen on.',
@@ -998,10 +998,10 @@ const tais=()=>autres.forEach(a=>{if(!a.paused)a.pause();autres.delete(a)});
 
 // En mémoire plutôt que par adresse : Safari ne lit pas un son servi par la copie hors ligne
 const urls={};
-const charge=p=>urls[p]=urls[p]||(async()=>{const r=p===DEF?await fetch(SON):await(await caches.open(CACHE)).match(p);if(!r||!r.ok)throw new Error('adhan');return URL.createObjectURL(await r.blob())})().catch(e=>{delete urls[p];throw e});
+const charge=p=>urls[p]=urls[p]||(async()=>{const r=LIVRES[p]?await fetch(LIVRES[p]):await(await caches.open(CACHE)).match(p);if(!r||!r.ok)throw new Error('adhan');return URL.createObjectURL(await r.blob())})().catch(e=>{delete urls[p];throw e});
 async function lance(src,quoi){joue=quoi;try{const u=await src;if(joue!==quoi)return;if(quoi==='adhan')tais();au.src=u;await au.play()}catch(e){if(joue===quoi)joue=null;throw e}}
 function arrete(){joue=null;au.pause()}
-au.onended=()=>{const q=joue;joue=null;if(q==='adhan')ferme();else if(q==='essai'){const b=document.getElementById('ptest');if(b&&b.textContent.startsWith('■'))b.click()}};
+au.onended=()=>{const q=joue;joue=null;if(q==='adhan')ferme();else if(q==='essai'){for(const i of ['ptest','pfjt']){const b=document.getElementById(i);if(b&&b.textContent.startsWith('■'))b.click()}}};
 
 let carte=null;
 const ferme=()=>{if(carte)carte.remove();carte=null};
@@ -1031,7 +1031,7 @@ const R={
   async test(o){charge(o.path).catch(()=>{});essai={at:Date.now()+o.sec*1000,title:o.title,body:o.body,path:o.path};return {at:essai.at}},async status(){return {}},
   async play(o){await lance(charge(o.path),'essai')},async stop(){if(joue==='essai')arrete()},
   async save(o){const p='perso-'+Date.now()+'.'+o.ext,b=await(await fetch('data:audio/'+(o.ext==='m4a'?'mp4':o.ext==='mp3'?'mpeg':o.ext)+';base64,'+o.data)).blob();await(await caches.open(CACHE)).put(p,new Response(b));return {path:p}},
-  async remove(o){if(o.path!==DEF){delete urls[o.path];await(await caches.open(CACHE)).delete(o.path)}}},
+  async remove(o){if(!LIVRES[o.path]){delete urls[o.path];await(await caches.open(CACHE)).delete(o.path)}}},
  LocalNotifications:{async schedule(o){notes=o.notifications.map(n=>({at:+new Date(n.schedule.at),title:n.title,body:n.body}))},async cancel(){notes=[]},async requestPermissions(){}},
  Reminder:{async check(){return {notif:true}},async openAppSettings(){}}};
 return {nativePromise:async(p,m,o)=>{const f=R[p]&&R[p][m];if(!f)throw new Error(p+'.'+m);return f(o||{})},
@@ -1104,6 +1104,9 @@ setInterval(()=>{if($('iqn')&&wrap.classList.contains('open')&&!iqv)iqLine(times
 let S={m:'isna',adv:10,on:false,p:[1,0,1,1,1,1],mu:[],ad:''};try{Object.assign(S,JSON.parse(localStorage.getItem('zgenda-prieres')||'{}'))}catch(e){}CAP.defaut(S);
 // Un adhan est livré avec l'application : choisi d'office la première fois
 const ADM='misbah';if(!S.adm){S.adm=1;S.ad=S.ad||ADM}
+// Le Fajr a son propre adhan (« الصلاة خير من النوم »), livré aussi. S.fj : ce fichier, un ajout de S.mu, '=' (comme les autres prières) ou '' (sans adhan)
+const FJM='misbah-fajr';if(S.fj==null)S.fj=S.ad?FJM:'';
+const adOf=j=>j===0&&S.fj!=='='?S.fj:S.ad,adAny=()=>S.p.some((v,j)=>j!==1&&v&&adOf(j));
 const save=()=>{try{localStorage.setItem('zgenda-prieres',JSON.stringify(S))}catch(e){}};
 function place(){let p=null;try{p=JSON.parse(localStorage.getItem('zgenda-qibla')||'null')}catch(e){}
  if(!p||p.lat==null){const k=(window.__QC||[]).findIndex(c=>c[0].startsWith('Brossard'));p={lat:45.4501,lon:-73.4652,c:k<0?null:k}}
@@ -1133,19 +1136,19 @@ const LN=(m,o)=>CAP.nativePromise('LocalNotifications',m,o||{}),AD0=(m,o)=>CAP.n
 async function cancelAll(){await AD0('cancel').catch(()=>{});const ids=[];for(let i=0;i<80;i++)ids.push({id:7000+i});await LN('cancel',{notifications:ids}).catch(()=>{})}
 const AD=AD0;
 window.__prayT=d=>times(d,place(),S.m);window.__prayRearm=()=>{try{if(S.on&&NAT)arm();draw()}catch(e){}};
-async function arm(){const pl=place(),now=new Date(),list=[],ad=[],n=N[L()],x=u(),useAd=!!S.ad;
+async function arm(){const pl=place(),now=new Date(),list=[],ad=[],n=N[L()],x=u(),useAd=adAny();
  for(let k=0;k<12&&list.length<60;k++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,12),t=times(d,pl,S.m);
-  t.forEach((p,j)=>{if(j===1||!S.p[j])return;const at=new Date(p.getTime()-S.adv*60000);
+  t.forEach((p,j)=>{if(j===1||!S.p[j])return;const son=adOf(j),at=new Date(p.getTime()-S.adv*60000);
    // L'adhan d'abord : entre l'alerte d'avance et la prière, l'alerte est passée mais l'adhan reste à programmer
-   if(useAd&&p>now&&ad.length<60)ad.push({at:p.getTime(),title:'🕌 '+x.now.replace('{p}',n[j])+' – '+hm(p),body:pl.name,path:S.ad});
-   if(at<=now||list.length>=60||useAd&&!S.adv)return;
+   if(son&&p>now&&ad.length<60)ad.push({at:p.getTime(),title:'🕌 '+x.now.replace('{p}',n[j])+' – '+hm(p),body:pl.name,path:son});
+   if(at<=now||list.length>=60||son&&!S.adv)return;
    list.push({id:7000+list.length,title:(S.adv?x.in.replace('{n}',S.adv):x.now).replace('{p}',n[j])+' – '+hm(p),body:pl.name,schedule:{at:at.toISOString(),allowWhileIdle:true}})})}
  // Toujours tout annuler avant de programmer : cancelAll efface aussi les adhans
  try{await LN('requestPermissions').catch(()=>{});await cancelAll();if(useAd)await AD('schedule',{items:ad});if(list.length||!useAd)await LN('schedule',{notifications:list}).catch(e=>{if(!useAd)throw e});return true}catch(e){return false}}
 // Sous le bouton : la prochaine alerte, ou ce qui bloque
 const PA={fr:{o:'Alertes désactivées. Touchez le bouton jaune pour les activer.',n:'✓ Prochaine alerte : {p}, {h}',s:'Ouvrir les paramètres du téléphone',b:'Adhan de Misbah',t:'🔔 Essai : faire sonner l’adhan dans 1 minute',tw:'L’adhan sonnera à {h}. Laissez la page ouverte, écran allumé, et montez le son.',v:'🔇 Le volume « Alarme » du téléphone est à zéro : l’adhan ne s’entendra pas. Montez-le dans Paramètres > Sons.',ex:'⚠️ Android bloque les alarmes à l’heure exacte.',ba:'🔋 Si l’adhan ne sonne pas, mettez la batterie de Misbah sur « Sans restriction ».',lo:'Dernier adhan : {h}, il a sonné ✓',le:'Dernier adhan : {h}, le téléphone l’a bloqué ({e})'},en:{o:'Alerts are off. Tap the yellow button to turn them on.',n:'✓ Next alert: {p}, {h}',s:'Open the phone settings',b:'Misbah adhan',t:'🔔 Test: play the adhan in 1 minute',tw:'The adhan will play at {h}. Keep the page open with the screen on, and turn the volume up.',v:'🔇 The phone’s “Alarm” volume is at zero: you will not hear the adhan. Raise it in Settings > Sounds.',ex:'⚠️ Android is blocking exact alarms.',ba:'🔋 If the adhan does not play, set Misbah’s battery to “Unrestricted”.',lo:'Last adhan: {h}, it played ✓',le:'Last adhan: {h}, blocked by the phone ({e})'},ar:{o:'التنبيهات متوقفة. المس الزر الأصفر لتفعيلها.',n:'✓ التنبيه القادم: {p}، {h}',s:'فتح إعدادات الهاتف',b:'أذان مصباح',t:'🔔 تجربة: تشغيل الأذان بعد دقيقة',tw:'سيُرفع الأذان في {h}. اترك الصفحة مفتوحة والشاشة مضاءة وارفع الصوت.',v:'🔇 مستوى صوت «المنبه» في الهاتف صفر: لن تسمع الأذان. ارفعه من الإعدادات > الأصوات.',ex:'⚠️ أندرويد يمنع المنبهات في وقتها الدقيق.',ba:'🔋 إذا لم يُرفع الأذان، فاجعل بطارية مصباح «غير مقيدة».',lo:'آخر أذان: {h}، تم ✓',le:'آخر أذان: {h}، منعه الهاتف ({e})'}};
 function nextAl(){const pl=place(),now=new Date(),n=N[L()];for(let k=0;k<3;k++){const t=times(new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,12),pl,S.m);
- for(let j=0;j<6;j++){if(j===1||!S.p[j])continue;for(const at of S.adv?[new Date(t[j]-S.adv*60000),...(S.ad?[t[j]]:[])]:[t[j]])if(at>now)return PA[L()].n.replace('{p}',n[j]).replace('{h}',(k?new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long'}).format(at)+' ':'')+hm(at))}}return ''}
+ for(let j=0;j<6;j++){if(j===1||!S.p[j])continue;for(const at of S.adv?[new Date(t[j]-S.adv*60000),...(adOf(j)?[t[j]]:[])]:[t[j]])if(at>now)return PA[L()].n.replace('{p}',n[j]).replace('{h}',(k?new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long'}).format(at)+' ':'')+hm(at))}}return ''}
 async function alState(){const m=$('pmsg');if(!m||!NAT)return;if(!S.on){m.textContent=PA[L()].o;return}
  m.textContent=nextAl()+(nextAl()?' · ':'')+u().set;
  try{const c=await CAP.nativePromise('Reminder','check',{});if(c.notif===false&&$('pmsg')===m)denied(m)}catch(e){}}
@@ -1163,32 +1166,36 @@ const WC=[
  {k:'ram1',n:['Adhan du Ramadan (1)','Ramadan adhan (1)','أذان رمضان (1)'],u:W+'6/64/Athan_in_Ramadan.wav/Athan_in_Ramadan.wav.mp3',l:'daSupremo · CC BY-SA 4.0'},
  {k:'ram2',n:['Adhan du Ramadan (2)','Ramadan adhan (2)','أذان رمضان (2)'],u:W+'4/44/Athan_during_Ramadan_2.wav/Athan_during_Ramadan_2.wav.mp3',l:'daSupremo · CC BY-SA 4.0'}];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-let playing=false;
+let playing='',padTo='ad'; // playing : la liste (padh ou pfjh) dont on écoute l'adhan ; padTo : le réglage qui reçoit le fichier ajouté
+const FJ={fr:{h:'Adhan du Fajr',b:'Adhan du Fajr de Misbah',s:'Comme les autres prières',o:'Les autres prières',a:'📲 + Ajouter un adhan pour le Fajr'},
+ en:{h:'Fajr adhan',b:'Misbah Fajr adhan',s:'Same as the other prayers',o:'The other prayers',a:'📲 + Add an adhan for Fajr'},
+ ar:{h:'أذان الفجر',b:'أذان الفجر من مصباح',s:'مثل بقية الصلوات',o:'بقية الصلوات',a:'📲 + إضافة أذان للفجر'}};
 function wireAd(){const x=u(),msg=()=>$('pmsg');chk();
- const adOn=()=>{if(!NAT)return;if(S.on)arm();else if(S.ad)$('pbtn').click()}; // choisir un adhan, c'est vouloir l'entendre
+ const adOn=()=>{if(!NAT)return;if(S.on)arm();else if(adAny())$('pbtn').click()}; // choisir un adhan, c'est vouloir l'entendre
  $('padh').onchange=e=>{S.ad=e.target.value;save();alState();adOn()};
+ $('pfjh').onchange=e=>{S.fj=e.target.value;save();alState();adOn()};
  $('pess').onclick=async()=>{if(!NAT){msg().textContent=x.adweb;return}
   try{await LN('requestPermissions').catch(()=>{});const r=await AD0('test',{sec:60,path:S.ad||ADM,title:'🕌 '+PA[L()].b,body:place().name});msg().textContent=PA[L()].tw.replace('{h}',new Intl.DateTimeFormat(A.LOC[L()],{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(r.at));chk()}catch(e){msg().textContent=String(e&&e.message||e)}};
- $('ptest').onclick=async()=>{if(!NAT){msg().textContent=x.adweb;return}
-  if(playing){playing=false;AD0('stop').catch(()=>{});$('ptest').textContent=x.test;return}
-  const v=$('padh').value;if(!v)return;try{await AD0('play',{path:v});playing=true;$('ptest').textContent=x.stop}catch(e){}};
- $('pdel').onclick=()=>{const v=$('padh').value;if(!v||v===ADM)return;S.mu=S.mu.filter(a=>a.p!==v);if(S.ad===v)S.ad='';save();if(NAT)AD0('remove',{path:v}).catch(()=>{});draw();if(S.on&&NAT)arm()};
+ [['ptest','padh'],['pfjt','pfjh']].forEach(([b,s])=>$(b).onclick=async()=>{if(!NAT){msg().textContent=x.adweb;return}
+  const o=playing;if(o){playing='';AD0('stop').catch(()=>{});$('ptest').textContent=$('pfjt').textContent=x.test;if(o===s)return}
+  const v=$(s).value==='='?S.ad:$(s).value;if(!v)return;try{await AD0('play',{path:v});playing=s;$(b).textContent=x.stop}catch(e){}});
+ [['pdel','padh'],['pfjd','pfjh']].forEach(([b,s])=>$(b).onclick=()=>{const v=$(s).value;if(!S.mu.some(a=>a.p===v))return;S.mu=S.mu.filter(a=>a.p!==v);if(S.ad===v)S.ad='';if(S.fj===v)S.fj=FJM;save();if(NAT)AD0('remove',{path:v}).catch(()=>{});draw();if(S.on&&NAT)arm()});
  document.querySelectorAll('#cpr .wk button[data-w]').forEach(bt=>bt.onclick=async()=>{if(!NAT){msg().textContent=x.adweb;return}const w=WC.find(z=>z.k===bt.dataset.w);bt.disabled=true;bt.textContent=x.getting;
   try{const r=await AD0('download',{url:w.u});S.mu.push({n:w.n[li()],p:r.path,w:w.k});S.ad=r.path;save();draw();$('pmsg').textContent=x.saved;if(S.on)arm()}catch(e){bt.disabled=false;bt.textContent=x.get;msg().textContent=x.fail}});
- $('padd').onclick=()=>{if(!NAT){msg().textContent=x.adweb;return}msg().textContent=x.addh;$('pfile').click()};
+ [['padd','ad'],['pfja','fj']].forEach(([b,k])=>$(b).onclick=()=>{if(!NAT){msg().textContent=x.adweb;return}padTo=k;msg().textContent=x.addh;$('pfile').click()});
  $('pfile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
   const def=f.name.replace(/\.[^.]+$/,'').slice(0,40),ext=(f.name.split('.').pop()||'mp3').toLowerCase();
-  const box=document.querySelector('#cpr .ad');const inp=document.createElement('input');inp.type='text';inp.placeholder=x.nm;inp.value=def;inp.maxLength=40;
+  const box=$(padTo==='fj'?'pfja':'padd').parentNode,to=padTo;const inp=document.createElement('input');inp.type='text';inp.placeholder=x.nm;inp.value=def;inp.maxLength=40;
   const ok=document.createElement('button');ok.className='add';ok.textContent='✓';box.append(inp,ok);inp.focus();
   ok.onclick=()=>{const r=new FileReader();r.onload=async()=>{try{const data=String(r.result).split(',')[1];const res=await AD0('save',{data,ext});
-    S.mu.push({n:(inp.value||def).trim()||def,p:res.path});S.ad=res.path;save();draw();$('pmsg').textContent=x.saved;adOn()}catch(err){$('pmsg').textContent=String(err&&err.message||err)}};r.readAsDataURL(f)}}}
-function draw(){const box=$('cpr');if(!box||!A.D)return;wrap.querySelector('.pnav').hidden=iqv;if(iqv)return drawIq(box);const x=u(),n=N[L()],pl=place(),d=selDay(),t=times(d,pl,S.m);
+    S.mu.push({n:(inp.value||def).trim()||def,p:res.path});S[to]=res.path;save();draw();$('pmsg').textContent=x.saved;adOn()}catch(err){$('pmsg').textContent=String(err&&err.message||err)}};r.readAsDataURL(f)}}}
+function draw(){const box=$('cpr'),fj=FJ[L()];if(!box||!A.D)return;wrap.querySelector('.pnav').hidden=iqv;if(iqv)return drawIq(box);const x=u(),n=N[L()],pl=place(),d=selDay(),t=times(d,pl,S.m);
  const y=uq(),qc=j=>{if(!I.on)return '';if(j===1)return '<span></span>';const q=iqama(t,j);return q?`<span class="t q">${hm(q)}</span>`:`<button type="button" class="qv" data-qe="${j}" aria-label="${esc(y.en.replace('{p}',iqName(t,j)))}">–</button>`};
  const miss=I.on&&t.some((p,j)=>j!==1&&!iqama(t,j)),mq=MQ.find(m=>km(m,pl)<40),hh=H();
  let rows=I.on?`<span></span><span></span><span class="ph">${y.a}</span><span class="ph">${y.i}</span>`:'';t.forEach((p,j)=>{rows+=j===1?`<span></span><span class="rise">${n[j]}</span><span class="t rise">${hm(p)}</span>${qc(j)}`:`<input type="checkbox" data-j="${j}" ${S.p[j]?'checked':''} aria-label="${n[j]}"><span>${I.on?iqName(t,j):n[j]}</span><span class="t">${hm(p)}</span>${qc(j)}`});
  const opt=Object.keys(M).map(k=>`<option value="${k}" ${S.m===k?'selected':''}>${M[k][li()]}</option>`).join('');
  const adv=[0,5,10,15,20,30].map(v=>`<option value="${v}" ${S.adv==v?'selected':''}>${v?x.min.replace('{n}',v):x.at}</option>`).join('');
- box.innerHTML=`<h4>${x.h}</h4><div class="pc">${pl.name} · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}${iqJum(d)}</div>${I.on?`<div class="iqn" id="iqn"></div>${miss&&!iqFar()&&!hh.q?`<div class="iqs">${y.tp}${mq?`<br>${y.sm.replace('{m}',`<a href="${mq.u}" target="_blank" rel="noopener">${mq.n[li()]}</a>`)}`:''}</div>`:''}${hh.d&&(hh.q||iqHas())?`<div class="pc" style="text-align:center;margin:2px 0 0">${hh.m?esc(hh.m)+' · ':''}${(hh.q?y.ur:y.up).replace('{d}',iqDate(hh.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><div class="po"><span>${x.adv}</span><select id="padv">${adv}</select><span>${x.m}</span><select id="pmeth">${opt}</select><button id="pbtn" class="${S.on?'off':''}">${S.on?x.off:x.on}</button></div><div class="ad"><b>${x.ad}</b><button class="add big" id="padd">${x.add}</button><select id="padh"><option value="${ADM}" ${S.ad===ADM?'selected':''}>${PA[L()].b}</option><option value="" ${S.ad?'':'selected'}>${x.none}</option>${S.mu.map(a=>`<option value="${a.p}" ${S.ad===a.p?'selected':''}>${esc(a.n)}</option>`).join('')}</select><button id="ptest">${x.test}</button><button id="pdel">${x.del}</button><input type="file" id="pfile" accept="audio/*" hidden><button class="add big" id="pess">${PA[L()].t}</button></div><div class="pweb" id="pweb"></div><div class="pm" id="pmsg">${S.on?x.set:(NAT?'':x.web)}</div><div class="pm" id="pchk"></div>`;
+ box.innerHTML=`<h4>${x.h}</h4><div class="pc">${pl.name} · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}${iqJum(d)}</div>${I.on?`<div class="iqn" id="iqn"></div>${miss&&!iqFar()&&!hh.q?`<div class="iqs">${y.tp}${mq?`<br>${y.sm.replace('{m}',`<a href="${mq.u}" target="_blank" rel="noopener">${mq.n[li()]}</a>`)}`:''}</div>`:''}${hh.d&&(hh.q||iqHas())?`<div class="pc" style="text-align:center;margin:2px 0 0">${hh.m?esc(hh.m)+' · ':''}${(hh.q?y.ur:y.up).replace('{d}',iqDate(hh.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><div class="po"><span>${x.adv}</span><select id="padv">${adv}</select><span>${x.m}</span><select id="pmeth">${opt}</select><button id="pbtn" class="${S.on?'off':''}">${S.on?x.off:x.on}</button></div><div class="ad"><b>${fj.h}</b><select id="pfjh" aria-label="${fj.h}">${[[FJM,fj.b],['=',fj.s],['',x.none],...S.mu.map(a=>[a.p,a.n])].map(o=>`<option value="${o[0]}" ${S.fj===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select><button id="pfjt">${x.test}</button><button id="pfjd">${x.del}</button><button class="add big" id="pfja">${fj.a}</button></div><div class="ad"><b>${x.ad} – ${fj.o}</b><button class="add big" id="padd">${x.add}</button><select id="padh"><option value="${ADM}" ${S.ad===ADM?'selected':''}>${PA[L()].b}</option><option value="" ${S.ad?'':'selected'}>${x.none}</option>${S.mu.map(a=>`<option value="${a.p}" ${S.ad===a.p?'selected':''}>${esc(a.n)}</option>`).join('')}</select><button id="ptest">${x.test}</button><button id="pdel">${x.del}</button><input type="file" id="pfile" accept="audio/*" hidden><button class="add big" id="pess">${PA[L()].t}</button></div><div class="pweb" id="pweb"></div><div class="pm" id="pmsg">${S.on?x.set:(NAT?'':x.web)}</div><div class="pm" id="pchk"></div>`;
  wireAd();alState();CAP.panneau($('pweb'));if(I.on)iqLine(t);$('iqb').onclick=()=>{iqv=true;draw()};
  box.querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{const j=b.dataset.qe;iqv=true;draw();const s=box.querySelector(`[data-qt="${j}"]`);
   if(!s.value&&!iqFar()){s.value='d';s.onchange()}else (box.querySelector(`[data-qv="${j}"]`)||s).focus()});$('pqib').onclick=()=>$('qb').click();
@@ -3524,7 +3531,7 @@ html:not([data-decor=classique]) #pdlg .cpr .pc{text-align:center}
 html:not([data-decor=classique]) #pdlg .pl{flex:1 0 auto;align-content:space-evenly;font-size:19px!important;row-gap:6px!important;padding:6px 0;border-bottom:1px solid rgba(176,140,60,.55)}
 html:not([data-decor=classique]) #pdlg .pl .t{font-size:21px!important;color:#1e1608}
 html:not([data-decor=classique]) #pdlg .ad{border-top:0!important}
-html:not([data-decor=classique]) #pdlg :is(.pnav button,select,#ptest,#pdel,#pclose){background:rgba(255,255,255,.35)!important;border-color:rgba(176,140,60,.55)!important}
+html:not([data-decor=classique]) #pdlg :is(.pnav button,select,#ptest,#pdel,#pfjt,#pfjd,#pclose){background:rgba(255,255,255,.35)!important;border-color:rgba(176,140,60,.55)!important}
 </style>
 <style id="achats-long">
 /* Liste d'achat : feuille plus longue, dépenses plus compactes */
