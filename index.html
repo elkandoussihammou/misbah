@@ -278,8 +278,8 @@ html:not([data-decor=classique]) .book .top .hj{text-align:center;line-height:1.
 html:not([data-decor=classique]) .book .top .hj{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 2.2cqw;margin-left:-6cqw;margin-right:-6cqw;align-self:stretch}
 html:not([data-decor=classique]) .book .top .hj>:is(.ar,.fr){white-space:nowrap}
 html:not([data-decor=classique]) .book .top .hj .evs{flex:0 0 100%;max-width:100%}
-.proch{display:block;width:max-content;max-width:100%;margin:5px auto 0;padding:3px 10px;min-height:32px;border:1.5px solid #c9961c;border-radius:999px;background:#fff6d8;color:#123f35;font:min(16px,4.1cqw)/1.3 Spectral,Georgia,serif;white-space:nowrap;cursor:pointer;position:relative}
-.proch[hidden]{display:none}.proch::after{content:"";position:absolute;inset:-6px}[dir=rtl] .proch{font:min(17px,4.4cqw)/1.4 Amiri,serif}html[data-decor=classique] .proch{font-size:min(13px,3.2cqw);padding:2px 8px;min-height:28px;margin-inline-end:0}.proch:active{transform:scale(.97)}.proch:focus-visible{outline:2px solid #123f35;outline-offset:2px}
+.proch{display:block;width:max-content;max-width:100%;margin:5px auto 0;padding:1px 9px;min-height:27px;border:1.5px solid #c9961c;border-radius:999px;background:#fff6d8;color:#123f35;font:min(14px,3.6cqw)/1.3 Spectral,Georgia,serif;white-space:nowrap;cursor:pointer;position:relative}
+.proch[hidden]{display:none}.proch::after{content:"";position:absolute;inset:-9px}[dir=rtl] .proch{font:min(15px,3.9cqw)/1.4 Amiri,serif}html[data-decor=classique] .proch{font-size:min(12px,3cqw);padding:1px 7px;min-height:25px;margin-inline-end:0}.proch:active{transform:scale(.97)}.proch:focus-visible{outline:2px solid #123f35;outline-offset:2px}
 html:not([data-decor=classique]) .book .top .hj .ar{color:var(--arc-or);font-size:min(16px,4.2cqw)}
 html:not([data-decor=classique]) .book .top .hj .fr{color:var(--arc-doux);font-size:min(13px,3.4cqw)}
 html:not([data-decor=classique]) .book .top .evs{margin:1px auto 0;max-width:100%}
@@ -2174,6 +2174,10 @@ html[data-decor=classique][dir=rtl] .mawb{top:calc(100% - .4cqw)}
 #mawdlg .mwl span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 #mawdlg .mwo{margin:16px 0 4px;color:#123f35}
 #mawdlg .mwo b{font:700 15px/1.3 Spectral,Georgia,serif}
+#mawdlg .mwl small{flex:none;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.65);font:700 13px/1.3 Spectral,Georgia,serif}
+#mawdlg .mwj{display:block;margin:12px 0 4px;color:#8a6420;font:700 15px/1.3 Spectral,Georgia,serif;text-align:center}[dir=rtl] #mawdlg .mwj{font:700 18px/1.4 Amiri,serif}
+#mawdlg .mwc.un{padding:12px 10px;border:1.5px solid #c9961c;border-radius:16px;background:rgba(255,214,90,.25)}
+#mawdlg .mwc.un .mwl a{min-height:58px;background:var(--jau)!important;font-size:17px}
 #mawdlg .mwo>div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;margin-top:8px}
 #mawdlg .mwo a{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;color:#123f35;text-decoration:none;text-align:center;font:12px/1.2 Spectral,Georgia,serif}
 #mawdlg .mwo a span:last-child{max-width:100%;overflow-wrap:anywhere}
@@ -2181,23 +2185,30 @@ html[data-decor=classique][dir=rtl] .mawb{top:calc(100% - .4cqw)}
 </style>
 <div class="cdlg" id="mawdlg" role="dialog" aria-modal="true"><div class="cbox dbox"><div class="dtop"><b id="mawh"></b><button id="mawx">✕</button></div><div class="dlist" id="mawl"></div></div></div>
 <script>
-/* Les savants et leurs vidéos sont dans mawida.json : [{"nom":["fr","en","ar"],"lien":"https://www.youtube.com/@chaine","img":"img/savants/x.webp","videos":[{"theme":1,"sujet":"L'unicité d'Allah","titre":"…","lien":"https://www.youtube.com/watch?v=…"}]}]. "theme" : numéro du thème du jour (1 à 30, ordre de data.json) ; "sujet" n'est qu'un repère pour relire. Un savant sans vidéo pour le thème du jour n'apparaît que dans « Toutes les chaînes ». Liste vide : la rubrique reste cachée. */
+/* Les savants et leurs vidéos sont dans mawida.json : [{"nom":["fr","en","ar"],"lien":"https://www.youtube.com/@chaine","img":"img/savants/x.webp","videos":[{"theme":1,"sujet":"L'unicité d'Allah","titre":"…","lien":"https://www.youtube.com/watch?v=…","duree":185}]}]. "duree" : en secondes, 300 (5 minutes) au plus, une vidéo plus longue n'est pas montrée ; plusieurs vidéos pour un même thème se relaient d'un mois à l'autre ; "langue":"fr" : savant francophone, mis en avant quand l'application est en français. "theme" : numéro du thème du jour (1 à 30, ordre de data.json) ; "sujet" n'est qu'un repère pour relire. Un savant sans vidéo pour le thème du jour n'apparaît que dans « Toutes les chaînes ». Liste vide : la rubrique reste cachée. */
 (()=>{const $=i=>document.getElementById(i),A=window.__A;let M=[],day=0;
-const T={fr:{b:'Maw’ida',h:'Maw’ida du jour',x:'Fermer',s:'sourate',c:'Voir la chaîne',o:'Toutes les chaînes'},
-en:{b:'Maw’ida',h:'Maw’ida of the day',x:'Close',s:'Surah',c:'See the channel',o:'All the channels'},
-ar:{b:'موعظة',h:'موعظة اليوم',x:'إغلاق',s:'سورة',c:'زيارة القناة',o:'جميع القنوات'}};
+const T={fr:{b:'Maw’ida',h:'Maw’ida du jour',x:'Fermer',s:'sourate',c:'Voir la chaîne',o:'Toutes les chaînes',j:'À écouter aujourd’hui',a:'Autres vidéos courtes'},
+en:{b:'Maw’ida',h:'Maw’ida of the day',x:'Close',s:'Surah',c:'See the channel',o:'All the channels',j:'Listen today',a:'Other short videos'},
+ar:{b:'موعظة',h:'موعظة اليوم',x:'إغلاق',s:'سورة',c:'زيارة القناة',o:'جميع القنوات',j:'استمع اليوم',a:'مقاطع قصيرة أخرى'}};
 const u=()=>T[A.lang]||T.fr,li=()=>({fr:0,en:1,ar:2})[A.lang]||0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ini=n=>n.replace(/^(Dr|Cheikh|Sheikh|الدكتور|الشيخ)\s+/,'')[0];
 const a=(k,h,l)=>`<a class="${k}" href="${esc(h)}" target="_blank" rel="noopener">${l}</a>`;
 const pic=m=>`<span class="mwp" aria-hidden="true">${esc(ini(m.nom[li()]))}${m.img?`<img src="${esc(m.img)}" alt="" onerror="this.remove()">`:''}</span>`;
 window.__mawBtn=i=>M.length?`<button type="button" class="mawb" data-maw="${i}"><i></i><span>${u().b}</span></button>`:'';
+const MAX=300,mn=s=>s?`<small dir="ltr">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</small>`:'';
+const lien=v=>a('t',v.lien,`<i>▶</i><span dir="auto">${esc(v.titre)}</span>${mn(v.duree)}`);
+const carte=(m,l,k='mwc')=>`<div class="${k}"><h4>${pic(m)}<span class="mwn">${esc(m.nom[li()])}${a('c',m.lien,u().c)}</span></h4><div class="mwl">${l.map(lien).join('')}</div></div>`;
+// La vidéo du jour d'abord, puis une par savant. Le thème revient chaque mois : à chaque retour, on passe à la vidéo suivante
+function choix(th){const D=A.D.days;let n=0;for(let i=0;i<day;i++)if(D[i].th===th)n++;
+ const T=M.map(m=>({m,l:(m.videos||[]).filter(v=>v.theme===th&&v.duree<=MAX)})).filter(c=>c.l.length),tout=T.flatMap(c=>c.l.map(v=>({m:c.m,v}))),fr=tout.filter(c=>c.m.langue==='fr'),ar=tout.filter(c=>c.m.langue!=='fr');
+ if(!tout.length)return [];const P=A.lang==='fr'&&fr.length>1?fr:A.lang!=='fr'&&ar.length>1?ar:tout,un=P[n%P.length];
+ return [un,...T.map(c=>{const l=c.l.filter(v=>v!==un.v);return l.length&&{m:c.m,v:l[n%l.length]}}).filter(Boolean)]}
 function draw(){const D=A.D,o=D.days[day],t=D.texts[o.t],th=D.themes[o.th-1],x=u(),ar=A.lang==='ar',sn=ar?t.sn[0]:t.sn[1];
  $('mawh').textContent=x.h;$('mawx').setAttribute('aria-label',x.x);
- $('mawl').innerHTML=`<div class="mwt"><b>${esc(th[0])}</b><span>${ar?'':esc(th[li()+1])+' · '}${x.s} ${esc(sn)} ${t.s}:${esc(t.v)}</span></div>`+M.map(m=>{const v=(m.videos||[]).find(v=>v.theme===o.th);
-   return v?`<div class="mwc"><h4>${pic(m)}<span class="mwn">${esc(m.nom[li()])}${a('c',m.lien,x.c)}</span></h4><div class="mwl">${a('t',v.lien,`<i>▶</i><span dir="auto">${esc(v.titre)}</span>`)}</div></div>`:''}).join('')
+ $('mawl').innerHTML=`<div class="mwt"><b>${esc(th[0])}</b><span>${ar?'':esc(th[li()+1])+' · '}${x.s} ${esc(sn)} ${t.s}:${esc(t.v)}</span></div>`+choix(o.th).map((c,i)=>(i<2?`<b class="mwj">${i?x.a:x.j}</b>`:'')+carte(c.m,[c.v],i?'mwc':'mwc un')).join('')
   +`<div class="mwo"><b>${x.o}</b><div>${M.map(m=>a('o',m.lien,pic(m)+`<span>${esc(m.nom[li()])}</span>`)).join('')}</div></div>`+(window.__perso?__perso.savants():'');
- if(window.__perso)__perso.barre($('mawl'),'s',{local:ok=>M.map(m=>{const n=ok(m.nom.join(' ')),v=(m.videos||[]).filter(v=>ok(v.titre+' '+(v.sujet||''))).slice(0,3);return n||v.length?`<div class="mwc"><h4>${pic(m)}<span class="mwn">${esc(m.nom[li()])}${a('c',m.lien,x.c)}</span></h4><div class="mwl">${v.map(v=>a('t',v.lien,`<i>▶</i><span dir="auto">${esc(v.titre)}</span>`)).join('')}</div></div>`:''}).join('')})}
+ if(window.__perso)__perso.barre($('mawl'),'s',{local:ok=>M.map(m=>{const n=ok(m.nom.join(' ')),v=(m.videos||[]).filter(v=>v.duree<=MAX&&ok(v.titre+' '+(v.sujet||''))).slice(0,3);return n||v.length?carte(m,v):''}).join('')})}
 addEventListener('perso',()=>{if($('mawdlg').classList.contains('open')){const y=$('mawl').scrollTop;draw();$('mawl').scrollTop=y}});
 const close=()=>$('mawdlg').classList.remove('open');$('mawx').onclick=close;
 $('mawdlg').addEventListener('click',e=>{if(e.target===$('mawdlg'))close()});
@@ -4650,7 +4661,7 @@ header .ctl #bibb:active{transform:scale(.92)}
 #bibdlg#bibdlg .lgf button[aria-pressed=true]{background:var(--jau);border-color:#c9961c;color:var(--jat)}
 #bibdlg .lgf small{font-weight:400;font-size:12.5px}
 #bibdlg .bbx .pen{margin:0 0 16px;padding:12px 14px;border:1px solid #e3cf97;border-radius:12px;background:#fff8e1}
-#bibdlg .bbx .pen p{margin:0 0 .5em}
+#bibdlg .bbx .pen p{margin:0 0 .5em;white-space:pre-line}
 #bibdlg .bbx .pen .aya{font-family:'KFGQPC Hafs','Amiri Quran',Amiri,serif}
 #bibdlg .bbx .pen small{display:block;color:#7a5410;font-size:.74em;line-height:1.4}
 #bibdlg .bbl{display:flex;align-items:stretch;gap:6px;margin:8px 0}
@@ -4736,14 +4747,18 @@ html:not([data-decor=classique]) #bibdlg:not(.lit) #bibl{-webkit-mask:linear-gra
 <div class="cdlg" id="livdlg" role="dialog" aria-modal="true" aria-labelledby="livh"><div class="cbox dbox"><div class="dtop"><b id="livh"></b><button type="button" class="fret" id="livx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></button></div><div class="dlist" id="livl"></div></div></div>
 <script>
 /* Bibliothèque.
-   LIVRES : les livres fournis, dans www/livres/<id>.json : [{t:titre du chapitre, p:[paragraphes]}] ; un paragraphe « ## … » est un sous-titre. Deux livres sont en trois langues : les Quarante hadiths (t, a l'arabe, fr, en) et les Courtes pensées (t, q:[{a l'arabe, x:[fr,en], s:[source fr,en,ar]}]).
+   LIVRES : les livres fournis, dans www/livres/<id>.json : [{t:titre du chapitre, p:[paragraphes]}] ; un paragraphe « ## … » est un sous-titre. Cinq livres sont en trois langues : les Quarante hadiths (t, a l'arabe, fr, en) et les Courtes pensées, comme les trois livres d'obligations fwudu, fsalat et fzakat (t, q:[{a l'arabe, x:[fr,en], s:[source fr,en,ar]}]).
    Seulement des textes libres de droits (sources dans LISEZMOI.md) ou faits pour Misbah.
    VENTE : un livre protégé n'a que des liens vers ceux qui le vendent ; les guides officiels s'ouvrent sur leur site.
    Les livres ajoutés (PDF, EPUB, texte ou lien) restent sur l'appareil, dans IndexedDB « zgenda-biblio » : « livres » (fiche) et « fichiers » (contenu). La place de lecture est dans localStorage « zgenda-biblio ». */
 (()=>{const $=i=>document.getElementById(i),A=window.__A,li=()=>({fr:0,en:1,ar:2})[A.lang]||0,CLE='zgenda-biblio',MAX=150e6;
 /* r : rayon ; g : langues du texte (0 français, 1 anglais, 2 arabe) ; s : note affichée sous chaque chapitre */
 const RELU=['Texte écrit pour Misbah à partir du livre arabe, pas encore relu par une personne de science. En cas de doute, le texte arabe fait foi.','Text written for Misbah from the Arabic book, not yet reviewed by a person of knowledge. If in doubt, rely on the Arabic text.',''];
+const NFARD=['Selon l’école malikite ; les autres écoles comptent parfois autrement. Résumé fait pour Misbah à partir des livres cités, pas encore relu par une personne de science. Pour votre cas, demandez à un imam.','According to the Maliki school; other schools sometimes count differently. Summary made for Misbah from the books cited, not yet reviewed by a person of knowledge. For your own case, ask an imam.','على مذهب الإمام مالك، وقد تختلف المذاهب الأخرى في العد. ملخص أعد لمصباح من الكتب المذكورة، ولم يراجعه بعد أحد من أهل العلم. واسأل إماما عن حالتك.'];
 const LIVRES=[
+ {id:'fwudu',r:8,g:[0,1,2],c:'#1f4f86',a:'فرائض الوضوء',t:['Les obligations du woudou','The obligations of wudu','فرائض الوضوء'],n:['École malikite, d’après Ibn ‘Achir','Maliki school, after Ibn ‘Ashir','على مذهب الإمام مالك، من نظم ابن عاشر'],s:NFARD},
+ {id:'fsalat',r:8,g:[0,1,2],c:'#17694a',a:'فرائض الصلاة',t:['Les obligations de la prière (salat)','The obligations of the prayer (salat)','فرائض الصلاة'],n:['École malikite, d’après Ibn ‘Achir','Maliki school, after Ibn ‘Ashir','على مذهب الإمام مالك، من نظم ابن عاشر'],s:NFARD},
+ {id:'fzakat',r:8,g:[0,1,2],c:'#6a4a12',a:'فرائض الزكاة',t:['Les obligations de la zakat','The obligations of zakat','فرائض الزكاة'],n:['École malikite, d’après Ibn Jouzayy et Ibn ‘Achir','Maliki school, after Ibn Juzayy and Ibn ‘Ashir','على مذهب الإمام مالك، من ابن جزي وابن عاشر'],s:NFARD},
  {id:'sirafr',r:0,g:[0],c:'#17694a',a:'السيرة',t:['La vie du Prophète ﷺ','The Life of the Prophet ﷺ','السيرة النبوية بالفرنسية'],n:['D’après Ibn Hicham','After Ibn Hisham','عن سيرة ابن هشام'],s:RELU},
  {id:'siraen',r:0,g:[1],c:'#17694a',a:'السيرة',t:['La vie du Prophète ﷺ en anglais','The Life of the Prophet ﷺ','السيرة النبوية بالإنجليزية'],n:['D’après Ibn Hicham','After Ibn Hisham','عن سيرة ابن هشام'],s:RELU},
  {id:'sira',r:0,g:[2],c:'#17694a',a:'السيرة النبوية',t:['La Sîra d’Ibn Hicham (texte complet)','The Sira of Ibn Hisham (full text)','السيرة النبوية لابن هشام'],n:['Ibn Hicham','Ibn Hisham','ابن هشام'],s:['','','']},
@@ -4790,9 +4805,9 @@ const LIVRES=[
  {id:'montes',r:3,g:[1],c:'#7a2f2f',a:'منتسوري',t:['Le manuel de Maria Montessori','Dr. Montessori’s Own Handbook','دليل ماريا منتسوري'],n:['Maria Montessori (1914)','Maria Montessori (1914)','ماريا منتسوري'],s:['Livre de pédagogie de 1914, sans les images ni les pages sur la lecture de la musique.','A book on education from 1914, without the pictures or the pages on reading music.','كتاب في التربية من سنة 1914، دون الصور وصفحات قراءة الموسيقى.']},
  {id:'mawdud',r:3,g:[2],c:'#17694a',a:'تحفة المودود',t:['Le cadeau pour le nouveau-né (Touhfat al-mawdoud)','A Gift for the Newborn (Tuhfat al-Mawdud)','تحفة المودود بأحكام المولود'],n:['Ibn al-Qayyim','Ibn al-Qayyim','ابن القيم'],s:['','','لم يدرج الباب التاسع (الختان)، لأن فيه ما لا يؤخذ به طبيا اليوم.']},
  {id:'laftat',r:3,g:[2],c:'#5b3a7a',a:'لفتة الكبد',t:['Lettre d’un père à son fils (Laftat al-kabid)','A Father’s Letter to His Son (Laftat al-Kabid)','لفتة الكبد في نصيحة الولد'],n:['Ibn al-Jawzi','Ibn al-Jawzi','ابن الجوزي'],s:['','','']}];
-const RAYONS=[['La vie du Prophète ﷺ et les prophètes','The Prophet ﷺ and the prophets','السيرة وقصص الأنبياء'],['Lecture du Coran et tajwid','Reading the Quran and tajwid','قراءة القرآن والتجويد'],['Confiance en soi et personnalité','Confidence and character','الثقة بالنفس وبناء الشخصية'],['Éducation des enfants','Raising children','تربية الأولاد'],['Hadiths et invocations','Hadith and remembrance','الحديث والأذكار'],['Le cœur et la foi','Heart and faith','القلب والإيمان'],['Contes et sagesse','Tales and wisdom','قصص وحكم'],['École : maths, sciences, français','School: math, science, French','المدرسة: رياضيات وعلوم وفرنسية']],
+const RAYONS=[['La vie du Prophète ﷺ et les prophètes','The Prophet ﷺ and the prophets','السيرة وقصص الأنبياء'],['Lecture du Coran et tajwid','Reading the Quran and tajwid','قراءة القرآن والتجويد'],['Confiance en soi et personnalité','Confidence and character','الثقة بالنفس وبناء الشخصية'],['Éducation des enfants','Raising children','تربية الأولاد'],['Hadiths et invocations','Hadith and remembrance','الحديث والأذكار'],['Le cœur et la foi','Heart and faith','القلب والإيمان'],['Contes et sagesse','Tales and wisdom','قصص وحكم'],['École : maths, sciences, français','School: math, science, French','المدرسة: رياضيات وعلوم وفرنسية'],['Les obligations : woudou, prière, zakat','The obligations: wudu, prayer, zakat','الفرائض: الوضوء والصلاة والزكاة']],
 /* ordre d'affichage des rayons */
-ORDRE=[0,1,2,3,7,4,5,6];
+ORDRE=[8,0,1,2,3,7,4,5,6];
 /* r : rayon ; g : langues ; w : texte affiché (vt : à acheter, vg : guides officiels gratuits, vc : cours gratuits en vidéo, ec : sites pour l'école ; le rayon École suit les années du Québec) */
 const VENTE=[{r:2,g:[0,1,2],w:'vt',c:'#5b3a7a',a:'لا تحزن',t:['La Tahzan – Ne sois pas triste','La Tahzan – Don’t Be Sad','لا تحزن'],n:['Aïdh al-Qarni','Aaidh al-Qarni','عائض القرني'],
  l:[[['En français (livre)','In French (book)','بالفرنسية (كتاب)'],'https://www.librairie-sana.com/en/education-et-purification-de-l-ame-livre/3542-ne-sois-pas-triste-dapres-aidh-alquarni-9786035011471.html'],
@@ -5005,7 +5020,7 @@ async function lire(id,titre,src,f){const L=lu={id,src,som:false};$('bibdlg').cl
  for(const [i,k] of [['bibs','s'],['bibm','m'],['bibp','p'],['bibav','av'],['bibap','ap']])$(i).setAttribute('aria-label',w(k));$('bibl').scrollTop=0;$('bibl').innerHTML=`<p class="bba">${w('at')}</p>`;
  try{await f(L)}catch(e){if(lu===L)$('bibl').innerHTML=`<p class="bba">${w(L.err||'e7')}</p>`}}
 const pensee=(q,l)=>`<div class="pen"><p lang="ar"${q.a[0]==='﴿'?' class="aya"':''}>${esc(q.a)}</p>${l===2?'':`<p dir="auto">${esc(q.x[l])}</p>`}<small dir="auto">${esc(q.s[l])}</small></div>`;
-const adapte=(id,d,l)=>id==='nawawi'?d.map((c,i)=>({t:`${i+1}. ${c.t[l].replace(/^\d+\.\s*/,'')}`,a:c.a,p:l===2?[]:c[l===1?'en':'fr']})):id==='pensees'?d.map(c=>({t:c.t[l],h:`<h3${l===2?' lang="ar"':''}>${esc(c.t[l])}</h3>`+c.q.map(q=>pensee(q,l)).join('')})):d;
+const adapte=(id,d,l)=>id==='nawawi'?d.map((c,i)=>({t:`${i+1}. ${c.t[l].replace(/^\d+\.\s*/,'')}`,a:c.a,p:l===2?[]:c[l===1?'en':'fr']})):id==='pensees'||id.startsWith('f')&&d[0].q?d.map(c=>({t:c.t[l],h:`<h3${l===2?' lang="ar"':''}>${esc(c.t[l])}</h3>`+c.q.map(q=>pensee(q,l)).join('')})):d;
 const fourni=id=>{const b=LIVRES.find(b=>b.id===id),l=li();lire(id,b.t[l],b.s[l],async L=>{let d;try{const r=await fetch(`livres/${id}.json`);if(!r.ok)throw 0;d=await r.json()}catch(e){L.err='e9';throw e}pret(L,adapte(id,d,l))})};
 const mien=id=>{const m=miens.find(m=>m.id===id);if(m)lire(id,m.titre,'',async L=>{const buf=await tx('readonly',(l,f)=>f.get(id));if(!buf)throw new Error('absent');if(lu!==L)return;return m.type==='pdf'?litPdf(L,buf):m.type==='epub'?litEpub(L,buf):litTexte(L,buf)})};
 /* Les cours de l'école : une page à part (www/ecole), aussi ouvrable seule dans un navigateur */
