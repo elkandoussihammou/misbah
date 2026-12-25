@@ -340,6 +340,8 @@ html:not([data-nope]) body .book .body .txt.thm .ar:not(.hd){font-size:calc(clam
 </style>
 </head>
 <body>
+<script>/* Première ouverture : aucune donnée de Misbah sur l'appareil (lu avant que la page n'écrive quoi que ce soit) */
+try{if(!Object.keys(localStorage).some(k=>k.startsWith('zgenda')))localStorage.setItem('zgenda-ville','?')}catch(e){}</script>
 <script>try{if(localStorage.getItem('zgenda-base')!=='2026'){const sh=o=>{const r={};for(const k in o){const n=+k;r[isNaN(n)?k:n+365]=o[k]}return r};for(const key of ['zgenda-notes','zgenda-rappels']){const v=localStorage.getItem(key);if(v)localStorage.setItem(key,JSON.stringify(sh(JSON.parse(v))))}const p=localStorage.getItem('zgenda-page');if(p!==null)localStorage.setItem('zgenda-page',String(+p+365));localStorage.setItem('zgenda-base','2026')}}catch(e){}</script>
 <header>
   <h1 id="ttl">Misbah <small id="sub">1447 à 1452 de l'Hégire</small></h1>
@@ -642,7 +644,7 @@ function draw(){const u=L(),li=LX[__A.lang]||0,dial=$q('qdial');
  if(!pos){$q('qwhere').textContent='';$q('qdeg').textContent='';$q('qneedle').style.display='none';$q('qmsg').textContent=u.pick;$q('qmsg').className='qmsg';$q('qrose').style.transform='';dial.classList.remove('ok');return}
  const b=bearing(pos.lat,pos.lon);$q('qneedle').style.display='';
  $q('qneedle').setAttribute('transform',`rotate(${b})`);
- $q('qwhere').textContent=(pos.c!=null&&C[pos.c]?C[pos.c][li]:u.here)+' · '+u.km.replace('{k}',Math.round(dist(pos.lat,pos.lon)).toLocaleString(__A.LOC[__A.lang]));
+ $q('qwhere').textContent=(pos.c!=null&&C[pos.c]?C[pos.c][li]:pos.n||u.here)+' · '+u.km.replace('{k}',Math.round(dist(pos.lat,pos.lon)).toLocaleString(__A.LOC[__A.lang]));
  const cn=(CARD[__A.lang]||CARD.fr)[Math.round(b/45)%8];$q('qdeg').innerHTML=`${Math.round(b)}${u.deg} <small>${u.dir.replace('{c}',cn)}</small>`;
  const m=$q('qmsg');
  $q('qtop').style.display=sensor&&head!=null?'':'none';
@@ -994,7 +996,7 @@ document.addEventListener('click',e=>{if(items.length||notes.length||e.target.cl
 // Les autres sons de la page (récitation du Coran) s'arrêtent quand l'adhan commence
 const autres=new Set(),play0=HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play=function(){if(this!==au)autres.add(this);return play0.call(this)};
-const tais=()=>autres.forEach(a=>{if(!a.paused)a.pause();autres.delete(a)});
+const tais=()=>{if(window.__qrStop)__qrStop();autres.forEach(a=>{if(!a.paused)a.pause();autres.delete(a)})};
 
 // En mémoire plutôt que par adresse : Safari ne lit pas un son servi par la copie hors ligne
 const urls={};
@@ -1107,10 +1109,11 @@ const ADM='misbah';if(!S.adm){S.adm=1;S.ad=S.ad||ADM}
 // Le Fajr a son propre adhan (« الصلاة خير من النوم »), livré aussi. S.fj : ce fichier, un ajout de S.mu, '=' (comme les autres prières) ou '' (sans adhan)
 const FJM='misbah-fajr';if(S.fj==null)S.fj=S.ad?FJM:'';
 const adOf=j=>j===0&&S.fj!=='='?S.fj:S.ad,adAny=()=>S.p.some((v,j)=>j!==1&&v&&adOf(j));
+if(S.mm==null&&S.m!=='isna')S.mm=1; // méthode choisie à la main avant cette version
 const save=()=>{try{localStorage.setItem('zgenda-prieres',JSON.stringify(S))}catch(e){}};
 function place(){let p=null;try{p=JSON.parse(localStorage.getItem('zgenda-qibla')||'null')}catch(e){}
  if(!p||p.lat==null){const k=(window.__QC||[]).findIndex(c=>c[0].startsWith('Brossard'));p={lat:45.4501,lon:-73.4652,c:k<0?null:k}}
- let name='Brossard (Québec)';try{const c=window.__QC&&__QC[p.c];if(c)name=c[li()];else if(p.c==null)name=p.lat.toFixed(2)+', '+p.lon.toFixed(2)}catch(e){}
+ let name='Brossard (Québec)';try{const c=window.__QC&&__QC[p.c];if(c)name=c[li()];else if(p.n)name=p.n;else if(p.c==null)name=p.lat.toFixed(2)+', '+p.lon.toFixed(2)}catch(e){}
  return {lat:p.lat,lon:p.lon,name}}
 // calcul astronomique (méthode PrayTimes)
 const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI,fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
@@ -1126,6 +1129,10 @@ function times(date,pl,m){const y=date.getFullYear(),mo=date.getMonth()+1,dd=dat
  const fa=M[m][3],is=M[m][4];
  let r=[ang(fa,5,1),ang(.833,6,1),noon(12),asr(1,13),ang(.833,18),0];
  r[5]=typeof is==='string'?r[4]+(+is)/60:ang(is,18);
+ // Au nord (au-delà de 48°), l'été, le soleil ne descend pas assez pour l'angle du Fajr et de l'Icha : on prend alors une part de la nuit (angle / 60), règle courante
+ const nuit=24-(r[4]-r[1]),pf=fa/60*nuit,pi=is/60*nuit,haut=m!=='isna'&&Math.abs(lat)>48;
+ if(isNaN(r[0])||haut&&r[1]-r[0]>pf)r[0]=r[1]-pf;
+ if(typeof is!=='string'&&(isNaN(r[5])||haut&&r[5]-r[4]>pi))r[5]=r[4]+pi;
  const adj=tz-pl.lon/15;r=r.map(h=>h+adj);
  r[2]+=1/60; // Dhuhr : 1 min après le zénith
  if(m==='ma'){r[4]+=5/60}
@@ -1195,13 +1202,13 @@ function draw(){const box=$('cpr'),fj=FJ[L()];if(!box||!A.D)return;wrap.querySel
  let rows=I.on?`<span></span><span></span><span class="ph">${y.a}</span><span class="ph">${y.i}</span>`:'';t.forEach((p,j)=>{rows+=j===1?`<span></span><span class="rise">${n[j]}</span><span class="t rise">${hm(p)}</span>${qc(j)}`:`<input type="checkbox" data-j="${j}" ${S.p[j]?'checked':''} aria-label="${n[j]}"><span>${I.on?iqName(t,j):n[j]}</span><span class="t">${hm(p)}</span>${qc(j)}`});
  const opt=Object.keys(M).map(k=>`<option value="${k}" ${S.m===k?'selected':''}>${M[k][li()]}</option>`).join('');
  const adv=[0,5,10,15,20,30].map(v=>`<option value="${v}" ${S.adv==v?'selected':''}>${v?x.min.replace('{n}',v):x.at}</option>`).join('');
- box.innerHTML=`<h4>${x.h}</h4><div class="pc">${pl.name} · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}${iqJum(d)}</div>${I.on?`<div class="iqn" id="iqn"></div>${miss&&!iqFar()&&!hh.q?`<div class="iqs">${y.tp}${mq?`<br>${y.sm.replace('{m}',`<a href="${mq.u}" target="_blank" rel="noopener">${mq.n[li()]}</a>`)}`:''}</div>`:''}${hh.d&&(hh.q||iqHas())?`<div class="pc" style="text-align:center;margin:2px 0 0">${hh.m?esc(hh.m)+' · ':''}${(hh.q?y.ur:y.up).replace('{d}',iqDate(hh.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><div class="po"><span>${x.adv}</span><select id="padv">${adv}</select><span>${x.m}</span><select id="pmeth">${opt}</select><button id="pbtn" class="${S.on?'off':''}">${S.on?x.off:x.on}</button></div><div class="ad"><b>${fj.h}</b><select id="pfjh" aria-label="${fj.h}">${[[FJM,fj.b],['=',fj.s],['',x.none],...S.mu.map(a=>[a.p,a.n])].map(o=>`<option value="${o[0]}" ${S.fj===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select><button id="pfjt">${x.test}</button><button id="pfjd">${x.del}</button><button class="add big" id="pfja">${fj.a}</button></div><div class="ad"><b>${x.ad} – ${fj.o}</b><button class="add big" id="padd">${x.add}</button><select id="padh"><option value="${ADM}" ${S.ad===ADM?'selected':''}>${PA[L()].b}</option><option value="" ${S.ad?'':'selected'}>${x.none}</option>${S.mu.map(a=>`<option value="${a.p}" ${S.ad===a.p?'selected':''}>${esc(a.n)}</option>`).join('')}</select><button id="ptest">${x.test}</button><button id="pdel">${x.del}</button><input type="file" id="pfile" accept="audio/*" hidden><button class="add big" id="pess">${PA[L()].t}</button></div><div class="pweb" id="pweb"></div><div class="pm" id="pmsg">${S.on?x.set:(NAT?'':x.web)}</div><div class="pm" id="pchk"></div>`;
- wireAd();alState();CAP.panneau($('pweb'));if(I.on)iqLine(t);$('iqb').onclick=()=>{iqv=true;draw()};
+ box.innerHTML=`<h4>${x.h}</h4><div class="pc"><button type="button" id="pvil">📍 ${/[^\d.,\s-]/.test(pl.name)?esc(pl.name):{fr:'Ma position',en:'My location',ar:'موقعي'}[L()]}</button> · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}${iqJum(d)}</div>${I.on?`<div class="iqn" id="iqn"></div>${miss&&!iqFar()&&!hh.q?`<div class="iqs">${y.tp}${mq?`<br>${y.sm.replace('{m}',`<a href="${mq.u}" target="_blank" rel="noopener">${mq.n[li()]}</a>`)}`:''}</div>`:''}${hh.d&&(hh.q||iqHas())?`<div class="pc" style="text-align:center;margin:2px 0 0">${hh.m?esc(hh.m)+' · ':''}${(hh.q?y.ur:y.up).replace('{d}',iqDate(hh.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><div class="po"><span>${x.adv}</span><select id="padv">${adv}</select><span>${x.m}</span><select id="pmeth">${opt}</select><button id="pbtn" class="${S.on?'off':''}">${S.on?x.off:x.on}</button></div><div class="ad"><b>${fj.h}</b><select id="pfjh" aria-label="${fj.h}">${[[FJM,fj.b],['=',fj.s],['',x.none],...S.mu.map(a=>[a.p,a.n])].map(o=>`<option value="${o[0]}" ${S.fj===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select><button id="pfjt">${x.test}</button><button id="pfjd">${x.del}</button><button class="add big" id="pfja">${fj.a}</button></div><div class="ad"><b>${x.ad} – ${fj.o}</b><button class="add big" id="padd">${x.add}</button><select id="padh"><option value="${ADM}" ${S.ad===ADM?'selected':''}>${PA[L()].b}</option><option value="" ${S.ad?'':'selected'}>${x.none}</option>${S.mu.map(a=>`<option value="${a.p}" ${S.ad===a.p?'selected':''}>${esc(a.n)}</option>`).join('')}</select><button id="ptest">${x.test}</button><button id="pdel">${x.del}</button><input type="file" id="pfile" accept="audio/*" hidden><button class="add big" id="pess">${PA[L()].t}</button></div><div class="pweb" id="pweb"></div><div class="pm" id="pmsg">${S.on?x.set:(NAT?'':x.web)}</div><div class="pm" id="pchk"></div>`;
+ wireAd();alState();CAP.panneau($('pweb'));if(I.on)iqLine(t);$('iqb').onclick=()=>{iqv=true;draw()};$('pvil').onclick=()=>window.__ville&&__ville();
  box.querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{const j=b.dataset.qe;iqv=true;draw();const s=box.querySelector(`[data-qt="${j}"]`);
   if(!s.value&&!iqFar()){s.value='d';s.onchange()}else (box.querySelector(`[data-qv="${j}"]`)||s).focus()});$('pqib').onclick=()=>$('qb').click();
  box.querySelectorAll('input[data-j]').forEach(c=>c.onchange=()=>{S.p[+c.dataset.j]=c.checked?1:0;save();alState();if(S.on&&NAT)arm()});
  $('padv').onchange=e=>{S.adv=+e.target.value;save();alState();if(S.on&&NAT)arm()};
- $('pmeth').onchange=e=>{S.m=e.target.value;save();draw();if(S.on&&NAT)arm()};
+ $('pmeth').onchange=e=>{S.m=e.target.value;S.mm=1;save();draw();if(S.on&&NAT)arm()};
  $('pbtn').onclick=async()=>{if(S.on){S.on=false;save();if(NAT)cancelAll();draw();return}
   if(!NAT){$('pmsg').textContent=x.web;return}
   if(await arm()){S.on=true;save();draw()}else denied($('pmsg'))}}
@@ -1220,7 +1227,10 @@ const mv=k=>{const d=new Date(selDay());d.setDate(d.getDate()+k);pd=d;draw()};
 $('pprev').onclick=()=>mv(document.documentElement.dir==='rtl'?1:-1);$('pnext').onclick=()=>mv(document.documentElement.dir==='rtl'?-1:1);
 $('ptoday').onclick=()=>{pd=null;draw()};
 const open=()=>{pd=null;iqv=false;lbl();wrap.classList.add('open');draw()},close=()=>{wrap.classList.remove('open');try{AD0('stop').catch(()=>{})}catch(e){}};
-window.__lieu=place;window.__iqOpen=()=>{open();iqv=true;draw()};window.__iqOn=()=>I.on;
+window.__lieu=place;
+// Ville choisie dans « Où êtes-vous ? » : la méthode de calcul suit le pays, sauf si la personne l'a choisie elle-même (S.mm)
+window.__prVille=k=>{if(!S.mm&&M[k]){S.m=k;S.mm=0}save();draw();if(S.on&&NAT)arm()};window.__prHeures=()=>{const n=N[L()];return times(new Date(),place(),S.m).map((t,j)=>[n[j],hm(t)]).filter((x,j)=>j!==1)};
+window.__iqOpen=()=>{open();iqv=true;draw()};window.__iqOn=()=>I.on;
 hb.onclick=open;$('pclose').onclick=close;wrap.addEventListener('click',e=>{if(e.target===wrap)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('open'))close()});
 if(S.on&&NAT)setTimeout(arm,3000); // prolonge les alertes à chaque ouverture
@@ -1264,10 +1274,12 @@ window.__prayTimes=times;
 <div class="qtxt" id="qtxt"></div>
 <div hidden><button id="qplay">▶</button><button id="qx">✕</button></div>
 <div class="qpb" id="qpb"><button id="qpbr" type="button"></button><button id="qpbv" type="button"></button><button id="qpbg" type="button">⚙️</button><button id="qpbs" type="button" aria-label="■">■</button></div>
-<div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfp" type="button">‹</button><button id="tfn" type="button">›</button></div><button id="tfx" type="button" aria-label="✕">✕</button><div class="tfw" id="tfw"><div class="tfo"><div><button id="tfpl" type="button"></button><button id="tfvo" type="button"></button><button id="qrbt" type="button"></button><button id="tfbm" type="button"></button></div>
-<div><button id="qminus" type="button">A−</button><span id="qfsv"></span><button id="qplus" type="button">A+</button><button id="qcol" type="button" class="on"></button><button id="qlg" type="button"></button><button id="qbmb" type="button" hidden></button></div>
+<div class="mwb" id="mwb" role="group"><button id="mwp" type="button">‹</button><button id="mwl" type="button"></button><button id="mwn" type="button">›</button><button id="mwx" type="button">✕</button></div>
+<div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfp" type="button">‹</button><button id="tfn" type="button">›</button></div><button id="tfx" type="button" aria-label="✕">✕</button><div class="tfw" id="tfw"><div class="tfo"><div><button id="tfpl" type="button"></button><button id="tfmm" type="button"></button><button id="tfvo" type="button"></button></div>
+<div><button id="qrbt" type="button"></button><button id="tfbm" type="button"></button><button id="qbmb" type="button" hidden></button></div>
+<div><button id="qminus" type="button">A−</button><span id="qfsv"></span><button id="qplus" type="button">A+</button><button id="qcol" type="button" class="on"></button><button id="qlg" type="button"></button></div>
 <div class="tfq" id="qrep" hidden><div><span id="qrl1"></span><select id="qrfa"></select><span id="qrl2"></span><select id="qrfb"></select></div><div><span id="qrl3"></span><select id="qrv"></select><span id="qrl4"></span><select id="qrp"></select></div></div>
-<div class="qleg" id="qleg"></div><div class="qsrc">Texte et police Hafs : Complexe du roi Fahd (KFGQPC, qurancomplex.gov.sa) via fawazahmed0/quran-api · Tajwid : cpfair/quran-tajweed (CC BY 4.0), couleurs adaptées, râ emphatique calculé par Misbah · Police Warsh : Amiri Quran (OFL) · Tafsir Ibn Kathir (arabe, domaine public) via spa5k/tafsir_api · Texte Warsh : Complexe du roi Fahd (qurancomplex.gov.sa, v8) via fawazahmed0/quran-api · Récitations : everyayah.com<span id="trsrc"></span></div>
+<div class="qleg" id="qleg"></div><div class="qsrc">Texte et police Hafs : Complexe du roi Fahd (KFGQPC, qurancomplex.gov.sa) via fawazahmed0/quran-api · Tajwid : cpfair/quran-tajweed (CC BY 4.0), couleurs adaptées, râ emphatique calculé par Misbah · Police Warsh : Amiri Quran (OFL) · Tafsir Ibn Kathir (arabe, domaine public) via spa5k/tafsir_api · Texte Warsh : Complexe du roi Fahd (qurancomplex.gov.sa, v8) via fawazahmed0/quran-api · Récitations : everyayah.com · Mot par mot : voix d’Al-Husary, repères de github.com/muslimappuz/quran-word-timings (CC BY 4.0), regroupés selon notre texte<span id="trsrc"></span></div>
 <div class="qdv"><button id="qdef" type="button"></button><span id="qdvl"></span><button id="qdvm" type="button">−</button><b id="qdvv"></b><button id="qdvp" type="button">+</button></div>
 <div class="tfs2"><button id="qprev" type="button"></button><button id="qnext" type="button"></button></div>
 <div><span class="tfrw" id="tfrw" role="group"><button type="button" data-rw="hafs"></button><button type="button" data-rw="warsh"></button></span><button id="qret2" type="button"></button></div></div>
@@ -1529,7 +1541,7 @@ const TF={};let ts=0,ty=0,tfK=false;
 const tfPage=()=>{if(!$('tfs').hidden){$('tfx').click();return}const v=vTop();if(v)tafsir(v.s,v.y)};
 const HR={fr:['Hafs','Warch','Au signet','Retour','Boutons du Coran','Répéter','Couleurs','Légende','‹ Sourate précédente','Sourate suivante ›','Signet'],en:['Hafs','Warsh','Bookmark','Back','Quran buttons','Repeat','Colours','Key','‹ Previous surah','Next surah ›','Mark here'],ar:['حفص','ورش','للعلامة','رجوع','أزرار القرآن','تكرار','الألوان','المفتاح','السورة السابقة','السورة التالية','علامة']};
 function tfLab(){const x=HR[L()];$('tfrw').querySelectorAll('button').forEach((b,i)=>{b.textContent=x[i];const o=(b.dataset.rw==='warsh')===RW();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
- tfBt('qbmb','📍',x[2]);tfBt('tfbm','🔖',x[10]);tfBt('qret2','🏠',x[3]);$('qret').setAttribute('aria-label',x[3]);$('qprev').textContent=x[8];$('qnext').textContent=x[9];$('qpbg').setAttribute('aria-label',x[4]);tfBt('qrbt','🔁',x[5]);tfBt('qcol','🎨',x[6]);tfBt('qlg','?',x[7]);fsv()}
+ tfBt('qbmb','📍',x[2]);tfBt('tfbm','🔖',x[10]);tfBt('qret2','🏠',x[3]);$('qret').setAttribute('aria-label',x[3]);$('qprev').textContent=x[8];$('qnext').textContent=x[9];$('qpbg').setAttribute('aria-label',x[4]);tfBt('qrbt','🔁',x[5]);tfBt('qcol','🎨',x[6]);tfBt('qlg','?',x[7]);fsv();if(RW())mwOff();mwLab()}
 async function tafsir(sur,y){const same=ts===sur&&ty===y;ts=sur;ty=y;const x=u(),sh=$('tfs'),b=$('tfb');sh.hidden=false;
  const hl=()=>{UN('hl');const e=SP(sur,y)[0];e&&e.classList.add('hl')};if(LV()){cur=sur;bookSee(sur,y,hl)}else{UN('hl');if(sur===cur)hl()}
  const tb=st.tt||(L()==='ar'?'tf':'tr'),tr=tb==='tr',at=()=>ts===sur&&ty===y&&tb===(st.tt||(L()==='ar'?'tf':'tr'));
@@ -1622,6 +1634,54 @@ $('qplay').onclick=()=>{if(QA&&!QA.nat&&qPz){qTog();return}if(QA&&QA.paused&&QA.
  QA.onerror=()=>{qstop();qerr()};$('qplay').textContent='■';$('qplay').classList.add('on');qnext()};
 $('qx').addEventListener('click',qstop);$('qsel').addEventListener('change',()=>{qstop();if(!$('qrep').hidden){$('qrfa').value=1;$('qrfb').value=999;repFill()}});['qprev','qnext'].forEach(id=>$(id).addEventListener('click',()=>{qstop();if(!$('qrep').hidden){$('qrfa').value=1;$('qrfb').value=999;repFill()}}));
 $('qcol').addEventListener('contextmenu',e=>e.preventDefault());
+// --- Mot par mot (Hafs seulement) : toucher un mot le fait entendre et le surligne ; ▶ lit le verset un mot après l'autre.
+// Voix d'Al-Husary, lente et posée, quel que soit le lecteur choisi. quran-mots.json donne le début et la fin de chaque mot (outils/coran-mots).
+const MWT={fr:['Mot par mot','Verset','Touchez un mot pour l’entendre. ▶ lit le verset, un mot après l’autre.','Verset précédent','Verset suivant','Quitter le mot par mot'],en:['Word by word','Verse','Tap a word to hear it. ▶ reads the verse, one word after another.','Previous verse','Next verse','Leave word by word'],ar:['كلمة كلمة','الآية','اضغط على كلمة لسماعها. ▶ يقرأ الآية كلمة بعد كلمة.','الآية السابقة','الآية التالية','إنهاء كلمة كلمة']};
+const MW_BL=450; // silence entre deux mots (ms)
+let MD=null,mwC=null,mwA=null,mwT=0,mwN=0,mwAll=false,mw=null;const mwB=new Map();
+const mwIn=()=>$('qrdlg').classList.contains('mw');
+// mots d'un verset : place dans le texte (a à b) et temps dans l'enregistrement (d à f, en secondes)
+function mwOf(s,y){const l=MD.v[s-1][y],o=[];let a=0,t=0;Q.v[s-1][y][0].split(' ').forEach((m,i)=>{const d=t+l[2*i],f=d+l[2*i+1],p=o[o.length-1],b=a+m.length;t=f;if(p&&p.d===d/100&&p.f===f/100)p.b=b;else o.push({a,b,d:d/100,f:f/100});a=b+1});return o}
+function mwRc(sp,w){const R=document.createRange(),t=document.createTreeWalker(sp,4);let n,p=0,k=false;while(n=t.nextNode()){if(!k&&w.a<p+n.length){R.setStart(n,w.a-p);k=true}if(k&&w.b<=p+n.length){R.setEnd(n,w.b-p);break}p+=n.length}return [...R.getClientRects()].filter(r=>r.width>1)}
+const mwClr=()=>document.querySelectorAll('#qrdlg .mot').forEach(e=>e.remove());
+function mwDraw(go){mwClr();if(!mw||mw.i<0)return;const sp=SP(mw.s,mw.y)[0],g=sp&&sp.closest('.pg');if(!g)return;const rs=mwRc(sp,mwOf(mw.s,mw.y)[mw.i]);if(!rs.length)return;const o=g.getBoundingClientRect(),L0=[];
+ // un rectangle par ligne : les lettres colorées du tajwid en donnent plusieurs
+ rs.forEach(r=>{const q=L0.find(q=>Math.abs(q.t-r.top)<r.height/2);if(q){q.l=Math.min(q.l,r.left);q.r=Math.max(q.r,r.right);q.t=Math.min(q.t,r.top);q.b=Math.max(q.b,r.bottom)}else L0.push({l:r.left,r:r.right,t:r.top,b:r.bottom})});
+ L0.forEach(q=>{const e=document.createElement('i'),h=(q.b-q.t)*.1;e.className='mot';e.style.cssText=`left:${q.l-o.left-2}px;top:${q.t-o.top+h}px;width:${q.r-q.l+4}px;height:${q.b-q.t-2*h}px`;g.append(e)});
+ const t=sp.closest('.qtxt'),c=t.getBoundingClientRect(),a=L0[0].t,b=L0[0].b;if(go&&(a<c.top+4||b>c.bottom-100))t.scrollTo({top:t.scrollTop+a-c.top-c.height*.35,behavior:'smooth'})}
+function mwLab(){const x=MWT[L()];tfBt('tfmm','👆',x[0]);$('tfmm').hidden=RW();$('mwl').textContent=(mwAll?'⏸ ':'▶ ')+x[1]+(mw?' '+(L()==='ar'?AN(mw.y+1):mw.y+1):'');$('mwp').setAttribute('aria-label',x[3]);$('mwn').setAttribute('aria-label',x[4]);$('mwx').setAttribute('aria-label',x[5]);$('mwb').setAttribute('aria-label',x[0])}
+function mwHush(){mwN++;mwAll=false;clearTimeout(mwT);if(mwA){const {n,g}=mwA,t=mwC.currentTime;mwA=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03);n.stop(t+.04)}mwLab()}
+function mwOff(){if(!mwIn())return;mwHush();mw=null;mwClr();mwB.clear();if(mwC){mwC.close().catch(()=>{});mwC=null}$('qrdlg').classList.remove('mw')}
+// L'enregistrement du verset, décodé, et ses mots. Les repères sont ajustés au son : la coupe glisse vers le creux le plus proche,
+// et les silences avant et après le mot sont retirés.
+async function mwSrc(s,y){const k=s+':'+y;if(mwB.has(k))return mwB.get(k);
+ const r=await fetch('https://everyayah.com/data/'+MD.rec+'/'+String(s).padStart(3,'0')+String(y+1).padStart(3,'0')+'.mp3');if(!r.ok)throw 0;const B=await mwC.decodeAudioData(await r.arrayBuffer());
+ const x=B.getChannelData(0),h=Math.round(B.sampleRate/100),N=Math.floor(x.length/h),E=new Float32Array(N);for(let i=0;i<N;i++){let e=0;for(let j=i*h,z=j+h;j<z;j+=2)e+=x[j]*x[j];E[i]=10*Math.log10(e/h*2+1e-9)}
+ const top=Float32Array.from(E).sort()[Math.floor(N*.9)]||0,sil=top-30,W=mwOf(s,y).map(w=>({a:Math.min(N-2,Math.round(w.d*100)),z:Math.min(N,Math.round(w.f*100))}));
+ const lis=i=>((E[i-1]??E[i])+E[i]+(E[i+1]??E[i]))/3,creux=i=>{let b=i;for(let j=Math.max(1,i-7);j<=Math.min(N-2,i+7);j++)if(lis(j)<lis(b))b=j;return lis(b)<lis(i)-3?b:i};
+ for(let i=1;i<W.length;i++){const p=W[i-1],q=W[i];if(q.a-p.z<0||q.a-p.z>15)continue;const c=creux(Math.min(N-2,Math.round((p.z+q.a)/2)));if(c-p.a>15&&q.z-c>15)p.z=q.a=c}
+ W.forEach(w=>{let a=w.a,z=w.z;while(a<z&&E[a]<sil)a++;while(z>a&&E[z-1]<sil)z--;if(z-a>10){w.a=Math.max(w.a,a-5);w.z=Math.min(w.z,z+12)}});
+ const o={B,W};mwB.set(k,o);if(mwB.size>2)mwB.delete(mwB.keys().next().value);return o}
+async function mwPlay(s,y,i,all){mwHush();const o=document.getElementById('toast');o&&o.classList.remove('on');const n=mwN,l=mwOf(s,y).length;mw={s,y,i};mwAll=!!all;mwLab();mwDraw(true);
+ try{if(!mwC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}mwC=new (window.AudioContext||window.webkitAudioContext)()}const C=mwC;if(C.state!=='running')C.resume().catch(()=>{});
+  const {B,W}=await mwSrc(s,y);if(n!==mwN)return;const w=W[i],d=(w.z-w.a)/100,q=C.createBufferSource(),g=C.createGain(),t=C.currentTime+.02;q.buffer=B;q.connect(g).connect(C.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.012);g.gain.setValueAtTime(1,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);q.start(t,w.a/100,d+.02);mwA={n:q,g};
+  q.onended=()=>{if(n!==mwN)return;mwA=null;if(mwAll&&i+1<l)mwT=setTimeout(()=>n===mwN&&mwPlay(s,y,i+1,true),MW_BL);else if(mwAll){mwAll=false;mwLab()}}}
+ catch(e){if(n!==mwN)return;mwHush();qerr()}}
+// va à un verset, dans la version ouverte, et le lit
+function mwGo(s,y){if(y<0){if(s<2)return;s--;y=Q.v[s-1].length-1}else if(y>=Q.v[s-1].length){if(s>113)return;s++;y=0}mwHush();const f=()=>mwIn()&&mwPlay(s,y,0,true);
+ if(LV())bookSee(s,y,f);else if(cur!==s){show(s);f()}else f()}
+const mwAt=()=>mw&&(LV()||mw.s===cur)&&SP(mw.s,mw.y).length?mw:vTop();
+$('tfmm').onclick=async()=>{if(!Q||RW())return;qstop();dRun=false;dSync();const s=ts,y=ty;if(!MD)try{const r=await fetch('quran-mots.json');MD=await r.json()}catch(e){window.__toast&&__toast(u().err);return}
+ $('tfx').click();$('qrdlg').classList.add('mw');mw={s,y,i:-1};mwLab();window.__toast&&__toast('👆 '+MWT[L()][2])};
+$('mwl').onclick=()=>{if(mwAll){mwHush();return}const v=mwAt();if(!v)return;const k=v===mw&&mw.i>0&&mw.i<mwOf(v.s,v.y).length-1?mw.i:0;mwPlay(v.s,v.y,k,true)};
+$('mwn').onclick=()=>{const v=mwAt();if(v)mwGo(v.s,v.y+(v===mw?1:0))};$('mwp').onclick=()=>{const v=mwAt();if(v)mwGo(v.s,v.y-1)};$('mwx').onclick=mwOff;
+[$('qtxt'),bk].forEach(e=>e.addEventListener('click',ev=>{if(!mwIn()||performance.now()-bNo<350||bT||bBusy)return;const sp=ev.target.closest('span[data-y]');if(!sp){if(mwAll&&!ev.target.closest('button,a')){ev.stopPropagation();ev.preventDefault();mwHush()}return}
+ ev.stopPropagation();ev.preventDefault();$('tfs').hidden=true;UN('hl');const s=+sp.dataset.s||cur,y=+sp.dataset.y;if(sp.classList.contains('an')){mwPlay(s,y,0,true);return}
+ let k=0,m=1e9;mwOf(s,y).forEach((w,i)=>mwRc(sp,w).forEach(r=>{const d=Math.hypot(Math.max(r.left-ev.clientX,0,ev.clientX-r.right),Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom)*3);if(d<m){m=d;k=i}}));mwPlay(s,y,k,false)},true));
+['qx','tfpl','qplay'].forEach(i=>$(i).addEventListener('click',mwOff));window.__qrStop=()=>{mwOff();qstop()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mwIn())mwHush()});
+const mwRe=()=>{if(mwIn())setTimeout(()=>mwDraw(),260)};['qplus','qminus'].forEach(i=>$(i).addEventListener('click',mwRe));addEventListener('resize',mwRe);
 let sy=0,wT=0;const yKeep=()=>{if(!LV()&&$('qrdlg').classList.contains('open')){st.y=$('qtxt').scrollTop;rdKeep();save()}};
 $('qtxt').addEventListener('scroll',()=>{const n=performance.now();if(!dMov||n-wT>400){wT=n;where();mkSt()}clearTimeout(sy);sy=setTimeout(yKeep,300)});
 // --- Version « Défilé » : le texte monte tout seul, doucement. Réglage zgenda-defile : v = vitesse (1 à 10), on = démarre à l'ouverture. ---
@@ -3420,7 +3480,7 @@ html body #qrdlg#qrdlg .tfs button:focus-visible{outline:2px solid #fff;outline-
 /* éteint ou non choisi : brun, comme les langues du panneau de l'accueil */
 html body #qrdlg#qrdlg .tfs :is(.tfrw button,.tft2 button,#qcol):not(.on){background:rgba(0,0,0,.28);color:#ffe9ae;border-color:#b98a2a}
 html body #qrdlg#qrdlg .tfs :is(#qrbt,#tfbm).on{box-shadow:inset 0 0 0 2.5px #7a4300}
-html body #qrdlg#qrdlg .tfs #tfvo{flex-grow:2.1}
+html body #qrdlg#qrdlg .tfs #tfvo{flex-grow:1.5}html body #qrdlg#qrdlg .tfs #tfmm{flex-grow:1.2}
 html body #qrdlg#qrdlg .tfs :is(#qminus,#qplus,#qdvm,#qdvp){font-size:18px}html body #qrdlg#qrdlg .tfs :is(#qminus,#qplus){flex-grow:.62}@media(max-width:345px){html body #qrdlg#qrdlg .tfs button{padding:0 1px}.tfo .tfrw,.tfo>div,.tft2.tft2{gap:4px}}
 html body #qrdlg#qrdlg .tfh button{flex:none;width:44px;height:32px;font-size:20px}
 html body #qrdlg#qrdlg .tfs #tfx{position:absolute;top:-15px;right:-3px;width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid #d9ad45;background:var(--zc);color:#ffe9ae;font:700 16px/1 Spectral,Georgia,serif}#tfx::after{content:"";position:absolute;inset:-8px -6px -2px}
@@ -3438,9 +3498,12 @@ html body #qrdlg#qrdlg .tft2 button{height:34px;padding:0 6px}html body #qrdlg#q
 /* les messages passent au-dessus des boutons du bas */
 body:has(#qrdlg.open) .toast{bottom:190px;pointer-events:none}body:has(#qrdlg.open #tfs:not([hidden])) .toast{bottom:auto;top:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 100px)}
 /* lecteur : panneau d'une ayah, et petite barre pendant la pause */
-.qpb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + var(--rh) + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:16px;background:var(--zc);border:1.5px solid #d9ad45;box-shadow:0 6px 18px rgba(0,0,0,.5);pointer-events:auto}
-.qpb button{flex:none;height:42px;min-height:42px;min-width:42px;padding:0 11px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 15px Amiri,Spectral,serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qpb #qpbv{flex:0 1 auto;min-width:0}
+.qpb,.mwb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + var(--rh) + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:16px;background:var(--zc);border:1.5px solid #d9ad45;box-shadow:0 6px 18px rgba(0,0,0,.5);pointer-events:auto}
+:is(.qpb,.mwb) button{flex:none;height:42px;min-height:42px;min-width:42px;padding:0 11px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 15px Amiri,Spectral,serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qpb #qpbv{flex:0 1 auto;min-width:0}
 #qrdlg.pz:not(:has(#tfs:not([hidden]))):not(:has(#qpick.open)) .qpb{display:flex}
+/* mot par mot : la barre, et le mot entendu, surligné sans toucher au texte */
+#qrdlg.mw:not(.cov):not(:has(#tfs:not([hidden]))):not(:has(#qpick.open)) .mwb{display:flex;direction:ltr}.mwb #mwl{min-width:128px}
+#qrdlg .mot{position:absolute;pointer-events:none;border-radius:8px;background:#ffd84d;mix-blend-mode:multiply;box-shadow:0 0 0 1.5px #c9961c}
 html body #qrdlg#qrdlg #qpick #qrq{all:unset;box-sizing:border-box;flex:1;min-width:0;height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #c9961c;background:#fffdf5;color:#3b2a08;font:600 16px Spectral,Amiri,serif}.rdn{margin:10px 8px;text-align:center;font:600 15px/1.4 Spectral,Amiri,serif;color:#5a3c06}
 html body #qrdlg#qrdlg:not(.livre) #qtxt{margin-bottom:max(7.5vw,36px)}
 html[data-decor=zellige] body #qrdlg#qrdlg:not(.livre) #qtxt{margin-bottom:19vw}
@@ -4997,7 +5060,7 @@ body:has(:is(#pdlg,#cdlg,#qdlg,#ddlg,#achdlg,#setdlg,#depm,#mawdlg,#divdlg,#notd
 </style>
 <script>
 /* Bouton Retour du téléphone (MainActivity) : comme la flèche de la page ouverte, un niveau à la fois. Rend false s'il n'y a rien à fermer. */
-window.__retour=()=>{const $=i=>document.getElementById(i),ouv=i=>$(i)&&$(i).classList.contains('open'),esc=()=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})),ec=$('ecodlg');
+window.__retour=()=>{if(window.__villeFin&&__villeFin())return true;const $=i=>document.getElementById(i),ouv=i=>$(i)&&$(i).classList.contains('open'),esc=()=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})),ec=$('ecodlg');
  if(ec){try{ec.firstChild.contentDocument.getElementById('ret').click()}catch(e){ec.remove()}return true}
  for(const [d,x] of [['depm','dmx'],['shdlg','shx'],['livdlg','livx'],['perdlg','perx'],['bibdlg','bibx']])if(ouv(d)){$(x).click();return true}
  const D=()=>[...document.querySelectorAll('[role=dialog].open,#dpan.open')],n=D();if(!n.length)return false;
@@ -5006,6 +5069,72 @@ window.__retour=()=>{const $=i=>document.getElementById(i),ouv=i=>$(i)&&$(i).cla
 <button id="mais" type="button"></button>
 <script>(()=>{const b=document.getElementById('mais'),n=()=>b.setAttribute('aria-label',{fr:'Retour à l’accueil',en:'Back to home',ar:'العودة إلى الرئيسية'}[(window.__A&&__A.lang)||'fr']);
 b.append(document.querySelector('#qret svg').cloneNode(true));n();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lang button'))setTimeout(n,60)});b.onclick=()=>__accueil()})()</script>
+<style>
+#pvil{font:inherit;color:inherit;background:none;border:0;padding:6px 2px;margin:-6px 0;min-height:32px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#vildlg{position:fixed;inset:0;z-index:2147482000;display:none;overflow:auto;background:#123f35;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(calc(env(safe-area-inset-bottom,0px)*.5) + 20px);font:18px/1.45 Spectral,Georgia,serif}
+#vildlg.open{display:block}
+#vildlg[dir=rtl]{font:20px/1.7 Amiri,serif}
+#vildlg>div{max-width:440px;margin:auto;text-align:center}
+#vildlg img{width:84px;height:84px;object-fit:contain}
+#vildlg h2{margin:6px 0 4px;font-size:1.5em;color:#ffe07a}
+#vildlg p{margin:6px 0 14px}
+#vildlg button{display:block;width:100%;min-height:54px;margin:10px 0 0;padding:8px 16px;border:0;border-radius:16px;background:linear-gradient(#ffe07a,#f3bb35);color:#3b1c00;font:inherit;font-weight:700;cursor:pointer}
+#vildlg button small{display:block;font-weight:400;font-size:.82em}
+#vildlg button.non{background:none;color:#fff;font-weight:400;text-decoration:underline;text-underline-offset:4px}
+#vildlg .vou{margin:16px 0 6px}
+#vildlg input{width:100%;box-sizing:border-box;min-height:54px;padding:8px 16px;border:2px solid #f2c230;border-radius:16px;background:#fff;color:#123f35;font:inherit}
+#vildlg #vilr button{background:#fff6d8;text-align:start}
+#vildlg .vilh{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin:14px 0;padding:14px 18px;border-radius:16px;background:#fff6d8;color:#123f35;text-align:start;font-size:1.1em}
+#vildlg .vilh b{direction:ltr}
+#vildlg :is(button,input):focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<script>
+/* « Où êtes-vous ? » : la ville, écrite ou trouvée par la localisation, donne les heures de prière, la Qibla et la météo.
+   S'ouvre une seule fois, tant qu'aucune ville n'est choisie : à la toute première ouverture (zgenda-ville = '?'), ou quand l'horloge du téléphone n'est pas celle du Québec.
+   Une application déjà utilisée à Brossard ne demande donc rien. Ensuite : Prières, toucher le nom de la ville (__ville). */
+(()=>{const A=window.__A,$=i=>document.getElementById(i);if(!A||!window.__qSet||!window.__prVille)return;
+const T={fr:{h:'Où êtes-vous ?',p:'Pour afficher les bonnes heures de prière.',b:'Je suis à Brossard',g:'📍 Utiliser ma position',o:'ou écrivez votre ville',i:'Paris, Rabat, Dakar…',l:'Plus tard',x:'Fermer',s:'Recherche…',d:'Position refusée ou introuvable. Écrivez votre ville.',n:'Ville introuvable. Vérifiez l’orthographe, ou écrivez une grande ville proche.',w:'Pas d’Internet : écrivez une grande ville proche.',m:'Ma position',t:'Heures de prière aujourd’hui',ok:'C’est bon',c:'Changer de ville'},
+en:{h:'Where are you?',p:'To show the right prayer times.',b:'I am in Brossard',g:'📍 Use my location',o:'or type your city',i:'London, Cairo, Toronto…',l:'Later',x:'Close',s:'Searching…',d:'Location refused or not found. Type your city.',n:'City not found. Check the spelling, or type a large city nearby.',w:'No Internet: type a large city nearby.',m:'My location',t:'Prayer times today',ok:'Looks good',c:'Change city'},
+ar:{h:'أين أنت؟',p:'لعرض أوقات الصلاة الصحيحة.',b:'أنا في بروسار',g:'📍 استعمال موقعي',o:'أو اكتب مدينتك',i:'الرباط، القاهرة، باريس…',l:'لاحقًا',x:'إغلاق',s:'جارٍ البحث…',d:'الموقع مرفوض أو غير متاح. اكتب مدينتك.',n:'لم نجد المدينة. تحقق من الكتابة أو اكتب مدينة كبيرة قريبة.',w:'لا يوجد إنترنت: اكتب مدينة كبيرة قريبة.',m:'موقعي',t:'أوقات الصلاة اليوم',ok:'حسنًا',c:'تغيير المدينة'}};
+const x=()=>T[A.lang]||T.fr,li=()=>({fr:0,en:1,ar:2})[A.lang]||0,K='zgenda-ville',Q=window.__QC||[],esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const G=k=>{try{return localStorage.getItem(k)}catch(e){return null}},fini=()=>{try{localStorage.setItem(K,'1')}catch(e){}};
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})(),ICI=/^America\/(Toronto|Montreal)$/.test(TZ);
+const MAROC=/^Africa\/(Casablanca|El_Aaiun)$/,GOLFE=/^Asia\/(Riyadh|Dubai|Qatar|Kuwait|Bahrain|Muscat|Aden)$/;
+// Méthode de calcul : Maroc, Golfe, Amérique, et la Ligue islamique mondiale ailleurs
+const parFuseau=t=>MAROC.test(t)?'ma':GOLFE.test(t)?'uqa':/^America\//.test(t)?'isna':'mwl';
+const parPays=p=>({MA:'ma',EH:'ma',SA:'uqa',AE:'uqa',QA:'uqa',KW:'uqa',BH:'uqa',OM:'uqa',YE:'uqa',CA:'isna',US:'isna'})[p]||'mwl';
+const fuseau=c=>c[4]<-30?'isna':[...Array(11).keys()].some(k=>Q[k]===c)?'ma':/^(Dubaï|Médine)$/.test(c[0])?'uqa':'mwl';
+const plat=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/[-’']/g,' ').trim();
+const d=document.createElement('div');d.id='vildlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','vilt');document.body.append(d);
+let prem=false,num=0,att=0;
+const ferme=()=>{num++;clearTimeout(att);fini();d.classList.remove('open')};
+function choisir(p,m,nom){num++;clearTimeout(att);fini();window.__qSet(p);window.__prVille(m);const u=x();
+ d.innerHTML=`<div><h2 id="vilt">✓ ${esc(nom||window.__lieu().name)}</h2><p>${u.t}</p><div class="vilh">${window.__prHeures().map(([n,h])=>`<span>${n}</span><b>${h}</b>`).join('')}</div><button type="button" id="vilok">${u.ok}</button><button type="button" class="non" id="vilc">${u.c}</button></div>`;
+ $('vilok').onclick=ferme;$('vilc').onclick=()=>ouvre(prem);$('vilok').focus({preventScroll:true});d.scrollTop=0}
+async function cherche(v){const n=++num,u=x(),q=plat(v),r=$('vilr'),m=$('vilm');if(q.length<2){r.innerHTML='';m.textContent='';return}
+ const L=Q.filter(c=>c.slice(0,3).some(z=>plat(z).startsWith(q))).slice(0,4).map(c=>({t:c[li()],s:'',f:()=>choisir({lat:c[3],lon:c[4],c:Q.indexOf(c)},fuseau(c))}));
+ const montre=a=>{r.innerHTML='';for(const e of a){const b=document.createElement('button');b.type='button';b.innerHTML=esc(e.t)+(e.s?`<small>${esc(e.s)}</small>`:'');b.onclick=e.f;r.append(b)}};
+ montre(L);m.textContent=L.length?'':u.s;let W=null;
+ try{const ab=new AbortController(),to=setTimeout(()=>ab.abort(),10000);
+  const z=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v.trim())}&count=6&language=${A.lang}&format=json`,{signal:ab.signal,referrerPolicy:'no-referrer'});clearTimeout(to);if(!z.ok)throw 0;W=(await z.json()).results||[]}catch(e){}
+ if(n!==num||$('vilr')!==r)return;
+ const proche=c=>L.length&&Q.some(y=>L.some(l=>l.t===y[li()])&&Math.abs(y[3]-c.latitude)<.12&&Math.abs(y[4]-c.longitude)<.12);
+ const N=(W||[]).filter(c=>typeof c.latitude==='number'&&typeof c.longitude==='number'&&!proche(c)).map(c=>({t:c.name,s:[c.admin1,c.country].filter(Boolean).join(', '),f:()=>choisir({lat:+c.latitude.toFixed(3),lon:+c.longitude.toFixed(3),c:null,n:c.name},parPays(c.country_code))}));
+ montre([...L,...N].slice(0,6));m.textContent=L.length+N.length?'':W?u.n:u.w}
+function ouvre(p){prem=p;num++;const u=x();d.dir=A.lang==='ar'?'rtl':'ltr';d.lang=A.lang;
+ d.innerHTML=`<div><img src="img/lampe.webp" alt=""><h2 id="vilt">${u.h}</h2><p>${u.p}</p>${p&&ICI?`<button type="button" id="vilb">${u.b}</button>`:''}<button type="button" id="vilg">${u.g}</button><p class="vou"><label for="vili">${u.o}</label></p><input id="vili" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="search" placeholder="${u.i}"><p id="vilm" role="status"></p><div id="vilr"></div><button type="button" class="non" id="vill">${p?u.l:u.x}</button></div>`;
+ d.classList.add('open');d.scrollTop=0;
+ if($('vilb'))$('vilb').onclick=()=>{const c=Q.find(c=>c[0].startsWith('Brossard'));c?choisir({lat:c[3],lon:c[4],c:Q.indexOf(c)},'isna'):ferme()};
+ $('vill').onclick=ferme;
+ $('vili').oninput=e=>{clearTimeout(att);num++;const v=e.target.value;att=setTimeout(()=>cherche(v),350)};
+ $('vili').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(att);cherche(e.target.value);e.target.blur()}};
+ $('vilg').onclick=()=>{const m=$('vilm'),n=++num;if(!navigator.geolocation){m.textContent=x().d;return}m.textContent=x().s;
+  navigator.geolocation.getCurrentPosition(q=>{if(n===num)choisir({lat:+q.coords.latitude.toFixed(3),lon:+q.coords.longitude.toFixed(3),c:null},parFuseau(TZ),x().m)},()=>{if(n===num&&$('vilm')===m)m.textContent=x().d},{enableHighAccuracy:false,timeout:15000,maximumAge:3600000})}}
+window.__ville=()=>ouvre(false);window.__villeFin=()=>{if(!d.classList.contains('open'))return false;ferme();return true};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open')){e.stopImmediatePropagation();ferme()}},true);
+let pos=null;try{pos=JSON.parse(G('zgenda-qibla')||'null')}catch(e){}
+if((!pos||pos.lat==null)&&(G(K)==='?'||G(K)===null&&!ICI))ouvre(true)})();
+</script>
 <style id="site-web">
 /* Ajouté par outils/site-web.py : seulement sur le site web, pas dans l'application Android. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
