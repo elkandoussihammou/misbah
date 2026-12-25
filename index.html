@@ -4289,7 +4289,17 @@ load();
 .pjres:empty{display:none}
 .pjres .pjn{margin:8px 4px;color:#123f35;font:14.5px/1.4 Spectral,Georgia,Amiri,serif;text-align:center}
 .pjres .pjr img{flex:none;width:44px;height:44px;border-radius:9px;object-fit:cover}
-html .pjr.pjr>button.pjetl{border:0;background:none;color:#8a6420;font-size:28px;line-height:1}
+html .pjr.pjr>button.pjetl{flex:0 0 auto;width:auto;min-width:68px;padding:0 8px;border:1.5px solid #c9961c;background:var(--jau);color:var(--jat);font:700 14.5px/1.15 Spectral,Georgia,Amiri,serif}
+html .pjr.pjr>button.pjetl[aria-pressed=true]{background:#2f8f55;border-color:#1d6a3d;color:#fff}
+.pjres .pjr small.nv{color:#7a5a18;font-style:italic}
+[dir=rtl] .pjres .pjr small.nv{font-style:normal}
+/* La fenêtre « Ajouter » : une grande barre, comme Google */
+#perdlg .pjq{min-height:54px;padding-inline:46px 14px;border-radius:999px;border-width:2px;box-shadow:0 2px 10px rgba(120,80,10,.22);font-size:17px;background:#fffdf4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a6420' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 14px 50%/23px no-repeat}
+[dir=rtl] #perdlg .pjq{background-position:calc(100% - 14px) 50%}
+#perdlg .pjs.dvt{margin:6px 0 8px}
+.pjg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+#perdlg#perdlg .pjg button{min-height:44px;margin:0;padding:4px 16px;border:1.5px solid rgba(201,150,28,.7);border-radius:999px;background:rgba(255,255,255,.5);color:#123f35;font:700 15px/1.2 Spectral,Georgia,Amiri,serif;cursor:pointer}
+[dir=rtl] #perdlg#perdlg .pjg button{font-family:Amiri,serif;font-size:16.5px}
 .pjy{display:flex;gap:8px;margin:6px 0}
 .pjy a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;padding:6px 10px;border:1.5px solid #c9961c;border-radius:12px;background:var(--jau);color:var(--jat);text-align:center;text-decoration:none;font:700 15px/1.25 Spectral,Georgia,Amiri,serif}
 /* Mes ajouts : le formulaire, et les savants ou chansons ajoutés dans Maw'ida, Anachid et Réglages */
@@ -4336,10 +4346,18 @@ const W={h:['➕ Mes ajouts','➕ My additions','➕ إضافاتي'],
  j:['Mes jeux','My games','ألعابي'],aj:['➕ Ajouter un jeu','➕ Add a game','➕ إضافة لعبة'],mj:['Modifier le jeu','Edit the game','تعديل اللعبة'],fj:['Nom du jeu','Name of the game','اسم اللعبة'],
  fij:['Copiez le lien du jeu (bouton Partager), puis collez-le ici.','Copy the link of the game (Share button), then paste it here.','انسخ رابط اللعبة (زر المشاركة)، ثم ألصقه هنا.'],
  k_s:['Un savant','A scholar','عالم'],k_j:['Un jeu','A game','لعبة'],pa:['Ajouter à Misbah','Add to Misbah','إضافة إلى مصباح'],
- qs:['Chercher un savant ou un sujet','Search for a scholar or a topic','ابحث عن عالم أو موضوع'],qc:['Chercher un nachid ou un chanteur','Search for a nasheed or a singer','ابحث عن نشيد أو منشد'],qj:['Chercher un jeu','Search for a game','ابحث عن لعبة'],
+ qs:['Chercher un savant ou un sujet','Search for a scholar or a topic','ابحث عن عالم أو موضوع'],qc:['Un nachid, un chanteur…','A nasheed, a singer…','ابحث عن نشيد أو منشد'],qj:['Chercher un jeu','Search for a game','ابحث عن لعبة'],
+ fe:['Ajouter','Add','إضافة'],fok:['✓ Ajouté','✓ Added','✓ أُضيف'],dl:['🔗 J’ai déjà un lien','🔗 I already have a link','🔗 لديّ رابط'],
+ fs1:['Savant','Scholar','عالم'],fc1:['Anachid','Nasheed','أناشيد'],fj1:['Jeu','Game','لعبة'],tt:['Tous','All','الكل'],
+ fp:['Écrivez ce que vous cherchez, puis touchez Ajouter.','Type what you are looking for, then tap Add.','اكتب ما تبحث عنه ثم اضغط «إضافة».'],
+ sgs:[['Maroc','Coran','Conférences en français','Égypte'],['Quran','Morocco','Seerah','Egypt'],['المغرب','القرآن','السيرة','مصر']],
+ sgc:[['Chanson musulmane','Ramadan','Enfants','Maher Zain'],['Islamic song','Ramadan','Kids','Maher Zain'],['أناشيد إسلامية','رمضان','أطفال','ماهر زين']],
+ sgj:[['Échecs','Mots','Puzzle'],['Chess','Words','Puzzle'],['شطرنج','كلمات','ألغاز']],
+ cy:['Chaînes YouTube','YouTube channels','قنوات يوتيوب'],
+ vs:['sans instruments, d’après le titre','no instruments, according to the title','بدون آلات حسب العنوان'],vc:['voix seule, d’après la chaîne','voice only, according to the channel','بالصوت فقط حسب القناة'],vp:['peut contenir des instruments','may include instruments','قد تحتوي على آلات'],vn:['instruments : non vérifié','instruments: not checked','الآلات: غير مؤكد'],
  lo:['Dans Misbah','In Misbah','في مصباح'],os:['Podcasts trouvés sur Internet','Podcasts found online','بودكاست من الإنترنت'],oc:['Anachid trouvés sur Internet','Nasheeds found online','أناشيد من الإنترنت'],oj:['Jeux trouvés sur Internet','Games found online','ألعاب من الإنترنت'],
- at:['Recherche…','Searching…','جارٍ البحث…'],ri:['Rien trouvé ici. Essayez ci-dessous.','Nothing found here. Try below.','لا توجد نتائج هنا. جرّب أدناه.'],eh:['La recherche ne répond pas. Vérifiez Internet, ou essayez ci-dessous.','The search is not responding. Check your connection, or try below.','البحث لا يستجيب. تحقق من الإنترنت أو جرّب أدناه.'],
- yc:['Chaînes YouTube','YouTube channels','قنوات يوتيوب'],yv:['Vidéos YouTube','YouTube videos','فيديوهات يوتيوب'],ps:['Google Play','Google Play','Google Play'],gw:['Jeux en ligne (Google)','Online games (Google)','ألعاب على الإنترنت (Google)'],
+ at:['Recherche…','Searching…','جارٍ البحث…'],ri:['Rien trouvé ici. Essayez ci-dessous.','Nothing found here. Try below.','لا توجد نتائج هنا. جرّب أدناه.'],eh:['La recherche ne répond pas. Réessayez dans une minute, ou essayez ci-dessous.','The search is not responding. Try again in a minute, or try below.','البحث لا يستجيب. حاول بعد دقيقة، أو جرّب أدناه.'],
+ yc:['Chaînes sur YouTube','Channels on YouTube','قنوات على يوتيوب'],yv:['Vidéos sur YouTube','Videos on YouTube','فيديوهات على يوتيوب'],gp:['Sur Android, le jeu s’ouvre dans Google Play. S’il n’y est pas, vous verrez des jeux proches.','On Android, the game opens in Google Play. If it is not there, you will see similar games.','على أندرويد تُفتح اللعبة في Google Play. إن لم تكن متوفرة فستظهر ألعاب مشابهة.'],ps:['Google Play','Google Play','Google Play'],gw:['Jeux en ligne (Google)','Online games (Google)','ألعاب على الإنترنت (Google)'],
  plus:['Chercher plus loin','Search further','البحث في مواقع أخرى'],
  ha:['Quand vous avez trouvé, touchez Partager, puis Misbah.','Once you have found it, tap Share, then Misbah.','عندما تجد ما تريد، اضغط «مشاركة» ثم «مصباح».'],hw:['Quand vous avez trouvé, copiez le lien, revenez ici et touchez le bouton Ajouter.','Once you have found it, copy the link, come back here and tap the Add button.','عندما تجد ما تريد، انسخ الرابط ثم عد إلى هنا واضغط زر الإضافة.'],
  src:['Résultats du catalogue public d’Apple. Seuls les mots cherchés sont envoyés.','Results from Apple’s public catalogue. Only the words you search for are sent.','النتائج من دليل Apple العام. تُرسل كلمات البحث فقط.'],
@@ -4358,7 +4376,8 @@ const bouton=(k,ins)=>`<button type="button" class="pjb" data-pj="${k}"${ins?` d
 window.__perso={lien,jeux:()=>liste('j',lire().j,1)+bouton('j'),savants:()=>liste('s',lire().s,1)+bouton('s'),chansons:ins=>bouton('c',ins)+liste('c',lire().c.filter(o=>o.ins==='tous'||(o.ins==='sans'?'sans':'avec')===ins),1)};
 /* Formulaire */
 let rendre=null;
-const ferme=()=>{$('perdlg').classList.remove('open');if(rendre&&rendre.isConnected)rendre.focus();rendre=null};
+let retour=null,sale=false,dernier=null;
+const ferme=()=>{if(retour){const f=retour;retour=null;f();return}if(sale){sale=false;setTimeout(()=>dispatchEvent(new CustomEvent('perso',{detail:dernier})))}$('perdlg').classList.remove('open');if(rendre&&rendre.isConnected)rendre.focus();rendre=null};
 function forme(k,id,ins,pre){const o=lire()[k].find(o=>String(o.id)===id)||null;let choix=o&&o.ins!=='tous'?(o.ins==='sans'?'sans':'avec'):ins||'avec',chaine=k==='c'&&(o?o.ins==='tous':!!(pre&&pre.chaine)),sur=false;const v=o||pre||{};if(!o)contexte(k,choix);
  $('perh').textContent=w(pre?'pa':(o?'m':'a')+k).replace(/^\S+ (?=.)/,m=>m[0]==='➕'?'':m);$('perx').setAttribute('aria-label',['Retour','Back','رجوع'][li()]);
  const ch=(i,l,v,p)=>`<label for="${i}" id="${i}l">${w(l)}</label><input id="${i}" ${p} value="${esc(v||'')}" autocomplete="off">`;
@@ -4377,13 +4396,14 @@ function forme(k,id,ins,pre){const o=lire()[k].find(o=>String(o.id)===id)||null;
  const remplit=async()=>{const l=$('pjl').value,i=await infos(l);if(!i||!f.isConnected||$('pjl').value!==l)return;const met=(c,t)=>{if($(c)&&!$(c).value.trim()&&t)$(c).value=t.slice(0,$(c).maxLength)};
   if(pre){pre.titre=pre.titre||i.titre;pre.auteur=pre.auteur||i.auteur}if(k==='c'){if(i.chaine&&!chaine&&!$('pjt').value.trim()){chaine=true;genre()}met('pjt',i.chaine?i.auteur:i.titre);if(!i.chaine)met('pjn',i.auteur)}else met('pjn',k==='s'?i.auteur:i.titre)};
  $('pjl').addEventListener('input',remplit);if(!o&&v.lien)remplit();
- const fin=d=>{if(!ecrire(d))return err('e4');ferme();dispatchEvent(new CustomEvent('perso',{detail:k==='c'&&!chaine?choix:null}))};
+ const fin=d=>{if(!ecrire(d))return err('e4');retour=null;sale=false;ferme();dispatchEvent(new CustomEvent('perso',{detail:k==='c'&&!chaine?choix:null}))};
  f.onsubmit=e=>{e.preventDefault();const nom=$('pjn').value.trim(),l=lien($('pjl').value),n={id:o?o.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom,lien:l};
   if(k!=='c'&&!nom)return err('e1','pjn');if(k==='c'){n.titre=$('pjt').value.trim();n.ins=chaine?'tous':choix;if(chaine)n.nom='';if(!n.titre)return err(chaine?'e1':'e2','pjt')}if(!l)return err('e3','pjl');
   const d=lire(),j=o?d[k].findIndex(x=>x.id===o.id):-1;if(j<0)d[k].push(n);else d[k][j]=n;fin(d)};
  const s=f.querySelector('.sup');if(s)s.onclick=()=>{if(!sur){sur=true;s.textContent=w('sc');return}const d=lire();d[k]=d[k].filter(x=>x.id!==o.id);fin(d)};
  $('perdlg').classList.add('open');$('perl').scrollTop=0}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pj]');if(!b)return;rendre=b.closest('#pjset,#mawl,#dvl')?b:null;forme(b.dataset.pj,b.dataset.id,b.dataset.ins)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pj]');if(!b)return;const {pj,id,ins}=b.dataset;if(b.closest('#perl')){retour=()=>{__perso.garde();fenetre(pj,ins)};forme(pj,undefined,ins);return}
+ rendre=b.closest('#pjset,#mawl,#dvl')?b:null;retour=null;if(id||b.dataset.lien!==undefined)forme(pj,id,ins);else fenetre(pj,ins)});
 $('perx').onclick=ferme;$('perdlg').addEventListener('click',e=>{if(e.target===$('perdlg'))ferme()});
 // Échap ferme d'abord le formulaire, sans fermer la rubrique qui est dessous
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('perdlg').classList.contains('open')){e.stopImmediatePropagation();ferme()}},true);
@@ -4395,15 +4415,19 @@ async function infos(t){const l=lien(t);if(!l)return null;const u=new URL(l),y=/
 const CTX='pj-contexte',contexte=(k,ins)=>{try{localStorage.setItem(CTX,JSON.stringify({k,ins,t:Date.now()}))}catch(e){}};
 function recu(texte,sujet){const l=lien(texte);if(!l)return;let c=null;try{c=JSON.parse(localStorage.getItem(CTX))}catch(e){}if(!c||!'scj'.includes(c.k)||!(Date.now()-c.t<72e5))c=null;
  const h=new URL(l),jeu=/^(play\.google\.com|apps\.apple\.com)$/.test(h.hostname),t=(String(sujet||'')+'\n'+texte.replace(/https?:\/\/\S+/gi,' ')).match(/["“«]\s*([^"”»\n]{2,}?)\s*["”»]/),ch=/(^|\.)youtube\.com$/.test(h.hostname)&&/^\/(@|c\/|channel\/|user\/)/.test(h.pathname);
- rendre=null;forme(jeu?'j':c?c.k:'c',undefined,c&&c.ins,{lien:l,titre:t?t[1]:'',chaine:ch})}
+ rendre=null;retour=null;forme(jeu?'j':c?c.k:'c',undefined,c&&c.ins,{lien:l,titre:t?t[1]:'',chaine:ch})}
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.nativePromise);
 window.__partage=()=>{if(NAT)CAP.nativePromise('ShareApp','takeShared').then(r=>{if(r&&r.text)recu(String(r.text),r.subject)}).catch(()=>{})};
 if(NAT){setTimeout(__partage,900);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(__partage,300)})}
 /* Recherche sur Internet : catalogue public d'Apple (podcasts, titres, jeux), sans clé, une vingtaine de recherches par minute.
    Demande de Hammou : pas de musique profane dans une application islamique. Maw'ida ne montre que les podcasts classés « Islam », Anachid que des titres reconnus comme anachid, Jeux que des jeux 4+ et 9+ sans argent ni alcool. Dans le doute, on cache. */
 const plat=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
-const Q_ISLAM=/islam|\bcoran|qur.?an|nasheed|nashid|nachid|anachid|anasheed|\bnaats?\b|\ballah|mawla|ramadan|\bsalawat|\brasoul|\brasul|makkah|\bmecca|\bmadinah?\b|\bmedinah?\b|sunnah|qasida|\bburda|takbeer|takbir|اناشيد|انشوده|نشيد|الله|النبي|رسول|رمضان|اسلام|المدينه|مكه|تكبير/;
-const Q_CONNU=/harris j\b|\braef\b|native deen|dawud wharnsby|ahmed bukhatir|mishary|\balafasy|zain bhikha|\bsiedd\b|\bmuhammad al muqit|محمد المقيط|احمد بوخاطر|مشاري/;
+const Q_ISLAM=/islam|\bmusulman|\bmuslims?\b|bismillah|\bcoran|qur.?an|nasheed|nashid|nachid|anachid|anasheed|\bnaats?\b|\ballah|mawla|ramadan|\bsalawat|\brasoul|\brasul|makkah|\bmecca|\bmadinah?\b|\bmedinah?\b|sunnah|qasida|\bburda|takbeer|takbir|اناشيد|انشوده|نشيد|الله|النبي|رسول|رمضان|اسلام|المدينه|مكه|تكبير/;
+// Mots qui, à eux seuls, désignent un anachid. « Ramadan », « Allah » ou « Medina » n'en font pas partie : ce sont aussi des prénoms, des noms et des titres profanes,
+// donc ils ne comptent que si le catalogue range le morceau dans les chants islamiques, a cappella ou pour enfants
+const Q_FORT=/bismillah|\bcoran|qur.?an|nasheed|nashid|nachid|anachid|anasheed|\bnaats?\b|\bsalawat|qasida|\bburda|takbeer|takbir|islamic|islamique|اناشيد|انشوده|نشيد|اسلامي|تكبيرات/;
+const Q_PROFANE=/lamjarred|سعد لمجرد|moha?mm?[ea]d ramadan|محمد رمضان|soolking|\banthem\b|hymne national|national hymn|الوطني/;
+const Q_CONNU=/maher zain|sami yusuf|mesut kurtis|humood al|ماهر زين|سامي يوسف|حمود الخضر|harris j\b|\braef\b|native deen|dawud wharnsby|ahmed bukhatir|mishary|\balafasy|zain bhikha|\bsiedd\b|\bmuhammad al muqit|محمد المقيط|احمد بوخاطر|مشاري/;
 const Q_NON=/hip.?hop|\brap\b|dance|electronic|trance|house|techno|reggae|\brock\b|metal|jazz|blues|\bpunk|latin|disco|remix|\btrap\b|\bdrill\b|phonk|reggada|\brai\b|chaabi|christian|gospel|\bchurch|jesus|hindu|bhajan|\bkrishna|slowed|sped up/;
 const Q_SANS=/vocals? only|voice only|no music|without music|sans musique|acapella|a cappella|بدون (موسيقي|موسيقى|ايقاع|الات)/;
 const Q_JNON=/casino|\bslots?\b|poker|\bbets?\b|betting|blackjack|roulette|jackpot|bingo|gambl|lotter|lotto|solitaire cash|\bdating|\blove\b|\bkiss|romance|\bsexy?\b|strip|zombie|horoscope|tarot|\bwine\b|\bbeer\b|\bbar\b/;
@@ -4414,37 +4438,59 @@ async function apple(p){const pays=(navigator.language||'').split('-')[1]||'',ou
  if(memo[k])return memo[k];
  // Apple refuse parfois la première demande (403) et répond à la suivante : on essaie trois fois
  for(let i=0;;i++){const r=await fetch('https://itunes.apple.com/search?'+k,{cache:i?'reload':'default',signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined,referrerPolicy:'no-referrer'});
-  if(r.ok)return memo[k]=(await r.json()).results||[];if(i>1||r.status<403)throw r.status;await new Promise(f=>setTimeout(f,700+900*i))}}
-const deux=async(q,mot,p)=>{const R=await Promise.allSettled([q,...(Q_ISLAM.test(plat(q))?[]:[q+' '+mot])].map(term=>apple({term,...p})));if(R.every(x=>x.status==='rejected'))throw 0;return R.flatMap(x=>x.value||[])};
+  if(r.ok)return memo[k]=(await r.json()).results||[];if(i>1||r.status<403||r.status===429)throw r.status;await new Promise(f=>setTimeout(f,700+900*i))}}
+// Les mots trop généraux (« chanson musulmane », « chaîne YouTube »…) disent ce qu'on cherche, pas quoi : on les retire, et la rubrique ajoute les siens
+const Q_GENERAL=/^(chansons?|chants?|songs?|musiques?|music|anachids?|nachids?|anasheed|nasheeds?|musulman(e|s|es)?|muslims?|islamiques?|islamic|islam|religieu(x|se|ses)|videos?|youtube|chaines?|channels?|savants?|scholars?|oulemas?|predicateurs?|conferences?|lectures?|podcasts?|jeux?|games?|sheikhs?|cheikhs?|cheiks?|imams?|orateurs?|chanteurs?|singers?|avec|sans|instruments?|vocals?|de|du|des|d|l|la|le|les|un|une|pour|en|et|sur|the|of|for|and|in|an?|with|without|اغنيه|اغاني|اناشيد|انشوده|نشيد|اسلاميه|اسلامي|الاسلام|مسلم|قناه|قنوات|يوتيوب|شيخ|الشيخ|عالم|علماء|العلماء|منشد|في|من|عن|بدون|مع|الات|موسيقي|موسيقى)$/;
+const Q_TRAD={enfants:'kids',enfant:'kids',اطفال:'kids',الاطفال:'kids',mariage:'wedding',زفاف:'wedding'};
+const essence=q=>plat(q).split(/[\s,;:.!?'’"«»-]+/).filter(m=>m&&!Q_GENERAL.test(m));
+const plusieurs=async(T,p)=>{const R=await Promise.allSettled([...new Set(T.map(t=>t.trim()))].map(term=>apple({term,...p})));if(R.every(x=>x.status==='rejected'))throw 0;return R.flatMap(x=>x.value||[])};
 const cherches={
- s:async q=>(await deux(q,['islam','islam','إسلام'][li()],{media:'podcast',explicit:'No'})).filter(x=>(x.genreIds||[]).includes('1440')&&!Q_CONTRE.test(plat(x.collectionName+' '+x.artistName))).map(x=>({nom:x.collectionName,sous:x.artistName,lien:x.collectionViewUrl,img:x.artworkUrl100})),
+ s:async q=>(await plusieurs(essence(q).length?[q,essence(q).join(' ')+' '+['islam','islam','إسلام'][li()]]:[['conférence islam','islam lectures','محاضرات إسلامية'][li()],'islam',q],{media:'podcast',explicit:'No'})).filter(x=>(x.genreIds||[]).includes('1440')&&!Q_CONTRE.test(plat(x.collectionName+' '+x.artistName))).map(x=>({nom:x.collectionName,sous:x.artistName,lien:x.collectionViewUrl,img:x.artworkUrl100})),
  // Sans « media=music » : avec lui, Apple renvoie les iPhone vers son application Musique (musics://) et la recherche échoue
- c:async(q,o)=>{const A=(o.artistes||[]).map(plat);return (await deux(q,['anachid','nasheed','أناشيد'][li()],{entity:'song',explicit:'No'})).filter(x=>{const n=plat(x.artistName),t=plat(x.trackName+' '+(x.collectionName||'')+' '+x.artistName),g=plat(x.primaryGenreName||'');
-   if(o.ins==='sans'&&!Q_SANS.test(t)||Q_NON.test(t))return false;return A.some(a=>a.length>3&&n.includes(a))||Q_CONNU.test(n)||g==='islamic'||Q_ISLAM.test(t)&&!Q_NON.test(g)}).map(x=>({titre:x.trackName,nom:x.artistName,sous:x.artistName,lien:x.trackViewUrl,img:x.artworkUrl100,ins:Q_SANS.test(plat(x.trackName+' '+(x.collectionName||'')))?'sans':'avec'}))},
- j:async q=>(await apple({term:q,media:'software',entity:'software'})).filter(x=>x.primaryGenreId===6014&&/^(4|9)\+$/.test(x.trackContentRating)&&!(x.genres||[]).includes('Casino')&&!Q_JNON.test(plat(x.trackName))).map(x=>({nom:x.trackName,sous:[x.sellerName,x.price?x.formattedPrice:''].filter(Boolean).join(' · '),lien:x.trackViewUrl,img:x.artworkUrl100}))};
+ c:async(q,o)=>{const A=(o.artistes||[]).map(plat);return (await plusieurs((e=>o.ins==='sans'?[e+' vocals only',e+' nasheed vocals only',e+' أناشيد بدون موسيقى']:e?[q,e+' '+['anachid','nasheed','أناشيد'][li()],e+' '+['nasheed','islamic','nasheed'][li()]]:[['anachid','nasheed','أناشيد'][li()],['chant islamique','islamic songs','أناشيد إسلامية'][li()],q])(essence(q).map(m=>Q_TRAD[m]||m).join(' ')),{entity:'song',explicit:'No'})).filter(x=>{const n=plat(x.artistName),t=plat(x.trackName+' '+(x.collectionName||'')+' '+x.artistName),g=plat(x.primaryGenreName||'');
+   if(o.ins==='sans'&&!Q_SANS.test(t)||Q_NON.test(t)||Q_PROFANE.test(t))return false;return A.some(a=>a.length>3&&n.includes(a))||Q_CONNU.test(n)||/islam/.test(g)||Q_FORT.test(t)&&!Q_NON.test(g)||Q_ISLAM.test(plat(x.trackName+' '+(x.collectionName||'')))&&/^(vocal|a cappella|children|musique pour enfants)/.test(g)}).map(x=>({titre:x.trackName,nom:x.artistName,sous:x.artistName,lien:x.trackViewUrl,img:x.artworkUrl100,ins:Q_SANS.test(plat(x.trackName+' '+(x.collectionName||'')))?'sans':'avec'}))},
+ j:async q=>(await apple({term:q,media:'software',entity:'software'})).filter(x=>x.primaryGenreId===6014&&/^(4|9)\+$/.test(x.trackContentRating)&&!(x.genres||[]).includes('Casino')&&!Q_JNON.test(plat(x.trackName))).map(x=>({nom:x.trackName,sous:[x.sellerName,!ANDROID&&x.price?x.formattedPrice:''].filter(Boolean).join(' · '),
+   // Google Play n'a pas de recherche ouverte aux applications : sur Android, le jeu trouvé s'ouvre dans Google Play, à son nom
+   lien:ANDROID?'https://play.google.com/store/search?c=apps&q='+encodeURIComponent([...x.trackName.split(/ [-–|:] |: /)[0]].slice(0,60).join('')+' '+[...x.sellerName||''].slice(0,40).join('')):x.trackViewUrl,img:x.artworkUrl100}))};
 const ANDROID=NAT||/Android/i.test(navigator.userAgent);
 const lk=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 let gardeQ=false;const mots={s:'',c:'',j:''};
+const lienDeja=(k,ins)=>`<button type="button" class="pjb" data-pj="${k}" data-lien${ins?` data-ins="${ins}"`:''}>${w('dl')}</button>`;
+/* Chaînes YouTube choisies à la main (chaines.json) : YouTube ne laisse chercher dans une application qu'avec une clé. k : rubriques, pays, l : langue, sans : voix seule d'après la chaîne. */
+let CH=null;const chaines=()=>CH||(CH=fetch('chaines.json').then(r=>r.json()).catch(()=>{CH=null;return []}));
+const regions={},pays=c=>regions[c]||(regions[c]=['fr','en','ar'].map(l=>{try{return new Intl.DisplayNames([l],{type:'region'}).of(c)}catch(e){return ''}}).join(' ')+({MA:' marocain marocaine moroccan darija',EG:' egyptien egyptian',FR:' francais francaise french',CA:' quebec canadien montreal',DZ:' algerien',SA:' saoudite',GB:' angleterre anglais',US:' amerique usa'}[c]||''));
+async function trouveChaines(q,k,o){const E=essence(q),nom=x=>Array.isArray(x.nom)?x.nom[li()]:x.nom,lg={fr:'francais french فرنسي',en:'anglais english انجليزي',ar:'arabe arabic عربي'},ici=['fr','en','ar'][li()];
+ return (await chaines()).filter(x=>x.k.includes(k)&&(k!=='c'||o.ins!=='sans'||x.sans)).map(x=>{const M=plat([].concat(x.nom).join(' ')+' '+x.mots+' '+(x.pays?pays(x.pays):'')+' '+lg[x.l]).split(/[\s|(),–-]+/);return {x,ok:E.every(e=>M.some(m=>m.startsWith(e)||m.replace(/^ال/,'').startsWith(e.replace(/^ال/,''))&&e.length>2)),r:(x.l===ici?0:1)}}).filter(y=>y.ok).sort((a,b)=>a.r-b.r).map(({x})=>k==='c'?{titre:nom(x),nom:'',sous:x.pays?pays1(x.pays):'',lien:x.lien,img:x.img,ins:'tous',voix:x.sans}:{nom:nom(x),sous:x.pays?pays1(x.pays):'',lien:x.lien,img:x.img})}
+const pays1=c=>{try{return new Intl.DisplayNames([['fr','en','ar'][li()]],{type:'region'}).of(c)}catch(e){return ''}};
+/* La fenêtre : tous les boutons « Ajouter » l'ouvrent */
+function fenetre(k,ins){const B=$('perl'),choix=ins==='sans'?'sans':'avec';contexte(k,choix);$('perh').textContent=w('fe');$('perx').setAttribute('aria-label',w('x'));
+ B.innerHTML=`<div class="pjs dvt" role="group">${['s','c','j'].map(x=>`<button type="button" data-fk="${x}" class="${x===k?'on':''}" aria-pressed="${x===k}">${w('f'+x+'1')}</button>`).join('')}</div>${k==='c'?`<div class="pjs dvt" role="group">${['avec','sans'].map(x=>`<button type="button" data-fi="${x}" class="${x===choix?'on':''}" aria-pressed="${x===choix}">${w(x==='avec'?'tt':'sans')}</button>`).join('')}</div>`:''}<p class="pji" style="text-align:center">${w('fp')}</p><div class="pjg">${w('sg'+k).map(t=>`<button type="button" data-sg>${esc(t)}</button>`).join('')}</div>${lienDeja(k,choix)}`;
+ __perso.barre(B,k,{ins:choix,large:1});const e=B.querySelector('.pjq');
+ B.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{mots[b.dataset.fk]=e.value;gardeQ=true;fenetre(b.dataset.fk,ins)});B.querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{gardeQ=true;fenetre(k,b.dataset.fi)});
+ B.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{e.value=b.textContent;e.oninput()});
+ $('perdlg').classList.add('open');B.scrollTop=0;if(!e.value)e.focus({preventScroll:true})}
 window.__perso.garde=()=>{gardeQ=true};
-window.__perso.barre=(boite,k,o)=>{const e=document.createElement('input'),z=document.createElement('div');let tour=0,sale=false,att=0;if(!gardeQ)mots[k]='';gardeQ=false;
+window.__perso.barre=(boite,k,o)=>{const e=document.createElement('input'),z=document.createElement('div');let tour=0,att=0;if(!gardeQ)mots[k]='';gardeQ=false;
  e.type='search';e.className='pjq';e.autocomplete='off';e.enterKeyHint='search';e.maxLength=80;e.placeholder=w('q'+k);e.setAttribute('aria-label',w('q'+k));e.value=mots[k];z.className='pjres';boite.prepend(e,z);
- const tabs=boite.querySelector('.dvt');if(tabs)e.after(tabs);
+ e.after(...boite.querySelectorAll(':scope>.dvt'));
  const plusLoin=q=>{const y=(t,sp)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t)+(sp?'&sp=EgIQAg%253D%253D':''),m=k==='s'?['islam','islam','إسلام'][li()]:o.ins==='sans'?['anachid sans musique','nasheed vocals only','أناشيد بدون موسيقى'][li()]:['anachid','nasheed','أناشيد'][li()],t=Q_ISLAM.test(plat(q))&&o.ins!=='sans'?q:q+' '+m;
-   return `<b class="pjt">${w('plus')}</b><div class="pjy">${k==='j'?(ANDROID?lk('https://play.google.com/store/search?c=apps&q='+encodeURIComponent(q),w('ps')):'')+lk('https://www.google.com/search?safe=active&q='+encodeURIComponent(q+' '+['jeu en ligne gratuit','free online game','لعبة مجانية على الإنترنت'][li()]),w('gw')):lk(y(t,1),w('yc'))+lk(y(t),w('yv'))}</div><p class="pjn">${w(NAT?'ha':'hw')}</p>${bouton(k,o.ins)}`};
+   return `<b class="pjt">${w('plus')}</b><div class="pjy">${k==='j'?(ANDROID?lk('https://play.google.com/store/search?c=apps&q='+encodeURIComponent(q),w('ps')):'')+lk('https://www.google.com/search?safe=active&q='+encodeURIComponent(q+' '+['jeu en ligne gratuit','free online game','لعبة مجانية على الإنترنت'][li()]),w('gw')):lk(y(t,1),w('yc'))+lk(y(t),w('yv'))}</div><p class="pjn">${w(NAT?'ha':'hw')}</p>${lienDeja(k,o.ins)}`};
  const memes=(a,b)=>lien(a.lien)===lien(b.lien);
  async function va(){const q=e.value.trim(),n=++tour;mots[k]=e.value;clearTimeout(att);e.classList.toggle('on',q.length>1);
-  if(q.length<2){z.innerHTML='';if(sale){sale=false;dispatchEvent(new CustomEvent('perso'))}return}
+  if(q.length<2){z.innerHTML='';if(sale&&!o.large){sale=false;dispatchEvent(new CustomEvent('perso'))}return}
   contexte(k,o.ins);const M=plat(q).split(/\s+/).filter(Boolean),L=o.local?o.local(t=>{t=plat(t);return M.every(m=>t.includes(m))}):'';
   // Mes propres ajouts font aussi partie de ce qu'on trouve dans Misbah
   const moi=lire()[k].filter(x=>{const t=plat((x.titre||'')+' '+(x.nom||''));return M.every(m=>t.includes(m))&&(k!=='c'||x.ins==='tous'||x.ins===o.ins)}).map(x=>ligne(k,x,1)).join('');
   const page=(milieu)=>{z.innerHTML=(L||moi?`<b class="pjt">${w('lo')}</b>`+moi+L:'')+milieu+plusLoin(q);if(o.apres)o.apres()};
-  // Google Play n'a pas de recherche ouverte aux applications : sur Android, on y va avec le bouton
-  if(k==='j'&&ANDROID){page('');return}
-  page(`<b class="pjt">${w('o'+k)}</b><p class="pjn">${w('at')}</p>`);await new Promise(f=>att=setTimeout(f,650));if(n!==tour)return;
-  let R=null;try{const vus=new Set;R=(await cherches[k](q,o)).filter(x=>{const c=plat((x.titre||x.nom)+'|'+(x.sous||''));if(!lien(x.lien)||vus.has(c))return false;vus.add(c);return true}).slice(0,25)}catch(_){}if(n!==tour||!e.isConnected)return;
-  page(`<b class="pjt">${w('o'+k)}</b>`+(!R?`<p class="pjn">${w('eh')}</p>`:!R.length?`<p class="pjn">${w('ri')}</p>`:R.map((x,i)=>`<div class="pjr"><a href="${esc(lien(x.lien))}" target="_blank" rel="noopener">${/^https:/.test(x.img||'')?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<bdi>${esc(x.titre||x.nom)}${x.sous?`<small>${esc(x.sous)}</small>`:''}</bdi></a><button type="button" class="pjetl" data-i="${i}"></button></div>`).join('')+`<p class="pjn"><small>${w('src')}</small></p>`));
-  z.querySelectorAll('.pjetl').forEach(b=>{const x=R[+b.dataset.i],mis=()=>lire()[k].some(y=>memes(x,y)),peint=()=>{const g=mis();b.textContent=g?'★':'☆';b.setAttribute('aria-pressed',g);b.setAttribute('aria-label',w(g?'ae':'aa')+' : '+(x.titre||x.nom))};peint();
-   b.onclick=()=>{const d=lire();if(mis())d[k]=d[k].filter(y=>!memes(x,y));else d[k].push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:String(x.nom||'').slice(0,80),lien:lien(x.lien)},k==='c'?{titre:String(x.titre).slice(0,120),ins:x.ins}:{}));if(ecrire(d)){sale=true;peint()}}})}
+  const rang=(x,i)=>`<div class="pjr"><a href="${esc(lien(x.lien))}" target="_blank" rel="noopener">${/^(https:|img\/)/.test(x.img||'')?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<bdi>${esc(x.titre||x.nom)}${x.sous?`<small>${esc(x.sous)}</small>`:''}${k==='c'?`<small class="nv">${w(x.voix?'vc':x.ins==='sans'?'vs':x.ins==='tous'?'vp':'vn')}</small>`:''}</bdi></a><button type="button" class="pjetl" data-i="${i}"></button></div>`;
+  const C=k==='j'?[]:await trouveChaines(q,k,o);if(n!==tour)return;let R=null,tout=C.length<7;
+  const montre=milieu=>{const T=[...C,...(R||[])];page((C.length?`<b class="pjt">${w('cy')}</b>`+C.slice(0,tout?99:6).map(rang).join('')+(tout?'':`<button type="button" class="pjb" data-tout>+ ${C.length-6}</button>`):'')+milieu);
+   const v=z.querySelector('[data-tout]');if(v)v.onclick=()=>{tout=true;montre(milieu)};
+   z.querySelectorAll('.pjetl').forEach(b=>{const x=T[+b.dataset.i],mis=()=>lire()[k].some(y=>memes(x,y)),peint=()=>{const g=mis();b.textContent=w(g?'fok':'fe');b.setAttribute('aria-pressed',g);b.setAttribute('aria-label',w(g?'ae':'aa')+' : '+(x.titre||x.nom))};peint();
+    b.onclick=()=>{const d=lire();if(mis())d[k]=d[k].filter(y=>!memes(x,y));else{d[k].push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:String(x.nom||'').slice(0,80),lien:lien(x.lien)},k==='c'?{titre:String(x.titre).slice(0,120),ins:x.ins}:{}));dernier=k==='c'&&x.ins!=='tous'?x.ins:null}if(ecrire(d)){sale=true;peint()}}})};
+  montre(`<b class="pjt">${w('o'+k)}</b><p class="pjn">${w('at')}</p>`);await new Promise(f=>att=setTimeout(f,650));if(n!==tour)return;
+  try{const vus=new Set;R=(await cherches[k](q,o)).filter(x=>{const c=plat((x.titre||x.nom)+'|'+(x.sous||''));if(!lien(x.lien)||vus.has(c))return false;vus.add(c);return true}).slice(0,30)}catch(_){}if(n!==tour||!e.isConnected)return;
+  montre(`<b class="pjt">${w('o'+k)}</b>`+(!R?`<p class="pjn">${w('eh')}</p>`:!R.length?`<p class="pjn">${w('ri')}</p>`:R.map((x,i)=>rang(x,C.length+i)).join('')+`<p class="pjn">${k==='j'&&ANDROID?w('gp')+'<br>':''}<small>${w('src')}</small></p>`))}
  e.oninput=va;e.onkeydown=v=>{if(v.key==='Enter')e.blur()};if(e.value)va()};
 /* Réglages → Mes ajouts */
 let refais=null;const avant=window.__setPlus;
