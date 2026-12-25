@@ -1174,9 +1174,9 @@ const WC=[
  {k:'ram2',n:['Adhan du Ramadan (2)','Ramadan adhan (2)','أذان رمضان (2)'],u:W+'4/44/Athan_during_Ramadan_2.wav/Athan_during_Ramadan_2.wav.mp3',l:'daSupremo · CC BY-SA 4.0'}];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 let playing='',padTo='ad'; // playing : la liste (padh ou pfjh) dont on écoute l'adhan ; padTo : le réglage qui reçoit le fichier ajouté
-const FJ={fr:{h:'Adhan du Fajr',b:'Adhan du Fajr de Misbah',s:'Comme les autres prières',o:'Les autres prières',a:'📲 + Ajouter un adhan pour le Fajr'},
- en:{h:'Fajr adhan',b:'Misbah Fajr adhan',s:'Same as the other prayers',o:'The other prayers',a:'📲 + Add an adhan for Fajr'},
- ar:{h:'أذان الفجر',b:'أذان الفجر من مصباح',s:'مثل بقية الصلوات',o:'بقية الصلوات',a:'📲 + إضافة أذان للفجر'}};
+const FJ={fr:{h:'Adhan du Fajr',b:'Hassan',s:'Comme les autres prières',o:'Les autres prières',a:'📲 + Ajouter un adhan pour le Fajr'},
+ en:{h:'Fajr adhan',b:'Hassan',s:'Same as the other prayers',o:'The other prayers',a:'📲 + Add an adhan for Fajr'},
+ ar:{h:'أذان الفجر',b:'حسن',s:'مثل بقية الصلوات',o:'بقية الصلوات',a:'📲 + إضافة أذان للفجر'}};
 function wireAd(){const x=u(),msg=()=>$('pmsg');chk();
  const adOn=()=>{if(!NAT)return;if(S.on)arm();else if(adAny())$('pbtn').click()}; // choisir un adhan, c'est vouloir l'entendre
  $('padh').onchange=e=>{S.ad=e.target.value;save();alState();adOn()};
