@@ -10,7 +10,7 @@ const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(P))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const T=s=>esc(String(s).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/ ([×÷]) /g,'\u00a0$1\u00a0').replace(/ ([=+−]) (?=[\d{?])/g,' $1\u00a0').replace(/(^|\s)-(?=[a-zà-ÿ])/g,'$1\u2011').replace(/(\d) (?=\d{3}(?!\d)|[$%])/g,'$1\u00a0').replace(/\((−?\d+), (−?\d+)\)/g,'($1,\u00a0$2)')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
 /* Voix */
-let hote=null;try{if(parent!==window&&parent.__dire)hote=parent}catch(e){}
+const dans=parent!==window;let hote=null;try{if(parent!==window&&parent.__dire)hote=parent}catch(e){}
 const nat=!!(hote&&hote.Capacitor&&hote.Capacitor.isNativePlatform&&hote.Capacitor.isNativePlatform()),web='speechSynthesis' in window;
 const oral=(s,en)=>{s=String(s).replace(/\*\*/g,'').replace(/<[^>]+>/g,' ').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,en?'$1 over $2':'$1 sur $2').replace(/(_ ?)+/g,' … ').replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu,' ');
  if(!en)s=s.replace(/(\d)\s(?=\d{3}\b)/g,'$1').replace(/\s[−-]\s(?=[\d…?(])/g,' moins ').replace(/−(?=\d)/g,'moins ').replace(/\s\+\s/g,' plus ').replace(/×/g,' fois ').replace(/÷/g,' divisé par ').replace(/\s=\s/g,' égale ').replace(/\s<\s/g,' est plus petit que ').replace(/\s>\s/g,' est plus grand que ').replace(/²/g,' au carré').replace(/³/g,' au cube').replace(/√/g,'racine carrée de ').replace(/\bcm\b/g,'centimètres');
@@ -30,7 +30,7 @@ const auto=()=>{if(redis&&lirait())redis()};
 let retour=null;
 const etoile=on=>`<svg viewBox="0 0 24 24" class="${on?'on':'off'}" aria-hidden="true"><path d="M12 1.5l3.1 3h4.4v4.4l3 3.1-3 3.1v4.4h-4.4l-3.1 3-3.1-3H4.5v-4.4l-3-3.1 3-3.1V4.5h4.4z"/></svg>`;
 const etoiles=(n,g)=>`<span class="et${g?' gr':''}" role="img" aria-label="${n} étoile${n>1?'s':''} sur 3">${[0,1,2].map(i=>etoile(i<n)).join('')}</span>`;
-function vue(titre,html,ret,cl){tais();redis=null;$('titre').textContent=titre.replace(/(^|\s)-(?=[a-zà-ÿ])/g,'$1\u2011');document.title=titre+' – L’école de Misbah';retour=ret;$('ret').hidden=!ret;pg.innerHTML=`<div class="c ${cl||''}">${html}</div>`;pg.scrollTop=0;$('son').hidden=!cours;peintSon();return pg.firstChild}
+function vue(titre,html,ret,cl){tais();redis=null;$('titre').textContent=titre.replace(/(^|\s)-(?=[a-zà-ÿ])/g,'$1\u2011');document.title=titre+' – L’école de Misbah';retour=ret;$('ret').hidden=!ret&&!dans;$('ret').setAttribute('aria-label',ret?'Retour':'Retour à la bibliothèque');pg.innerHTML=`<div class="c ${cl||''}">${html}</div>`;pg.scrollTop=0;$('son').hidden=!cours;peintSon();return pg.firstChild}
 const adr=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
 function accueil(){cours=null;an=null;adr('');const g=[...new Set(ANNEES.map(a=>a.g))];
  vue('L’école de Misbah',g.map(x=>`<h2>${x}</h2><div class="annees">${ANNEES.filter(a=>a.g===x).map(a=>`<button type="button" data-a="${a.id}"><b>${T(a.n)}</b><span>${x==='Primaire'?'année':'secondaire'}</span></button>`).join('')}</div>`).join('')+(ANNEES.length<10?'<p class="petit" style="margin-top:14px">Les autres années arrivent bientôt.</p>':'')+pied(),null);
@@ -79,9 +79,9 @@ function quiz(i){const l=i===null?null:cours.lecons[i],qs=l?tire(l,N):MEL(MEL(co
  pose()}
 /* mélange qui ne tombe jamais sur l'ordre correct */
 const MELD=l=>{let m=MEL(l);for(let k=0;k<20&&m.join('|')===l.join('|');k++)m=MEL(l);return m};
-$('ret').onclick=()=>retour&&retour();
-if(parent!==window){$('ferme').hidden=false;$('ferme').onclick=()=>{tais();parent.postMessage('ecole-ferme',location.origin==='null'?'*':location.origin)}}
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(retour)retour();else if(parent!==window)$('ferme').click()}});
+// Dans Misbah, la flèche de la première page ramène à la bibliothèque
+const recule=()=>{if(retour)retour();else if(dans){tais();parent.postMessage('ecole-ferme',location.origin==='null'?'*':location.origin)}};$('ret').onclick=recule;
+addEventListener('keydown',e=>{if(e.key==='Escape')recule()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)tais()});addEventListener('pagehide',tais);
 if(web)try{speechSynthesis.getVoices()}catch(e){}
 (async()=>{const [a,b]=location.hash.slice(1).split('/');if(ANNEES.some(x=>x.c.includes(a))){an=ANNEES.find(x=>x.c.includes(a));await ouvre(a);const i=cours?cours.lecons.findIndex(l=>l.id===b):-1;if(i>=0)lecon(i)}else if(a)annee(a);else accueil()})();

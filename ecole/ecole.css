@@ -83,3 +83,6 @@ p{margin:0 0 12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:430px){.vis td,.vis th{font-size:14px;padding:5px 6px}}
 @media(max-width:360px){.vis td,.vis th{font-size:13px;padding:5px 4px}}
+#ret{display:flex;align-items:center;justify-content:center;padding:0;border:1.5px solid #c9961c;border-radius:50%;background:linear-gradient(#ffe07a,#ffd147 45%,#f3bb35);color:#3b1c00}
+#ret[hidden]{display:none}
+#ret svg{width:22px;height:22px}

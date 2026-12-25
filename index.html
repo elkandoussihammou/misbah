@@ -1658,11 +1658,11 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.la
 .dtop b[hidden]{display:none}
 .dtabs{display:flex;border:1.5px solid #c9961c;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.45);margin:2px 0}
 /* Un seul bouton en étoile dans le coin (#dgear), comme sur la page Coran : il ouvre et ferme #dmenu (classe « nv » sur #ddlg), où sont rangés tous les autres boutons */
-#ddlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 1px);--gr:max(2px,calc(50vw - 320px))}
-html body #ddlg#ddlg>#dgear{all:unset;position:fixed;z-index:6;bottom:var(--gb);right:var(--gr);width:44px!important;background:none!important;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 3px rgba(40,25,0,.45))}
-#dgear svg{display:block;width:100%;height:100%;transition:transform .25s}#ddlg.nv #dgear svg{transform:rotate(45deg)}#ddlg.nv #dgear .st{fill:#a8431f}#ddlg.nv #dgear .ic{stroke:#fff3c4}
+#ddlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 2px);--gr:max(2px,calc(50vw - 320px))}
+html body #ddlg#ddlg>#dgear{all:unset;position:fixed;z-index:6;bottom:var(--gb);right:var(--etx);width:28px!important;background:none!important;height:28px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 3px rgba(40,25,0,.45))}
+#dgear::after{content:"";position:absolute;inset:-14px -6px -4px -14px}#dgear svg{display:block;width:100%;height:100%;transition:transform .25s}#ddlg.nv #dgear svg{transform:rotate(45deg)}#ddlg.nv #dgear .st{fill:#a8431f}#ddlg.nv #dgear .ic{stroke:#fff3c4}
 html body #ddlg#ddlg>#dgear:focus-visible{outline:2px solid #c9961c;border-radius:50%}
-html body #ddlg#ddlg>#dmenu{position:fixed;z-index:6;bottom:calc(var(--gb) + 49px);right:calc(var(--gr) + 4px);left:auto;box-sizing:border-box;width:min(360px,calc(100vw - 12px))!important;max-height:calc(100vh - var(--gb) - 100px);overflow:auto;margin:0;padding:10px;display:none;flex-direction:column;gap:10px;border-radius:16px!important;background:#fff6d8!important;border:1.5px solid #c9961c!important;box-shadow:0 5px 16px rgba(60,40,0,.35)}
+html body #ddlg#ddlg>#dmenu{position:fixed;z-index:6;bottom:calc(var(--gb) + 38px);right:calc(var(--gr) + 4px);left:auto;box-sizing:border-box;width:min(360px,calc(100vw - 12px))!important;max-height:calc(100vh - var(--gb) - 89px);overflow:auto;margin:0;padding:10px;display:none;flex-direction:column;gap:10px;border-radius:16px!important;background:#fff6d8!important;border:1.5px solid #c9961c!important;box-shadow:0 5px 16px rgba(60,40,0,.35)}
 html body #ddlg#ddlg.nv>#dmenu{display:flex}
 #dmenu>*{flex:none;margin:0}
 #ddlg#ddlg .dtabs button{flex:1;height:38px;border:0;background:transparent;color:#123f35;font:700 16px Spectral,Georgia,serif;cursor:pointer}
@@ -2085,8 +2085,9 @@ fetch('mawida.json').then(r=>r.json()).then(d=>{M=d.filter(m=>m&&m.nom&&/^https:
 html[data-decor=classique] .divb{left:15cqw}
 .divb span{white-space:pre;text-align:center;font-size:.9em;line-height:1.02}
 [dir=rtl] .divb span,[lang=en] .divb span{font-size:1em}
-#divdlg .dtop .dvb{font-size:19px!important;line-height:1}
-#divdlg .dtop .dvb[hidden]{display:none}
+/* Flèche retour, en tête des pages de Divertissement (Bibliothèque et formulaires compris) : elle remonte d'un niveau. L'accueil : la maison du bas (style « maison ») */
+html body .cdlg .cbox .dtop.dtop.dtop .fret.fret{order:-1;flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px!important;margin:0;padding:0;border:1.5px solid #c9961c;border-radius:50%;background:var(--jau)!important;color:var(--jat);box-shadow:0 1px 3px rgba(90,50,0,.35)}
+.fret svg{width:22px;height:22px}[dir=rtl] .fret svg{transform:scaleX(-1)}
 #divdlg .dvi{margin:4px 2px 10px;color:#123f35;font:15px/1.4 Spectral,Georgia,serif;text-align:center}
 #divdlg .dvm{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;margin:10px 0;padding:10px 14px;box-sizing:border-box;border:1.5px solid rgba(176,140,60,.75);border-radius:16px;background:rgba(255,255,255,.4);color:#123f35;text-align:start;font:14px/1.35 Spectral,Georgia,serif;cursor:pointer}
 #divdlg .dvm:active{background:rgba(255,214,90,.6)}
@@ -2257,10 +2258,10 @@ html #divdlg#divdlg.plein #dvl{-webkit-mask:none;mask:none;padding-block:4px 10p
 html:not([data-decor=classique]):not([data-decor=zellige]) #divdlg{--ds:8vw;--db:2.5vw;--dt:30vw}
 html:not([data-decor=classique]) #divdlg>.cbox{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px 6px!important}
 html:not([data-decor=classique]) #dvl{-webkit-mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);padding-block:8px 16px}
-html:not([data-decor=classique]) #divdlg .dtop button{background:rgba(255,255,255,.35)!important}
+html:not([data-decor=classique]) #divdlg .dtop button:not(.fret){background:rgba(255,255,255,.35)!important}
 html:not([data-decor=classique]) #divdlg .dtop{padding-inline:7%}
 </style>
-<div class="cdlg" id="divdlg" role="dialog" aria-modal="true" aria-labelledby="dvh"><div class="cbox dbox"><div class="dtop"><button class="dvb" id="dvb" hidden></button><b id="dvh"></b><button id="dvx">✕</button></div><div class="dlist" id="dvl"></div></div></div>
+<div class="cdlg" id="divdlg" role="dialog" aria-modal="true" aria-labelledby="dvh"><div class="cbox dbox"><div class="dtop"><button type="button" class="fret" id="dvb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></button><b id="dvh"></b></div><div class="dlist" id="dvl"></div></div></div>
 <button type="button" id="divrad" hidden><i aria-hidden="true" style="font-style:normal">⏹</i><span dir="auto"></span></button>
 <script>
 /* Divertissement : Anachid, Jeux (sudoku, memory), Quiz, Nouvelles et Radio.
@@ -2349,7 +2350,7 @@ const APPS=[{ic:'🧰',lien:'https://dalilmontreal.ca',nom:['Dalil Montréal','D
 window.__srvBtn=()=>`<button type="button" class="notb srvb" aria-label="${w('sr')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>`;
 // Chaque page : [titre, page précédente, dessin]
 const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','qm',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio],pn:['pay','nv',()=>choixPays('n')],pr:['pay','ra',()=>choixPays('r')],cr:['cr','je',()=>mots('cr')],cg:['cr','cr',()=>motsGrille('cr')],fl:['fl','je',()=>mots('fl')],fg:['fl','fl',()=>motsGrille('fl')],mm:['mm','je',()=>mots('mm')],mg:['mm','mm',meles],df:['df','menu',defi],qm:['qz','menu',quizMenu],fa:['fa','qm',famille],fq:['fa','fa',familleQ],qs:['qs','qm',quiSuisJe],vr:['vr','qm',verset],vq:['vr','vr',versetQ],ec:['ec','je',()=>plMenu('ec')],eg:['ec','ec',()=>plJeu('ec')],da:['da','je',()=>plMenu('da')],dg:['da','da',()=>plJeu('da')],cl:['cl','je',coloriages],co:['cl','cl',colorie]};
-function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('dvh').textContent=w(V[k][0]);$('dvx').setAttribute('aria-label',w('x'));$('dvb').setAttribute('aria-label',w('b'));$('dvb').textContent='‹';$('dvb').hidden=!V[k][1];V[k][2]();L.scrollTop=0}
+function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('dvh').textContent=w(V[k][0]);$('dvb').setAttribute('aria-label',V[k][1]?w('b')+' : '+w(V[V[k][1]][0]):['Retour à l’accueil','Back to home','العودة إلى الرئيسية'][li()]);V[k][2]();L.scrollTop=0}
 const on=(s,f)=>L.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
 const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${w(d)}</span></button>`;
 function menu(){L.innerHTML=`<p class="dvi">${w('i')}</p>`+carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad')+carte('bib','📚','bib','bibd');on('[data-go]',b=>b.dataset.go==='bib'?$('bibb').click():go(b.dataset.go))}
@@ -2690,10 +2691,10 @@ function colorie(){$('dvh').textContent=w('cln')[dk];const C=CO[dk]=CO[dk]||{};
  V.onclick=e=>{const z=e.target.dataset.z;if(z!=null&&(C[z]||'#ffffff')!==tc)change(()=>{C[z]=tc})};
  on('[data-t]',b=>{tc=b.dataset.t;L.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))});
  on('[data-e]',()=>change(()=>Object.keys(C).forEach(z=>delete C[z])));on('[data-a]',()=>{const a=passe.pop();if(!a)return;Object.keys(C).forEach(z=>delete C[z]);Object.assign(C,a);peint()})}
-const close=()=>{tour++;$('divdlg').classList.remove('open')};$('dvx').onclick=close;$('dvb').onclick=()=>go(V[vue][1]);
+const close=()=>{tour++;$('divdlg').classList.remove('open')};const recule=()=>V[vue][1]?go(V[vue][1]):close();$('dvb').onclick=recule;
 $('divdlg').addEventListener('click',e=>{if(e.target===$('divdlg'))close()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.divb,.srvb');if(!b)return;go(b.classList.contains('srvb')?'sr':'menu');$('divdlg').classList.add('open')});
-addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('divdlg').classList.contains('open'))recule()});
 __rerender()})();
 </script>
 <style id="note-du-jour">
@@ -3367,7 +3368,7 @@ html[data-decor=zellige] body #qrdlg#qrdlg .qtop{margin-bottom:max(2vw,8px)}
 /* Coin du bas : #qret, petite étoile avec une maison, à la taille de l'ornement du coin (retour à l'accueil) ; tous les autres boutons sont dans le panneau #tfs, qui s'ouvre en touchant la page */
 #qrdlg{--gb:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 2px);--rh:18px}
 #qrdlg.livre{--rh:clamp(17px,70*var(--u),26px);--gb:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}
-html body #qrdlg#qrdlg>#qret{--rh:28px;all:unset;position:fixed;z-index:6;bottom:var(--gb);left:max(3px,calc(50vw - 280px));width:var(--rh)!important;height:var(--rh);background:none!important;border-radius:0!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #qrdlg#qrdlg>#qret{--rh:28px;all:unset;position:fixed;z-index:6;bottom:var(--gb);left:var(--etx);width:var(--rh)!important;height:var(--rh);background:none!important;border-radius:0!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body #qrdlg#qrdlg.livre>#qret{--rh:clamp(26px,104*var(--u),44px);left:calc(50vw - var(--fw)/2 + 82*var(--u) - var(--rh)/2);bottom:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}
 #qret svg{display:block;width:100%;height:100%}#qret::after{content:"";position:absolute;inset:-14px -14px -6px -6px}#qret:focus-visible{outline:2px solid #123f35!important}
 /* Panneau du Coran : le même que celui des réglages de l'accueil (#accm), fond brun, bord et boutons dorés ; la traduction et le tafsir gardent une page claire */
@@ -3939,10 +3940,10 @@ window.__araSec=sec=>{const s=sec('🔤 '+w('t'),`<p class="note" style="margin-
 html body #tasdlg#tasdlg{padding:0!important;background:#03190e!important}
 html body #tasdlg#tasdlg::before,html body #tasdlg#tasdlg::after{display:none!important}
 html body #tasdlg#tasdlg>.cbox{--sb:max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px));position:relative;width:min(100%,68vh)!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0 auto!important;box-sizing:border-box;overflow:hidden!important;background:none!important;border:0!important;border-radius:0;box-shadow:none!important;padding:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 6px) 0 var(--sb)!important}
-#tasdlg .tsh{flex:none;position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px 0 12px}[dir=rtl] #tasdlg .tsh{padding:0 12px 0 8px}
-#tasdlg .tsi{display:flex;flex-wrap:wrap;gap:0 12px;white-space:nowrap;margin-inline-end:auto;padding:5px 12px;border-radius:16px;background:rgba(3,30,16,.82);font:min(14px,3.5vw)/1.3 Spectral,Georgia,serif;color:#f0dda6}
+#tasdlg .tsh{flex:none;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 50px}
+#tasdlg .tsi{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;white-space:nowrap;padding:5px 12px;border-radius:16px;background:rgba(3,30,16,.82);font:min(14px,3.5vw)/1.3 Spectral,Georgia,serif;color:#f0dda6}
 html body #tasdlg#tasdlg button:not(#tstap,#tsgear,#tshome,.tsf){flex:none;min-width:0!important;min-height:38px;height:auto;margin:0;border:1.5px solid #b98a2a;border-radius:999px;background:rgba(4,34,18,.72)!important;color:#ffe9ae;font:700 14.5px/1.2 Spectral,Georgia,serif;padding:3px 13px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-html body #tasdlg#tasdlg #tsx{width:36px!important;height:34px;min-height:34px!important;padding:0}
+html body #tasdlg#tasdlg#tasdlg #tsx{position:absolute;inset-inline-start:8px;top:0;display:flex;align-items:center;justify-content:center;width:36px!important;height:36px;min-height:36px!important;padding:0;border:1.5px solid #c9961c;background:var(--jau)!important;color:var(--jat)}#tsx::after{content:"";position:absolute;inset:-6px}
 html body #tasdlg#tasdlg .tsf{all:unset;position:absolute;z-index:2;width:44px!important;height:44px;margin:-24px -22px 0;top:calc(var(--oy)*1px + 405px*var(--s));background:none!important;color:#f3cf7a;text-align:center;font:34px/38px Spectral,Georgia,serif;text-shadow:0 1px 4px #000;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body #tasdlg#tasdlg .tsf:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
 :is(html:not([dir=rtl]) #tasdlg#tasdlg#tasdlg#tasdlg #tsp,[dir=rtl] #tasdlg#tasdlg#tasdlg#tasdlg #tsq){left:calc(var(--ox)*1px + 328px*var(--s))}:is(html:not([dir=rtl]) #tasdlg#tasdlg#tasdlg#tasdlg #tsq,[dir=rtl] #tasdlg#tasdlg#tasdlg#tasdlg #tsp){left:calc(var(--ox)*1px + 702px*var(--s))}[dir=rtl] #tasdlg#tasdlg#tasdlg#tasdlg .tsf{transform:scaleX(-1)}
@@ -3981,7 +3982,7 @@ html:not([data-decor=classique]) body #ddlg#ddlg .tsopen{position:absolute;z-ind
 [dir=rtl] #ddlg .tsopen b{font:700 clamp(19px,5.6vw,25px)/1.2 Amiri,serif}
 #ddlg .tsopen:active{filter:brightness(1.25)}
 </style>
-<div class="cdlg" id="tasdlg" role="dialog" aria-modal="true"><div class="cbox dbox"><div class="tsh"><div class="tsi" id="tsi"></div><button id="tsx">✕</button></div>
+<div class="cdlg" id="tasdlg" role="dialog" aria-modal="true"><div class="cbox dbox"><div class="tsh"><button type="button" class="fret" id="tsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></button><div class="tsi" id="tsi"></div></div>
 <button type="button" id="tstap"><span class="t"><span class="a" id="tsar" lang="ar"></span><span class="f" id="tsfr"></span></span><span class="r" id="tss" aria-hidden="true"><img src="img/tasbih-fond.webp" alt=""><canvas id="tscv"></canvas><img class="dv" src="img/tasbih-devant.webp" alt=""></span><span class="n"><b id="tsn"></b><i id="tso"></i></span></button>
 <button type="button" class="tsf" id="tsp">‹</button><button type="button" class="tsf" id="tsq">›</button><button type="button" id="tshome"><svg viewBox="-24 -24 48 48" aria-hidden="true"><path fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round" d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/><path fill="#3b1c00" d="M0-12 12.5-.5H9V10H2.8V3.2H-2.8V10H-9V-.5H-12.5Z"/></svg></button><button type="button" id="tsm"></button>
 <button type="button" id="tsgear" aria-expanded="false" aria-controls="tsmenu"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg></button>
@@ -3989,7 +3990,7 @@ html:not([data-decor=classique]) body #ddlg#ddlg .tsopen{position:absolute;z-ind
 <script>
 /* Tasbih. Sauvé dans zgenda-tasbih : k = dhikr choisi, g = objectif (0 = libre), v = vibration, c = compte de chaque dhikr, d / j = jour et total du jour. */
 (()=>{const $=i=>document.getElementById(i),A=window.__A,li=()=>({fr:0,en:1,ar:2})[A.lang]||0,KEY='zgenda-tasbih';
-const W={t:['📿 Tasbih','📿 Tasbih','📿 التسبيح'],x:['Fermer','Close','إغلاق'],h:['Retour à l’accueil','Back to home','العودة إلى الرئيسية'],z:['↺ Zéro','↺ Reset','↺ تصفير'],u:['↶ Annuler','↶ Undo','↶ تراجع'],ul:['Annuler la dernière touche','Undo the last touch','التراجع عن آخر لمسة'],von:['📳 Oui','📳 On','📳 نعم'],voff:['📴 Non','📴 Off','📴 لا'],vl:['Vibreur','Vibration','الاهتزاز'],
+const W={t:['📿 Tasbih','📿 Tasbih','📿 التسبيح'],x:['Retour aux adkar','Back to adkar','العودة إلى الأذكار'],h:['Retour à l’accueil','Back to home','العودة إلى الرئيسية'],z:['↺ Zéro','↺ Reset','↺ تصفير'],u:['↶ Annuler','↶ Undo','↶ تراجع'],ul:['Annuler la dernière touche','Undo the last touch','التراجع عن آخر لمسة'],von:['📳 Oui','📳 On','📳 نعم'],voff:['📴 Non','📴 Off','📴 لا'],vl:['Vibreur','Vibration','الاهتزاز'],
  lib:['Libre','Free','حر'],p:['Dhikr précédent','Previous dhikr','الذكر السابق'],q:['Dhikr suivant','Next dhikr','الذكر التالي'],b:['Boutons du tasbih','Tasbih buttons','أزرار التسبيح'],tap:['Touchez pour compter','Tap to count','اضغط للعد'],tr:['Tours','Rounds','الدورات'],to:['Total','Total','المجموع'],j:['Aujourd’hui','Today','اليوم']};
 const Z=[
  {k:'subhan',n:['Subhan Allah','Subhan Allah','سبحان الله'],a:'سُبْحَانَ اللَّهِ',t:['Gloire à Allah','Glory be to Allah']},
@@ -4078,8 +4079,8 @@ $('tsm').onclick=()=>{const o=H.pop();nv(false);day();if(o){const j=o.d===S.d?o.
 $('tsz').onclick=()=>{if(cnt()){garde();S.c[S.k]=0;save();num()}nv(false)};
 $('tsv').onclick=()=>{garde();S.v=S.v?0:1;save();draw();vib(40)};
 const open=()=>{nv(false);$('tasdlg').classList.add('open');draw()},close=()=>$('tasdlg').classList.remove('open');window.__tasOpen=open;
-$('tsx').onclick=close;$('tshome').onclick=()=>{close();window.__accueil?__accueil():document.querySelectorAll('[role=dialog].open').forEach(d=>d.classList.remove('open'))};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tasdlg').classList.contains('open')){close();e.stopImmediatePropagation()}},true);
+$('tsx').onclick=()=>{close();if(!$('ddlg').classList.contains('open'))$('dkb').click()};$('tshome').onclick=()=>{close();window.__accueil?__accueil():document.querySelectorAll('[role=dialog].open').forEach(d=>d.classList.remove('open'))};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tasdlg').classList.contains('open')){$('tsx').click();e.stopImmediatePropagation()}},true);
 })();
 </script>
 <style id="badges-zellige">
@@ -4317,9 +4318,9 @@ html .pjr.pjr>button{flex:0 0 46px;width:46px;min-width:46px;height:auto;min-hei
 html:not([data-decor=classique]):not([data-decor=zellige]) #perdlg{--ds:8vw;--db:2.5vw;--dt:30vw}
 html:not([data-decor=classique]) #perdlg>.cbox{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px 6px!important}
 html:not([data-decor=classique]) #perdlg .dtop{padding-inline:7%}
-html:not([data-decor=classique]) #perdlg .dtop button{background:rgba(255,255,255,.35)!important}
+html:not([data-decor=classique]) #perdlg .dtop button:not(.fret){background:rgba(255,255,255,.35)!important}
 </style>
-<div class="cdlg" id="perdlg" role="dialog" aria-modal="true" aria-labelledby="perh"><div class="cbox dbox"><div class="dtop"><b id="perh"></b><button id="perx">✕</button></div><div class="dlist" id="perl"></div></div></div>
+<div class="cdlg" id="perdlg" role="dialog" aria-modal="true" aria-labelledby="perh"><div class="cbox dbox"><div class="dtop"><b id="perh"></b><button type="button" class="fret" id="perx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></button></div><div class="dlist" id="perl"></div></div></div>
 <script>
 /* Mes ajouts : chacun ajoute ses savants (Maw'ida) et ses chansons (Divertissement → Anachid). Tout reste sur l'appareil, dans « zgenda-perso » (compris dans la sauvegarde) :
    {s:[{id,nom,lien}], j:[{id,nom,lien}] (jeux), c:[{id,titre,nom,lien,ins:'avec'|'sans'|'tous'}]} ; « tous » : une chaîne entière, montrée dans les deux parties. Après chaque changement, l'événement « perso » redessine les rubriques ouvertes. */
@@ -4359,7 +4360,7 @@ window.__perso={lien,jeux:()=>liste('j',lire().j,1)+bouton('j'),savants:()=>list
 let rendre=null;
 const ferme=()=>{$('perdlg').classList.remove('open');if(rendre&&rendre.isConnected)rendre.focus();rendre=null};
 function forme(k,id,ins,pre){const o=lire()[k].find(o=>String(o.id)===id)||null;let choix=o&&o.ins!=='tous'?(o.ins==='sans'?'sans':'avec'):ins||'avec',chaine=k==='c'&&(o?o.ins==='tous':!!(pre&&pre.chaine)),sur=false;const v=o||pre||{};if(!o)contexte(k,choix);
- $('perh').textContent=w(pre?'pa':(o?'m':'a')+k).replace(/^\S+ (?=.)/,m=>m[0]==='➕'?'':m);$('perx').setAttribute('aria-label',w('x'));
+ $('perh').textContent=w(pre?'pa':(o?'m':'a')+k).replace(/^\S+ (?=.)/,m=>m[0]==='➕'?'':m);$('perx').setAttribute('aria-label',['Retour','Back','رجوع'][li()]);
  const ch=(i,l,v,p)=>`<label for="${i}" id="${i}l">${w(l)}</label><input id="${i}" ${p} value="${esc(v||'')}" autocomplete="off">`;
  $('perl').innerHTML=`<form class="pjf" novalidate>`+(pre?`<div class="pjs">${['s','c','j'].map(x=>`<button type="button" data-k="${x}" class="${x===k?'on':''}" aria-pressed="${x===k}">${w(x==='c'?'t0':'k_'+x)}</button>`).join('')}</div>`:'')+(k!=='c'?ch('pjn','f'+k,v.nom||(k==='s'?v.auteur:v.titre),'maxlength="80" dir="auto"'):`<div class="pjs">${[0,1].map(t=>`<button type="button" data-t="${t}">${w('t'+t)}</button>`).join('')}</div>`+ch('pjt','ft',v.titre,'maxlength="120" dir="auto"')+ch('pjn','fn',v.nom||v.auteur,'maxlength="80" dir="auto"'))
  +ch('pjl','fl',v.lien,'type="url" inputmode="url" dir="ltr" autocapitalize="off" spellcheck="false" placeholder="https://"')+`<p class="pji">${w(k==='j'?'fij':'fi')}</p>`
@@ -4540,14 +4541,14 @@ html #bibdlg#bibdlg.lit #bibl{flex:1 1 0;min-height:0;max-height:none;overflow:a
 html:not([data-decor=classique]):not([data-decor=zellige]) :is(#bibdlg,#livdlg){--ds:8vw;--db:2.5vw;--dt:30vw}
 html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg)>.cbox{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px 6px!important}
 html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg) .dtop{padding-inline:7%}
-html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg) .dtop button{background:rgba(255,255,255,.35)!important}
+html:not([data-decor=classique]) :is(#bibdlg:not(.lit),#livdlg) .dtop button:not(.fret){background:rgba(255,255,255,.35)!important}
 html:not([data-decor=classique]) #bibdlg:not(.lit) #bibl{-webkit-mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);padding-block:8px 16px}
 /* L'école : les cours de www/ecole, en pleine page */
 #ecodlg{position:fixed;inset:0;z-index:10070;display:flex;flex-direction:column;background:#123f35;padding:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) 0 max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px))}
 #ecodlg iframe{flex:1;width:100%;border:0;background:#fbf5e4}
 </style>
-<div class="cdlg" id="bibdlg" role="dialog" aria-modal="true" aria-labelledby="bibh"><div class="cbox dbox"><div class="dtop"><button type="button" class="bbh" id="bibs">☰</button><button type="button" class="bbh" id="bibm">A−</button><b id="bibh"></b><button type="button" class="bbh" id="bibp">A+</button><button type="button" id="bibx">✕</button></div><div class="dlist" id="bibl"></div><div id="bibf"><button type="button" id="bibav">‹</button><span></span><button type="button" id="bibap">›</button></div></div></div>
-<div class="cdlg" id="livdlg" role="dialog" aria-modal="true" aria-labelledby="livh"><div class="cbox dbox"><div class="dtop"><b id="livh"></b><button type="button" id="livx">✕</button></div><div class="dlist" id="livl"></div></div></div>
+<div class="cdlg" id="bibdlg" role="dialog" aria-modal="true" aria-labelledby="bibh"><div class="cbox dbox"><div class="dtop"><button type="button" class="bbh" id="bibs">☰</button><button type="button" class="bbh" id="bibm">A−</button><b id="bibh"></b><button type="button" class="bbh" id="bibp">A+</button><button type="button" class="fret" id="bibx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></button></div><div class="dlist" id="bibl"></div><div id="bibf"><button type="button" id="bibav">‹</button><span></span><button type="button" id="bibap">›</button></div></div></div>
+<div class="cdlg" id="livdlg" role="dialog" aria-modal="true" aria-labelledby="livh"><div class="cbox dbox"><div class="dtop"><b id="livh"></b><button type="button" class="fret" id="livx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></button></div><div class="dlist" id="livl"></div></div></div>
 <script>
 /* Bibliothèque.
    LIVRES : les livres fournis, dans www/livres/<id>.json : [{t:titre du chapitre, p:[paragraphes]}] ; un paragraphe « ## … » est un sous-titre. Deux livres sont en trois langues : les Quarante hadiths (t, a l'arabe, fr, en) et les Courtes pensées (t, q:[{a l'arabe, x:[fr,en], s:[source fr,en,ar]}]).
@@ -4714,7 +4715,7 @@ const barre=id=>{const p=P[id];return p&&p.pc>0?`<span class="bbp"><i style="wid
 const couv=(c,t)=>`<span class="bbc" style="--c:${c}" aria-hidden="true">${esc(t)}</span>`;
 const ligne=(at,c,cv,t,n,b)=>`<button type="button" class="bbo" ${at}>${couv(c,cv)}<span class="bbn"><b dir="auto">${esc(t)}</b><small dir="auto">${esc(n)}</small>${b}</span></button>`;
 const COUL=['#2d5d4c','#1f4f86','#7a2f2f','#6a4a12','#5b3a7a'],GENRE={pdf:'PDF',epub:'EPUB',txt:'TXT',lien:'🔗'};
-function liste(){const l=li();lu=null;$('bibdlg').classList.remove('lit');$('bibf').className='';$('bibh').textContent=w('b');$('bibx').setAttribute('aria-label',w('x'));$('bibx').textContent='✕';
+function liste(){const l=li();lu=null;$('bibdlg').classList.remove('lit');$('bibf').className='';$('bibh').textContent=w('b');$('bibx').setAttribute('aria-label',['Retour à Divertissement','Back to Leisure','العودة إلى الترفيه'][l]);
  $('bibl').innerHTML=`<p class="bbi">${w('i')}</p><button type="button" class="pjb" data-bb-add>${w('add')}</button>`
  +(panne?`<p class="pje">${w('e8')}</p>`:'')
  +(miens.length?`<b class="bbt">${w('mi')}</b>`+miens.map((m,i)=>`<div class="bbl">${m.type==='lien'?`<a class="bbo" href="${esc(lien(m.lien))}" target="_blank" rel="noopener">${couv(COUL[i%5],m.titre.slice(0,26))}<span class="bbn"><b dir="auto">${esc(m.titre)}</b><small dir="auto">${esc([m.auteur,GENRE.lien].filter(Boolean).join(' · '))}</small></span></a>`:ligne(`data-bb-mien="${esc(m.id)}"`,COUL[i%5],m.titre.slice(0,26),m.titre,[m.auteur,GENRE[m.type]].filter(Boolean).join(' · '),barre(m.id))}<button type="button" class="bbe" data-bb-ed="${esc(m.id)}" aria-label="${esc(w('mo')+' : '+m.titre)}">✎</button></div>`).join(''):'')
@@ -4788,7 +4789,7 @@ const quitte=()=>{if(lu){note();const L=lu;lu=null;if(L.fin)L.fin();liste();$('b
 /* Ajouter ou modifier */
 const fermeF=()=>$('livdlg').classList.remove('open');
 async function genre(f){const o=new Uint8Array(await f.slice(0,1024).arrayBuffer()),s=String.fromCharCode(...o);if(s.includes('%PDF-'))return 'pdf';if(s.startsWith('PK'))return /epub/.test(s)||/\.epub$/i.test(f.name)?'epub':'';return (/\.txt$/i.test(f.name)||/^text\/plain/.test(f.type))?'txt':''}
-function forme(id){const m=miens.find(m=>m.id===id)||null;let parLien=!!m&&m.type==='lien',fich=null,sur=false,occupe=false;$('livh').textContent=w(m?'mo':'add').replace(/^➕ /,'');$('livx').setAttribute('aria-label',w('x'));
+function forme(id){const m=miens.find(m=>m.id===id)||null;let parLien=!!m&&m.type==='lien',fich=null,sur=false,occupe=false;$('livh').textContent=w(m?'mo':'add').replace(/^➕ /,'');$('livx').setAttribute('aria-label',w('r'));
  $('livl').innerHTML=`<form class="pjf" novalidate>${m?'':`<div class="pjs"><button type="button" data-g="0">${w('f')}</button><button type="button" data-g="1">${w('l')}</button></div>`}<div id="lvz"${m?' hidden':''}><button type="button" class="lvf" style="width:100%;margin-top:8px">${w('ch')}</button><input type="file" id="lvi" accept=".pdf,.epub,.txt,application/pdf,application/epub+zip,text/plain" hidden><p class="pji">${w('fi')}</p></div>
  <label for="lvl" id="lvll">${w('lk')}</label><input id="lvl" type="url" inputmode="url" dir="ltr" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="https://" value="${esc(m&&m.lien||'')}"><label for="lvt">${w('ti')}</label><input id="lvt" maxlength="160" dir="auto" autocomplete="off" value="${esc(m?m.titre:'')}"><label for="lva">${w('au')}</label><input id="lva" maxlength="100" dir="auto" autocomplete="off" value="${esc(m?m.auteur:'')}">
  <p class="pje" role="alert"></p><div class="pjs">${m?`<button type="button" class="sup">${w('su')}</button>`:''}<button type="submit" class="go">${w('ok')}</button></div></form>`;
@@ -4895,16 +4896,31 @@ addEventListener('resize',()=>ouvre(false));
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint()})();
 </script>
 <style id="maison">
+/* --etx : écart entre le bord de l'écran et les étoiles du bas (maison à gauche, réglages à droite), pour ne jamais couvrir les lampes de l'arcade, qui sont dans les coins :
+   les étoiles se posent juste à côté, vers l'intérieur, au ras de la barre du téléphone (elle prend les touchers : on ne peut pas descendre dessous), et le contenu s'arrête au-dessus d'elles.
+   Les fenêtres ont l'arcade zellige, beige ou verte ; la verte sert aussi à tous les autres décors. Sans arcade (classique, livre ouvert, jeu, École), les étoiles restent dans les coins. */
+html{--etx:11.5vw}
+html[data-decor=classique],body:has(#bibdlg.lit.open,#divdlg.plein.open,#ecodlg){--etx:max(3px,calc(50vw - 320px))}
+html[data-decor=zellige]{--etx:12.3vw}
+html:not([data-decor=classique]):not([data-decor=zellige]) :is(#pdlg,#cdlg,#ddlg,#achdlg,#setdlg,#mawdlg,#divdlg,#notdlg,#hfdlg,#aradlg,#metdlg,#perdlg,#bibdlg,#livdlg,#depm):not(#_):not(#_){--db:max(31px,2.5vw)}
 /* Place gardée pour la maison là où le bas de page est occupé */
 #bibdlg.lit #bibf.on{padding-left:42px;padding-right:42px}
 #ecodlg::after{content:"";flex:none;height:32px;background:#fbf5e4}
 html #divdlg#divdlg.plein>.cbox{padding-bottom:calc(34px + max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)))!important}
 html[data-decor=classique] #depm{padding-bottom:calc(34px + max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)))}
 /* Bouton maison : dans toutes les pages, au coin du bas à gauche, il ramène à l'accueil. Le Coran (#qret) et le Tasbih ont le leur. */
-#mais{all:unset;position:fixed;z-index:10090;display:none;left:max(3px,calc(50vw - 320px));bottom:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 2px);width:28px;height:28px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 2px rgba(40,25,0,.4))}
+#mais{all:unset;position:fixed;z-index:10090;display:none;left:var(--etx);bottom:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 2px);width:28px;height:28px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 2px rgba(40,25,0,.4))}
 #mais svg{display:block;width:100%;height:100%}#mais::after{content:"";position:absolute;inset:-14px -14px -4px -6px}#mais:focus-visible{outline:2px solid #123f35;border-radius:50%}
 body:has(:is(#pdlg,#cdlg,#qdlg,#ddlg,#achdlg,#setdlg,#depm,#mawdlg,#divdlg,#notdlg,#hfdlg,#aradlg,#metdlg,#perdlg,#bibdlg,#livdlg).open,#ecodlg):not(:has(:is(#tasdlg,#shdlg).open)) #mais{display:block}
 </style>
+<script>
+/* Bouton Retour du téléphone (MainActivity) : comme la flèche de la page ouverte, un niveau à la fois. Rend false s'il n'y a rien à fermer. */
+window.__retour=()=>{const $=i=>document.getElementById(i),ouv=i=>$(i)&&$(i).classList.contains('open'),esc=()=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})),ec=$('ecodlg');
+ if(ec){try{ec.firstChild.contentDocument.getElementById('ret').click()}catch(e){ec.remove()}return true}
+ for(const [d,x] of [['depm','dmx'],['shdlg','shx'],['livdlg','livx'],['perdlg','perx'],['bibdlg','bibx']])if(ouv(d)){$(x).click();return true}
+ const D=()=>[...document.querySelectorAll('[role=dialog].open,#dpan.open')],n=D();if(!n.length)return false;
+ esc();if(!ouv('divdlg')&&D().length>=n.length)__accueil();return true};
+</script>
 <button id="mais" type="button"></button>
 <script>(()=>{const b=document.getElementById('mais'),n=()=>b.setAttribute('aria-label',{fr:'Retour à l’accueil',en:'Back to home',ar:'العودة إلى الرئيسية'}[(window.__A&&__A.lang)||'fr']);
 b.append(document.querySelector('#qret svg').cloneNode(true));n();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lang button'))setTimeout(n,60)});b.onclick=()=>__accueil()})()</script>
