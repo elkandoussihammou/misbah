@@ -2505,7 +2505,7 @@ window.__srvBtn=()=>`<button type="button" class="notb srvb" aria-label="${w('sr
 const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','qm',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio],pn:['pay','nv',()=>choixPays('n')],pr:['pay','ra',()=>choixPays('r')],cr:['cr','je',()=>mots('cr')],cg:['cr','cr',()=>motsGrille('cr')],fl:['fl','je',()=>mots('fl')],fg:['fl','fl',()=>motsGrille('fl')],mm:['mm','je',()=>mots('mm')],mg:['mm','mm',meles],df:['df','menu',defi],qm:['qz','menu',quizMenu],fa:['fa','qm',famille],fq:['fa','fa',familleQ],qs:['qs','qm',quiSuisJe],vr:['vr','qm',verset],vq:['vr','vr',versetQ],ec:['ec','je',()=>plMenu('ec')],eg:['ec','ec',()=>plJeu('ec')],da:['da','je',()=>plMenu('da')],dg:['da','da',()=>plJeu('da')],cl:['cl','je',coloriages],co:['cl','cl',colorie]};
 function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('dvh').textContent=w(V[k][0]);$('dvb').setAttribute('aria-label',V[k][1]?w('b')+' : '+w(V[V[k][1]][0]):['Retour à l’accueil','Back to home','العودة إلى الرئيسية'][li()]);V[k][2]();L.scrollTop=0}
 const on=(s,f)=>L.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
-const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${w(d)}</span></button>`;
+const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${k==='bib'?'<em class="iqra"><bdi lang="fr">Iqra</bdi><bdi lang="ar">اقرأ</bdi></em>':''}${w(d)}</span></button>`;
 function menu(){L.innerHTML=`<p class="dvi">${w('i')}</p>`+carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad')+carte('bib','📚','bib','bibd');on('[data-go]',b=>b.dataset.go==='bib'?$('bibb').click():go(b.dataset.go))}
 function services(){const i=li();L.innerHTML=`<p class="dvi">${w('sri')}</p>`+APPS.map(a=>`<a class="dvm" href="${esc(a.lien)}" target="_blank" rel="noopener"><i aria-hidden="true">${a.ic}</i><span><b>${esc(a.nom[i])}</b>${esc(a.texte[i])}</span></a>`).join('')+`<p class="dvi">${w('srn')}</p>`}
 const JX=[['ec','♟️','ec','ecd'],['da','⚫','da','dad'],['cr','✏️','cr','crd'],['fl','➡️','fl','fld'],['mm','🔎','mm','mmd'],['su','🔢','su','sud'],['me','🃏','me','med'],['cl','🎨','cl','cld']];
@@ -4700,6 +4700,24 @@ header .ctl #bibb:active{transform:scale(.92)}
 #bibdlg .pjy{flex-wrap:wrap}
 #bibdlg .pjy a{flex:1 1 40%}
 #bibdlg .pje{color:#a3261c;font:700 14.5px/1.4 Spectral,Georgia,Amiri,serif}
+/* Iqra : la petite plaque verte et or du bouton Bibliothèque et de la page */
+.iqra{display:flex;width:max-content;align-items:center;gap:12px;margin:4px 0 6px;padding:2px 16px;border:1.5px solid #d3a02f;border-radius:999px;background:linear-gradient(#14603a,#0a3a20);box-shadow:inset 0 0 0 1px rgba(255,233,174,.35),0 1px 3px rgba(0,0,0,.35);color:#f3cf7a;font:700 17px/1.5 Spectral,Georgia,serif;direction:ltr}
+.iqra bdi[lang=ar]{font:700 20px/1.35 Amiri,serif}
+#bibdlg .iqra{margin:2px auto 10px}
+/* Les rayons : un bouton par type de livre, titre en trois langues */
+#bibdlg .bry{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+#bibdlg#bibdlg .bry button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:128px;margin:0;padding:10px 8px 10px 14px;box-sizing:border-box;border:1.5px solid #d3a02f;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,rgba(0,0,0,.38) 0 6px,rgba(255,233,174,.35) 6px 7px,transparent 8px),linear-gradient(150deg,rgba(255,255,255,.14),transparent 55%),var(--c);box-shadow:inset 0 0 0 3px rgba(0,0,0,.12),0 2px 5px rgba(0,0,0,.35);color:#ffe9ad;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+#bibdlg#bibdlg .bry button:active{transform:translateY(1px);filter:brightness(1.15)}
+#bibdlg .bry button:focus-visible{outline:2.5px solid #123f35;outline-offset:2px}
+#bibdlg .bry b{font:700 16px/1.2 Spectral,Georgia,serif;color:#fff3cf}
+#bibdlg .bry span{font:13px/1.2 Spectral,Georgia,serif}
+#bibdlg .bry :is(b,span)[lang=ar]{font-family:Amiri,serif;font-size:17px;line-height:1.35}
+#bibdlg .bry b[lang=ar]{font-size:19px}
+#bibdlg .bry small{margin-top:3px;padding:0 9px;border-radius:99px;background:rgba(0,0,0,.28);font:700 12px/1.6 Spectral,Georgia,Amiri,serif}
+#bibdlg .brt{margin:0 4px 6px;text-align:center;color:#123f35}
+#bibdlg .brt b{display:block;font:700 20px/1.3 Spectral,Georgia,Amiri,serif}
+#bibdlg .brt span{display:block;color:#7a5410;font:14.5px/1.35 Spectral,Georgia,serif}
+#bibdlg .brt [lang=ar]{font-family:Amiri,serif;font-size:18px}#bibdlg .brt b[lang=ar]{font-size:23px}
 /* Lecture : page pleine, sans décor */
 html #bibdlg#bibdlg.lit{background:#0f3b31!important;padding:0!important}
 html #bibdlg#bibdlg.lit::before,html #bibdlg#bibdlg.lit::after{display:none!important}
@@ -4896,6 +4914,7 @@ const VENTE=[{r:2,g:[0,1,2],w:'vt',c:'#5b3a7a',a:'لا تحزن',t:['La Tahzan �
   [['L’école ouverte : ressources du Québec','Open School: Quebec resources','المدرسة المفتوحة: موارد كيبك'],['https://ecoleouverte.ca/ressources','https://ecoleouverte.ca/en/resources']]]}];
 const W={b:['Bibliothèque','Library','المكتبة'],
  i:['Lisez sans Internet, et ajoutez vos propres livres.','Read offline, and add your own books.','اقرأ بدون إنترنت، وأضف كتبك الخاصة.'],
+ nb:[['{} livre','{} livres'],['{} book','{} books'],['كتاب {}','الكتب: {}']],le:['Leçons et sites','Lessons and sites','دروس ومواقع'],
  add:['➕ Ajouter un livre','➕ Add a book','➕ إضافة كتاب'],mi:['Mes livres','My books','كتبي'],l3:['en trois langues','in three languages','بثلاث لغات'],lg:[['en français','en anglais','en arabe'],['in French','in English','in Arabic'],['بالفرنسية','بالإنجليزية','بالعربية']],to:['Toutes','All','الكل'],fl:['Langue des livres','Language of the books','لغة الكتب'],ve:['où l’acheter','where to buy it','أماكن الشراء'],
  q:['Chercher un livre, un auteur','Search for a book or author','ابحث عن كتاب أو مؤلف'],lo:['Dans la bibliothèque','In the library','في المكتبة'],oi:['Livres trouvés sur Internet','Books found online','كتب من الإنترنت'],re:['Recherche…','Searching…','جارٍ البحث…'],
  ri:['Rien trouvé ici. Essayez ci-dessous.','Nothing found here. Try below.','لا توجد نتائج هنا. جرّب أدناه.'],eh:['La recherche ne répond pas. Réessayez dans une minute, ou essayez ci-dessous.','The search is not responding. Try again in a minute, or try below.','البحث لا يستجيب. حاول بعد دقيقة، أو جرّب أدناه.'],
@@ -4939,12 +4958,26 @@ const COUL=['#2d5d4c','#1f4f86','#7a2f2f','#6a4a12','#5b3a7a'],GENRE={pdf:'PDF',
 const carteM=(m,i)=>`<div class="bbl">${m.type==='lien'?`<a class="bbo" href="${esc(lien(m.lien))}" target="_blank" rel="noopener">${couv(COUL[i%5],m.titre.slice(0,26))}<span class="bbn"><b dir="auto">${esc(m.titre)}</b><small dir="auto">${esc([m.auteur,GENRE.lien].filter(Boolean).join(' · '))}</small></span></a>`:ligne(`data-bb-mien="${esc(m.id)}"`,COUL[i%5],m.titre.slice(0,26),m.titre,[m.auteur,GENRE[m.type]].filter(Boolean).join(' · '),barre(m.id))}<button type="button" class="bbe" data-bb-ed="${esc(m.id)}" aria-label="${esc(w('mo')+' : '+m.titre)}">✎</button></div>`;
 const carteL=(b,l)=>`<div class="bbl">${ligne(`data-bb="${b.id}"`,b.c,b.a,b.t[l],b.n[l]+' · '+(b.g[2]?w('l3'):w('lg')[b.g[0]]),barre(b.id))}</div>`;
 const carteE=()=>`<div class="bbl">${ligne('data-bb-ecole',COUL[0],'مصباح',w('et'),w('en'),'')}</div>`;
-function liste(){const l=li();lu=null;$('bibdlg').classList.remove('lit');$('bibf').className='';$('bibh').textContent=w('b');$('bibx').setAttribute('aria-label',['Retour à Divertissement','Back to Leisure','العودة إلى الترفيه'][l]);
- $('bibl').innerHTML=`<input type="search" class="pjq" id="bibq" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="${w('q')}" aria-label="${w('q')}"><div class="pjres" id="bibr" aria-live="polite"></div><p class="bbi">${w('i')}</p><button type="button" class="pjb" data-bb-add>${w('add')}</button>`
+/* Un rayon = un type de livre = un bouton. ray : rayon ouvert (numéro de RAYONS, 'm' : Mes livres, null : tous les rayons).
+   Pour ajouter un livre : le mettre dans LIVRES (ou VENTE) avec le « r » de son type ; pour un nouveau type : un titre fr/en/ar de plus dans RAYONS, sa couleur dans TEINTE, sa place dans ORDRE. */
+let ray=null,hautR=0;
+const TEINTE=['#17694a','#1f4f86','#5b3a7a','#1a6470','#7a4a12','#7a2f2f','#4d5a1e','#2d4a6e','#0f4a2c'],LG=['fr','en','ar'];
+const titres=(r,l,g)=>`<${g} lang="${LG[l]}">${r[l]}</${g}>`+[0,1,2].filter(k=>k!==l).sort((a,b)=>b-a).map(k=>`<span lang="${LG[k]}" dir="${k===2?'rtl':'ltr'}">${r[k]}</span>`).join('');
+const compte=n=>w('nb')[n>1?1:0].replace('{}',n);
+const tuile=(k,r,c,n)=>`<button type="button" data-bb-r="${k}" style="--c:${c}">${titres(r,li(),'b')}<small>${n}</small></button>`;
+function rayon(l){const m=ray==='m',r=m?W.mi:RAYONS[ray];let h=`<div class="brt">${titres(r,l,'b')}</div>`;
+ if(m)return h+`<button type="button" class="pjb" data-bb-add>${w('add')}</button>`+miens.map(carteM).join('');
+ const T=LIVRES.concat(VENTE).filter(b=>b.r===ray),nb=k=>T.filter(b=>k===3||b.g.includes(k)).length;let k=langue();if(!nb(k))k=3;
+ const tous=new Set(T.flatMap(b=>b.g)).size>1&&[0,1,2].some(i=>nb(i)<T.length);
+ if(tous)h+=`<div class="lgf" role="group" aria-label="${w('fl')}">${[['Français',0],['English',1],['العربية',2],[w('to'),3]].filter(([,i])=>nb(i)).map(([t,i])=>`<button type="button" data-bb-l="${i}" aria-pressed="${i===k}">${t} <small>${nb(i)}</small></button>`).join('')}</div>`;
+ return h+(ray===7?carteE():'')+LIVRES.filter(b=>b.r===ray&&(k===3||b.g.includes(k))).map(b=>carteL(b,l)).join('')+vente(ray,k,l)}
+function liste(){const l=li();lu=null;if(ray==='m'&&!miens.length)ray=null;$('bibdlg').classList.remove('lit');$('bibf').className='';$('bibh').textContent=w('b');$('bibx').setAttribute('aria-label',ray===null?['Retour à Divertissement','Back to Leisure','العودة إلى الترفيه'][l]:w('r'));
+ if(ray!==null){$('bibl').innerHTML=rayon(l);return}
+ $('bibl').innerHTML=`<input type="search" class="pjq" id="bibq" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="${w('q')}" aria-label="${w('q')}"><div class="pjres" id="bibr" aria-live="polite"></div><div class="iqra"><bdi lang="fr">Iqra</bdi><bdi lang="ar">اقرأ</bdi></div>`
  +(panne?`<p class="pje">${w('e8')}</p>`:'')
- +(miens.length?`<b class="bbt">${w('mi')}</b>`+miens.map(carteM).join(''):'')
- +`<div class="lgf" role="group" aria-label="${w('fl')}">${[['Français',0],['English',1],['العربية',2],[w('to'),3]].map(([t,k])=>`<button type="button" data-bb-l="${k}" aria-pressed="${k===langue()}">${t} <small>${LIVRES.filter(b=>k===3||b.g.includes(k)).length}</small></button>`).join('')}</div>`
- +ORDRE.map(i=>{const r=RAYONS[i],k=langue();let x=LIVRES.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>carteL(b,l)).join('')+vente(i,k,l);if(i===7)x=carteE()+x;return x&&`<b class="bbt">${r[l]}</b>`+x}).join('');recherche()}
+ +`<div class="bry">${ORDRE.map(i=>tuile(i,RAYONS[i],TEINTE[i%9],i===7?w('le'):compte(LIVRES.filter(b=>b.r===i).length))).join('')}${miens.length?tuile('m',W.mi,'#6a4a12',compte(miens.length)):''}</div><button type="button" class="pjb" data-bb-add>${w('add')}</button><p class="bbi" style="text-align:center">${w('i')}</p>`;recherche()}
+/* Ouvrir un rayon, ou revenir aux boutons à la même place */
+const vers=r=>{const b=$('bibl');if(r!==null){hautR=b.scrollTop;ray=r;liste();b.scrollTop=0;$('bibx').focus({preventScroll:true})}else{const a=ray;ray=null;liste();b.scrollTop=hautR;const t=b.querySelector(`[data-bb-r="${a}"]`);if(t)t.focus({preventScroll:true})}};
 const langue=()=>P.lgf>=0?P.lgf:li();
 const vente=(i,k,l)=>VENTE.filter(b=>b.r===i&&(k===3||b.g.includes(k))).map(b=>carteV(b,l)).join('');
 const carteV=(b,l)=>`<details class="bbv"><summary>${couv(b.c,b.a)}<span class="bbn"><b dir="auto">${esc(b.t[l])}</b><small>${esc(b.n[l])}${b.w==='vt'?' · '+w('ve'):''}</small></span></summary><p>${w(b.w)}</p>${b.l.map(([n,h])=>`<a href="${esc(typeof h==='string'?h:h[l]||h[0])}" target="_blank" rel="noopener">${b.w==='vt'?'🛒':b.w==='vc'?'▶️':'🔗'} ${esc(n[l])}</a>`).join('')}</details>`;
@@ -5041,7 +5074,7 @@ const mien=id=>{const m=miens.find(m=>m.id===id);if(m)lire(id,m.titre,'',async L
 const fermeE=()=>{const d=$('ecodlg');if(d){window.__sayStop&&__sayStop();d.remove()}};
 function ecole(){fermeE();window.__sayStop&&__sayStop();const d=document.createElement('div');d.id='ecodlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',w('et'));const f=document.createElement('iframe');f.src='ecole/index.html';f.title=w('et');d.append(f);document.body.append(d);f.onload=()=>f.focus()}
 addEventListener('message',e=>{const d=$('ecodlg');if(d&&e.data==='ecole-ferme'&&e.source===d.firstChild.contentWindow)fermeE()});
-const quitte=()=>{if(lu){note();const L=lu;lu=null;if(L.fin)L.fin();liste();$('bibl').scrollTop=0}else $('bibdlg').classList.remove('open')};
+const quitte=()=>{if(lu){note();const L=lu;lu=null;if(L.fin)L.fin();liste();$('bibl').scrollTop=0}else if(ray!==null)vers(null);else $('bibdlg').classList.remove('open')};
 /* Ajouter ou modifier */
 const fermeF=()=>$('livdlg').classList.remove('open');
 async function genre(f){const o=new Uint8Array(await f.slice(0,1024).arrayBuffer()),s=String.fromCharCode(...o);if(s.includes('%PDF-'))return 'pdf';if(s.startsWith('PK'))return /epub/.test(s)||/\.epub$/i.test(f.name)?'epub':'';return (/\.txt$/i.test(f.name)||/^text\/plain/.test(f.type))?'txt':''}
@@ -5064,8 +5097,8 @@ function forme(id){const m=miens.find(m=>m.id===id)||null;let parLien=!!m&&m.typ
 const bouton=document.createElement('button');bouton.type='button';bouton.id='bibb';bouton.setAttribute('aria-haspopup','dialog');bouton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.300 3 4.500v13.700c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2V4.500c-4-.2-7 .3-9 2zM12 6.500v13.500"/></svg>';
 const nomme=()=>{bouton.title=w('b');bouton.setAttribute('aria-label',w('b'))};nomme();document.querySelector('header .ctl').append(bouton);
 new MutationObserver(nomme).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('#bibb,[data-bb-ecole],[data-bb],[data-bb-mien],[data-bb-ed],[data-bb-add],[data-bb-c],[data-bb-l]');if(!t)return;const d=t.dataset;if('bbEcole' in d)return ecole();
- if(t.id==='bibb'){await charge();quoi='';sale=false;liste();$('bibl').scrollTop=0;$('bibdlg').classList.add('open')}
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('#bibb,[data-bb-r],[data-bb-ecole],[data-bb],[data-bb-mien],[data-bb-ed],[data-bb-add],[data-bb-c],[data-bb-l]');if(!t)return;const d=t.dataset;if('bbEcole' in d)return ecole();if(d.bbR)return vers(d.bbR==='m'?'m':+d.bbR);
+ if(t.id==='bibb'){await charge();quoi='';sale=false;ray=null;hautR=0;liste();$('bibl').scrollTop=0;$('bibdlg').classList.add('open')}
  else if(d.bb)fourni(d.bb);else if(d.bbMien)mien(d.bbMien);else if(d.bbC)chapitre(+d.bbC,0);else if(d.bbL){P.lgf=+d.bbL;garde();const y=$('bibl').scrollTop;liste();$('bibl').scrollTop=y;document.querySelector(`[data-bb-l="${P.lgf}"]`).focus({preventScroll:true})}else forme(d.bbEd)});
 $('bibx').onclick=quitte;$('bibs').onclick=sommaire;$('bibm').onclick=()=>zoom(-1);$('bibp').onclick=()=>zoom(1);
 const pas=s=>{if(!lu||!lu.pret)return;const p=place();if(lu.som)return;if(lu.pdf){const i=Math.min(lu.boites.length-1,Math.max(0,p.c+s));vaPage(i,0)}else if(lu.ch[p.c+s])chapitre(p.c+s,0)};
