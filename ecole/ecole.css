@@ -91,7 +91,6 @@ p{margin:0 0 12px}
 .fiche h3,.c h3{margin:18px 0 6px;font:700 18px/1.3 var(--sans);color:var(--vert)}
 .t2{border-top:2px solid var(--or);padding-top:12px}
 .fiche .vis{font-size:17px;padding:10px 6px}
-.papier{display:none}
 .ong{display:flex;gap:8px;margin:0 0 16px}
 .ong button{flex:1;min-height:48px;border:2px solid var(--vert);border-radius:14px;background:none;font-weight:700;color:var(--vert)}
 .ong [aria-pressed=true]{background:var(--vert);color:#fff}
@@ -100,12 +99,22 @@ p{margin:0 0 12px}
 .rv{display:flex;align-items:center;gap:10px;margin:0 0 10px}.rv span{flex:1}.rv em{width:38px;font-style:normal}
 .rv input{width:112px;min-height:46px;padding:4px 10px;border:2px solid #cfb978;border-radius:12px;background:#fff;font:600 19px var(--sans);color:inherit}
 .rv .bon{background:#dff2e3;border-color:var(--bon)}.rv .faux{background:#f9e1db;border-color:var(--faux)}
-@media print{@page{size:letter;margin:14mm 15mm}
-html,body{height:auto;background:#fff}body{display:block;font-size:11.5pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header,.ecran,.bas{display:none!important}main{overflow:visible}.c{max-width:none;min-height:0;padding:0;display:block}
-.papier{display:block}.saut,.page{break-before:page}.t2.saut{border:0;padding:0}
-.fiche .vis{border:0;padding:4px;background:none;break-inside:avoid}.fiche h2,.fiche h3{break-after:avoid}.fiche h3{font-size:12.5pt;margin:12px 0 4px}.fiche table,.fiche li,section{break-inside:avoid}
-.vis table{font-size:11.5pt}.nomd{margin:0 0 14px!important}
-.lg{height:9mm;border-bottom:1px solid #999}.fiche .petit{font-size:10.5pt}.gc{font-size:10pt;margin:0 0 8px}.gc td,.gc th{padding:2px 8px}section table{width:100%}section td{height:8.5mm}}
+.imp{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-size:18px}.imp svg{width:24px;height:24px;flex:none}
+/* Feuilles à imprimer (body.feuille) : une page à part, voir page() dans moteur.js */
+@page{size:letter;margin:14mm 15mm}
+.feuille{display:block;height:auto;background:#fff;font-size:11.5pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.feuille .saut,.feuille .page{break-before:page}.feuille .t2.saut{border:0;padding:0}
+.feuille .vis{border:0;margin:2px 0 6px;padding:2px;background:none;break-inside:avoid;gap:6px 14px;font-size:20pt}.feuille .vis svg{max-height:62mm;width:auto}.feuille .vis td,.feuille .vis th{font-size:11pt;padding:5px 9px}
+.feuille h2,.feuille h3,.feuille .cs{break-after:avoid}.feuille h2{font-size:17pt;margin:0 0 6px}.feuille .t2{margin-top:14px}.feuille h3{font-size:12.5pt;margin:12px 0 5px}.feuille table,.feuille li,.feuille section{break-inside:avoid}
+.nomd{margin:4px 0 12px!important}.lg{height:9mm;border-bottom:1px solid #999}.feuille .petit{font-size:10pt;margin:0 0 4px}
+.feuille .gc{font-size:10pt;margin:0 0 8px}.feuille .gc td,.feuille .gc th{padding:2px 8px}.feuille section table{width:100%}.feuille section td{height:8.5mm}
+.ret{padding:8px 12px;border:1.5px solid #cdb679;border-radius:10px}.ret>div{break-inside:avoid}.ret p{white-space:pre-line}.ret .vis svg{max-height:40mm}
+.cs{font-weight:700;white-space:pre-line}.exos{columns:2;column-gap:9mm;margin:0 0 8px}.exos.un{columns:1}
+.exo{display:flex;gap:7px;break-inside:avoid;padding:0 0 11px}.exo>div{flex:1}.exo .mot{font-size:14pt}.exo .vis{justify-content:flex-start;text-align:start}
+.fiche .cx{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.fiche .cx.un{grid-template-columns:1fr}.fiche .cx li{margin:0;padding-inline-start:22px;position:relative}.cx li:before{content:"";position:absolute;left:0;top:.18em;width:12px;height:12px;border:1.4px solid #333;border-radius:3px}
+.mel{display:flex;flex-wrap:wrap;gap:5px}.mel span{border:1.2px solid #999;border-radius:6px;padding:1px 8px}
+.feuille .exo .mot b{text-decoration:underline;text-underline-offset:3px}
+.txl{break-inside:avoid;break-after:avoid;border:1.2px solid #cdb679;border-radius:10px;padding:8px 12px;margin:0 0 10px}.txl .lecture{font-size:12pt;line-height:1.5}
+.cor li{margin:0 0 6px}
 @media screen and (max-width:430px){.fiche .vis{padding:10px 2px}.fiche .vis td,.fiche .vis th{font-size:13px;padding:5px 3px}}
 @media screen and (max-width:350px){.fiche .vis td,.fiche .vis th{font-size:11.5px;padding:4px 2px}}
