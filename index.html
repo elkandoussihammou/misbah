@@ -278,8 +278,11 @@ html:not([data-decor=classique]) .book .top .hj{text-align:center;line-height:1.
 html:not([data-decor=classique]) .book .top .hj{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 2.2cqw;margin-left:-6cqw;margin-right:-6cqw;align-self:stretch}
 html:not([data-decor=classique]) .book .top .hj>:is(.ar,.fr){white-space:nowrap}
 html:not([data-decor=classique]) .book .top .hj .evs{flex:0 0 100%;max-width:100%}
-.proch{display:block;width:max-content;max-width:100%;margin:5px auto 0;padding:1px 9px;min-height:27px;border:1.5px solid #c9961c;border-radius:999px;background:#fff6d8;color:#123f35;font:min(14px,3.6cqw)/1.3 Spectral,Georgia,serif;white-space:nowrap;cursor:pointer;position:relative}
-.proch[hidden]{display:none}.proch::after{content:"";position:absolute;inset:-9px}[dir=rtl] .proch{font:min(15px,3.9cqw)/1.4 Amiri,serif}html[data-decor=classique] .proch{font-size:min(12px,3cqw);padding:1px 7px;min-height:25px;margin-inline-end:0}.proch:active{transform:scale(.97)}.proch:focus-visible{outline:2px solid #123f35;outline-offset:2px}
+/* Prochaine prière : bande courte et haute, pour ne toucher ni les soleils Maw'ida et Divertissement ni leurs rayons (35cqw au plus dans les arcades). La marge du bas garde la place de tout le reste. */
+.proch{display:block;width:max-content;max-width:100%;margin:3px auto 7px;padding:0 6px;min-height:22px;border:1.5px solid #c9961c;border-radius:999px;background:#fff6d8;color:#123f35;font:min(12px,3cqw)/1.3 Spectral,Georgia,serif;white-space:nowrap;cursor:pointer;position:relative}
+/* Toujours sur sa propre ligne, sous la date hégirienne (en arabe elle est assez courte pour monter à côté) */
+html:not([data-decor=classique]) .book .top .hj::before{content:"";order:1;flex:0 0 100%;height:0}html:not([data-decor=classique]) .proch{order:2}
+.proch[hidden]{display:none}.proch::after{content:"";position:absolute;inset:-9px 0}[dir=rtl] .proch{font:min(13px,3.25cqw)/1.3 Amiri,serif}html[data-decor=classique] .proch{font-size:min(12px,3cqw);margin-inline-end:0}html[data-decor=classique][dir=rtl] .proch{margin-bottom:10px}.proch:active{transform:scale(.97)}.proch:focus-visible{outline:2px solid #123f35;outline-offset:2px}
 html:not([data-decor=classique]) .book .top .hj .ar{color:var(--arc-or);font-size:min(16px,4.2cqw)}
 html:not([data-decor=classique]) .book .top .hj .fr{color:var(--arc-doux);font-size:min(13px,3.4cqw)}
 html:not([data-decor=classique]) .book .top .evs{margin:1px auto 0;max-width:100%}
@@ -1254,11 +1257,11 @@ if(S.on&&NAT)setTimeout(arm,3000); // prolonge les alertes à chaque ouverture
 window.__prayTimes=times;
 /* Accueil : la prochaine prière et le temps qui reste, sous la date du jour. La toucher ouvre Prières.
    Sans ville choisie hors du Québec, les heures seraient fausses : on propose de choisir la ville. */
-{const X={fr:{a:'{p} à {h}',m:'dans {n} min',r:'dans {h} h {n}',s:'maintenant',v:'Choisir ma ville',l:'Prochaine prière'},en:{a:'{p} at {h}',m:'in {n} min',r:'in {h} h {n}',s:'now',v:'Choose my city',l:'Next prayer'},ar:{a:'{p} {h}',m:'بعد {n} د',r:'بعد {h} س {n} د',s:'الآن',v:'اختيار مدينتي',l:'الصلاة القادمة'}};
+{const X={fr:{m:'{n} min',r:'{h} h {n}',s:'maintenant',v:'Choisir ma ville',l:'Prochaine prière'},en:{m:'{n} min',r:'{h} h {n}',s:'now',v:'Choose my city',l:'Next prayer'},ar:{m:'{n} د',r:'{h} س {n} د',s:'الآن',v:'اختيار مدينتي',l:'الصلاة القادمة'}};
 const auj=()=>{const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5)};
 const suite=()=>{const n=new Date(),pl=place(),nm=N[L()];for(let k=0;k<2;k++){const t=times(new Date(n.getFullYear(),n.getMonth(),n.getDate()+k,12),pl,S.m);for(let j=0;j<6;j++)if(j!==1&&t[j]-n>-59999)return{p:nm[j],h:hm(t[j]),n:Math.max(0,Math.ceil((t[j]-n)/60000))}}return null};
 const txt=()=>{const y=X[L()]||X.fr;if(window.__villeManque&&__villeManque())return `<b>📍 ${y.v}</b>`;const q=suite();if(!q)return '';
- const r=q.n<1?y.s:q.n<60?y.m.replace('{n}',q.n):y.r.replace('{h}',Math.floor(q.n/60)).replace('{n}',String(q.n%60).padStart(2,'0'));return `<b>${y.a.replace('{p}',q.p).replace('{h}',`<bdi>${q.h}</bdi>`)}</b> <span>${r}</span>`};
+ const r=q.n<1?y.s:q.n<60?y.m.replace('{n}',q.n):y.r.replace('{h}',Math.floor(q.n/60)).replace('{n}',String(q.n%60).padStart(2,'0'));return `<b>${q.p}${q.n<1?'':` <bdi>${q.h.replace(/\s*[صم]$/,'')}</bdi>`}</b> · <span>${r}</span>`};
 window.__proBtn=i=>`<button type="button" class="proch" data-pro="${i}"${i===auj()?'':' hidden'}>${i===auj()?txt():''}</button>`;
 window.__proMaj=()=>{const a=auj();document.querySelectorAll('.proch').forEach(b=>{const o=+b.dataset.pro===a,t=o?txt():'';b.hidden=!t;if(b.__t!==t){b.__t=t;b.innerHTML=t}})};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.proch');if(!b)return;if(window.__villeManque&&__villeManque())__ville();else open()});
@@ -4974,7 +4977,7 @@ const TEINTE=['#17694a','#1f4f86','#5b3a7a','#1a6470','#7a4a12','#7a2f2f','#4d5a
 const titres=(r,l,g)=>`<${g} lang="${LG[l]}">${r[l]}</${g}>`+[0,1,2].filter(k=>k!==l).sort((a,b)=>b-a).map(k=>`<span lang="${LG[k]}" dir="${k===2?'rtl':'ltr'}">${r[k]}</span>`).join('');
 const compte=n=>w('nb')[n>1?1:0].replace('{}',n);
 /* Le dos des livres du rayon, puis quelques livres sans titre pour remplir la rangée ; le dernier penche */
-const dos=(T,c)=>{const n=Math.max(8,Math.min(T.length,10)),d=[];for(let i=0;i<n;i++){const b=T[i],h=[88,96,80,92,84,98,78,90,86,94][(i*3+T.length)%10];d.push(`<i style="--h:${h}px;--c:${b?b.c:['#8a5a1c','#2d4a6e','#6b2a2a','#28543f'][(i+T.length)%4]};--l:${b?1.25:.8}">${b?`<span${b.a.length>9?` style="font-size:${b.a.length>13?10.5:12}px"`:''}>${esc(b.a)}</span>`:''}</i>`)}return `<div class="bet" aria-hidden="true">${d.join('')}<i class="p" style="--h:82px;--c:${c}"></i></div>`};
+const dos=(T,c)=>{const n=Math.max(8,Math.min(T.length,10)),d=[];for(let i=0;i<n;i++){const b=T[i],t=b?b.a.length:0,h=Math.max([88,96,80,92,84,98,78,90,86,94][(i*3+T.length)%10],t>20?102:t>13?99:t>9?86:0);d.push(`<i style="--h:${h}px;--c:${b?b.c:['#8a5a1c','#2d4a6e','#6b2a2a','#28543f'][(i+T.length)%4]};--l:${b?1.25:.8}">${b?`<span${t>9?` style="font-size:${t>20?9.3:t>13?10:12}px"`:''}>${esc(b.a)}</span>`:''}</i>`)}return `<div class="bet" aria-hidden="true">${d.join('')}<i class="p" style="--h:82px;--c:${c}"></i></div>`};
 const tuile=(k,r,c,n,T)=>`<button type="button" data-bb-r="${k}">${dos(T,c)}<div class="bpl"><span>${titres(r,li(),'b')}</span><small>${n}</small></div></button>`;
 function rayon(l){const m=ray==='m',r=m?W.mi:RAYONS[ray];let h=`<div class="brt">${titres(r,l,'b')}</div>`;
  if(m)return h+`<button type="button" class="pjb" data-bb-add>${w('add')}</button>`+miens.map(carteM).join('');
