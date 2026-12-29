@@ -9,5 +9,6 @@ const ANNEES=[
  {id:'s1',g:'Secondaire',n:'1re',t:'1re secondaire',c:['maths-s1','sciences-s1','francais-s1','anglais-s1']},
  {id:'s2',g:'Secondaire',n:'2e',t:'2e secondaire',c:['maths-s2','sciences-s2','francais-s2','anglais-s2']},
  {id:'s3',g:'Secondaire',n:'3e',t:'3e secondaire',c:['maths-s3','sciences-s3','francais-s3','anglais-s3']},
+ {id:'s4',g:'Secondaire',n:'4e',t:'4e secondaire',c:['maths-s4','sciences-s4','francais-s4','anglais-s4']},
 ];
 const MAT={maths:{t:'Maths',i:'123',m:'#1f4f86'},francais:{t:'Français',i:'Abc',m:'#8a2f35'},sciences:{t:'Sciences',i:'🔬',m:'#17694a'},anglais:{t:'Anglais',i:'Hi!',m:'#5b3a7a'}};
