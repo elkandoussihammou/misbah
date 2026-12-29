@@ -2955,22 +2955,22 @@ header #snd svg{width:18px;height:18px}
 @media(max-width:370px){.bdgrow .bdg img{height:40px}.bdgrow .bdg{font-size:11px;gap:3px}html body header #sayBig{flex-basis:40px!important;width:40px!important;height:40px!important;min-height:40px!important}}
 </style>
 <script>(function(){
-const L={fr:['القرآن الكريم\nCoran','Qibla','Prières','Calendrier','Adhkar','Réglages','Apprendre\nl’arabe','Date'],en:['القرآن الكريم\nQuran','Qibla','Prayers','Calendar','Adhkar','Settings','Learn\nArabic','Date'],ar:['القرآن\nالكريم','القبلة','الصلوات','التقويم','الأذكار','الإعدادات','تعلّم\nالعربية','التاريخ']};
-const B=[['coran','qrb'],['qibla','qb'],['prieres','prb'],['calendrier','calb'],['adhkar','dkb'],['reglages','setb'],['arabe','ara']];
+const L={fr:['القرآن الكريم\nCoran','Qibla','Prières','Calendrier','Adhkar','Réglages','Date'],en:['القرآن الكريم\nQuran','Qibla','Prayers','Calendar','Adhkar','Settings','Date'],ar:['القرآن\nالكريم','القبلة','الصلوات','التقويم','الأذكار','الإعدادات','التاريخ']};
+const B=[['coran','qrb'],['qibla','qb'],['prieres','prb'],['calendrier','calb'],['adhkar','dkb'],['reglages','setb']];
 function lng(){return (window.__A&&__A.lang)||document.documentElement.lang||'fr'}
 function lab(){const l=L[lng()]||L.fr;document.querySelectorAll('.bdgrow .bdg').forEach(b=>{const k=+b.dataset.k;b.lastChild.textContent=l[k];b.setAttribute('aria-label',l[k].replace('\n',' '))})}
 // Le Coran est un soleil (style « coran-soleil »), les autres des étoiles avec le nom dedans (style « badges-zellige »)
 const btn=k=>k===0?`<button type="button" class="bdg bsol" data-k="0" data-go="${B[0][1]}"><i></i><span></span></button>`:`<button type="button" class="bdg bzl" data-k="${k}" data-go="${B[k][1]}"><svg aria-hidden="true"></svg><span></span></button>`;
 // L'étoile Date ouvre le panneau #dpan de l'en-tête
-const DAT='<button type="button" class="bdg bzl" data-k="7" id="datb" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"></svg><span></span></button>';
+const DAT='<button type="button" class="bdg bzl" data-k="6" id="datb" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"></svg><span></span></button>';
 function init(){if(document.getElementById('badges'))return;const bar=document.getElementById('botb'),hd=document.querySelector('header');if(!bar||!hd)return setTimeout(init,50);
   const top=document.createElement('nav');top.id='badgesTop';top.className='bdgrow';top.setAttribute('aria-label','Navigation');top.innerHTML=btn(0);
-  const bot=document.createElement('nav');bot.id='badges';bot.className='bdgrow';bot.setAttribute('aria-label','Navigation');bot.innerHTML=btn(3)+DAT+btn(4)+btn(6)+btn(5);
+  const bot=document.createElement('nav');bot.id='badges';bot.className='bdgrow';bot.setAttribute('aria-label','Navigation');bot.innerHTML=btn(3)+DAT+btn(4)+btn(5);
   hd.appendChild(top);bar.after(bot);
   const say=document.getElementById('sayBig');if(say)hd.prepend(say); // lecture du thème, à gauche du Coran ; le son des pages est à droite
   const snd=document.getElementById('snd'),ctl=hd.querySelector('.ctl');if(snd&&ctl)hd.insertBefore(snd,ctl);
   lab();
-  for(const n of [top,bot,document.getElementById('badgeDate')])n.addEventListener('click',e=>{const b=e.target.closest('.bdg');if(!b||!b.dataset.go)return;if(b.dataset.go==='ara')return window.__araOpen&&__araOpen();const t=document.getElementById(b.dataset.go);if(t)t.click()});
+  for(const n of [top,bot,document.getElementById('badgeDate')])n.addEventListener('click',e=>{const b=e.target.closest('.bdg');if(!b||!b.dataset.go)return;const t=document.getElementById(b.dataset.go);if(t)t.click()});
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lang button'))setTimeout(lab,60)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0));else setTimeout(init,0);
 })();</script>
@@ -4055,28 +4055,28 @@ window.__hifdSec=sec=>{const t=total(),g=S.items.filter(i=>i.due<=day()).length,
 })();
 </script>
 <style id="arabe">
-/* Apprendre l'arabe : liste d'applications choisies, pour les enfants et pour les non-arabophones */
-#aradlg .art{display:flex;border:1.5px solid #c9961c;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.45);margin:4px 0 10px}
-#aradlg#aradlg .art button{flex:1 1 0;min-height:40px;height:auto;border:0;border-radius:0;background:transparent;color:#123f35;font:700 15px/1.2 Spectral,Georgia,serif;padding:4px 6px;cursor:pointer}
-html #aradlg#aradlg .art button.on{background:var(--jau);color:var(--jat)}
-#aradlg .aro{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 2px 8px;color:#123f35;font:14px/1.2 Spectral,Georgia,serif}
-#aradlg#aradlg .aro button{min-height:36px;height:auto;border:1.5px solid #c9961c;border-radius:999px;background:rgba(255,255,255,.45);color:#123f35;font:700 14px/1.2 Spectral,Georgia,serif;padding:2px 14px;cursor:pointer}
-html #aradlg#aradlg .aro button.on{background:var(--jau);color:var(--jat)}
-#aradlg .arn{margin:6px 2px;color:#123f35;font:14px/1.4 Spectral,Georgia,serif}
-#aradlg .arc{background:#fff;border:1px solid #e3d7b8;border-radius:14px;padding:10px 12px;margin:8px 0;color:#123f35;font:15px/1.4 Spectral,Georgia,serif}
-#aradlg .arc h4{margin:0;font:700 17px/1.3 Spectral,Georgia,serif}
-#aradlg .arc p{margin:4px 0 8px}
-#aradlg .arb{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0}
-#aradlg .arb span{border-radius:999px;padding:2px 10px;background:#f3ead2;font-size:13px}
-#aradlg .arb .p{background:#f6ddd2}
-#aradlg .arb .g{background:#fdeaae;font-weight:700}
-#aradlg .arc a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--jau);color:var(--jat);text-decoration:none;font-weight:700}
-[dir=rtl] #aradlg#aradlg :is(.art button,.aro,.arn,.arc,.arc h4){font-family:Amiri,serif;font-size:17px}
-[dir=rtl] #aradlg .arb span{font-size:15px}
+/* Apprendre l'arabe : liste d'applications choisies, pour les enfants et pour les non-arabophones. Affichée dans l'étagère de la Bibliothèque (#arz) et depuis Réglages (#aradlg) */
+:is(#aradlg,#arz) .art{display:flex;border:1.5px solid #c9961c;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.45);margin:4px 0 10px}
+:is(#aradlg,#arz):is(#aradlg,#arz) .art button{flex:1 1 0;min-height:40px;height:auto;border:0;border-radius:0;background:transparent;color:#123f35;font:700 15px/1.2 Spectral,Georgia,serif;padding:4px 6px;cursor:pointer}
+html :is(#aradlg,#arz):is(#aradlg,#arz) .art button.on{background:var(--jau);color:var(--jat)}
+:is(#aradlg,#arz) .aro{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 2px 8px;color:#123f35;font:14px/1.2 Spectral,Georgia,serif}
+:is(#aradlg,#arz):is(#aradlg,#arz) .aro button{min-height:36px;height:auto;border:1.5px solid #c9961c;border-radius:999px;background:rgba(255,255,255,.45);color:#123f35;font:700 14px/1.2 Spectral,Georgia,serif;padding:2px 14px;cursor:pointer}
+html :is(#aradlg,#arz):is(#aradlg,#arz) .aro button.on{background:var(--jau);color:var(--jat)}
+:is(#aradlg,#arz) .arn{margin:6px 2px;color:#123f35;font:14px/1.4 Spectral,Georgia,serif}
+:is(#aradlg,#arz) .arc{background:#fff;border:1px solid #e3d7b8;border-radius:14px;padding:10px 12px;margin:8px 0;color:#123f35;font:15px/1.4 Spectral,Georgia,serif}
+:is(#aradlg,#arz) .arc h4{margin:0;font:700 17px/1.3 Spectral,Georgia,serif}
+:is(#aradlg,#arz) .arc p{margin:4px 0 8px}
+:is(#aradlg,#arz) .arb{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0}
+:is(#aradlg,#arz) .arb span{border-radius:999px;padding:2px 10px;background:#f3ead2;font-size:13px}
+:is(#aradlg,#arz) .arb .p{background:#f6ddd2}
+:is(#aradlg,#arz) .arb .g{background:#fdeaae;font-weight:700}
+:is(#aradlg,#arz) .arc a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--jau);color:var(--jat);text-decoration:none;font-weight:700}
+[dir=rtl] :is(#aradlg,#arz):is(#aradlg,#arz) :is(.art button,.aro,.arn,.arc,.arc h4){font-family:Amiri,serif;font-size:17px}
+[dir=rtl] :is(#aradlg,#arz) .arb span{font-size:15px}
 </style>
 <div class="cdlg" id="aradlg" role="dialog" aria-modal="true"><div class="cbox dbox"><div class="dtop"><b id="arh"></b><button id="arx">✕</button></div><div class="dlist" id="arl"></div></div></div>
 <script>
-/* Apprendre l'arabe : applications pour Android (Play Store) et iPhone (App Store). g = 0 enfants, 1 non-arabophones ; id = identifiant Play Store ; m = sa note ; l = langues de l'application (peut rester vide) ; p = 0 gratuit, 1 en partie gratuit, 2 sur abonnement ; pub = 1 si le magasin signale de la publicité ; ios = {id, m : note au Canada, pub} si l'application existe sur l'App Store ; d = [fr, en, ar]. Sans id ou sans ios, l'application n'apparaît que de l'autre côté. Play Store relevé le 22 décembre 2026, App Store du Canada le 23. */
+/* Apprendre l'arabe : applications pour Android (Play Store) et iPhone (App Store). g = 0 enfants, 1 non-arabophones ; id = identifiant Play Store ; m = sa note ; l = langues de l'application (peut rester vide) ; p = 0 gratuit, 1 en partie gratuit, 2 sur abonnement ; pub = 1 si le magasin signale de la publicité ; ios = {id, m : note au Canada, pub} si l'application existe sur l'App Store ; k = nom court sur le dos du livre, dans la Bibliothèque ; d = [fr, en, ar]. Sans id ou sans ios, l'application n'apparaît que de l'autre côté. Play Store relevé le 22 décembre 2026, App Store du Canada le 23. */
 (()=>{const $=i=>document.getElementById(i),A=window.__A,li=()=>({fr:0,en:1,ar:2})[A.lang]||0;let tab=0,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const W={t:['Apprendre l’arabe','Learn Arabic','تعلّم العربية'],x:['Fermer','Close','إغلاق'],
  i:['Des applications choisies pour apprendre l’arabe : pour les enfants, et pour ceux qui ne le parlent pas.','Selected apps to learn Arabic: for children, and for those who do not speak it.','تطبيقات مختارة لتعلّم العربية: للأطفال، ولمن لا يتكلمها.'],
@@ -4088,24 +4088,25 @@ const W={t:['Apprendre l’arabe','Learn Arabic','تعلّم العربية'],x:
  p:[['Gratuit','En partie gratuit','Sur abonnement'],['Free','Partly free','Subscription'],['مجاني','مجاني جزئيًا','باشتراك']],pub:['Avec publicité','Contains ads','فيه إعلانات'],v:[['Voir sur le Play Store','Voir sur l’App Store'],['See on the Play Store','See on the App Store'],['افتح في متجر Play','افتح في App Store']],os:['Votre téléphone','Your phone','هاتفك'],
  l:{fr:['Français','French','الفرنسية'],en:['Anglais','English','الإنجليزية'],ar:['Arabe','Arabic','العربية']}};
 const S=[
- {g:0,n:['Apprendre l’alphabet arabe (Masarat)','Kids Learn Arabic Alphabet (Masarat)','Kids Learn Arabic Alphabet (Masarat)'],id:'com.masaratapp.arabicalphabet',m:4.2,l:[],p:0,d:['Pour les petits : les lettres, leur prononciation avec une voix d’enfant arabe, et l’écriture. Créée au Maroc.','For little ones: the letters, their pronunciation with a native child’s voice, and writing. Made in Morocco.','للصغار: الحروف ونطقها بصوت طفل عربي، وكتابتها. من المغرب.']},
- {g:0,n:'Antura and the Letters',id:'org.eduapp4syria.antura',m:4.1,ios:{id:1210334699,m:4.3},l:['ar','en','fr'],p:0,a:'5–10',d:['Un jeu d’aventure pour apprendre à lire : attraper les lettres et former des mots. Marche sans Internet. Choisissez l’arabe au début.','An adventure game to learn to read: catch the letters and build words. Works offline. Choose Arabic at the start.','لعبة مغامرات لتعلّم القراءة: التقاط الحروف وتكوين الكلمات. تعمل بلا إنترنت. اختر العربية في البداية.']},
- {g:0,n:'3asafeer School – عصافير',id:'com.asafeer.school',m:4.4,ios:{id:1042570113,m:4.1,pub:1},l:['ar','en'],p:1,pub:1,a:'3–18',d:['Histoires illustrées par niveau de lecture, avec exercices. L’accès complet est sur abonnement.','Illustrated stories by reading level, with exercises. Full access needs a subscription.','قصص مصوّرة حسب مستوى القراءة، مع تمارين. الوصول الكامل باشتراك.']},
+ {g:0,n:['Apprendre l’alphabet arabe (Masarat)','Kids Learn Arabic Alphabet (Masarat)','Kids Learn Arabic Alphabet (Masarat)'],k:'Masarat',id:'com.masaratapp.arabicalphabet',m:4.2,l:[],p:0,d:['Pour les petits : les lettres, leur prononciation avec une voix d’enfant arabe, et l’écriture. Créée au Maroc.','For little ones: the letters, their pronunciation with a native child’s voice, and writing. Made in Morocco.','للصغار: الحروف ونطقها بصوت طفل عربي، وكتابتها. من المغرب.']},
+ {g:0,n:'Antura and the Letters',k:'Antura',id:'org.eduapp4syria.antura',m:4.1,ios:{id:1210334699,m:4.3},l:['ar','en','fr'],p:0,a:'5–10',d:['Un jeu d’aventure pour apprendre à lire : attraper les lettres et former des mots. Marche sans Internet. Choisissez l’arabe au début.','An adventure game to learn to read: catch the letters and build words. Works offline. Choose Arabic at the start.','لعبة مغامرات لتعلّم القراءة: التقاط الحروف وتكوين الكلمات. تعمل بلا إنترنت. اختر العربية في البداية.']},
+ {g:0,n:'3asafeer School – عصافير',k:'عصافير',id:'com.asafeer.school',m:4.4,ios:{id:1042570113,m:4.1,pub:1},l:['ar','en'],p:1,pub:1,a:'3–18',d:['Histoires illustrées par niveau de lecture, avec exercices. L’accès complet est sur abonnement.','Illustrated stories by reading level, with exercises. Full access needs a subscription.','قصص مصوّرة حسب مستوى القراءة، مع تمارين. الوصول الكامل باشتراك.']},
  {g:0,n:'Joode',ios:{id:1138728895,m:4.7},l:['en'],p:1,d:['Les 28 lettres : les prononcer après une voix arabe et les dessiner, avec aussi des versets du Coran. Une partie est payante.','The 28 letters: say them after a native voice and draw them, with verses of the Quran too. Part of it is paid.','الحروف الثمانية والعشرون: نطقها بعد صوت عربي ورسمها، مع آيات من القرآن. جزء منه مدفوع.']},
  {g:0,n:'I Read Arabic',ios:{id:1078563088,m:4.3},l:['ar','en'],p:1,a:'4–18',d:['Des lettres jusqu’à la lecture : livres lus à voix haute, vidéos et jeux. L’accès complet est sur abonnement.','From letters to reading: books read aloud, videos and games. Full access needs a subscription.','من الحروف إلى القراءة: كتب مسموعة ومقاطع مرئية وألعاب. الوصول الكامل باشتراك.']},
- {g:1,n:'Write It! Arabic',id:'com.jernung.writeit.ara',m:4.7,ios:{id:1400942827,m:4.6,pub:1},l:['en'],p:1,pub:1,d:['Pour débuter : apprendre à écrire et à reconnaître les lettres, avec correction du tracé.','To start: learn to write and recognise the letters, with feedback on your strokes.','للبداية: تعلّم كتابة الحروف وتمييزها، مع تصحيح الرسم.']},
+ {g:1,n:'Write It! Arabic',k:'Write It!',id:'com.jernung.writeit.ara',m:4.7,ios:{id:1400942827,m:4.6,pub:1},l:['en'],p:1,pub:1,d:['Pour débuter : apprendre à écrire et à reconnaître les lettres, avec correction du tracé.','To start: learn to write and recognise the letters, with feedback on your strokes.','للبداية: تعلّم كتابة الحروف وتمييزها، مع تصحيح الرسم.']},
  {g:1,n:'Kaleela',id:'com.reachpublishers.kaleela',m:4.6,ios:{id:1479694656,m:4.7},l:['en','fr'],p:1,d:['Cours complet d’arabe standard, avec aussi des dialectes. L’accès complet est sur abonnement.','A full course in standard Arabic, with dialects too. Full access needs a subscription.','دورة كاملة في العربية الفصحى، مع لهجات أيضًا. الوصول الكامل باشتراك.']},
  {g:1,n:'Quranic',id:'com.pnw.quranic.quranicandroid',m:4.6,ios:{id:1381145375,m:4.9},l:['en','fr'],p:1,d:['Comprendre les mots du Coran : vocabulaire et grammaire, à travers les récits du Coran. Certaines leçons sont payantes.','Understand the words of the Quran: vocabulary and grammar, through the stories of the Quran. Some lessons are paid.','لفهم كلمات القرآن: المفردات والقواعد من خلال قصص القرآن. بعض الدروس مدفوعة.']},
  {g:1,n:'AlifBee',id:'tr.com.arabeeworld.arabee',m:4.1,ios:{id:1445883041,m:4.6},l:['ar','en','fr'],p:1,d:['Leçons courtes d’arabe standard, depuis l’alphabet. Les premières leçons sont gratuites, la suite est sur abonnement.','Short lessons in standard Arabic, from the alphabet up. The first lessons are free, the rest needs a subscription.','دروس قصيرة في العربية الفصحى بدءًا من الحروف. الدروس الأولى مجانية والباقي باشتراك.']},
  {g:1,n:'Pimsleur',ios:{id:1405735469,m:4.7},l:['en'],p:2,d:['Apprendre à parler : leçons à écouter et à répéter à voix haute, sans publicité. Choisissez l’arabe parmi les langues.','Learn to speak: lessons to listen to and repeat aloud, without ads. Choose Arabic among the languages.','لتعلّم الكلام: دروس تسمعها وتكررها بصوت عالٍ، بلا إعلانات. اختر العربية من بين اللغات.']}
 ];
 const w=k=>W[k][li()];
-function draw(){const i=li();
- $('arh').textContent=w('t');$('arx').setAttribute('aria-label',w('x'));$('aradlg').setAttribute('aria-label',w('t'));
- $('arl').innerHTML=`<div class="art" role="tablist">${w('tabs').map((n,k)=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-ar="${k}">${n}</button>`).join('')}</div><div class="aro"><span>${w('os')} :</span>${['Android','iPhone'].map((n,k)=>`<button aria-pressed="${+ios===k}" class="${+ios===k?'on':''}" data-os="${k}">${n}</button>`).join('')}</div><p class="arn">${w('n')[tab]}</p>`
+function draw(z){const i=li(),L=z||$('arl');
+ if(!z)$('arh').textContent=w('t'),$('arx').setAttribute('aria-label',w('x')),$('aradlg').setAttribute('aria-label',w('t'));
+ L.innerHTML=`<div class="art" role="tablist">${w('tabs').map((n,k)=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-ar="${k}">${n}</button>`).join('')}</div><div class="aro"><span>${w('os')} :</span>${['Android','iPhone'].map((n,k)=>`<button aria-pressed="${+ios===k}" class="${+ios===k?'on':''}" data-os="${k}">${n}</button>`).join('')}</div><p class="arn">${w('n')[tab]}</p>`
  +S.filter(s=>s.g===tab&&(ios?s.ios:s.id)).map(s=>{const m=ios?s.ios:s;return `<div class="arc"><h4 dir="auto">${Array.isArray(s.n)?s.n[i]:s.n}</h4><div class="arb"><span dir="ltr">★ ${i?m.m:String(m.m).replace('.',',')}</span><span class="g">${w('p')[s.p]}</span>${m.pub?`<span class="p">${w('pub')}</span>`:''}${s.l.length?`<span>${s.l.map(k=>W.l[k][i]).join(i===2?'، ':', ')}</span>`:''}${s.a?`<span>${i===2?`من ${s.a.split('–')[0]} إلى ${s.a.split('–')[1]} ${+s.a.split('–')[1]>10?'سنة':'سنوات'}`:s.a+(i?' years':' ans')}</span>`:''}</div><p>${s.d[i]}</p><a href="${ios?`https://apps.apple.com/app/id${m.id}`:`https://play.google.com/store/apps/details?id=${m.id}&hl=${A.lang}`}" target="_blank" rel="noopener">${w('v')[+ios]}</a></div>`}).join('')+`<p class="arn">${w('f')[+ios]}</p>`;
- $('arl').querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{tab=+b.dataset.ar;draw();$('arl').scrollTop=0});
- $('arl').querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{ios=b.dataset.os==='1';draw()})}
+ L.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{tab=+b.dataset.ar;draw(z);L.scrollTop=0;L.querySelector(`[data-ar="${tab}"]`).focus({preventScroll:true})});
+ L.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{ios=b.dataset.os==='1';draw(z);L.querySelector(`[data-os="${+ios}"]`).focus({preventScroll:true})})}
+window.__araRend=(z,neuf)=>{if(neuf)tab=0;draw(z)};window.__araNoms=S.map(s=>s.k||s.n);
 const open=()=>{tab=0;draw();$('aradlg').classList.add('open');$('arl').scrollTop=0};window.__araOpen=open;
 const close=()=>$('aradlg').classList.remove('open');$('arx').onclick=close;
 $('aradlg').addEventListener('click',e=>{if(e.target===$('aradlg'))close()});
@@ -4263,10 +4264,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tasdlg').classList.contai
 })();
 </script>
 <style id="badges-zellige">
-/* Haut : le soleil du Coran, seul au milieu. Bas : cinq étoiles, dont Date ; Prières est entre les flèches. Qibla s'ouvre depuis la page Prières. Le nom est écrit dedans.
+/* Haut : le soleil du Coran, seul au milieu. Bas : quatre étoiles, dont Date ; Prières est entre les flèches. Qibla s'ouvre depuis la page Prières. Le nom est écrit dedans.
    --zh : taille de l'étoile ; --zm : débord des pointes, pour laisser la place à la page. */
 .bdgrow{--zh:min(70px,19.2vw);--zm:-9px;display:grid!important;width:100%;align-items:center}
-#badges.bdgrow{grid-template-columns:repeat(5,var(--zh));justify-content:space-evenly;gap:0;padding:0!important}
+#badges.bdgrow{grid-template-columns:repeat(4,var(--zh));justify-content:space-evenly;gap:0;padding:0!important}
 header #badgesTop.bdgrow{justify-items:center;padding:0!important}
 @media(max-width:700px){header #badgesTop.bdgrow{margin-inline:-6px;width:calc(100% + 12px);flex-basis:calc(100% + 12px)}}
 .bdgrow .bzl.bdg{position:relative;z-index:1;width:var(--zh);height:var(--zh);justify-self:center;margin-block:var(--zm);color:var(--zt);transition:transform .12s}
@@ -4274,8 +4275,6 @@ header #badgesTop.bdgrow{justify-items:center;padding:0!important}
 .bdgrow .bzl.bdg span{position:relative;overflow:visible;text-overflow:clip;white-space:pre-line;text-align:center;font:700 12px/1 Spectral,Georgia,serif;text-shadow:0 1px 1px var(--zo)}
 #badges .bzl.bdg{margin-block:-7px 0}
 [dir=rtl] .bdgrow .bzl.bdg span{font-family:Amiri,serif;line-height:1.15}
-.bdgrow .bzl.bdg[data-k="6"] span{top:.24em}
-[dir=rtl] .bdgrow .bzl.bdg[data-k="6"] span{top:0;line-height:.98}
 .bdgrow .bzl.bdg:active{transform:scale(.95)}
 @media(max-width:340px){header .ctl #month{font-size:10px!important;padding:0 9px!important}header .ctl #today{padding:0 10px!important}}
 @media(min-width:701px){.bdgrow{--zh:86px;--zm:-8px;max-width:560px}}
@@ -4292,10 +4291,10 @@ html:not([data-decor=classique]) :is(#mawdlg,#aradlg,#notdlg)>.cbox{background:t
 html:not([data-decor=classique]) :is(#mawl,#arl){-webkit-mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);padding-block:8px 16px}
 html:not([data-decor=classique]) :is(#mawdlg,#aradlg,#notdlg,#hfdlg) .dtop button:not(.on){background:rgba(255,255,255,.35)!important}
 html:not([data-decor=classique]) :is(#mawdlg,#aradlg) .dtop{padding-inline:7%}
-html:not([data-decor=classique]) :is(#mawdlg .mwc,#aradlg .arc){background:transparent!important;border:0!important;border-bottom:1px solid rgba(176,140,60,.55)!important;border-radius:0!important;box-shadow:none!important;padding:10px 4px 14px;margin:4px 0}
-html:not([data-decor=classique]) :is(#mawdlg .mwl a,#aradlg .arc a){background:rgba(255,214,90,.42)!important;border:1px solid rgba(201,150,28,.6);color:#3b1c00!important}
-html:not([data-decor=classique]) :is(#mawdlg .mwl a,#aradlg .arc a):active{background:var(--jau)!important;color:var(--jat)!important}
-html:not([data-decor=classique]) #aradlg .arb span:not(.g){background:rgba(243,226,180,.55)}
+html:not([data-decor=classique]) :is(#mawdlg .mwc,:is(#aradlg,#arz) .arc){background:transparent!important;border:0!important;border-bottom:1px solid rgba(176,140,60,.55)!important;border-radius:0!important;box-shadow:none!important;padding:10px 4px 14px;margin:4px 0}
+html:not([data-decor=classique]) :is(#mawdlg .mwl a,:is(#aradlg,#arz) .arc a){background:rgba(255,214,90,.42)!important;border:1px solid rgba(201,150,28,.6);color:#3b1c00!important}
+html:not([data-decor=classique]) :is(#mawdlg .mwl a,:is(#aradlg,#arz) .arc a):active{background:var(--jau)!important;color:var(--jat)!important}
+html:not([data-decor=classique]) :is(#aradlg,#arz) .arb span:not(.g){background:rgba(243,226,180,.55)}
 html:not([data-decor=classique]) #notdlg textarea{background:rgba(255,255,255,.35)!important;border-color:rgba(176,140,60,.55)!important}
 html:not([data-decor=classique]) #hfdlg .hc{background:transparent!important;border:0!important;border-bottom:1px solid rgba(176,140,60,.55)!important;border-radius:0!important;box-shadow:none!important}
 html:not([data-decor=classique]) #pdlg .cpr :is(select,input:not([type=checkbox])){background-color:rgba(255,255,255,.35)!important}
@@ -4877,9 +4876,9 @@ const LIVRES=[
  {id:'montes',r:3,g:[1],c:'#7a2f2f',a:'منتسوري',t:['Le manuel de Maria Montessori','Dr. Montessori’s Own Handbook','دليل ماريا منتسوري'],n:['Maria Montessori (1914)','Maria Montessori (1914)','ماريا منتسوري'],s:['Livre de pédagogie de 1914, sans les images ni les pages sur la lecture de la musique.','A book on education from 1914, without the pictures or the pages on reading music.','كتاب في التربية من سنة 1914، دون الصور وصفحات قراءة الموسيقى.']},
  {id:'mawdud',r:3,g:[2],c:'#17694a',a:'تحفة المودود',t:['Le cadeau pour le nouveau-né (Touhfat al-mawdoud)','A Gift for the Newborn (Tuhfat al-Mawdud)','تحفة المودود بأحكام المولود'],n:['Ibn al-Qayyim','Ibn al-Qayyim','ابن القيم'],s:['','','لم يدرج الباب التاسع (الختان)، لأن فيه ما لا يؤخذ به طبيا اليوم.']},
  {id:'laftat',r:3,g:[2],c:'#5b3a7a',a:'لفتة الكبد',t:['Lettre d’un père à son fils (Laftat al-kabid)','A Father’s Letter to His Son (Laftat al-Kabid)','لفتة الكبد في نصيحة الولد'],n:['Ibn al-Jawzi','Ibn al-Jawzi','ابن الجوزي'],s:['','','']}];
-const RAYONS=[['La vie du Prophète ﷺ et les prophètes','The Prophet ﷺ and the prophets','السيرة وقصص الأنبياء'],['Lecture du Coran et tajwid','Reading the Quran and tajwid','قراءة القرآن والتجويد'],['Confiance en soi et personnalité','Confidence and character','الثقة بالنفس وبناء الشخصية'],['Éducation des enfants','Raising children','تربية الأولاد'],['Hadiths et invocations','Hadith and remembrance','الحديث والأذكار'],['Le cœur et la foi','Heart and faith','القلب والإيمان'],['Contes et sagesse','Tales and wisdom','قصص وحكم'],['École : maths, sciences, français','School: math, science, French','المدرسة: رياضيات وعلوم وفرنسية'],['Les obligations : woudou, prière, zakat','The obligations: wudu, prayer, zakat','الفرائض: الوضوء والصلاة والزكاة'],['École Misbah','Misbah School','مدرسة مصباح']],
-/* ordre d'affichage des rayons ; le 9, École Misbah, ouvre directement les cours de www/ecole */
-ORDRE=[8,0,1,2,3,9,7,4,5,6];
+const RAYONS=[['La vie du Prophète ﷺ et les prophètes','The Prophet ﷺ and the prophets','السيرة وقصص الأنبياء'],['Lecture du Coran et tajwid','Reading the Quran and tajwid','قراءة القرآن والتجويد'],['Confiance en soi et personnalité','Confidence and character','الثقة بالنفس وبناء الشخصية'],['Éducation des enfants','Raising children','تربية الأولاد'],['Hadiths et invocations','Hadith and remembrance','الحديث والأذكار'],['Le cœur et la foi','Heart and faith','القلب والإيمان'],['Contes et sagesse','Tales and wisdom','قصص وحكم'],['École : maths, sciences, français','School: math, science, French','المدرسة: رياضيات وعلوم وفرنسية'],['Les obligations : woudou, prière, zakat','The obligations: wudu, prayer, zakat','الفرائض: الوضوء والصلاة والزكاة'],['École Misbah','Misbah School','مدرسة مصباح'],['Apprendre l’arabe','Learn Arabic','تعلّم العربية']],
+/* ordre d'affichage des rayons ; le 9, École Misbah, ouvre directement les cours de www/ecole ; le 10, Apprendre l'arabe, montre les applications du bloc « arabe » (__araRend, __araNoms) */
+ORDRE=[10,8,0,1,2,3,9,7,4,5,6];
 /* r : rayon ; g : langues ; w : texte affiché (vt : à acheter, vg : guides officiels gratuits, vc : cours gratuits en vidéo, ec : sites pour l'école ; le rayon École suit les années du Québec) */
 const VENTE=[{r:2,g:[0,1,2],w:'vt',c:'#5b3a7a',a:'لا تحزن',t:['La Tahzan – Ne sois pas triste','La Tahzan – Don’t Be Sad','لا تحزن'],n:['Aïdh al-Qarni','Aaidh al-Qarni','عائض القرني'],
  l:[[['En français (livre)','In French (book)','بالفرنسية (كتاب)'],'https://www.librairie-sana.com/en/education-et-purification-de-l-ame-livre/3542-ne-sois-pas-triste-dapres-aidh-alquarni-9786035011471.html'],
@@ -4954,7 +4953,7 @@ const VENTE=[{r:2,g:[0,1,2],w:'vt',c:'#5b3a7a',a:'لا تحزن',t:['La Tahzan �
   [['L’école ouverte : ressources du Québec','Open School: Quebec resources','المدرسة المفتوحة: موارد كيبك'],['https://ecoleouverte.ca/ressources','https://ecoleouverte.ca/en/resources']]]}];
 const W={b:['Bibliothèque','Library','المكتبة'],
  i:['Lisez sans Internet, et ajoutez vos propres livres.','Read offline, and add your own books.','اقرأ بدون إنترنت، وأضف كتبك الخاصة.'],
- nb:[['{} livre','{} livres'],['{} book','{} books'],['كتاب {}','الكتب: {}']],le:['Sites gratuits','Free sites','مواقع مجانية'],le2:['Leçons et PDF','Lessons, PDF','دروس وتمارين'],
+ nb:[['{} livre','{} livres'],['{} book','{} books'],['كتاب {}','الكتب: {}']],le:['Sites gratuits','Free sites','مواقع مجانية'],napp:['{} applications','{} apps','التطبيقات: {}'],le2:['Leçons et PDF','Lessons, PDF','دروس وتمارين'],
  add:['➕ Ajouter un livre','➕ Add a book','➕ إضافة كتاب'],mi:['Mes livres','My books','كتبي'],l3:['en trois langues','in three languages','بثلاث لغات'],lg:[['en français','en anglais','en arabe'],['in French','in English','in Arabic'],['بالفرنسية','بالإنجليزية','بالعربية']],to:['Toutes','All','الكل'],fl:['Langue des livres','Language of the books','لغة الكتب'],ve:['où l’acheter','where to buy it','أماكن الشراء'],
  q:['Chercher un livre, un auteur','Search for a book or author','ابحث عن كتاب أو مؤلف'],lo:['Dans la bibliothèque','In the library','في المكتبة'],oi:['Livres trouvés sur Internet','Books found online','كتب من الإنترنت'],re:['Recherche…','Searching…','جارٍ البحث…'],
  ri:['Rien trouvé ici. Essayez ci-dessous.','Nothing found here. Try below.','لا توجد نتائج هنا. جرّب أدناه.'],eh:['La recherche ne répond pas. Réessayez dans une minute, ou essayez ci-dessous.','The search is not responding. Try again in a minute, or try below.','البحث لا يستجيب. حاول بعد دقيقة، أو جرّب أدناه.'],
@@ -5015,15 +5014,16 @@ const voir=window.IntersectionObserver?new IntersectionObserver(E=>E.forEach(e=>
 const tuile=(k,r,c,n,T)=>`<button type="button" data-bb-r="${k}">${dos(T,k==='m'?11:k)}<div class="bpl"><span>${titres(r,li(),'b')}</span><small>${n}</small></div></button>`;
 function rayon(l){const m=ray==='m',r=m?W.mi:RAYONS[ray];let h=`<div class="brt">${titres(r,l,'b')}</div>`;
  if(m)return h+`<button type="button" class="pjb" data-bb-add>${w('add')}</button>`+miens.map(carteM).join('');
+ if(ray===10)return h+'<div id="arz"></div>';
  const T=LIVRES.concat(VENTE).filter(b=>b.r===ray),nb=k=>T.filter(b=>k===3||b.g.includes(k)).length;let k=langue();if(!nb(k))k=3;
  const tous=new Set(T.flatMap(b=>b.g)).size>1&&[0,1,2].some(i=>nb(i)<T.length);
  if(tous)h+=`<div class="lgf" role="group" aria-label="${w('fl')}">${[['Français',0],['English',1],['العربية',2],[w('to'),3]].filter(([,i])=>nb(i)).map(([t,i])=>`<button type="button" data-bb-l="${i}" aria-pressed="${i===k}">${t} <small>${nb(i)}</small></button>`).join('')}</div>`;
  return h+LIVRES.filter(b=>b.r===ray&&(k===3||b.g.includes(k))).map(b=>carteL(b,l)).join('')+vente(ray,k,l)}
 function liste(){const l=li();lu=null;if(ray==='m'&&!miens.length)ray=null;$('bibdlg').classList.remove('lit');$('bibf').className='';$('bibh').textContent=w('b');$('bibx').setAttribute('aria-label',ray===null?['Retour à Divertissement','Back to Leisure','العودة إلى الترفيه'][l]:w('r'));
- if(ray!==null){$('bibl').innerHTML=rayon(l);return}
+ if(ray!==null){$('bibl').innerHTML=rayon(l);if(ray===10)__araRend($('arz'),true);return}
  $('bibl').innerHTML=`<input type="search" class="pjq" id="bibq" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="${w('q')}" aria-label="${w('q')}"><div class="pjres" id="bibr" aria-live="polite"></div><div class="iqra"><bdi lang="fr">Iqra</bdi><bdi lang="ar">اقرأ</bdi></div>`
  +(panne?`<p class="pje">${w('e8')}</p>`:'')
- +`<div class="bry">${ORDRE.map(i=>tuile(i,RAYONS[i],TEINTE[i%9],i===9?w('le2'):i===7?w('le'):compte(LIVRES.filter(b=>b.r===i).length),i===9?DOSE:LIVRES.concat(VENTE).filter(b=>b.r===i))).join('')}${miens.length?tuile('m',W.mi,'#6a4a12',compte(miens.length),miens.map((m,i)=>({c:COUL[i%5],a:m.titre.slice(0,26)}))):''}</div><button type="button" class="pjb" data-bb-add>${w('add')}</button><p class="bbi" style="text-align:center">${w('i')}</p>`;if(voir){voir.disconnect();$('bibl').querySelectorAll('.bet').forEach(e=>voir.observe(e))}recherche()}
+ +`<div class="bry">${ORDRE.map(i=>tuile(i,RAYONS[i],TEINTE[i%9],i===9?w('le2'):i===10?w('napp').replace('{}',__araNoms.length):i===7?w('le'):compte(LIVRES.filter(b=>b.r===i).length),i===9?DOSE:i===10?__araNoms.map(a=>({a})):LIVRES.concat(VENTE).filter(b=>b.r===i))).join('')}${miens.length?tuile('m',W.mi,'#6a4a12',compte(miens.length),miens.map((m,i)=>({c:COUL[i%5],a:m.titre.slice(0,26)}))):''}</div><button type="button" class="pjb" data-bb-add>${w('add')}</button><p class="bbi" style="text-align:center">${w('i')}</p>`;if(voir){voir.disconnect();$('bibl').querySelectorAll('.bet').forEach(e=>voir.observe(e))}recherche()}
 /* Ouvrir un rayon, ou revenir aux boutons à la même place */
 const vers=r=>{const b=$('bibl');if(r!==null){hautR=b.scrollTop;ray=r;liste();b.scrollTop=0;$('bibx').focus({preventScroll:true})}else{const a=ray;ray=null;liste();b.scrollTop=hautR;const t=b.querySelector(`[data-bb-r="${a}"]`);if(t)t.focus({preventScroll:true})}};
 const langue=()=>P.lgf>=0?P.lgf:li();
