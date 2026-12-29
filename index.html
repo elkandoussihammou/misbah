@@ -1923,7 +1923,7 @@ const open=k=>{cnt={};if(typeof k==='string')cat=k;$('ddlg').classList.add('open
 $('dx').onclick=close;$('dgear').onclick=()=>nv(!$('ddlg').classList.contains('nv'));$('dbell').onclick=()=>{rem();$('drem').hidden=!$('drem').hidden;bell();$('drem').scrollIntoView({block:'nearest'})};
 // un appui sur le texte referme les boutons
 $('ddlg').addEventListener('pointerdown',e=>{if(!e.target.closest('#dmenu,#dgear'))nv(false)});
-if(NAT){const take=()=>CAP.nativePromise('Reminder','takeOpen').then(r=>{const w=r&&r.open||'';if(w.indexOf('adk:')===0)setTimeout(()=>open(w.slice(4)),300);else if(w==='hifd')setTimeout(()=>window.__hifdOpen&&__hifdOpen(),300);else if(w==='wake')setTimeout(()=>window.__wake&&__wake(),600)}).catch(()=>{});setTimeout(take,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(take,300)});
+if(NAT){const take=()=>CAP.nativePromise('Reminder','takeOpen').then(r=>{const w=r&&r.open||'';if(w.indexOf('adk:')===0)setTimeout(()=>open(w.slice(4)),300);else if(w==='hifd')setTimeout(()=>window.__hifdOpen&&__hifdOpen(),300);else if(w==='wake')setTimeout(()=>window.__wake&&__wake(),600)}).catch(()=>{});window.__prendre=()=>setTimeout(take,300);setTimeout(take,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(take,300)});
  try{if(!localStorage.getItem('zgenda-adk2')){setTimeout(async()=>{for(const k of ['matin','soir'])if(RM[k].on)await armR(k);localStorage.setItem('zgenda-adk2','1')},3000)}}catch(e){}}
 if(NAT&&CAP.addListener){try{CAP.addListener('LocalNotifications','localNotificationActionPerformed',d=>{const k=d&&d.notification&&d.notification.extra&&d.notification.extra.dk;if(k)setTimeout(()=>open(k),300)})}catch(e){}}$('dreset').onclick=()=>{cnt={};nv(false);draw()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ddlg').classList.contains('open'))close()});
@@ -2277,6 +2277,15 @@ html body .cdlg .cbox .dtop.dtop.dtop .fret.fret{order:-1;flex:none;display:flex
 #divdlg .dvm:active{background:rgba(255,214,90,.6)}
 #divdlg .dvm i{flex:none;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:25px;background:radial-gradient(circle at 38% 30%,#fffdf0 0,#ffeb9a 26%,#ffd147 58%,#f3a81c 100%);box-shadow:0 0 6px 1px rgba(255,190,50,.6)}
 #divdlg .dvm b{display:block;font-size:19px;line-height:1.25}
+#divdlg .dvm small{display:block;font:inherit}
+/* La première page montre ses sept rubriques d'un coup, sans défiler (demande de Hammou) : elles se partagent la hauteur. Écran court : le nom seul. */
+#divdlg.mnu #dvl{display:flex;flex-direction:column;gap:7px;min-height:0}
+#divdlg.mnu .dvm{flex:1 0 42px;max-height:88px;min-height:0;margin:0;padding:3px 12px;gap:12px}
+#divdlg.mnu .dvm i{width:42px;height:42px;font-size:22px}#divdlg.mnu .dvm b{font-size:17.5px;line-height:1.2}#divdlg.mnu .dvm small{font-size:13px;line-height:1.2}
+#divdlg.mnu .dvm[data-go=bib] b{display:inline-block}#divdlg.mnu .iqra{display:inline-flex;gap:7px;margin:0;margin-inline-start:8px;padding:0 9px;font-size:12.5px;line-height:1.3;vertical-align:2px}#divdlg.mnu .iqra bdi[lang=ar]{font-size:14px;line-height:1.3}
+#divdlg.mnu .dvm small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html[data-decor=zellige] #divdlg#divdlg.mnu{--dt:40vw;--db:17vw}html[data-decor=zellige] #divdlg.mnu .dvm{padding:3px 8px;gap:9px}html[data-decor=zellige] #divdlg.mnu .dvm i{width:36px;height:36px;font-size:19px}html[data-decor=zellige] #divdlg.mnu .dvm small{font-size:12.5px}html[data-decor=zellige] #divdlg.mnu .iqra bdi[lang=fr]{display:none}
+@media(max-height:760px){#divdlg.mnu .dvm small{display:none}#divdlg.mnu .dvm i{width:34px;height:34px;font-size:18px}}
 #divdlg .dvt{display:flex;border:1.5px solid #c9961c;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.45);margin:4px 0 10px}
 #divdlg#divdlg .dvt button{flex:1 1 0;min-height:42px;border:0;border-radius:0;background:transparent;color:#123f35;font:700 14.5px/1.15 Spectral,Georgia,serif;padding:4px 6px;cursor:pointer}
 html #divdlg#divdlg .dvt button.on{background:var(--jau);color:var(--jat)}
@@ -2534,10 +2543,10 @@ const APPS=[{ic:'🧰',lien:'https://dalilmontreal.ca',nom:['Dalil Montréal','D
 window.__srvBtn=()=>`<button type="button" class="notb srvb" aria-label="${w('sr')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>`;
 // Chaque page : [titre, page précédente, dessin]
 const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','qm',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio],pn:['pay','nv',()=>choixPays('n')],pr:['pay','ra',()=>choixPays('r')],cr:['cr','je',()=>mots('cr')],cg:['cr','cr',()=>motsGrille('cr')],fl:['fl','je',()=>mots('fl')],fg:['fl','fl',()=>motsGrille('fl')],mm:['mm','je',()=>mots('mm')],mg:['mm','mm',meles],df:['df','menu',defi],qm:['qz','menu',quizMenu],fa:['fa','qm',famille],fq:['fa','fa',familleQ],qs:['qs','qm',quiSuisJe],vr:['vr','qm',verset],vq:['vr','vr',versetQ],ec:['ec','je',()=>plMenu('ec')],eg:['ec','ec',()=>plJeu('ec')],da:['da','je',()=>plMenu('da')],dg:['da','da',()=>plJeu('da')],cl:['cl','je',coloriages],co:['cl','cl',colorie]};
-function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('dvh').textContent=w(V[k][0]);$('dvb').setAttribute('aria-label',V[k][1]?w('b')+' : '+w(V[V[k][1]][0]):['Retour à l’accueil','Back to home','العودة إلى الرئيسية'][li()]);V[k][2]();L.scrollTop=0}
+function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('divdlg').classList.toggle('mnu',k==='menu');$('dvh').textContent=w(V[k][0]);$('dvb').setAttribute('aria-label',V[k][1]?w('b')+' : '+w(V[V[k][1]][0]):['Retour à l’accueil','Back to home','العودة إلى الرئيسية'][li()]);V[k][2]();L.scrollTop=0}
 const on=(s,f)=>L.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
-const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${k==='bib'?'<em class="iqra"><bdi lang="fr">Iqra</bdi><bdi lang="ar">اقرأ</bdi></em>':''}${w(d)}</span></button>`;
-function menu(){L.innerHTML=`<p class="dvi">${w('i')}</p>`+carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad')+carte('bib','📚','bib','bibd');on('[data-go]',b=>b.dataset.go==='bib'?$('bibb').click():go(b.dataset.go))}
+const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${k==='bib'?'<em class="iqra"><bdi lang="fr">Iqra</bdi><bdi lang="ar">اقرأ</bdi></em>':''}<small>${w(d)}</small></span></button>`;
+function menu(){L.innerHTML=carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad')+carte('bib','📚','bib','bibd');on('[data-go]',b=>b.dataset.go==='bib'?$('bibb').click():go(b.dataset.go))}
 function services(){const i=li();L.innerHTML=`<p class="dvi">${w('sri')}</p>`+APPS.map(a=>`<a class="dvm" href="${esc(a.lien)}" target="_blank" rel="noopener"><i aria-hidden="true">${a.ic}</i><span><b>${esc(a.nom[i])}</b>${esc(a.texte[i])}</span></a>`).join('')+`<p class="dvi">${w('srn')}</p>`}
 const JX=[['ec','♟️','ec','ecd'],['da','⚫','da','dad'],['cr','✏️','cr','crd'],['fl','➡️','fl','fld'],['mm','🔎','mm','mmd'],['su','🔢','su','sud'],['me','🃏','me','med'],['cl','🎨','cl','cld']];
 function jeux(){const C=J=>J.map(j=>carte(...j)).join('');L.innerHTML=(window.__perso?__perso.jeux():'')+C(JX);on('[data-go]',b=>go(b.dataset.go));
@@ -3054,29 +3063,27 @@ html body .crow button{min-height:34px}
 #cdlg .crem input,#cdlg .crem button{height:34px;min-height:34px}
 #cdlg .crmsg:empty{display:none}
 #cdlg .crmsg{font-size:12px;line-height:1.25}
-/* Réglages : une section ouverte à la fois */
-#setdlg #stb section>h4{cursor:pointer;position:relative;padding-inline-end:22px}
-#setdlg #stb section>h4::after{content:"▾";position:absolute;inset-inline-end:2px;top:0;color:#8a6a1c;transition:transform .15s}
-#setdlg #stb section:not(.on)>h4::after{transform:rotate(-90deg)}
-[dir=rtl] #setdlg #stb section:not(.on)>h4::after{transform:rotate(90deg)}
-#setdlg #stb section:not(.on)>:not(h4){display:none!important}
-#setdlg #stb section{padding-top:4px!important;padding-bottom:4px!important}
-#pdlg .cbox>*,#cdlg .cbox>*,#setdlg #stb>*{zoom:var(--fz,1)}
+#pdlg .cbox>*,#cdlg .cbox>*{zoom:var(--fz,1)}
 }
 </style>
 <script>(function(){
-let open=-1;
-function apply(){const b=document.getElementById('stb');if(!b)return;b.querySelectorAll(':scope>section').forEach((s,i)=>s.classList.toggle('on',i===open))}
+let open=-1,gon=false;const secs=b=>[...b.children].filter(x=>x.tagName==='SECTION');
+function apply(){const b=document.getElementById('stb');if(!b)return;secs(b).forEach((s,i)=>{s.classList.toggle('on',i===open);if(s.classList.contains('grp'))s.classList.toggle('gon',gon)})}
+// Alarme, rappels de l'agenda, notifications, verset et jeûne, ouverture du matin : sous une seule ligne. Reconnus à leur dessin, au début du titre.
+function range(b){if(b.querySelector(':scope>.grp'))return;const M=['⏰','🔔','📱','🌅','☀️'].map(k=>secs(b).find(s=>!s.classList.contains('telh')&&s.firstElementChild.textContent.trim().startsWith(k))).filter(Boolean);if(M.length<2)return;
+  const g=document.createElement('section');g.className='grp';g.innerHTML=`<h4>⏰ ${({fr:'Alarmes et rappels',en:'Alarms and reminders',ar:'المنبهات والتذكيرات'})[document.documentElement.lang]||'Alarmes et rappels'}</h4>`;M[0].before(g);let p=g;M.forEach(m=>{m.classList.add('mem');p.after(m);p=m})}
 function init(){const b=document.getElementById('stb');if(!b)return setTimeout(init,200);
-  new MutationObserver(()=>{if(b.querySelector(':scope>section:not(.on)')&&!b.querySelector(':scope>section.on'))apply()}).observe(b,{childList:true});
-  b.addEventListener('click',e=>{const h=e.target.closest('section>h4');if(!h||h.parentElement.parentElement!==b)return;const i=[...b.children].filter(x=>x.tagName==='SECTION').indexOf(h.parentElement);open=open===i?-1:i;apply()});apply()}
+  new MutationObserver(()=>{if(b.firstElementChild&&!b.querySelector(':scope>.grp')){range(b);apply()}}).observe(b,{childList:true});
+  b.addEventListener('click',e=>{const h=e.target.closest('section>h4');if(!h||h.parentElement.parentElement!==b)return;const s=h.parentElement,i=secs(b).indexOf(s);if(s.classList.contains('grp')){gon=!gon;open=-1}else{open=open===i?-1:i;if(!s.classList.contains('mem'))gon=false}apply();if(open===i||s.classList.contains('gon'))s.scrollIntoView({block:open===i?'start':'nearest'})});
+  // À l'ouverture de la page, toutes les lignes sont fermées
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#setb')){open=-1;gon=false;apply();b.scrollTop=0}},true);range(b);apply()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('#calm');if(c)c.classList.add('open')});
 document.addEventListener('click',e=>{const c=document.getElementById('calm');if(c&&c.classList.contains('open')&&!c.contains(e.target))c.classList.remove('open')});
 })();</script>
 <script>(function(){
 // Si une fenêtre dépasse encore l'écran, on réduit légèrement son contenu (jusqu'à 78 %) pour qu'elle tienne sans défiler.
-const S=['#pdlg .cbox','#cdlg .cbox','#setdlg #stb'];
+const S=['#pdlg .cbox','#cdlg .cbox'];
 function fit(){if(innerWidth>700)return;for(const q of S){const b=document.querySelector(q);if(!b||!b.offsetParent){continue}
   b.style.setProperty('--fz',1);const ch=b.clientHeight,sh=b.scrollHeight;if(sh>ch+2){const z=Math.max(.78,Math.floor(ch/sh*100)/100);b.style.setProperty('--fz',z);
    for(let k=0;k<4&&b.scrollHeight>b.clientHeight+2&&z>.78;k++){const c=+b.style.getPropertyValue('--fz')-.02;if(c<.78)break;b.style.setProperty('--fz',c)}}}}
@@ -3162,14 +3169,21 @@ const W={
  fb:['N’oubliez pas le souhour et l’intention de jeûner.','Remember suhoor and the intention to fast.','لا تنس السحور ونية الصيام.'],
  mat:['☀️ Ouverture du matin','☀️ Morning opening','☀️ الافتتاح الصباحي'],
  mx:['Chaque jour, Misbah s’ouvre en plein écran sur la page du jour.','Every day, Misbah opens full screen on the page of the day.','كل يوم، يفتح مصباح على صفحة اليوم بملء الشاشة.'],
+ ml:['Lire le verset du misbah de gauche, puis celui de droite','Recite the left lamp’s verse, then the right one’s','تلاوة آية المصباح الأيسر ثم آية المصباح الأيمن'],
+ mln:['À l’heure choisie, sans rien toucher, avec le récitateur choisi plus haut. Il faut Internet et le volume multimédia (le mode silencieux ne coupe pas la récitation). Pendant un adhan, la lecture attend la fin. Pour arrêter : « Arrêter », « Fermer » ou le bouton qui éteint l’écran.','At the chosen time, hands-free, with the reciter chosen above. It needs Internet and the media volume (silent mode does not mute it). During an adhan, the reading waits for the end. To stop: “Stop”, “Close” or the button that turns the screen off.','في الوقت المختار، دون لمس أي شيء، بصوت القارئ المختار أعلاه. يلزم الإنترنت وصوت الوسائط (الوضع الصامت لا يوقف التلاوة). أثناء الأذان تنتظر التلاوة حتى ينتهي. للإيقاف: «إيقاف» أو «إغلاق» أو زر إطفاء الشاشة.'],
+ mlk:['📱 Pour que Misbah s’ouvre même téléphone verrouillé et écran éteint :','📱 So Misbah opens even with the phone locked and the screen off:','📱 لكي يفتح مصباح حتى والهاتف مقفل والشاشة مطفأة:'],
+ mn0:['Autoriser les notifications','Allow notifications','السماح بالإشعارات'],mex:['Autoriser les alarmes à l’heure exacte','Allow exact alarms','السماح بالمنبهات الدقيقة'],
+ mba:['Batterie : choisir « Non restreinte », pour que le téléphone n’endorme pas Misbah (Samsung surtout)','Battery: choose “Unrestricted”, so the phone does not put Misbah to sleep (mostly Samsung)','البطارية: اختر «غير مقيّد» حتى لا يوقف الهاتف مصباح (خصوصًا سامسونج)'],
+ mv0:['🔇 Le volume multimédia est à zéro : la récitation ne s’entend pas.','🔇 The media volume is at zero: the recitation cannot be heard.','🔇 صوت الوسائط على الصفر: لن تُسمع التلاوة.'],
  mv:['Annoncer le thème et réciter le verset du jour','Announce the theme and recite the verse of the day','إعلان الموضوع وتلاوة آية اليوم'],
- mvn:['Le thème est dit par la voix du téléphone, puis le verset est récité par le récitateur choisi plus haut (Internet nécessaire).','The theme is spoken by the phone voice, then the verse is recited by the reciter chosen above (Internet needed).','يُقرأ الموضوع بصوت الهاتف، ثم يتلو القارئ المختار أعلاه الآية (يلزم الإنترنت).'],
+ mvn:['Après les deux misbah : le thème est dit par la voix du téléphone, puis le verset est récité par le récitateur choisi plus haut (Internet nécessaire).','After the two lamps: the theme is spoken by the phone voice, then the verse is recited by the reciter chosen above (Internet needed).','بعد المصباحين: يُقرأ الموضوع بصوت الهاتف، ثم يتلو القارئ المختار أعلاه الآية (يلزم الإنترنت).'],
  mp1:['Écran verrouillé ou éteint : autoriser les notifications plein écran','Locked or off screen: allow full-screen notifications','الشاشة مقفلة أو مطفأة: السماح بالإشعارات بملء الشاشة'],
  mp2:['Téléphone en cours d’utilisation : autoriser la superposition sur d’autres applis','Phone in use: allow display over other apps','الهاتف قيد الاستعمال: السماح بالظهور فوق التطبيقات الأخرى'],
  ma:['Pour que l’alarme s’ouvre sur tout l’écran avec le bouton Stop :','For the alarm to open full screen with the Stop button:','لكي يظهر المنبّه بملء الشاشة مع زر الإيقاف:'],
  mok:['✓ autorisé','✓ allowed','✓ مسموح'],mno:['Autoriser','Allow','سماح'],
+ mt1:['🔒 Essayer verrouillé, dans 1 minute','🔒 Try locked, in 1 minute','🔒 تجربة والهاتف مقفل بعد دقيقة'],mt2:['Misbah s’ouvrira à {h}. Verrouillez le téléphone maintenant et attendez.','Misbah will open at {h}. Lock the phone now and wait.','سيفتح مصباح في {h}. اقفل الهاتف الآن وانتظر.'],
  mtry:['▶ Essayer maintenant','▶ Try now','▶ تجربة الآن'],
- mbody:['Bonjour ! Le thème et le verset du jour vous attendent.','Good morning! The theme and verse of the day are waiting for you.','صباح الخير! موضوع اليوم وآيته في انتظارك.']
+ mbody:['Les versets du jour vous attendent.','The verses of the day are waiting for you.','آيات اليوم في انتظارك.']
 };
 const w=k=>W[k][li()];
 // Récitateurs d'everyayah.com, un fichier par verset : [dossier, nom, nom arabe]. Choix dans Réglages et, avec recherche, dans la lecture du Coran.
@@ -3256,10 +3270,16 @@ async function armFast(){const R=LS.g('zgenda-rap',{}),F=R.j||{};await cancelRan
 async function armWake(){const M=LS.g('zgenda-matin',{});if(!NAT)return true;if(!M.on){await RM('cancel',{id:8500}).catch(()=>{});return true}
  await LN('requestPermissions').catch(()=>{});const [h,mi]=(M.t||'08:00').split(':').map(Number);
  try{const r=await RM('set',{id:8500,kind:'wake',title:'☀️ Misbah',body:w('mbody'),at:0,weekdays:[1,2,3,4,5,6,7],hour:h,minute:mi,open:'wake'});return !(r&&r.notif===false)}catch(e){return false}}
-/* Ouverture du matin : page du jour en plein écran, puis thème annoncé et verset récité. */
-window.__wake=()=>{try{[['achdlg','achx'],['qrdlg','qx'],['cdlg','cclose'],['pdlg','pclose'],['ddlg','dx'],['setdlg','stx']].forEach(([d,x])=>{const e=$(d);if(e&&e.classList.contains('open')){const b=$(x);if(b)b.click();e.classList.remove('open')}});document.querySelectorAll('.cdlg.open,#depm.open,#shdlg.open').forEach(d=>d.classList.remove('open'))}catch(e){}
+/* Ouverture du matin : page du jour en plein écran, les deux passages des lampes (gauche, droite), puis thème annoncé et verset récité.
+   Appelée seulement à l'heure choisie ou par « Essayer maintenant » : une ouverture normale ne lit rien. */
+const libre=async()=>{if(!NAT)return true;try{return !(await RM('check')).adhan}catch(e){return true}};let tour=0;
+window.__wake=async()=>{const moi=++tour;for(let i=0;i<300&&document.hidden;i++)await new Promise(r=>setTimeout(r,200));if(document.hidden||moi!==tour)return;
+ window.__lampesFin&&__lampesFin();if(LS.g('zgenda-matin',{}).lampes!==0&&window.__lampesPret)__lampesPret();try{[['achdlg','achx'],['qrdlg','qx'],['cdlg','cclose'],['pdlg','pclose'],['ddlg','dx'],['setdlg','stx']].forEach(([d,x])=>{const e=$(d);if(e&&e.classList.contains('open')){const b=$(x);if(b)b.click();e.classList.remove('open')}});document.querySelectorAll('.cdlg.open,#depm.open,#shdlg.open').forEach(d=>d.classList.remove('open'))}catch(e){}
  const t=$('today');if(t)t.click();const M=LS.g('zgenda-matin',{});
- if(M.voice!==0)setTimeout(()=>{const b=$('sayBig');if(b&&!b.disabled&&b.getAttribute('aria-pressed')!=='true')b.click()},1600)};
+ if(M.lampes!==0||M.voice!==0)if(NAT)RM('check').then(c=>{if(c.media===0&&window.__toast)__toast(w('mv0'))}).catch(()=>{});
+ await new Promise(r=>setTimeout(r,1600));if(moi!==tour)return;
+ if(M.lampes!==0&&window.__lampes){if(!await __lampes(libre)||moi!==tour)return;if(M.voice===0)return;await new Promise(r=>setTimeout(r,1500));if(moi!==tour||document.hidden)return;__lampesFin()}
+ if(M.voice!==0){while(!await libre())await new Promise(r=>setTimeout(r,1000));if(moi!==tour||document.hidden)return;const b=$('sayBig');if(b&&!b.disabled&&b.getAttribute('aria-pressed')!=='true')b.click()}};
 /* À chaque ouverture, on reprogramme les rappels des prochains jours. */
 let armed=false;function rearm(){if(armed||!A.D)return;armed=true;const R=LS.g('zgenda-rap',{});if(R.v&&R.v.on)armVerse();if(R.j&&R.j.on)armFast();if(LS.g('zgenda-matin',{}).on)armWake()}
 addEventListener('load',()=>{const t=setInterval(()=>{if(A.D){clearInterval(t);rearm()}},500)});
@@ -3337,22 +3357,30 @@ window.__setPlus=(box,L,redraw)=>{const secs=[...box.querySelectorAll(':scope>se
  if($('pxjx'))$('pxjx').onclick=async()=>{F.on=0;R.j=F;saveR();await armFast();redraw()};
  r.querySelectorAll('[data-fj]').forEach(b=>b.onclick=async()=>{const k=b.dataset.fj;F[k]=F[k]?0:1;R.j=F;saveR();if(F.on)await armFast();redraw()});
  // 5b. Ouverture du matin
- const M=Object.assign({t:'08:00',voice:1},LS.g('zgenda-matin',{}));
+ const M=Object.assign({t:'08:00',voice:1,lampes:1},LS.g('zgenda-matin',{}));
  const m=sec(w('mat'),`<p class="note" style="margin-top:0">${w('mx')}</p><div class="row"><input type="time" id="pxmt" value="${M.t}"><button class="b${M.on?' on':''}" id="pxmo">${M.on?'✓ '+w('act'):w('on')}</button>${M.on?`<button class="b" id="pxmx">${w('off')}</button>`:''}</div>
-  <div class="row"><button class="b${M.voice?' on':''}" id="pxmv">${M.voice?'✓ ':''}🔊 ${w('mv')}</button></div><p class="note">${w('mvn')}</p>
+  <div class="row"><button class="b${M.lampes?' on':''}" id="pxml" aria-pressed="${!!M.lampes}">${M.lampes?'✓ ':''}🪔 ${w('ml')}</button></div><p class="note">${w('mln')}</p>
+  <div class="row"><button class="b${M.voice?' on':''}" id="pxmv">${M.voice?'✓ ':''}🔊 ${w('mv')}</button></div><p class="note">${w('mvn')}</p><p class="note">${w('mlk')}</p>
+  <div class="row mperm" hidden><span>${w('mn0')}</span><button class="b" id="pxmn">${w('mno')}</button></div>
+  <div class="row mperm" hidden><span>${w('mex')}</span><button class="b" id="pxme">${w('mno')}</button></div>
   <div class="row mperm"><span>${w('mp1')}</span><button class="b" id="pxmf">${w('mno')}</button></div>
+  <div class="row mperm"><span>${w('mba')}</span><button class="b" id="pxmb">${w('mno')}</button></div>
   <div class="row mperm"><span>${w('mp2')}</span><button class="b" id="pxmw">${w('mno')}</button></div>
-  <div class="row"><button class="b" id="pxmtry">${w('mtry')}</button></div><p class="note" id="pxmm">${NAT?'':w('web')}</p>`);
+  <div class="row"><button class="b" id="pxmtry">${w('mtry')}</button>${NAT?`<button class="b" id="pxmv1">${w('mt1')}</button>`:''}</div><p class="note" id="pxmm">${NAT?'':w('web')}</p>`);
  box.insertBefore(m,last);
  const saveM=()=>LS.s('zgenda-matin',M);
- const perm=async()=>{if(!NAT)return;try{const c=await RM('check');[['pxmf','fsi'],['pxmw','overlay'],['pxaf','fsi'],['pxaw','overlay']].forEach(([id,k])=>{const b=$(id);if(!b)return;b.textContent=c[k]?w('mok'):w('mno');b.classList.toggle('on',!!c[k])})}catch(e){}};perm();
+ const perm=async()=>{if(!NAT)return;try{const c=await RM('check');[['pxmn','notif'],['pxme','exact'],['pxmb','battery'],['pxmf','fsi'],['pxmw','overlay'],['pxaf','fsi'],['pxaw','overlay']].forEach(([id,k])=>{const b=$(id);if(!b)return;b.textContent=c[k]?w('mok'):w('mno');b.classList.toggle('on',!!c[k]);if(id==='pxmn'||id==='pxme')b.parentNode.hidden=!!c[k]})}catch(e){}};perm();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('pxmf'))setTimeout(perm,400)});
  $('pxmt').onchange=async e=>{M.t=e.target.value||'08:00';saveM();if(M.on)await armWake()};
  $('pxmo').onclick=async()=>{if(!NAT){$('pxmm').textContent=w('web');return}M.on=1;saveM();if(!(await armWake()))$('pxmm').textContent=w('deny');redraw()};
  if($('pxmx'))$('pxmx').onclick=async()=>{M.on=0;saveM();await armWake();redraw()};
+ $('pxml').onclick=()=>{M.lampes=M.lampes?0:1;saveM();redraw()};
+ [['pxmn','notif'],['pxme','exact'],['pxmb','app']].forEach(([i,k])=>$(i).onclick=()=>{if(NAT)RM('openAppSettings',{what:k}).catch(()=>{})});
  $('pxmv').onclick=()=>{M.voice=M.voice?0:1;saveM();redraw()};
  $('pxmf').onclick=()=>{if(NAT)RM('openAppSettings',{what:'fsi'}).catch(()=>{})};
  $('pxmw').onclick=()=>{if(NAT)RM('openAppSettings',{what:'overlay'}).catch(()=>{})};
+ if($('pxmv1'))$('pxmv1').onclick=async()=>{const t=new Date(Date.now()+6e4);let ok=false;try{const r=await RM('set',{id:8501,kind:'wake',title:'☀️ Misbah',body:w('mbody'),at:t.getTime(),open:'wake'});ok=!(r&&r.notif===false)}catch(e){}
+  $('pxmm').textContent=ok?w('mt2').replace('{h}',t.toLocaleTimeString(A.LOC?A.LOC[lg()]:[],{hour:'2-digit',minute:'2-digit',second:'2-digit'})):w('deny')};
  $('pxmtry').onclick=()=>window.__wake();
  // Alarmes : les mêmes autorisations pour l'écran plein avec bouton Stop
  const al=[...box.querySelectorAll(':scope>section')].find(x=>{const h=x.querySelector('h4');return h&&/⏰/.test(h.textContent)});
@@ -3395,6 +3423,8 @@ window.__setPlus=(box,L,redraw)=>{const secs=[...box.querySelectorAll(':scope>se
 #setdlg #stb .lbar.k i{background:#c9961c}
 #setdlg #stb .lcnt{min-width:58px;text-align:center}
 #setdlg #stb #pxmv{height:auto!important;min-height:36px;white-space:normal;line-height:1.2;padding:6px 12px;text-align:start}
+#setdlg #stb #pxml{height:auto;min-height:44px;padding:6px 14px;line-height:1.3}
+#setdlg #stb .row.mperm[hidden]{display:none}
 #setdlg #stb .row.mperm{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;font-size:13.5px}
 html[data-notr] .book .body .txt .tr{display:none!important}
 html[data-nohd] .book .body .txt .hdb{display:none!important}
@@ -3509,8 +3539,23 @@ html:not([data-decor=classique]) #ddlg .drem{background:rgba(238,246,239,.35)!im
 html:not([data-decor=classique]) #ddlg :is(.dtop button,.drem input,.dcats button:not(.on)){background:rgba(255,255,255,.35)!important}
 html:not([data-decor=classique]) #ddlg .dk .cnt:not(.done){background:var(--jau)!important}
 /* Réglages : bulles en lumière dorée */
-#stb>section{background:radial-gradient(ellipse at 50% 20%,rgba(255,236,170,.95),rgba(250,214,120,.75) 60%,rgba(240,190,80,.6))!important;border:1px solid rgba(201,150,28,.6)!important;box-shadow:0 0 10px rgba(255,200,80,.45),inset 0 1px 0 rgba(255,250,225,.8)!important}
-#stb>section h4{color:#3d2a05!important}
+/* Paramètres : tout sur un seul écran (demande de Hammou). Des lignes simples qui se partagent la hauteur ; le titre a la taille d'une ligne ; les cinq alarmes et rappels sont rangés sous une seule ligne (.grp). Une section ouverte à la fois. */
+html:not([data-decor=classique]):not([data-decor=zellige]) #setdlg{--dt:31vw}html[data-decor=zellige] #setdlg#setdlg{--dt:41vw;--db:17vw}
+#setdlg#setdlg .sh{flex:none;min-height:36px;padding:0 4px!important;border-radius:0!important;background:none;color:#123f35}html[data-decor=classique] #setdlg#setdlg .sh{padding:max(6px,env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) 16px 0!important}
+#setdlg#setdlg .sh h3{font-size:16px;line-height:1.3}
+#setdlg#setdlg .sh button{position:relative;height:28px;min-height:28px;padding:0 12px;border:1px solid rgba(18,63,53,.45);color:#123f35;font-size:14px}#setdlg .sh button::after{content:"";position:absolute;inset:-8px -6px}
+[dir=rtl] #setdlg#setdlg .sh button{font-family:Amiri,serif}
+#setdlg#setdlg .sb{display:flex;flex-direction:column;min-height:0;padding-top:0!important}
+#setdlg #stb>section{flex:1 0 31px;max-height:46px;display:flex;flex-direction:column;margin:0;padding:0 4px;border:0;border-top:1px solid rgba(122,90,24,.28);border-radius:0;background:none;box-shadow:none}
+#setdlg #stb>section.on{flex:none;max-height:none;padding-bottom:10px}
+#setdlg #stb>section>h4{flex:1 0 auto;display:flex;align-items:center;min-height:31px;margin:0;font-size:16px;line-height:1.25;color:#2f2208;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#setdlg #stb>section:not(.on)>h4{white-space:nowrap}#setdlg #stb>section.on>h4{min-height:42px}
+/* Fès : l'arcade laisse moins de largeur */
+html[data-decor=zellige]:not([dir=rtl]) #setdlg #stb>section>h4{font-size:min(16px,3.7vw)}@media(max-height:700px){html[data-decor=zellige] #setdlg#setdlg #stb{padding-bottom:0!important}html[data-decor=zellige] #setdlg #stb>section:not(.on){flex-basis:28px}html[data-decor=zellige] #setdlg #stb>section:not(.on)>h4{min-height:27px}}
+#setdlg #stb>section>h4::after{content:"›";margin-inline-start:auto;padding-inline-start:8px;color:#8a6a1c;font-size:20px;line-height:1}#setdlg #stb>section:is(.on,.gon)>h4::after{content:"⌄";transform:translateY(-4px)}
+#setdlg#setdlg #stb .b{height:auto;min-height:36px;padding-block:4px;line-height:1.2}
+#setdlg #stb>section:not(.on)>:not(h4){display:none!important}
+#setdlg #stb>.mem{padding-inline-start:20px}#setdlg #stb:not(:has(>.gon))>.mem{display:none}
 /* Accueil : zelliges un peu plus grands */
 .bdgrow .bdg img{height:52px!important;max-width:63px!important}
 @media(max-width:370px){.bdgrow .bdg img{height:45px!important;max-width:55px!important}}
@@ -3742,6 +3787,9 @@ html:not([data-decor=classique]) #pdlg .pl .t{font-size:min(27px,7vw)!important;
 html[data-decor=classique] #pdlg .cpr .pl{font-size:18px;gap:3px 10px}html[data-decor=classique] #pdlg .cpr .pl span.t{font-size:20px}html[data-decor=classique] #pdlg .cpr .pl .rise:not(.t){font-size:16px}html[data-decor=classique] #pdlg .cpr .pl .rise.t{font-size:18px}#pdlg .pl input[type=checkbox]{width:19px;height:19px;margin:0}
 html[dir=rtl]:not([data-decor=classique]) #pdlg .pl{column-gap:7px}html[dir=rtl]:not([data-decor=classique]) #pdlg .pl .t{font-size:min(21px,5.2vw)!important}html[dir=rtl]:not([data-decor=classique]) #pdlg .pl .rise.t{font-size:min(19px,4.8vw)!important}
 html[data-decor=zellige] #pdlg#pdlg .pl{font-size:4.8vw!important;column-gap:6px}html[data-decor=zellige] #pdlg#pdlg .pl .t{font-size:5.1vw!important}html[data-decor=zellige] #pdlg#pdlg .pl .rise:not(.t){font-size:3.9vw}html[data-decor=zellige][dir=rtl] #pdlg#pdlg .pl{font-size:4.4vw!important;column-gap:4px}html[data-decor=zellige][dir=rtl] #pdlg#pdlg .pl .t{font-size:3.9vw!important}html[data-decor=zellige] #pdlg .iqq .iqb{font-size:3.1vw}html[data-decor=zellige] #pdlg{--dt:40vw}html[data-decor=zellige] #pdlg .cpr h4{font-size:15px!important}
+/* Écran court (iPhone, petit téléphone) : l'arche de Fès descend trop bas, la page prend l'arcade verte comme avec les autres décors et tient sans défiler */
+@media(max-height:739px){html[data-decor=zellige] #pdlg#pdlg{--ds:8vw;--db:max(31px,2.5vw);--dt:27vw;--arc-h:url(img/arcade-verte-haut.webp);--arc-m:url(img/arcade-verte-milieu.webp);--arc-b:url(img/arcade-verte-bas.webp);--arc-fond:#e3f3d5;--arc-encre:#173c2f;--arc-doux:#4f6a55;--arc-or:#8a6420;--arc-trait:#b9cfa4}}
+@media(max-height:600px){html:not([data-decor=classique]):not([data-decor=zellige]) #pdlg .pl{font-size:18px!important;row-gap:0!important}html:not([data-decor=classique]):not([data-decor=zellige]) #pdlg#pdlg .pl .t{font-size:19px!important}}
 html:not([data-decor=classique]) #pdlg .ad{border-top:0!important}
 html:not([data-decor=classique]) #pdlg :is(.pnav button,select,#ptest,#pdel,#pfjt,#pfjd,#pclose){background:rgba(255,255,255,.35)!important;border-color:rgba(176,140,60,.55)!important}
 </style>
@@ -5362,26 +5410,52 @@ const T={p:['▶ Écouter','▶ Listen','▶ استمع'],s:['■ Arrêter','■
  e:['Récitation indisponible : vérifiez la connexion Internet.','Recitation unavailable: check the Internet connection.','التلاوة غير متاحة: تحقق من الاتصال بالإنترنت.']};
 const li=()=>({fr:0,en:1,ar:2})[A.lang]||0,w=k=>T[k][li()],q=s=>d.querySelector(s),rec=()=>localStorage.getItem('zgenda-recit')||'Alafasy_128kbps',warsh=()=>rec().startsWith('warsh/');
 let au=null,V=VS.d,z=null;
-const lab=()=>{q('#espp').textContent=w(au?'s':'p')};
+const lab=()=>{q('#espp').textContent=w(au||SUI?'s':'p')};
 function stop(){if(au){au.onended=au.onerror=null;au.pause();au.src='';au=null}lab()}
 function play(){stop();try{window.__qrStop&&__qrStop();window.__sayStop&&__sayStop()}catch(e){}const me=au=new Audio(),er=()=>{if(au!==me)return;stop();window.__toast&&__toast(w('e'))};
  const l=__recL(V.s,V.y[0],V.y[V.y.length-1]);let i=0;const nx=()=>{me.src=window.__recUrl(V.s,l[i++]);me.play().catch(er)};me.onended=()=>{if(au!==me)return;i<l.length?nx():stop()};me.onerror=er;nx();lab()}
-function close(){stop();d.classList.remove('open');z.focus({preventScroll:true})}
+function close(){SUI=null;stop();d.classList.remove('open');z&&z.focus({preventScroll:true})}
+/* Ouverture automatique (Réglages, « Ouverture du matin ») : le passage de gauche, puis celui de droite, sans toucher.
+   libre() : faux pendant un adhan ou une alarme ; la récitation attend. Internet revient parfois quelques secondes après l'allumage : on réessaie 45 s.
+   Rend 1 si tout a été lu, 0 si la personne a arrêté, fermé ou éteint l'écran, ou si la récitation n'a pas pu se faire. */
+let SUI=null;const dort=n=>new Promise(r=>setTimeout(r,n));
+/* Un seul lecteur pour toute la lecture : l'iPhone refuse un son lancé sans toucher, sauf d'un lecteur déjà lancé pendant un toucher. __lampesPret, appelé dans le toucher d'« Essayer maintenant », y joue un court silence. */
+let LP=null;window.__lampesPret=()=>{LP=LP||new Audio();LP.onended=LP.onerror=null;LP.src='data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAgICAgICAgICAgICAgICA';LP.play().catch(()=>{})};
+async function fichier(u,me,libre){const a=LP=LP||new Audio();let t=Date.now(),pos=-1,E=null,cache=0;const lache=()=>{a.onended=a.onerror=null;a.pause();if(au===a)au=null;E=null};
+ for(;;){if(SUI!==me){if(E)E=null;return 0}
+  if(document.hidden){a.pause();cache=cache||Date.now();const l=await libre();if(SUI!==me)continue;if(!l)cache=Date.now();if(document.hidden&&l&&Date.now()-cache>(Date.now()-me.t<15000?60000:3000)){lache();SUI=null;lab();return 0}t=Date.now();if(E)E.t=t;if(document.hidden){await dort(400);continue}}cache=0;
+  const l=await libre();if(SUI!==me||document.hidden)continue;
+  if(!l){a.pause();t=Date.now();if(E)E.t=t;await dort(1000);continue}
+  if(!E){const n=E={t:Date.now()};pos=-1;a.onended=()=>{n.fini=1};a.onerror=()=>{n.ko=1};a.src=u;au=a;lab()}
+  if(E.fini){lache();return 1}
+  if(a.paused&&!a.ended&&!E.ko){const n=E;a.play().catch(e=>{if(e.name==='NotAllowedError')n.non=1;else if(e.name!=='AbortError')n.ko=1})}
+  if(a.currentTime!==pos){pos=a.currentTime;if(pos>0)t=Date.now()}
+  if(E.non&&!document.hidden){lache();return -2}
+  if(Date.now()-t>45000){lache();return -1}
+  // Erreur, ou rien n'a démarré en 15 s : nouvel essai, jamais plus d'un toutes les 2,5 s
+  if(E.ko||a.currentTime===0&&Date.now()-E.t>15000){await dort(2500);if(SUI!==me)continue;lache();continue}
+  await dort(200)}}
+window.__lampes=async libre=>{stop();const me=SUI={t:Date.now()};for(let i=0;i<25&&!LI;i++)await dort(200);
+ for(const k of ['g','d']){if(SUI!==me)return 0;window.__veille&&__veille();montre(k,Z.find(z=>z[0]===k)[1]);try{window.__qrStop&&__qrStop();window.__sayStop&&__sayStop()}catch(e){}lab();
+  for(const n of __recL(V.s,V.y[0],V.y[V.y.length-1])){const r=await fichier(window.__recUrl(V.s,n),me,libre);if(SUI!==me)return 0;if(r<0){SUI=null;lab();if(r===-1&&window.__toast)__toast(w('e'));return 0}}
+  if(k==='g')await dort(1500)}
+ if(SUI!==me)return 0;SUI=null;lab();return 1};
+window.__lampesFin=()=>{if(d.classList.contains('open'))close()};
 const ch=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]),tr=l=>V[l].map((t,i)=>t+(V.y.length>1?` (${V.y[i]})`:'')).join(' ');
 // La police Hafs dessine elle-même le rond autour du numéro
 let K='',J=0;
 function montre(k,b){K=k;J=auj();V=duJour(k);const nm=TH[V.t][li()];q('.esh').textContent=nm;z=b;const R=window.__RECS||[],r=R.find(r=>r[0]===rec())||R[0],W=warsh(),a=q('.esa');a.textContent=(W?V.w:V.h).map((t,i)=>t+'\u00a0'+(W?'﴿'+ch(V.y[i])+'﴾':ch(V.y[i]))).join(' ');a.classList.toggle('w',W);a.classList.toggle('lg',V.h.join('').length>260);
  q('.esr').textContent=V.r[li()];q('[lang=fr]').innerHTML='<b>Français</b>'+tr('fr');q('[lang=en]').innerHTML='<b>English</b>'+tr('en');q('.esl').textContent=r?'🎙️ '+r[A.lang==='ar'?2:1]:'';
  d.setAttribute('aria-label',nm);q('#espx').textContent=w('x');d.classList.add('open');q('.est0').scrollTop=0;q('#espp').focus({preventScroll:true})}
-function open(k,b){window.__veille&&__veille();montre(k,b);play()}
+function open(k,b){SUI=null;window.__veille&&__veille();montre(k,b);play()}
 // La date du téléphone a changé pendant que la fenêtre était ouverte : la page passe au nouveau jour, et la fenêtre à son passage
-function suis(){if(document.hidden||au||!d.classList.contains('open')||auj()===J)return;d.classList.remove('open');window.__veille&&__veille();montre(K,z);lab()}
+function suis(){if(document.hidden||au||SUI||!d.classList.contains('open')||auj()===J)return;d.classList.remove('open');window.__veille&&__veille();montre(K,z);lab()}
 setInterval(suis,5000);document.addEventListener('visibilitychange',suis);
 const Z=[['d','espz'],['g','espg']].map(([k,id])=>{const b=document.createElement('div');b.id=id;b.className='esz';b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>open(k,b);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(k,b)}};ctl.append(b);return [k,b]});
 const nom=()=>Z.forEach(([k,b])=>b.setAttribute('aria-label',ND[li()]+TH[VS[k].t][li()]));nom();new MutationObserver(nom).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-q('#espp').onclick=()=>au?stop():play();q('#espx').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});
+q('#espp').onclick=()=>{if(au||SUI){SUI=null;stop()}else play()};q('#espx').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open')){e.stopImmediatePropagation();close()}},true);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&au)stop()})})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&au&&!SUI)stop()})})();
 </script>
 <style id="maison">
 /* --etx : écart entre le bord de l'écran et les étoiles du bas (maison à gauche, réglages à droite), pour ne jamais couvrir les lampes de l'arcade, qui sont dans les coins :
