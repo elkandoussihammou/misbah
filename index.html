@@ -1934,7 +1934,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.la
 #shdlg .shbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 #shdlg .shbtns a,#shdlg .shbtns button{display:flex;align-items:center;justify-content:center;height:40px;border-radius:999px;border:1.5px solid #7fb6d4;background:#fff;color:#123f35;text-decoration:none;font:700 15px Spectral,Georgia,serif;cursor:pointer}
 #shdlg .shwa{background:#25d366!important;color:#fff!important;border-color:#1da851!important}
-#shdlg.nat :is(#shu,#shp,#shu+.shbtns){display:none}
+#shdlg.nat :is(#shu,#shp,#shu+.shbtns){display:none}#shdlg.choisi #shn{display:none}
 #shdlg #shn[hidden]{display:none}
 #shdlg #shn button{height:auto;min-height:52px;padding:6px 12px;background:var(--jau);color:var(--jat);border-color:#c9961c}
 #shdlg p{margin:10px 0 0;font-size:13.5px;line-height:1.35}
@@ -1956,8 +1956,16 @@ const F={fr:{l:'🔗 Envoyer le lien (iPhone et Android)',f:'🤖 Envoyer l’ap
 en:{l:'🔗 Send the link (iPhone and Android)',f:'🤖 Send the app (Android)',p:'Preparing Misbah…',e:'Sharing did not work. Try again.',t:'Misbah: calendar, Quran, Adhkar and prayer times. For Android phones: open the file Misbah.apk, then tap “Install”.'},
 ar:{l:'🔗 إرسال الرابط (آيفون وأندرويد)',f:'🤖 إرسال التطبيق (أندرويد)',p:'جارٍ تجهيز مصباح…',e:'لم تنجح المشاركة. أعد المحاولة.',t:'مصباح: تقويم، قرآن، أذكار ومواقيت الصلاة. لهواتف أندرويد: افتح الملف Misbah.apk ثم المس «تثبيت».'}};
 const msg=x=>x.t+'\n'+URL_+'\n\n'+x.h;
-function dlg(){const x=u(),m=msg(x),e=encodeURIComponent(m);$('shh').textContent=x.l;$('shu').value=URL_;$('shp').textContent=x.h;
- $('shwa').href='https://wa.me/?text='+e;$('shsms').href='sms:?&body='+e;$('shml').href='mailto:?subject=Misbah&body='+e;$('shcp').textContent=x.c;$('shx').textContent=x.x;$('shdlg').classList.add('open')}
+// Page web : les deux mêmes boutons que l'application. Une page ne peut pas envoyer le fichier : celui d'Android envoie le lien et la façon de l'installer.
+const W={fr:{f:'🤖 Envoyer pour Android (à installer)',t:"Misbah – Agenda Islamique, pour téléphone Android : calendrier, Coran, Adkar et heures de prière.",h:"Ouvrez ce lien dans Chrome, puis touchez le menu ⋮ et « Ajouter à l'écran d'accueil » : Misbah s'ouvre ensuite comme une application."},
+en:{f:'🤖 Send for Android (to install)',t:'Misbah – Islamic Agenda, for Android phones: calendar, Quran, Adhkar and prayer times.',h:'Open this link in Chrome, then tap the ⋮ menu and "Add to Home screen": Misbah then opens like an app.'},
+ar:{f:'🤖 إرسال لهاتف أندرويد (للتثبيت)',t:'مصباح – أجندة إسلامية، لهواتف أندرويد: تقويم، قرآن، أذكار ومواقيت الصلاة.',h:'افتح هذا الرابط في Chrome، ثم المس القائمة ⋮ و«إضافة إلى الشاشة الرئيسية»: يفتح مصباح بعدها كتطبيق.'}};
+const wmsg=a=>a.t+'\n'+URL_+'\n\n'+a.h;
+// Le téléphone montre ses propres applications (WhatsApp, SMS…). S'il ne sait pas le faire, on montre les boutons d'ici.
+async function envoie(m,h){if(navigator.share)try{await navigator.share({text:m});$('shdlg').classList.remove('open');return}catch(e){if(e.name==='AbortError')return}
+ const x=u(),e=encodeURIComponent(m);$('shu').value=URL_;$('shp').textContent=h;$('shwa').href='https://wa.me/?text='+e;$('shsms').href='sms:?&body='+e;$('shml').href='mailto:?subject=Misbah&body='+e;$('shcp').textContent=x.c;$('shdlg').classList.remove('nat');$('shdlg').classList.add('choisi')}
+function dlg(){const x=u(),l=(window.__A&&window.__A.lang),f=F[l]||F.fr,a=W[l]||W.fr;$('shh').textContent=x.l;$('shx').textContent=x.x;$('shl').textContent=f.l;$('shf').textContent=a.f;$('shn').hidden=false;
+ $('shl').onclick=()=>envoie(msg(x),x.h);$('shf').onclick=()=>envoie(wmsg(a),a.h);$('shdlg').classList.remove('choisi');$('shdlg').classList.add('nat','open')}
 $('shx').onclick=()=>$('shdlg').classList.remove('open');$('shdlg').onclick=e=>{if(e.target.id==='shdlg')$('shdlg').classList.remove('open')};
 $('shcp').onclick=async()=>{const i=$('shu');i.select();let ok=false;try{await navigator.clipboard.writeText(URL_);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}if(ok)$('shcp').textContent=u().ok};
 b.onclick=async()=>{const x=u();
