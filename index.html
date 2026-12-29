@@ -564,10 +564,13 @@ function gEnd(x,y,tap){if(!g)return;const G=g;g=null;let dx=x-G.x;if(rtl())dx=-d
   // un simple appui sur le bord extérieur d'une page la tourne aussi
   if(tap&&!G.drag&&Math.abs(dx)<6){const r=book.getBoundingClientRect();let fx=(x-r.left)/r.width;if(rtl())fx=1-fx;if(fx>.86)go(1);else if(fx<.14)go(-1)}}
 // Doigt : évènements tactiles, pour que le navigateur ne vole pas le geste
-book.addEventListener('touchstart',e=>{if(e.touches.length!==1){g=null;return}const t=e.touches[0];gBegin(t.clientX,t.clientY,e.target)},{passive:true});
-book.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0];if(gMove(t.clientX,t.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
-book.addEventListener('touchend',e=>{const t=e.changedTouches[0];gEnd(t.clientX,t.clientY,true)});
-book.addEventListener('touchcancel',e=>{const t=e.changedTouches[0];gEnd(t.clientX,t.clientY,false)});
+// La suite du geste s'écoute sur l'élément touché : la page qui se tourne est redessinée, il quitte alors le livre et ses évènements n'y remontent plus
+let gT=null;
+const tMove=e=>{if(!g)return;const t=e.touches[0];if(gMove(t.clientX,t.clientY)&&e.cancelable)e.preventDefault()},
+ tFin=e=>{const t=e.changedTouches[0];if(!e.touches.length)tSuit(null);gEnd(t.clientX,t.clientY,e.type==='touchend')};
+function tSuit(el){if(gT){gT.removeEventListener('touchmove',tMove);gT.removeEventListener('touchend',tFin);gT.removeEventListener('touchcancel',tFin)}
+  gT=el;if(el){el.addEventListener('touchmove',tMove,{passive:false});el.addEventListener('touchend',tFin);el.addEventListener('touchcancel',tFin)}}
+book.addEventListener('touchstart',e=>{if(e.touches.length!==1){if(!(g&&g.drag))g=null;return}const t=e.touches[0];tSuit(e.target);gBegin(t.clientX,t.clientY,e.target)},{passive:true});
 // Souris ou stylet
 book.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;if(gBegin(e.clientX,e.clientY,e.target))try{book.setPointerCapture(e.pointerId)}catch(x){}});
 book.addEventListener('pointermove',e=>gMove(e.clientX,e.clientY));
@@ -4147,10 +4150,16 @@ html body #tasdlg#tasdlg #tshome{all:unset;position:absolute;z-index:4;left:8px;
 #tshome svg{display:block;width:100%;height:100%}#tshome::after{content:"";position:absolute;inset:-8px -4px -8px -8px}html body #tasdlg#tasdlg #tshome:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
 #tsgear svg{display:block;width:100%;height:100%;transition:transform .25s}#tasdlg.nv #tsgear svg{transform:rotate(45deg)}#tasdlg.nv #tsgear .st{fill:#a8431f}#tasdlg.nv #tsgear .ic{stroke:#fff3c4}
 html body #tasdlg#tasdlg #tsgear:focus-visible{outline:2px solid #ffdf8a;border-radius:50%}
-#tsmenu{position:absolute;z-index:3;right:8px;left:8px;bottom:calc(var(--sb) + 60px);display:none;flex-direction:column;gap:12px;max-height:calc(100% - 130px);overflow:auto;box-sizing:border-box;padding:12px;border-radius:18px;border:1.5px solid #b98a2a;background:rgba(3,26,14,.95);box-shadow:0 6px 22px #000}
-#tasdlg.nv #tsmenu{display:flex}
-#tsmenu>*{flex:none;display:flex;gap:6px}#tsmenu .tsc{flex-wrap:wrap}#tsmenu :is(.tsg,.tsa) button{flex:1 1 0!important;padding:3px 4px!important}
-html #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button.on{background:linear-gradient(#ffdc6e,#e9ac2c)!important;color:#3b1c00;border-color:#ffe9ae}
+/* Menu de la roue dentée : des lignes simples sur le fond vert (demande de Hammou). Le choix en cours est doré, avec une coche. */
+#tsmenu{position:absolute;z-index:3;right:8px;left:8px;bottom:calc(var(--sb) + 60px);display:none;flex-direction:column;max-height:calc(100% - 118px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:3px 18px;border-radius:18px;border:1px solid rgba(185,138,42,.55);background:rgba(3,26,14,.95);box-shadow:0 6px 22px #000;color:#efe3c2;font:16px Spectral,Georgia,serif}
+[dir=rtl] #tsmenu{font:18px Amiri,serif}
+#tasdlg.nv #tsmenu{display:flex}#tsmenu>*{flex:none}
+html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button{all:unset;box-sizing:border-box;color:inherit;font:inherit;background:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu :is(.tsc button,.tsg,.tsa button){display:flex;align-items:center;gap:12px;width:100%;min-height:41px;border-top:1px solid rgba(240,221,166,.15);text-align:start}html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu .tsc button:first-child{border-top:0}html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button[hidden]{display:none}
+html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button.on{color:#ffd978;font-weight:700}html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu .tsc button.on::after{content:"✓";margin-inline-start:auto}
+#tsmenu .tsg>span,#tsmenu .tsa button>span{flex:1}html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu .tsg button{padding:0 3px;min-width:34px;min-height:41px;text-align:center}html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu .tsg button.on{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+#tsv::after{content:"";flex:none;width:40px;height:23px;border-radius:12px;background:radial-gradient(circle at 11.5px 50%,#efe3c2 8px,transparent 8.6px) rgba(240,221,166,.22)}#tsv[aria-checked=true]::after{background:radial-gradient(circle at 28.5px 50%,#03190e 8px,transparent 8.6px) #d9b765}[dir=rtl] #tsv::after{transform:scaleX(-1)}
+html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button:focus-visible{outline:2px solid #ffdf8a;outline-offset:-2px}html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button:active{background:rgba(240,221,166,.12)!important}
 html body #tasdlg#tasdlg #tstap{all:unset;position:absolute;inset:0;box-sizing:border-box;overflow:hidden;width:100%!important;background:none!important;cursor:pointer;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 html body #tasdlg#tasdlg #tstap:focus-visible{outline:2px solid #ffdf8a;outline-offset:-3px;border-radius:18px}
 #tstap .t{position:absolute;z-index:1;left:calc(var(--ox)*1px + 285px*var(--s));width:calc(460px*var(--s));top:calc(var(--oy)*1px + 158px*var(--s));height:calc(216px*var(--s));display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -4164,7 +4173,7 @@ html body #tasdlg#tasdlg #tstap:focus-visible{outline:2px solid #ffdf8a;outline-
 #tstap .n b{font:700 calc(136px*var(--s)*var(--nz,1))/1 Spectral,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
 #tstap .n i{font:700 max(13px,calc(44px*var(--s)))/1.25 Spectral,Georgia,serif;font-variant-numeric:lining-nums;color:#f3cf86}
 #tstap.fin .n b{color:#fff6d0}
-[dir=rtl] #tasdlg#tasdlg#tasdlg #tsmenu button,[dir=rtl] #tasdlg .tsi{font-family:Amiri,serif;font-size:17px}[dir=rtl] #tstap .n i{font-family:Amiri,serif}
+[dir=rtl] #tasdlg .tsi{font-family:Amiri,serif;font-size:17px}[dir=rtl] #tstap .n i{font-family:Amiri,serif}
 [dir=rtl] #tstap .n b{font-family:Amiri,serif}
 /* Entrée dans la page Adkar */
 /* Petit bouton Tasbih : fixé dans le haut de l'arcade, au-dessus du texte ; en décor classique, en tête du cadre */
@@ -4180,11 +4189,11 @@ html:not([data-decor=classique]) body #ddlg#ddlg .tsopen{position:absolute;z-ind
 <button type="button" id="tstap"><span class="t"><span class="a" id="tsar" lang="ar"></span><span class="f" id="tsfr"></span></span><span class="r" id="tss" aria-hidden="true"><img src="img/tasbih-fond.webp" alt=""><canvas id="tscv"></canvas><img class="dv" src="img/tasbih-devant.webp" alt=""></span><span class="n"><b id="tsn"></b><i id="tso"></i></span></button>
 <button type="button" class="tsf" id="tsp">‹</button><button type="button" class="tsf" id="tsq">›</button><button type="button" id="tshome"><svg viewBox="-24 -24 48 48" aria-hidden="true"><path fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round" d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/><path fill="#3b1c00" d="M0-12 12.5-.5H9V10H2.8V3.2H-2.8V10H-9V-.5H-12.5Z"/></svg></button><button type="button" id="tsm"></button>
 <button type="button" id="tsgear" aria-expanded="false" aria-controls="tsmenu"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="st" fill="#ffd147" stroke="#a8640a" stroke-width="2" stroke-linejoin="round"><path d="M0-22 6.2-15H15V-6.2L22 0 15 6.2V15H6.2L0 22-6.2 15H-15V6.2L-22 0-15-6.2V-15H-6.2Z"/></g><g class="ic" fill="none" stroke="#3b1c00"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></g></svg></button>
-<div id="tsmenu"><div class="tsc" id="tsc"></div><div class="tsg" id="tsg"></div><div class="tsa"><button id="tsv"></button><button id="tsz"></button></div></div></div></div>
+<div id="tsmenu"><div class="tsc" id="tsc"></div><div class="tsg" id="tsg"></div><div class="tsa"><button type="button" id="tsv" role="switch"></button><button type="button" id="tsz"></button></div></div></div></div>
 <script>
 /* Tasbih. Sauvé dans zgenda-tasbih : k = dhikr choisi, g = objectif (0 = libre), v = vibration, c = compte de chaque dhikr, d / j = jour et total du jour. */
 (()=>{const $=i=>document.getElementById(i),A=window.__A,li=()=>({fr:0,en:1,ar:2})[A.lang]||0,KEY='zgenda-tasbih';
-const W={t:['📿 Tasbih','📿 Tasbih','📿 التسبيح'],x:['Retour aux adkar','Back to adkar','العودة إلى الأذكار'],h:['Retour à l’accueil','Back to home','العودة إلى الرئيسية'],z:['↺ Zéro','↺ Reset','↺ تصفير'],u:['↶ Annuler','↶ Undo','↶ تراجع'],ul:['Annuler la dernière touche','Undo the last touch','التراجع عن آخر لمسة'],von:['📳 Oui','📳 On','📳 نعم'],voff:['📴 Non','📴 Off','📴 لا'],vl:['Vibreur','Vibration','الاهتزاز'],
+const W={t:['📿 Tasbih','📿 Tasbih','📿 التسبيح'],x:['Retour aux adkar','Back to adkar','العودة إلى الأذكار'],h:['Retour à l’accueil','Back to home','العودة إلى الرئيسية'],z:['Remettre à zéro','Reset to zero','تصفير العداد'],ob:['Objectif','Goal','الهدف'],u:['↶ Annuler','↶ Undo','↶ تراجع'],ul:['Annuler la dernière touche','Undo the last touch','التراجع عن آخر لمسة'],vl:['Vibreur','Vibration','الاهتزاز'],
  lib:['Libre','Free','حر'],p:['Dhikr précédent','Previous dhikr','الذكر السابق'],q:['Dhikr suivant','Next dhikr','الذكر التالي'],b:['Boutons du tasbih','Tasbih buttons','أزرار التسبيح'],tap:['Touchez pour compter','Tap to count','اضغط للعد'],tr:['Tours','Rounds','الدورات'],to:['Total','Total','المجموع'],j:['Aujourd’hui','Today','اليوم']};
 const Z=[
  {k:'subhan',n:['Subhan Allah','Subhan Allah','سبحان الله'],a:'سُبْحَانَ اللَّهِ',t:['Gloire à Allah','Glory be to Allah']},
@@ -4246,9 +4255,9 @@ function draw(){const i=li(),z=Z.find(z=>z.k===S.k);
  $('tsc').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.k!==b.dataset.k){garde();S.k=b.dataset.k}nv(false);save();draw()});
  for(const [k,l] of [['tshome','h'],['tsp','p'],['tsq','q'],['tsgear','b']])$(k).setAttribute('aria-label',w(l));
  $('tsar').textContent=z.a;$('tsar').style.display=z.a?'':'none';$('tsfr').textContent=z.t[i]||'';
- $('tsg').innerHTML=[33,100,1000,0].map(g=>`<button data-g="${g}" class="${g===S.g?'on':''}" aria-pressed="${g===S.g}">${g?N(g):w('lib')}</button>`).join('');
+ $('tsg').innerHTML=`<span>${w('ob')}</span>`+[33,100,1000,0].map(g=>`<button data-g="${g}" class="${g===S.g?'on':''}" aria-pressed="${g===S.g}">${g?N(g):w('lib')}</button>`).join('');
  $('tsg').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.g!==+b.dataset.g){garde();S.g=+b.dataset.g}nv(false);save();draw()});
- $('tsm').textContent=w('u');$('tsm').setAttribute('aria-label',w('ul'));$('tsv').textContent=w(S.v?'von':'voff');$('tsv').setAttribute('aria-label',w('vl'));$('tsv').setAttribute('aria-pressed',!!S.v);$('tsv').hidden=!navigator.vibrate;num();pose()}
+ $('tsm').textContent=w('u');$('tsm').setAttribute('aria-label',w('ul'));$('tsv').innerHTML=`<span>${w('vl')}</span>`;$('tsv').setAttribute('aria-checked',!!S.v);$('tsv').hidden=!navigator.vibrate;num();pose()}
 // H : états d'avant chaque touche (compte, zéro, dhikr, objectif, vibreur) ; « Annuler » revient au dernier
 const garde=()=>{day();H.push({k:S.k,g:S.g,v:S.v,d:S.d,j:S.j,c:{...S.c}});if(H.length>300)H.shift()};
 const nv=on=>{$('tasdlg').classList.toggle('nv',on);$('tsgear').setAttribute('aria-expanded',on)};
