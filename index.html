@@ -1817,7 +1817,7 @@ html body #ddlg#ddlg .dcats button+button{border-top:1px solid #e6d3a0}
 html body #ddlg#ddlg .dcats button.on{background:var(--jau)!important}
 [dir=rtl] #ddlg#ddlg#ddlg .dcats button{font-size:18px}
 .dcats button i{flex:none;width:44px;height:100%;display:flex;align-items:center;justify-content:center;margin-inline-end:12px;border-inline-end:1px solid #e6d3a0;font:17px/1 sans-serif}
-/* Les réglages, à part en bas, comme le panneau de l'accueil (#accm) : fond brun, boutons dorés, icône au-dessus du mot */
+/* Les réglages, à part en bas, fond brun, boutons dorés, icône au-dessus du mot */
 #dmenu .dreg{display:grid;gap:6px;margin:0 -10px -10px;padding:8px;border-radius:0 0 14px 14px;border-top:1.5px solid #d9ad45;background:var(--zc)}
 #dmenu .dreg>*{margin:0;min-width:0}#ddlg#ddlg .dreg .drem{flex-wrap:nowrap}#ddlg .dreg .drem .m{flex:none}
 html body #ddlg#ddlg .dreg :is(.dtrl,.dact) button{all:unset;flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:46px;padding:0 1px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau)!important;color:var(--jat);font:700 clamp(11px,3.3vw,13.5px)/1.1 Spectral,Georgia,serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -5192,51 +5192,54 @@ html body header:is(header,#x) .ctl #accr:focus-visible{outline:2px solid #ffdf8
 /* Services et note du jour : dans le panneau ; les ronds restent dans la page, cachés, et le panneau appuie dessus */
 html body .notb.notb{display:none!important}
 /* Le panneau s'ouvre entre le soleil du Coran et l'arcade, sans cacher ni l'un ni l'autre ; il couvre le nom et la rangée des boutons, d'où sa croix */
-#accm{position:fixed;z-index:70;left:8px;width:min(420px,calc(100vw - 16px));box-sizing:border-box;display:none;gap:6px;padding:7px;border-radius:16px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 6px 18px rgba(0,0,0,.5)}
-#accm.open{display:grid}
-[dir=rtl] #accm{left:auto;right:8px}
-#accm>div{display:flex;gap:6px}
-html body #accm#accm button{all:unset;flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:46px;padding:0 1px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 clamp(11px,3.1vw,13.5px)/1.1 Spectral,Georgia,serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html body #accm#accm .lg button{height:42px}html body #accm#accm [data-al]{flex-grow:.62}html body #accm#accm [data-ac=not].on{box-shadow:inset 0 0 0 2.5px #7a4300}/* une note est écrite ce jour-là */
-html body #accm#accm button:focus-visible{outline:2px solid #fff;outline-offset:1px}
-html body #accm#accm button:active{filter:brightness(.92)}
-html body #accm#accm button:disabled{opacity:.5;cursor:default}
-html body #accm#accm button[hidden]{display:none}
-html body #accm#accm .fer{position:absolute;top:-17px;right:-3px;width:32px;height:32px;padding:0;border-radius:50%;border:1.5px solid #d9ad45;background:var(--zc);color:#ffe9ae;font:700 16px/1 Spectral,Georgia,serif}
-html[dir=rtl] body #accm#accm .fer{right:auto;left:-3px}
-#accm .fer::after{content:"";position:absolute;inset:-9px -7px 0 -7px}
-#accm button i{font-style:normal;font-size:17px;line-height:1}
-html body #accm#accm [data-al]:not([aria-pressed=true]),html body #accm#accm button.off{background:rgba(0,0,0,.28);color:#ffe9ae;border-color:#b98a2a}
-[dir=rtl] #accm#accm#accm button{font-family:Amiri,serif;font-size:clamp(12.5px,3.6vw,15.5px)}
-html body #accm#accm .lg button{font-size:clamp(9.5px,2.95vw,13.5px)}html[dir=rtl] body #accm#accm#accm .lg button{font-size:clamp(11px,3.4vw,15.5px)}
+/* Menu de la roue dentée : une petite liste sous la roue, une ligne par fonction, couleurs douces comme le panneau du Coran (choix de Hammou). Se ferme en touchant la roue ou à côté. */
+#accm{position:fixed;z-index:70;left:8px;width:min(292px,calc(100vw - 16px));box-sizing:border-box;display:none;padding:3px 14px;border-radius:18px;border:1px solid #d8caa6;background:#f6efdd;box-shadow:0 6px 22px rgba(40,30,5,.38);color:#2c4a40;font:16.5px Spectral,Amiri,serif;overflow-y:auto;overscroll-behavior:contain}
+#accm.open{display:block}
+[dir=rtl] #accm{left:auto;right:8px;font-family:Amiri,serif;font-size:18px}
+html body #accm#accm button{all:unset;box-sizing:border-box;color:#2c4a40;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #accm#accm .li{display:flex;align-items:center;gap:13px;width:100%;height:auto;min-height:46px;border-top:1px solid #e6dcc1;text-align:start}html body #accm#accm .li:first-child{border-top:0}html body #accm#accm .li[hidden]{display:none}
+#accm .li>span{flex:1;min-width:0}
+#accm svg{flex:none;width:21px;height:21px;fill:none;stroke:#6f8a78;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body #accm#accm button:focus-visible{outline:2px solid #4f7a63;outline-offset:-2px;border-radius:9px}html body #accm#accm button:active{background:#e9e3cd}html body #accm#accm button:disabled{opacity:.45;cursor:default}
+html body #accm#accm .pt{flex:none;display:flex;align-items:center;justify-content:center;min-width:40px;height:36px;padding:0 7px;border-radius:9px;border:1px solid #d3c7a5;color:#6b6448;font-size:15px}#accm .gr{display:flex;gap:6px}
+html body #accm#accm .pt[data-ac]{min-width:48px;font-size:22px;color:#4f6b5b}
+html body #accm#accm .pt[aria-pressed=true]{background:#dbe5d3;border-color:#b9ccb5;color:#24473a;font-weight:700}
+/* une note est écrite ce jour-là : un point vert */
+#accm [data-ac=not].on::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#7fa08a}
+/* le son des pages : un interrupteur */
+#accm [data-ac=snd]::after{content:"";flex:none;width:40px;height:23px;border-radius:12px;background:radial-gradient(circle at 11.5px 50%,#fffdf6 8px,transparent 8.6px) #c4bb9f}#accm [data-ac=snd][aria-checked=true]::after{background:radial-gradient(circle at 28.5px 50%,#fffdf6 8px,transparent 8.6px) #7fa08a}
+[dir=rtl] #accm [data-ac=snd]::after{transform:scaleX(-1)}
 </style>
 <script>
 (()=>{const $=i=>document.getElementById(i),A=window.__A,ctl=document.querySelector('header .ctl');if(!ctl||!A)return;const li=()=>({fr:0,en:1,ar:2})[A.lang]||0;
-// [clé, dessin, nom court affiché, nom complet lu par le téléphone, bouton de l'en-tête à appuyer, le panneau reste ouvert]
+// [clé, noms (fr, en, ar), bouton de l'en-tête à appuyer, dessin, le menu reste ouvert]
 const note=()=>document.querySelector(`.notb[data-not="${A.cur}"]`)||document.querySelector('.notb[data-not]');
-const B=[['say','▶️',['Écouter','Listen','استمع'],['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig')],['snd','🔊',['Son : oui','Sound: on','الصوت: نعم'],['Son des pages : oui','Page sound: on','صوت الصفحات: نعم'],()=>$('snd'),1],
- ['pre','◀',['Avant','Before','السابق'],['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),1],['sui','▶',['Après','After','التالي'],['Jour suivant','Next day','اليوم التالي'],()=>$('next'),1],
- ['srv','🔧',['Services','Services','خدمات'],['Services de la communauté','Community services','خدمات الجالية'],()=>document.querySelector('.srvb')],['not','✏️',['Note','Note','ملاحظة'],['Note du jour','Note of the day','ملاحظة اليوم'],()=>note()],
- ['par','📤',['Partager','Share','مشاركة'],['Partager Misbah','Share Misbah','مشاركة مصباح'],()=>$('shb')],
- ['tel','📱',['Applis','Apps','التطبيقات'],['Applications du téléphone','Phone apps','تطبيقات الهاتف'],()=>$('telb')],['tous','⚙️',['Réglages','Settings','الإعدادات'],['Tous les réglages','All settings','كل الإعدادات'],()=>$('setb')]],
- STOP=[['Arrêter','Stop','أوقف'],['Arrêter la lecture','Stop reading','أوقف القراءة']],MUET=[['Son : non','Sound: off','الصوت: لا'],['Son des pages : non','Page sound: off','صوت الصفحات: لا']],REG=['Réglages','Settings','الإعدادات'];
+const B=[['say',['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig'),'<path d="M8 5l11 7-11 7z"/>'],
+ ['not',['Note du jour','Note of the day','ملاحظة اليوم'],()=>note(),'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>'],
+ ['srv',['Services','Services','خدمات'],()=>document.querySelector('.srvb'),'<path d="M12 20s-7-4.300-7-9.500A3.800 3.800 0 0112 8a3.800 3.800 0 017 2.500C19 15.700 12 20 12 20z"/>'],
+ ['par',['Partager','Share','مشاركة'],()=>$('shb'),'<path d="M12 15V4M8 7.500L12 4l4 3.500M6 12v8h12v-8"/>'],
+ ['tel',['Applications du téléphone','Phone apps','تطبيقات الهاتف'],()=>$('telb'),'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'],
+ ['pre',['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),'',1],['sui',['Jour suivant','Next day','اليوم التالي'],()=>$('next'),'',1],
+ ['snd',['Son des pages','Page sound','صوت الصفحات'],()=>$('snd'),'<path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4.500 4.500 0 010 6"/>',1],
+ ['tous',['Tous les réglages','All settings','كل الإعدادات'],()=>$('setb'),'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>']],
+ STOP=['Arrêter la lecture','Stop reading','أوقف القراءة'],JOUR=['Jour','Day','اليوم'],LANG=['Langue','Language','اللغة'],REG=['Réglages','Settings','الإعدادات'];
 const b=document.createElement('button');b.type='button';b.id='accr';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','accm');b.innerHTML=`<svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></svg>`;ctl.append(b);
 const m=document.createElement('div');m.id='accm';m.setAttribute('role','dialog');
-const bt=([k,ic])=>`<button type="button" data-ac="${k}">${ic?`<i aria-hidden="true">${ic}</i>`:''}<span></span></button>`;
-m.innerHTML=`<div>${B.slice(0,5).map(bt).join('')}</div><div class="lg">${bt(B[5])}`+[['ar','ع','العربية'],['fr','FR','Français'],['en','EN','English']].map(([l,c,n])=>`<button type="button" data-al="${l}" lang="${l}" aria-label="${n}">${c}</button>`).join('')+B.slice(6).map(bt).join('')+'</div><button type="button" class="fer">✕</button>';document.body.append(m);
-const x=k=>m.querySelector(`[data-ac=${k}]`);
-function paint(){const i=li(),s=$('sayBig'),lit=s.getAttribute('aria-pressed')==='true',son=$('snd').getAttribute('aria-pressed')==='true';b.setAttribute('aria-label',REG[i]);m.setAttribute('aria-label',REG[i]);m.querySelector('.fer').setAttribute('aria-label',['Fermer','Close','إغلاق'][i]);
- const nom=(k,c,l)=>{x(k).lastChild.textContent=c[i];x(k).setAttribute('aria-label',l[i])};B.forEach(d=>nom(d[0],d[2],d[3]));if(lit)nom('say',...STOP);if(!son)nom('snd',...MUET);
- x('say').firstChild.textContent=lit?'⏹️':'▶️';x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
- x('snd').firstChild.textContent=son?'🔊':'🔇';x('snd').classList.toggle('off',!son);x('not').classList.toggle('on',!!A.notes[A.cur]);x('tel').hidden=!$('telb')||$('telb').hidden;
- // En arabe les flèches suivent le sens de lecture
- x('pre').firstChild.textContent=i===2?'▶':'◀';x('sui').firstChild.textContent=i===2?'◀':'▶';
+const sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,D=k=>B.find(d=>d[0]===k),bt=k=>`<button type="button" class="li" data-ac="${k}">${sv(D(k)[3])}<span></span></button>`;
+// ‹ et › se retournent d'eux-mêmes en arabe : ils suivent le sens de lecture
+m.innerHTML=['say','not','srv','par','tel'].map(bt).join('')+`<div class="li">${sv('<rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>')}<span id="acj"></span><div class="gr"><button type="button" class="pt" data-ac="pre"><span>‹</span></button><button type="button" class="pt" data-ac="sui"><span>›</span></button></div></div>`+
+ `<div class="li">${sv('<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/>')}<span id="acl"></span><div class="gr">`+[['ar','ع','العربية'],['fr','FR','Français'],['en','EN','English']].map(([l,c,n])=>`<button type="button" class="pt" data-al="${l}" lang="${l}" aria-label="${n}">${c}</button>`).join('')+'</div></div>'+bt('snd')+bt('tous');document.body.append(m);
+const x=k=>m.querySelector(`[data-ac=${k}]`);x('snd').setAttribute('role','switch');
+function paint(){const i=li(),s=$('sayBig'),lit=s.getAttribute('aria-pressed')==='true';b.setAttribute('aria-label',REG[i]);m.setAttribute('aria-label',REG[i]);$('acj').textContent=JOUR[i];$('acl').textContent=LANG[i];
+ B.forEach(([k,n])=>{if(k==='pre'||k==='sui')x(k).setAttribute('aria-label',n[i]);else x(k).lastChild.textContent=(k==='say'&&lit?STOP:n)[i]});
+ x('say').querySelector('path').setAttribute('d',lit?'M7 7h10v10H7z':'M8 5l11 7-11 7z');x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
+ x('snd').setAttribute('aria-checked',$('snd').getAttribute('aria-pressed')==='true');x('not').classList.toggle('on',!!A.notes[A.cur]);x('tel').hidden=!$('telb')||$('telb').hidden;
  m.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.al===A.lang))}
-const ouvre=o=>{m.classList.toggle('open',o);if(o){paint();const y=document.querySelector('#badgesTop .bsol').getBoundingClientRect().bottom,z=document.querySelector('.book').getBoundingClientRect().top;m.style.top=Math.round(y+(z-y-m.offsetHeight)/2)+'px'}};
+const ouvre=o=>{m.classList.toggle('open',o);if(o){paint();const y=Math.round(b.getBoundingClientRect().bottom+5);m.style.top=y+'px';m.style.maxHeight=`calc(100vh - ${y+8}px)`;m.scrollTop=0}};
 new MutationObserver(()=>b.setAttribute('aria-expanded',m.classList.contains('open'))).observe(m,{attributes:true,attributeFilter:['class']});
 b.onclick=()=>ouvre(!m.classList.contains('open'));
-m.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.className==='fer'){ouvre(false);return b.focus({preventScroll:true})}if(t.dataset.al){document.querySelector(`header .lang [data-l=${t.dataset.al}]`).click();return void setTimeout(paint,60)}
- const d=B.find(d=>d[0]===t.dataset.ac);if(!d[5])ouvre(false);d[4]().click();if(d[5])setTimeout(paint,60)};
+m.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.al){document.querySelector(`header .lang [data-l=${t.dataset.al}]`).click();return void setTimeout(paint,60)}
+ const d=D(t.dataset.ac);if(!d[4])ouvre(false);d[2]().click();if(d[4])setTimeout(paint,60)};
 document.addEventListener('pointerdown',e=>{if(m.classList.contains('open')&&!e.target.closest('#accm,#accr'))ouvre(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){ouvre(false);b.focus({preventScroll:true});e.stopImmediatePropagation()}},true);
 addEventListener('resize',()=>ouvre(false));
@@ -5421,11 +5424,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body>header{zoom:.88;position:relative}
 html body.single .book{min-height:0!important}
 .book .thn{display:none!important}
-/* Le panneau de la roue dentée tient entre le soleil et la page, plus rapprochés ici */
-html body #accm#accm{padding:5px 7px;gap:5px}
-html body #accm#accm>div button{height:43px}html body #accm#accm>.lg button{height:39px}
 }
-@media(max-width:600px) and (max-height:600px){body>header{zoom:.8}html body #accm#accm{padding:3px 6px;gap:3px}html body #accm#accm>div button{height:40px;gap:1px}html body #accm#accm>.lg button{height:37px}}
+@media(max-width:600px) and (max-height:600px){body>header{zoom:.8}}
 #aide{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(calc(env(safe-area-inset-bottom,0px)*.5) + 14px);max-width:440px;margin:auto;padding:14px 16px;border-radius:16px;background:#fff6d8;border:2px solid #c9961c;box-shadow:0 8px 26px rgba(0,0,0,.45);color:#3b1c00;font:16px/1.45 Spectral,Georgia,serif}
 #aide[dir=rtl]{font:18px/1.7 Amiri,serif}
 #aide b{display:block;font-size:1.1em}#aide svg{width:20px;height:20px;vertical-align:-4px}
