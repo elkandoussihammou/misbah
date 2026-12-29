@@ -1311,15 +1311,19 @@ setInterval(veille,10000);document.addEventListener('visibilitychange',veille);w
 <div hidden><button id="qplay">▶</button><button id="qx">✕</button></div>
 <div class="qpb" id="qpb"><button id="qpbr" type="button"></button><button id="qpbv" type="button"></button><button id="qpbg" type="button">⚙️</button><button id="qpbs" type="button" aria-label="■">■</button></div>
 <div class="mwb" id="mwb" role="group"><button id="mwp" type="button">‹</button><button id="mwl" type="button"></button><button id="mwn" type="button">›</button><button id="mwx" type="button">✕</button></div>
-<div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfp" type="button">‹</button><button id="tfn" type="button">›</button></div><button id="tfx" type="button" aria-label="✕">✕</button><div class="tfw" id="tfw"><div class="tfo"><div><button id="tfpl" type="button"></button><button id="tfmm" type="button"></button><button id="tfvo" type="button"></button></div>
-<div><button id="qrbt" type="button"></button><button id="tfbm" type="button"></button><button id="qbmb" type="button" hidden></button></div>
-<div><button id="qminus" type="button">A−</button><span id="qfsv"></span><button id="qplus" type="button">A+</button><button id="qcol" type="button" class="on"></button><button id="qlg" type="button"></button></div>
+<div class="tfs" id="tfs" hidden><div class="tfh"><b id="tft"></b><button id="tfp" type="button">‹</button><button id="tfn" type="button">›</button><button id="tfx" type="button" aria-label="✕">✕</button></div>
+<div class="tfm" id="tfm"><button type="button" aria-expanded="false" aria-controls="tfo"></button><button type="button" aria-expanded="false" aria-controls="tfo"></button><button type="button" aria-expanded="false" aria-controls="tfo"></button></div>
+<div class="tfw" id="tfw"><div class="tfb" id="tfb"></div></div><button id="qret2" class="tfl" type="button"></button>
+<div class="tfo" id="tfo" hidden><div class="tfg"><button id="tfpl" class="tfl" type="button"></button><button id="tfvo" class="tfl" type="button"></button><button id="tfmm" class="tfl" type="button"></button><button id="qrbt" class="tfl" type="button"></button>
 <div class="tfq" id="qrep" hidden><div><span id="qrl1"></span><select id="qrfa"></select><span id="qrl2"></span><select id="qrfb"></select></div><div><span id="qrl3"></span><select id="qrv"></select><span id="qrl4"></span><select id="qrp"></select></div></div>
+<button id="tfbm" class="tfl" type="button"></button><button id="qbmb" class="tfl" type="button" hidden></button>
+<div class="tfs2"><button id="qprev" type="button"></button><button id="qnext" type="button"></button></div></div>
+<div class="tfg"><div class="tfr"><span id="tfl1"></span><button id="qminus" type="button">A−</button><span id="qfsv"></span><button id="qplus" type="button">A+</button></div>
+<button id="qcol" class="tfl" type="button"></button><button id="qlg" class="tfl" type="button"></button>
 <div class="qleg" id="qleg"></div><div class="qsrc">Texte et police Hafs : Complexe du roi Fahd (KFGQPC, qurancomplex.gov.sa) via fawazahmed0/quran-api · Tajwid : cpfair/quran-tajweed (CC BY 4.0), couleurs adaptées, râ emphatique calculé par Misbah · Police Warsh : Amiri Quran (OFL) · Tafsir Ibn Kathir (arabe, domaine public) via spa5k/tafsir_api · Texte Warsh : Complexe du roi Fahd (qurancomplex.gov.sa, v8) via fawazahmed0/quran-api · Récitations : everyayah.com · Mot par mot : voix d’Al-Husary, repères de github.com/muslimappuz/quran-word-timings (CC BY 4.0), regroupés selon notre texte<span id="trsrc"></span></div>
-<div class="qdv"><button id="qdef" type="button"></button><span id="qdvl"></span><button id="qdvm" type="button">−</button><b id="qdvv"></b><button id="qdvp" type="button">+</button></div>
-<div class="tfs2"><button id="qprev" type="button"></button><button id="qnext" type="button"></button></div>
-<div><span class="tfrw" id="tfrw" role="group"><button type="button" data-rw="hafs"></button><button type="button" data-rw="warsh"></button></span><button id="qret2" type="button"></button></div></div>
-<div class="tft2" id="tft2"></div><div class="tfb" id="tfb"></div></div></div>
+<div class="tfr"><span id="tfl2"></span><span class="tfrw" id="tfrw" role="group"><button type="button" data-rw="hafs"></button><button type="button" data-rw="warsh"></button></span></div>
+<div class="qdv"><button id="qdef" type="button"></button><span id="qdvl"></span><button id="qdvm" type="button">−</button><b id="qdvv"></b><button id="qdvp" type="button">+</button></div></div>
+<div class="tfg"><div class="tft2" id="tft2"></div></div></div></div>
 </div></div>
 <script>
 (()=>{
@@ -1579,9 +1583,13 @@ let bR=0;addEventListener('resize',()=>{clearTimeout(bR);bR=setTimeout(()=>{if(L
 const TF={};let ts=0,ty=0,tfK=false;
 const tfPage=()=>{if(!$('tfs').hidden){$('tfx').click();return}const v=vTop();if(v)tafsir(v.s,v.y)};
 const HR={fr:['Hafs','Warch','Au signet','Retour','Boutons du Coran','Répéter','Couleurs','Légende','‹ Sourate précédente','Sourate suivante ›','Signet'],en:['Hafs','Warsh','Bookmark','Back','Quran buttons','Repeat','Colours','Key','‹ Previous surah','Next surah ›','Mark here'],ar:['حفص','ورش','للعلامة','رجوع','أزرار القرآن','تكرار','الألوان','المفتاح','السورة السابقة','السورة التالية','علامة']};
-function tfLab(){const x=HR[L()];$('tfrw').querySelectorAll('button').forEach((b,i)=>{b.textContent=x[i];const o=(b.dataset.rw==='warsh')===RW();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+// Trois listes déroulantes : Lecture, Affichage, Traduction. Une seule ouverte à la fois, au-dessus du panneau.
+const TFM={fr:['Lecture','Affichage','Traduction','Taille du texte','Version'],en:['Reading','Display','Translation','Text size','Version'],ar:['التلاوة','العرض','الترجمة','حجم الخط','الرواية']};
+let tfO=-1;function tfMenu(k){tfO=k;$('tfo').hidden=k<0;[...$('tfo').children].forEach((g,i)=>g.hidden=i!==k);$('tfo').scrollTop=0;[...$('tfm').children].forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-expanded',i===k)})}
+$('tfm').onclick=e=>{const k=[...$('tfm').children].indexOf(e.target.closest('button'));if(k>=0)tfMenu(k===tfO?-1:k)};
+function tfLab(){const x=HR[L()],m=TFM[L()];[...$('tfm').children].forEach((b,i)=>b.textContent=m[i]);$('tfl1').textContent=m[3];$('tfl2').textContent=m[4];$('tfrw').querySelectorAll('button').forEach((b,i)=>{b.textContent=x[i];const o=(b.dataset.rw==='warsh')===RW();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
  tfBt('qbmb','📍',x[2]);tfBt('tfbm','🔖',x[10]);tfBt('qret2','🏠',x[3]);$('qret').setAttribute('aria-label',x[3]);$('qprev').textContent=x[8];$('qnext').textContent=x[9];$('qpbg').setAttribute('aria-label',x[4]);tfBt('qrbt','🔁',x[5]);tfBt('qcol','🎨',x[6]);tfBt('qlg','?',x[7]);fsv();if(RW())mwOff();mwLab()}
-async function tafsir(sur,y){const same=ts===sur&&ty===y;ts=sur;ty=y;const x=u(),sh=$('tfs'),b=$('tfb');sh.hidden=false;
+async function tafsir(sur,y){const same=ts===sur&&ty===y;ts=sur;ty=y;const x=u(),sh=$('tfs'),b=$('tfb');if(sh.hidden)tfMenu(-1);sh.hidden=false;
  const hl=()=>{UN('hl');const e=SP(sur,y)[0];e&&e.classList.add('hl')};if(LV()){cur=sur;bookSee(sur,y,hl)}else{UN('hl');if(sur===cur)hl()}
  const tb=st.tt||(L()==='ar'?'tf':'tr'),tr=tb==='tr',at=()=>ts===sur&&ty===y&&tb===(st.tt||(L()==='ar'?'tf':'tr'));
  rdLab();tfLab();mkSt();if(!$('qrep').hidden&&!same){cur=sur;$('qrfa').value=y+1;repFill()}if(!same)$('tfw').scrollTop=0;$('tft').textContent=`${tr?'':x.tf+' · '}${Q.n[sur-1][0]} ${AN(y+1)}`;const pl=document.createElement('small');pl.textContent=jName(lastAt(JZ(),sur,y+1))+(RW()?'':' · '+(L()==='ar'?'ص '+AN(pgOf(sur,y+1)):'p. '+pgOf(sur,y+1)));$('tft').append(pl);b.classList.toggle('tr',tr);
@@ -3533,38 +3541,44 @@ html body #qrdlg#qrdlg.livre>#qret{--rh:clamp(26px,104*var(--u),44px);left:calc(
 /* Sur la couverture, l'étoile dorée se perdait dans le cadre doré : elle y est rouge, maison ivoire */
 #qrdlg.livre.cov>#qret path:first-child{fill:#b3141f;stroke:#fff1c4;stroke-width:2.6}#qrdlg.livre.cov>#qret path:last-child{fill:#fff8e3}
 #qret svg{display:block;width:100%;height:100%}#qret::after{content:"";position:absolute;inset:-14px -14px -6px -6px}#qret:focus-visible{outline:2px solid #123f35!important}
-/* Panneau du Coran : le même que celui des réglages de l'accueil (#accm), fond brun, bord et boutons dorés ; la traduction et le tafsir gardent une page claire */
-.tfs#tfs{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 8px);width:min(520px,calc(100vw - 16px));max-height:66vh;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:7px;border-radius:16px;border:1.5px solid #d9ad45;background:var(--zc);box-shadow:0 6px 18px rgba(0,0,0,.5);color:#ffe9ae;direction:ltr}
-.tfs#tfs[hidden]{display:none}
-.tfh{flex:none;display:flex;align-items:center;gap:6px;padding:0 30px 0 6px}
-.tfh b{flex:1;min-width:0;font:700 16px/1.25 Amiri,Spectral,serif;color:#fff3cf}.tfh b small{font-weight:400;font-size:13px;color:#ffe9ae;margin-inline-start:9px;white-space:nowrap;display:inline-block}html[dir=rtl] .tfh b{direction:rtl}
-.tfw{flex:0 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;border-radius:11px}
-.tfo{flex:none;display:flex;flex-direction:column;gap:6px;font:700 15px Spectral,Amiri,serif}
-.tfo>div{display:flex;align-items:center;gap:6px}.tfo>div[hidden],.tfo [hidden]{display:none!important}
-html body #qrdlg#qrdlg .tfs button{all:unset;flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:44px;padding:0 3px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 clamp(11px,3.1vw,13.5px)/1.15 Spectral,Georgia,serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tfs button i{font-style:normal;font-size:16px;line-height:1}.tfs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-html[dir=rtl] body #qrdlg#qrdlg .tfs button{font-family:Amiri,serif;font-size:clamp(12.5px,3.6vw,15.5px)}
-html body #qrdlg#qrdlg .tfs button:focus-visible{outline:2px solid #fff;outline-offset:-2px}html body #qrdlg#qrdlg .tfs button:active{filter:brightness(.92)}html body #qrdlg#qrdlg .tfs button:disabled{opacity:.5;cursor:default}
-/* éteint ou non choisi : brun, comme les langues du panneau de l'accueil */
-html body #qrdlg#qrdlg .tfs :is(.tfrw button,.tft2 button,#qcol):not(.on){background:rgba(0,0,0,.28);color:#ffe9ae;border-color:#b98a2a}
-html body #qrdlg#qrdlg .tfs :is(#qrbt,#tfbm).on{box-shadow:inset 0 0 0 2.5px #7a4300}
-html body #qrdlg#qrdlg .tfs #tfvo{flex-grow:1.5}html body #qrdlg#qrdlg .tfs #tfmm{flex-grow:1.2}
-html body #qrdlg#qrdlg .tfs :is(#qminus,#qplus,#qdvm,#qdvp){font-size:18px}html body #qrdlg#qrdlg .tfs :is(#qminus,#qplus){flex-grow:.62}@media(max-width:345px){html body #qrdlg#qrdlg .tfs button{padding:0 1px}.tfo .tfrw,.tfo>div,.tft2.tft2{gap:4px}}
-html body #qrdlg#qrdlg .tfh button{flex:none;width:44px;height:32px;font-size:20px}
-html body #qrdlg#qrdlg .tfs #tfx{position:absolute;top:-15px;right:-3px;width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid #d9ad45;background:var(--zc);color:#ffe9ae;font:700 16px/1 Spectral,Georgia,serif}#tfx::after{content:"";position:absolute;inset:-8px -6px -2px}
-.tfo :is(#qfsv,#qdvv){flex:none;min-width:26px;text-align:center;font-size:17px;color:#fff3cf}
-.tfo .tfrw{display:flex;flex:2 1 0;gap:6px}
-html body #qrdlg#qrdlg .tfs :is(.tfrw,.tfs2) button,html body #qrdlg#qrdlg .tfs :is(#qdef,#qret2){height:38px;flex-direction:row;gap:5px;font-size:clamp(12.5px,3.4vw,14.5px)}
-.tfo>.qdv{display:none}#qrdlg.dfl .tfo>.qdv{display:flex}html body #qrdlg#qrdlg .tfs .qdv button{height:38px}html body #qrdlg#qrdlg .tfs #qdef{flex-grow:1.8}#qrdlg.livre .tfs2{display:none}
-.tfo>:is(.tfq,.qleg,.qsrc){box-sizing:border-box;margin:0!important;padding:8px 10px;border-radius:11px;background:#fffdf6;color:#123f35}
-.tfo>.tfq{flex-direction:column;align-items:stretch}.tfq>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tfq select{height:36px;border-radius:9px;border:1px solid #cdbf9e;background:#fff;color:#123f35;font:700 15px Spectral,serif}
-.tfo>.qleg{display:none;border:0}.tfo>.qleg.show{display:flex;flex-wrap:wrap}.tfo>.qsrc.qsrc{display:none}.tfo>.qleg.show+.qsrc.qsrc{display:block}
-.tft2{position:sticky;top:0;z-index:1;flex:none;display:flex;gap:6px;background:var(--zc)}.tft2 i{display:none}
-html body #qrdlg#qrdlg .tft2 button{height:34px;padding:0 6px}html body #qrdlg#qrdlg .tft2 button[data-tt]{flex-grow:1.7}
-.tfw .tfb{flex:none;overflow:visible;border-radius:11px;background:#fffdf6}
+/* Panneau du Coran, couleurs douces (crème et vert, demande de Hammou) : la traduction, et trois listes déroulantes (.tfm ouvre #tfo, au-dessus). L'autre modèle proposé, en lignes, n'est pas dans le code. */
+.tfs#tfs{--tl:#e6dcc1;--tb:#d8caa6;--tg:#6b6448;position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 8px);width:min(520px,calc(100vw - 16px));max-height:46vh;box-sizing:border-box;display:flex;flex-direction:column;padding:4px 12px 5px;border-radius:18px;border:1px solid var(--tb);background:#f6efdd;box-shadow:0 4px 18px rgba(60,45,10,.28);color:#2c4a40;font:16px Spectral,Amiri,serif;direction:ltr}
+.tfs#tfs[hidden],.tfs [hidden]{display:none!important}
+html body #qrdlg#qrdlg .tfs button{all:unset;box-sizing:border-box;flex:none;min-width:0;text-align:center;white-space:nowrap;color:#2c4a40;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[dir=rtl] .tfs#tfs{font-family:Amiri,serif;font-size:17.5px}
+html body #qrdlg#qrdlg .tfs button:focus-visible{outline:2px solid #4f7a63;outline-offset:-2px}html body #qrdlg#qrdlg .tfs button:active{background:#e9e3cd}html body #qrdlg#qrdlg .tfs button:disabled{opacity:.45;cursor:default}
+.tfh{flex:none;display:flex;align-items:center;height:46px}
+.tfh b{flex:1;min-width:0;font:700 17px/1.25 Amiri,Spectral,serif}.tfh b small{font-weight:400;font-size:13.5px;color:var(--tg);margin-inline-start:9px;white-space:nowrap;display:inline-block}html[dir=rtl] .tfh b{direction:rtl}
+html body #qrdlg#qrdlg .tfs .tfh button{width:46px;height:44px;font-size:24px;color:#4f6b5b}html body #qrdlg#qrdlg .tfs .tfh #tfx{font-size:18px}
+.tfm{flex:none;display:flex;gap:7px;padding:2px 0 8px}html[dir=rtl] .tfm,html[dir=rtl] .tfo{direction:rtl}
+html body #qrdlg#qrdlg .tfs .tfm button{flex:1 1 0;height:42px;border-radius:11px;border:1px solid #dccfaa;background:#fbf7ea;font-size:clamp(13px,3.8vw,16px)}html body #qrdlg#qrdlg .tfs .tfm button::after{content:" ▾"}html body #qrdlg#qrdlg .tfs .tfm button.on{background:#dbe5d3;border-color:#b9ccb5;font-weight:700}html body #qrdlg#qrdlg .tfs .tfm button.on::after{content:" ▴"}
+.tfw{flex:0 1 auto;min-height:0;overflow-y:auto;border-top:1px solid var(--tl)}
+.tfw .tfb{overflow:visible;background:none!important;padding:9px 2px 11px!important}
+/* La liste ouverte */
+.tfo{position:absolute;left:-1px;right:-1px;bottom:calc(100% + 7px);box-sizing:border-box;max-height:min(46vh,calc(100vh - 46vh - 40px));overflow-y:auto;overscroll-behavior:contain;padding:3px 14px;border-radius:16px;border:1px solid var(--tb);background:#fbf7ea;box-shadow:0 4px 18px rgba(60,45,10,.28)}
+html body #qrdlg#qrdlg .tfs .tfl{width:100%;display:flex;align-items:center;gap:13px;min-height:45px;text-align:start;border-top:1px solid var(--tl)}html body #qrdlg#qrdlg .tfs>.tfl{flex:none;padding-inline-start:2px}html[dir=rtl] .tfs>.tfl{direction:rtl}
+.tfl i{display:none}.tfl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tfl::before{content:"";flex:none;width:21px;height:21px;background:#6f8a78;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#tfpl{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5l11 7-11 7z'/%3E%3C/svg%3E")}#tfvo{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0014 0M12 18v3'/%3E%3C/svg%3E")}#tfmm{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M4 12h7M4 17h16'/%3E%3Crect x='13' y='9.6' width='7' height='4.8' rx='1.5'/%3E%3C/svg%3E")}#qrbt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11V9a3 3 0 013-3h11l-3-3M19 13v2a3 3 0 01-3 3H5l3 3'/%3E%3C/svg%3E")}#tfbm{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v16l-5-4-5 4z'/%3E%3C/svg%3E")}#qbmb{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.3'/%3E%3C/svg%3E")}#qcol{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z'/%3E%3C/svg%3E")}#qlg{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v5M12 8v.2'/%3E%3C/svg%3E")}#qret2{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-7 8 7M6 10v10h12V10'/%3E%3C/svg%3E")}
+.tfr{display:flex;align-items:center;gap:9px;min-height:47px}.tfg>*+*{border-top:1px solid var(--tl)}html body #qrdlg#qrdlg .tfs .tfg>.tfl:first-child{border-top:0}.tfr>span:first-child{flex:1;min-width:0;text-align:start}#qminus,#qplus{direction:ltr;unicode-bidi:isolate}
+html body #qrdlg#qrdlg .tfs .tfr>button,html body #qrdlg#qrdlg .tfs .qdv button{min-width:50px;height:36px;padding:0 8px;border-radius:9px;border:1px solid #d3c7a5;font-size:17px}
+.tfo :is(#qfsv,#qdvv){flex:none;min-width:26px;text-align:center;font-weight:400}
+.tfr .tfrw{flex:none;display:flex;gap:6px}
+html body #qrdlg#qrdlg .tfs :is(.tfrw,.tft2) button{height:36px;padding:0 13px;border-radius:9px;border:1px solid #d3c7a5;color:var(--tg);font-size:15px}html body #qrdlg#qrdlg .tfs :is(.tfrw,.tft2) button.on{background:#dbe5d3;border-color:#b9ccb5;color:#24473a;font-weight:700}
+html body #qrdlg#qrdlg .tfs .tfl:is(#qrbt,#tfbm).on{font-weight:700}.tfl#tfbm.on::before{background:#24473a}
+/* Couleurs du tajwid : un interrupteur */
+.tfl#qcol::after{content:"";flex:none;width:40px;height:23px;border-radius:12px;background:radial-gradient(circle at 11.5px 50%,#fffdf6 8px,transparent 8.6px) #c4bb9f}.tfl#qcol.on::after{background:radial-gradient(circle at 28.5px 50%,#fffdf6 8px,transparent 8.6px) #7fa08a}
+.tfo .tfs2{display:flex;gap:8px;padding:7px 0}html body #qrdlg#qrdlg .tfs .tfs2 button{flex:1 1 0;height:38px;padding:0 4px;overflow:hidden;text-overflow:ellipsis;border-radius:9px;border:1px solid #d3c7a5;font-size:clamp(12.5px,3.5vw,15px)}#qrdlg.livre .tfs2{display:none}
+.tfo .qdv{display:none;align-items:center;gap:9px;min-height:47px}#qrdlg.dfl .tfo .qdv{display:flex}.qdv #qdvl{flex:1;text-align:end}
+.tfo .tft2{display:flex;flex-wrap:wrap;gap:8px;padding:9px 0}.tft2 i{flex:0 0 100%;height:0}html body #qrdlg#qrdlg .tfs .tft2 button{flex:1 1 0;height:40px}
+.tfo :is(.tfq,.qleg,.qsrc){box-sizing:border-box;margin:0!important;padding:8px 2px;background:none;color:#2c4a40}
+.tfo .tfq{display:flex;flex-direction:column;gap:6px}.tfq>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tfq select{height:38px;border-radius:9px;border:1px solid #d3c7a5;background:#fffdf6;color:#2c4a40;font:700 15px Spectral,serif}
+.tfo .qleg{display:none;border-bottom:0}.tfo .qleg.show{display:flex;flex-wrap:wrap}.tfo .qsrc.qsrc{display:none}.tfo .qleg.show+.qsrc.qsrc{display:block}
 #qrdlg#qrdlg:is(:has(#tfs:not([hidden])),:has(#qpick.open))>#qret{display:none!important}
 /* les messages passent au-dessus des boutons du bas */
 body:has(#qrdlg.open) .toast{bottom:190px;pointer-events:none}body:has(#qrdlg.open #tfs:not([hidden])) .toast{bottom:auto;top:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 100px)}
+/* une liste du panneau est ouverte : le message passe plus bas, sur la traduction, pour ne pas cacher la liste */
+body:has(#qrdlg.open #tfs:not([hidden]) #tfo:not([hidden])) .toast{top:auto;bottom:110px}
 /* lecteur : panneau d'une ayah, et petite barre pendant la pause */
 .qpb,.mwb{display:none;position:fixed;z-index:6;bottom:calc(var(--gb) + var(--rh) + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;gap:6px;padding:6px;border-radius:16px;background:var(--zc);border:1.5px solid #d9ad45;box-shadow:0 6px 18px rgba(0,0,0,.5);pointer-events:auto}
 :is(.qpb,.mwb) button{flex:none;height:42px;min-height:42px;min-width:42px;padding:0 11px;border-radius:11px;border:1px solid #ffe9ae;background:var(--jau);color:var(--jat);font:700 15px Amiri,Spectral,serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qpb #qpbv{flex:0 1 auto;min-width:0}
@@ -4712,15 +4726,20 @@ header .ctl #bibb:active{transform:scale(.92)}
 #bibdlg .iqra{margin:2px auto 10px}
 /* Les rayons : une étagère par type de livre. En haut, le dos des livres du rayon ; sur la planche, le titre en trois langues */
 #bibdlg .bry{display:grid;gap:14px;margin:12px 0 4px}
-#bibdlg#bibdlg .bry button{display:block;width:100%;min-width:0;margin:0;padding:0;box-sizing:border-box;border:2px solid #5a3212;border-radius:10px;background:linear-gradient(rgba(0,0,0,.5),transparent 22px),linear-gradient(90deg,rgba(0,0,0,.4),transparent 14px calc(100% - 14px),rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#4a2810 0 38px,#452409 38px 40px);box-shadow:0 3px 8px rgba(0,0,0,.38);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bibdlg#bibdlg .bry button{display:block;width:100%;min-width:0;margin:0;padding:0;box-sizing:border-box;border:2px solid var(--bo);border-radius:10px;background:linear-gradient(rgba(90,60,10,.2),transparent 18px),linear-gradient(90deg,rgba(90,60,10,.14),transparent 12px calc(100% - 12px),rgba(90,60,10,.14)),repeating-linear-gradient(90deg,transparent 0 38px,rgba(90,60,10,.09) 38px 40px),var(--fo);box-shadow:0 2px 6px rgba(60,40,0,.25);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* Une couleur douce par rangée, à tour de rôle : jaune, vert, moutarde, orange (fo : fond, pl : planche, bo : bord) */
+#bibdlg .bry button{--fo:#f7ebc0;--pl:#efdb9a;--bo:#c9ab5c}
+#bibdlg .bry button:nth-child(4n+2){--fo:#dbe9cc;--pl:#bdd6a8;--bo:#86a66d}
+#bibdlg .bry button:nth-child(4n+3){--fo:#ecdca8;--pl:#dabd6c;--bo:#ab8a38}
+#bibdlg .bry button:nth-child(4n){--fo:#f8dfc5;--pl:#efc198;--bo:#c78f5c}
 #bibdlg#bibdlg .bry button:active{filter:brightness(1.12)}
 #bibdlg .bry button:focus-visible{outline:2.5px solid #123f35;outline-offset:2px}
 #bibdlg .bet{display:flex;align-items:flex-end;gap:2px;height:112px;padding:10px 12px 0;box-sizing:border-box;overflow:hidden}
-#bibdlg .bet i{position:relative;flex:var(--l,1) 1 0;min-width:0;max-width:44px;height:var(--h);box-sizing:border-box;padding:12px 0 11px;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 28%,transparent 55%,rgba(0,0,0,.42)),linear-gradient(transparent 7px,#e2b95a 7px 9px,transparent 9px calc(100% - 9px),#e2b95a calc(100% - 9px) calc(100% - 7px),transparent calc(100% - 7px)),var(--c);box-shadow:0 0 3px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;color:#ffe9ad;font:700 13.5px/1 Amiri,serif;font-style:normal}
+#bibdlg .bet i{position:relative;flex:var(--l,1) 1 0;min-width:0;max-width:44px;height:var(--h);box-sizing:border-box;padding:12px 0 11px;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 28%,transparent 55%,rgba(0,0,0,.42)),linear-gradient(transparent 7px,#e2b95a 7px 9px,transparent 9px calc(100% - 9px),#e2b95a calc(100% - 9px) calc(100% - 7px),transparent calc(100% - 7px)),var(--c);box-shadow:0 0 3px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#ffe9ad;font:700 13.5px/1 Amiri,serif;font-style:normal}
 #bibdlg .bet i span{writing-mode:vertical-rl;max-height:100%;overflow:hidden;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.5)}
 #bibdlg .bet i.p{flex:0 0 22px;margin-inline:5px 9px;transform:rotate(-8deg);transform-origin:100% 100%}
 [dir=rtl] #bibdlg .bet i.p{transform:rotate(8deg);transform-origin:0 100%}
-#bibdlg .bpl{display:flex;align-items:center;gap:8px;padding:7px 12px 8px;border-top:2px solid #f0c987;background:repeating-linear-gradient(2deg,rgba(90,45,8,.13) 0 2px,transparent 2px 7px),linear-gradient(#d9a35c,#b97a35 75%,#8f5721);color:#2c1400;text-align:start}
+#bibdlg .bpl{display:flex;align-items:center;gap:8px;padding:7px 12px 8px;border-top:2px solid rgba(255,255,255,.65);background:repeating-linear-gradient(2deg,rgba(90,60,10,.06) 0 2px,transparent 2px 7px),linear-gradient(transparent 70%,rgba(90,60,10,.13)),var(--pl);color:#2c1400;text-align:start}
 #bibdlg .bpl>span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 #bibdlg .bpl b,#bibdlg .bpl span span{display:block}
 #bibdlg .bpl b{font:700 17px/1.25 Spectral,Georgia,serif}
