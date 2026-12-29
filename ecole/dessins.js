@@ -119,7 +119,7 @@ const semb=(p,q)=>svg(320,170,`<path d="M36 146L64 84H130Z" transform="translate
 const paral=(a,k)=>{const P=[[204,46],[150,46],[142,72],[196,72]],Q=[[158,116],[104,116],[96,142],[150,142]];return svg(300,170,`<path d="M20 55H280M20 125H280M60 162L240 18" stroke="${B}" stroke-width="3.5"/><path d="M250 50l8 5-8 5M250 120l8 5-8 5" fill="none" stroke="#c0392b" stroke-width="2.5"/>`+tx(236,46,a+'°','middle',B,17)+tx([128,74,62,118][k]+(k===0?14:0),[116,116,142,144][k],'?','middle','#c0392b',19),'droites parallèles et sécante')};
 return {graphe,corps,triR,tri,semb,paral}})());
 /* Aides des cours de français : phrases à compléter, à observer, textes à lire, conjugaison */
-const FR=(()=>{const trou=(q,l)=>l.map(([p,r,...c])=>{let x='';if(c[c.length-1]&&typeof c[c.length-1]==='object')x=c.pop().x+' ';return [q,r,...c,{v:V.mot(p.replace(/… ?,/g,'…,').replace(/… ?\.(?!\.)/g,'…\u00a0.')),d:q+' '+p,x:x+(n=>n>2?r.split(', ').reduce((t,z)=>t.replace('…','**'+z+'**'),p):p.replace('…','**'+r+'**'))(p.split('…').length).replace(/\*\* (?=[.,])/g,'**')}]});
+const FR=(()=>{const trou=(q,l)=>l.map(([p,r,...c])=>{let x='';if(c[c.length-1]&&typeof c[c.length-1]==='object')x=c.pop().x+' ';return [q,r,...c,{v:V.mot(p.replace(/… ?,/g,'…,').replace(/… ?\.(?!\.)/g,'…\u00a0.')),d:q+' '+p,x:x+(n=>n>2?r.split(', ').reduce((t,z)=>t.replace('…','**'+z+'**'),p):p.replace('…','**'+r+'**'))(p.split('…').length).replace(/\*\* (?=[.,])/g,'**').replace(/’\*\* /g,'’**')}]});
 const lecture=(t,...q)=>q.map(([a,...r])=>[a,...r,{v:V.lire(t.replace(/\*\*(.+?)\*\*/,'<b>$1</b>')),d:a}]);
 const dans=(q,l)=>l.map(([p,r,...c])=>[q,r,...c,{v:V.mot(p),d:q+' '+p}]);
 
