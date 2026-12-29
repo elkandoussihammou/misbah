@@ -2297,6 +2297,23 @@ html body .cdlg .cbox .dtop.dtop.dtop .fret.fret{order:-1;flex:none;display:flex
 #divdlg.mnu .dvm small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 html[data-decor=zellige] #divdlg#divdlg.mnu{--dt:40vw;--db:17vw}html[data-decor=zellige] #divdlg.mnu .dvm{padding:3px 8px;gap:9px}html[data-decor=zellige] #divdlg.mnu .dvm i{width:36px;height:36px;font-size:19px}html[data-decor=zellige] #divdlg.mnu .dvm small{font-size:12.5px}html[data-decor=zellige] #divdlg.mnu .iqra bdi[lang=fr]{display:none}
 @media(max-height:760px){#divdlg.mnu .dvm small{display:none}#divdlg.mnu .dvm i{width:34px;height:34px;font-size:18px}}
+/* Les sept boutons en relief (demande de Hammou) : une touche épaisse, --h de haut, sur une tranche dorée. À l'ouverture ils sortent du mur l'un après l'autre (dvsort), puis chacun à son tour rentre et ressort (dvbouge). --n : le rang du bouton. */
+#divdlg.mnu #dvl{gap:13px;padding-inline:7px;perspective:700px}
+#divdlg.mnu .dvm{--h:7px;border:1px solid #c9a350;background:linear-gradient(#fffdf3,#f9edca 55%,#efd99d);box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px rgba(150,105,25,.22),0 var(--h) 0 #b58a35,0 calc(var(--h) + 1px) 0 #8a6420,0 calc(var(--h) + 6px) 9px rgba(60,38,4,.38);-webkit-tap-highlight-color:transparent}
+#divdlg.mnu .dvm i{box-shadow:inset 0 2px 2px rgba(255,255,255,.8),inset 0 -3px 4px rgba(150,85,0,.35),0 3px 0 #b9791a,0 5px 5px rgba(60,38,4,.35)}
+#divdlg.mnu.open .dvm{animation:dvsort .5s cubic-bezier(.2,1.5,.4,1) calc(var(--n)*.07s) backwards,dvbouge 8.4s ease-in-out calc(1.4s + var(--n)*1.2s) infinite}
+/* retour d'une rubrique : pas d'entrée, les boutons sont là tout de suite */
+#divdlg.mnu.open .deja.deja .dvm{animation:dvbouge 8.4s ease-in-out calc(1.4s + var(--n)*1.2s) infinite}
+#divdlg.mnu.open .dvm i{animation:dvbille 8.4s ease-in-out calc(1.4s + var(--n)*1.2s) infinite}
+#divdlg.mnu .dvm.dvm.dvm:active{animation:none;transform:translateY(6px);background:linear-gradient(#f3e2b0,#f7e9c2);box-shadow:inset 0 2px 4px rgba(90,58,8,.35),0 1px 0 #b58a35,0 2px 0 #8a6420}
+@keyframes dvsort{from{opacity:0;transform:translateZ(-420px) translateY(14px)}}
+@keyframes dvbouge{0%,24%,100%{transform:none;box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px rgba(150,105,25,.22),0 7px 0 #b58a35,0 8px 0 #8a6420,0 13px 9px rgba(60,38,4,.38)}
+ 6%{transform:translateY(6px);box-shadow:inset 0 2px 3px rgba(120,80,15,.3),inset 0 -2px 2px rgba(150,105,25,.22),0 1px 0 #b58a35,0 2px 0 #8a6420,0 3px 3px rgba(60,38,4,.4)}
+ 14%{transform:translateY(-4px) translateZ(18px);box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px rgba(150,105,25,.22),0 11px 0 #b58a35,0 12px 0 #8a6420,0 20px 14px rgba(60,38,4,.4)}}
+@keyframes dvbille{0%,8%,26%,100%{transform:none}14%{transform:scale(1.16) rotate(-9deg)}20%{transform:scale(1.04) rotate(6deg)}}
+html[data-decor=zellige] #divdlg.mnu #dvl{padding-inline:4px}
+@media(max-height:760px){#divdlg.mnu #dvl{gap:9px}#divdlg.mnu .dvm{--h:5px;flex-basis:36px;padding-block:1px}#divdlg.mnu .dvm i{width:30px;height:30px;font-size:16px}html[data-decor=zellige] #divdlg.mnu .iqra{display:none}}
+@media(prefers-reduced-motion:reduce){#divdlg.mnu.open :is(.dvm,.dvm i){animation:none}}
 #divdlg .dvt{display:flex;border:1.5px solid #c9961c;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.45);margin:4px 0 10px}
 #divdlg#divdlg .dvt button{flex:1 1 0;min-height:42px;border:0;border-radius:0;background:transparent;color:#123f35;font:700 14.5px/1.15 Spectral,Georgia,serif;padding:4px 6px;cursor:pointer}
 html #divdlg#divdlg .dvt button.on{background:var(--jau);color:var(--jat)}
@@ -2554,10 +2571,10 @@ const APPS=[{ic:'🧰',lien:'https://dalilmontreal.ca',nom:['Dalil Montréal','D
 window.__srvBtn=()=>`<button type="button" class="notb srvb" aria-label="${w('sr')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>`;
 // Chaque page : [titre, page précédente, dessin]
 const V={menu:['t',null,menu],sr:['sr',null,services],an:['an','menu',anachid],je:['je','menu',jeux],su:['su','je',sudoku],sg:['su','su',grille],me:['me','je',memory],qz:['qz','qm',quiz],qq:['qz','qz',question],nv:['nv','menu',nouvelles],ra:['ra','menu',radio],pn:['pay','nv',()=>choixPays('n')],pr:['pay','ra',()=>choixPays('r')],cr:['cr','je',()=>mots('cr')],cg:['cr','cr',()=>motsGrille('cr')],fl:['fl','je',()=>mots('fl')],fg:['fl','fl',()=>motsGrille('fl')],mm:['mm','je',()=>mots('mm')],mg:['mm','mm',meles],df:['df','menu',defi],qm:['qz','menu',quizMenu],fa:['fa','qm',famille],fq:['fa','fa',familleQ],qs:['qs','qm',quiSuisJe],vr:['vr','qm',verset],vq:['vr','vr',versetQ],ec:['ec','je',()=>plMenu('ec')],eg:['ec','ec',()=>plJeu('ec')],da:['da','je',()=>plMenu('da')],dg:['da','da',()=>plJeu('da')],cl:['cl','je',coloriages],co:['cl','cl',colorie]};
-function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('divdlg').classList.toggle('mnu',k==='menu');$('dvh').textContent=w(V[k][0]);$('dvb').setAttribute('aria-label',V[k][1]?w('b')+' : '+w(V[V[k][1]][0]):['Retour à l’accueil','Back to home','العودة إلى الرئيسية'][li()]);V[k][2]();L.scrollTop=0}
+function go(k){vue=k;tour++;$('divdlg').classList.toggle('plein',/^[cfmed]g$|^co$/.test(k));$('divdlg').classList.toggle('mnu',k==='menu');L.classList.toggle('deja',$('divdlg').classList.contains('open'));$('dvh').textContent=w(V[k][0]);$('dvb').setAttribute('aria-label',V[k][1]?w('b')+' : '+w(V[V[k][1]][0]):['Retour à l’accueil','Back to home','العودة إلى الرئيسية'][li()]);V[k][2]();L.scrollTop=0}
 const on=(s,f)=>L.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
 const carte=(k,ic,t,d)=>`<button class="dvm" data-go="${k}"><i aria-hidden="true">${ic}</i><span><b>${w(t)}</b>${k==='bib'?'<em class="iqra"><bdi lang="fr">Iqra</bdi><bdi lang="ar">اقرأ</bdi></em>':''}<small>${w(d)}</small></span></button>`;
-function menu(){L.innerHTML=carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad')+carte('bib','📚','bib','bibd');on('[data-go]',b=>b.dataset.go==='bib'?$('bibb').click():go(b.dataset.go))}
+function menu(){L.innerHTML=carte('df','⭐','df','dfd')+carte('an','🎵','an','and')+carte('je','🧩','je','jed')+carte('qm','💡','qz','qmd')+carte('nv','📰','nv','nvd')+carte('ra','📻','ra','rad')+carte('bib','📚','bib','bibd');L.querySelectorAll('.dvm').forEach((b,n)=>b.style.setProperty('--n',n));on('[data-go]',b=>b.dataset.go==='bib'?$('bibb').click():go(b.dataset.go))}
 function services(){const i=li();L.innerHTML=`<p class="dvi">${w('sri')}</p>`+APPS.map(a=>`<a class="dvm" href="${esc(a.lien)}" target="_blank" rel="noopener"><i aria-hidden="true">${a.ic}</i><span><b>${esc(a.nom[i])}</b>${esc(a.texte[i])}</span></a>`).join('')+`<p class="dvi">${w('srn')}</p>`}
 const JX=[['ec','♟️','ec','ecd'],['da','⚫','da','dad'],['cr','✏️','cr','crd'],['fl','➡️','fl','fld'],['mm','🔎','mm','mmd'],['su','🔢','su','sud'],['me','🃏','me','med'],['cl','🎨','cl','cld']];
 function jeux(){const C=J=>J.map(j=>carte(...j)).join('');L.innerHTML=(window.__perso?__perso.jeux():'')+C(JX);on('[data-go]',b=>go(b.dataset.go));
@@ -5469,6 +5486,31 @@ q('#espp').onclick=()=>{if(au||SUI){SUI=null;stop()}else play()};q('#espx').oncl
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open')){e.stopImmediatePropagation();close()}},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&au&&!SUI)stop()})})();
 </script>
+<style id="trois-d">
+/* Tous les boutons en relief (demande de Hammou) : une touche posée sur une tranche dorée, qui s'enfonce au toucher. --h : l'épaisseur, --e et --e2 : la tranche. Rien d'autre ne change : ni taille, ni couleur.
+   Restent plats : les menus en lignes (roue de l'accueil, tasbih, panneau du Coran), les grilles de jeu et les liens dans le texte. Le calendrier et Divertissement ont leur propre relief. */
+html{--re:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 2px rgba(120,84,24,.16)}
+html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button.on,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft){--h:4px;--e:#b58a35;--e2:#8a6420;box-shadow:var(--re),0 var(--h) 0 var(--e),0 calc(var(--h) + 1px) 0 var(--e2),0 calc(var(--h) + 4px) 6px rgba(60,38,4,.3)!important;transition:translate .08s ease-out,box-shadow .08s ease-out;-webkit-tap-highlight-color:transparent}
+html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button.on,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft):active{translate:0 3px;box-shadow:inset 0 2px 4px rgba(90,58,8,.3),0 1px 0 var(--e),0 2px 0 var(--e2)!important}
+/* petites touches */
+html :is(#accm .pt,#setdlg .adjg .b,#setdlg .sh button,.tfs#tfs button,.bbh,.proch,#ddlg .dact button,#ddlg #dtrl button,#ddlg #dcats button){--h:3px!important}
+/* la place de la tranche entre deux rangées */
+#setdlg#setdlg #stb .row{row-gap:12px}#setdlg#setdlg #stb .adjg{row-gap:11px}#setdlg#setdlg #stb .row:has(.b){margin-bottom:12px}
+#divdlg#divdlg .dvl{gap:12px;padding-bottom:6px}#divdlg#divdlg .dvk{margin-block:12px}#divdlg#divdlg:not(.mnu) .dvm{margin-block:14px}
+#pdlg#pdlg .iqb{margin-bottom:5px}#metdlg#metdlg .mtp{margin-bottom:11px}#hfdlg#hfdlg .hft button{font-size:12.5px;padding:0 2px;white-space:nowrap}
+#setdlg#setdlg .sh{margin-bottom:7px}
+/* Paramètres : chaque ligne fermée est une touche */
+#setdlg#setdlg #stb>section:not(.on){border-top:0;padding:0 3px 9px}#setdlg#setdlg #stb>section.on{border-top:0;padding-inline:3px}
+#setdlg#setdlg #stb>section>h4{--h:4px;box-sizing:border-box;min-height:22px;padding:0 10px;border:1px solid #c9a350;border-radius:11px;background:linear-gradient(#fffdf3,#f9edca 55%,#efd99d);box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px rgba(150,105,25,.18),0 var(--h) 0 #b58a35,0 calc(var(--h) + 1px) 0 #8a6420,0 calc(var(--h) + 4px) 5px rgba(60,38,4,.3);transition:translate .08s ease-out,box-shadow .08s ease-out}
+#setdlg#setdlg #stb>section.on>h4{flex:none;min-height:38px;margin-bottom:12px;background:linear-gradient(#ffe588,#f2b92c)}
+#setdlg#setdlg #stb>section.gon>h4{background:linear-gradient(#ffe588,#f2b92c)}
+#setdlg#setdlg #stb>section>h4:active{translate:0 3px;box-shadow:inset 0 2px 4px rgba(90,58,8,.3),0 1px 0 #b58a35,0 2px 0 #8a6420}
+#setdlg#setdlg #stb>.mem{padding-inline-start:18px}
+html[data-decor=zellige] #setdlg#setdlg #stb>section:not(.on){padding-inline:0}html[data-decor=zellige] #setdlg#setdlg #stb>section>h4{padding-inline:7px}html[data-decor=zellige] #setdlg#setdlg #stb>section>h4::after{padding-inline-start:3px}
+#setdlg#setdlg #stb:has(>section.on)>section:not(.on){flex-basis:39px}
+@media(max-height:700px){#setdlg#setdlg #stb>section:not(.on){padding-bottom:6px}#setdlg#setdlg #stb>section>h4{--h:3px;border-radius:9px}}
+@media(prefers-reduced-motion:reduce){html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button.on,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft),#setdlg#setdlg #stb>section>h4{transition:none}}
+</style>
 <style id="maison">
 /* --etx : écart entre le bord de l'écran et les étoiles du bas (maison à gauche, réglages à droite), pour ne jamais couvrir les lampes de l'arcade, qui sont dans les coins :
    les étoiles se posent juste à côté, vers l'intérieur, au ras de la barre du téléphone (elle prend les touchers : on ne peut pas descendre dessous), et le contenu s'arrête au-dessus d'elles.
