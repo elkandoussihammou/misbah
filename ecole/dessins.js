@@ -120,7 +120,7 @@ const paral=(a,k)=>{const P=[[204,46],[150,46],[142,72],[196,72]],Q=[[158,116],[
 return {graphe,corps,triR,tri,semb,paral}})());
 /* Aides des cours de français : phrases à compléter, à observer, textes à lire, conjugaison */
 const FR=(()=>{const trou=(q,l)=>l.map(([p,r,...c])=>{let x='';if(c[c.length-1]&&typeof c[c.length-1]==='object')x=c.pop().x+' ';return [q,r,...c,{v:V.mot(p.replace(/… ?,/g,'…,').replace(/… ?\.(?!\.)/g,'…\u00a0.')),d:q+' '+p,x:x+(n=>n>2?r.split(', ').reduce((t,z)=>t.replace('…','**'+z+'**'),p):p.replace('…','**'+r+'**'))(p.split('…').length).replace(/\*\* (?=[.,])/g,'**').replace(/’\*\* /g,'’**')}]});
-const lecture=(t,...q)=>q.map(([a,...r])=>[a,...r,{v:V.lire(t.replace(/\*\*(.+?)\*\*/,'<b>$1</b>')),d:a}]);
+const lecture=(t,...q)=>q.map(([a,...r])=>[a,...r,{v:V.lire(t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')),d:a}]);
 const dans=(q,l)=>l.map(([p,r,...c])=>[q,r,...c,{v:V.mot(p),d:q+' '+p}]);
 
 /* mots entre ** en couleur ; vue : une question posée sur chaque phrase */

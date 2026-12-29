@@ -133,7 +133,7 @@ function passe(e){const qs=tireE(e),rep=[];let k=0;const max=qs.reduce((a,q)=>a+
   d.querySelector('[data-e]').onclick=()=>passe(e);d.querySelector('[data-t]').onclick=liste};
  pose()}
 const sz=x=>/,/.test(x)?x.replace(/,?0+$/,''):x;
-const boutonsR=c=>{const lg=Math.max(...c.map(x=>x.replace(/[{}*]/g,'').length));return `<div class="rep${lg>16?' un':lg<7?' gros':''}">${c.map(x=>`<button type="button" data-v="${esc(x)}">${T(x)}</button>`).join('')}</div>`};
+const boutonsR=c=>{const lg=Math.max(...c.map(x=>x.replace(/[{}*]/g,'').length));return `<div class="rep${lg>16||c.some(x=>/[\p{L}]{14}/u.test(x))?' un':lg<7?' gros':''}">${c.map(x=>`<button type="button" data-v="${esc(x)}">${T(x)}</button>`).join('')}</div>`};
 /* Pavé de nombres ; valide(s, efface) reçoit la réponse tapée */
 function pave(z,r,valide){let s='';const ex=[...new Set(r.replace(/[\d\s]/g,''))];z.innerHTML=`<div class="saisie" aria-live="polite">&nbsp;</div><div class="pave">${[1,2,3,4,5,6,7,8,9,ex[0]||'',0,'⌫',...ex.slice(1)].map(x=>x===''?'<span></span>':`<button type="button" data-k="${x}"${x==='⌫'?' aria-label="Effacer"':''}>${x}</button>`).join('')}<button type="button" class="ok">Valider</button></div>`;const a=z.firstChild,voir=x=>{s=x;a.textContent=s||'\u00a0'};
  z.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(z.fini)return;const x=b.dataset.k;voir(x==='⌫'?s.slice(0,-1):s.length<12?s+x:s)});z.querySelector('.ok').onclick=()=>{if(!z.fini&&s)valide(s,voir)}}
