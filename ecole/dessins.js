@@ -38,8 +38,8 @@ const frac=(n,d,rond)=>{if(rond){let p='';for(let i=0;i<d;i++){const a=i*2*Math.
 const regle=(n,max=10,a=0)=>{const s=30;let d=`<rect x="${12+a*s}" y="6" width="${n*s}" height="16" rx="5" fill="${O}" stroke="#8a5a10"/><rect x="2" y="30" width="${max*s+20}" height="38" rx="4" fill="#fff" stroke="${B}" stroke-width="2"/>`;for(let i=0;i<=max;i++){d+=`<path d="M${12+i*s} 30v13" stroke="${T}" stroke-width="2"/><text x="${12+i*s}" y="60" font-size="14" text-anchor="middle">${i}</text>`;if(i<max)for(let k=1;k<10;k++)d+=`<path d="M${12+i*s+k*s/10} 30v${k===5?9:6}" stroke="${T}" stroke-width=".7"/>`}return svg(max*s+24,72,d,'règle')};
 const cubes=n=>{let d=`<rect x="4" y="4" width="${n*28}" height="15" rx="6" fill="${O}" stroke="#8a5a10"/>`;for(let i=0;i<n;i++)d+=`<rect x="${4+i*28}" y="28" width="28" height="28" fill="${C}" stroke="${B}" stroke-width="2"/>`;return svg(n*28+8,60,d,'cubes')};
 const rangees=(e,r,c)=>`<div class="grille" style="grid-template-columns:repeat(${c},auto)">${(`<span>${e}</span>`).repeat(r*c)}</div>`;
-const table=(l,tete=true)=>`<table>${l.map(r=>r.map(x=>String(x).replace(/(\d) (?=\d{3}|[$%])/g,'$1\u00a0'))).map((r,i)=>`<tr>${r.map(x=>tete&&!i?`<th>${x}</th>`:`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
-const fin=t=>String(t).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
+const table=(l,tete=true)=>`<table>${l.map(r=>r.map(x=>String(x).replace(/\{([^{}\/]+)\/([^{}]+)\}/g,(_,a,b)=>fr(a,b)).replace(/(\d) (?=\d{3}|[$%])/g,'$1\u00a0'))).map((r,i)=>`<tr>${r.map(x=>tete&&!i?`<th>${x}</th>`:`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const fin=t=>String(t).replace(/\{([^{}\/]+)\/([^{}]+)\}/g,(_,a,b)=>fr(a,b)).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
 const mot=t=>`<span class="mot">${fin(t)}</span>`,lire=t=>`<div class="lecture">${fin(t)}</div>`;
 const NU=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],ND=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
 /* nombre en toutes lettres, jusqu'à 999 999 */
@@ -80,6 +80,44 @@ return {plan4,camembert,choix,choixd,dec,rect,ligne,nom,pose,uniq,nb,fr,cases,re
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),UN=l=>l[R(0,l.length-1)],MEL=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=R(0,i);[l[i],l[j]]=[l[j],l[i]]}return l};
 /* trois mauvaises réponses proches d'un nombre */
 const PRES=(r,e=3,min=0,n=3)=>{const s=new Set();let k=0;while(s.size<n&&k++<200){const x=r+R(-e-Math.floor(k/40),e+Math.floor(k/40));if(x!==r&&x>=min)s.add(x)}return [...s]};
+/* vrai ou faux : VF([phrase, vrai ou faux (true/false), explication]…) ; DV : question à développement avec trois autres choix */
+const VF=(...l)=>l.map(([p,r,x])=>['Vrai ou faux ?',r?'Vrai':'Faux',r?'Faux':'Vrai',{v:V.lire(p),d:'Vrai ou faux ? '+p,x:x||''}]),DV=(q,r,c,x,dv=5)=>({q,r,c,x,dv}),DN=(q,r,x,dv=5)=>({q,r:String(r),p:true,x,dv});
+/* Secondaire : outils d'algèbre. z(-3) → −3 ; pol([2,-3,1]) → 2x² − 3x + 1 ; fq(6,-4) → −{3/2} ; K(r,[…]) : bonne réponse et trois choix différents */
+const AL=(()=>{const g=(x,y)=>y?g(y,x%y):Math.abs(x),z=n=>V.dec(n),pz=n=>n<0?`(${z(n)})`:z(n),EX='⁰¹²³⁴⁵⁶⁷⁸⁹',ex=(b,n)=>b+(n<0?'⁻':'')+String(Math.abs(n)).split('').map(c=>EX[c]).join('');
+const fq=(a,b)=>{const k=g(a,b)*(b<0?-1:1);a/=k;b/=k;return b===1?z(a):`${a<0?'−':''}{${Math.abs(a)}/${b}}`};
+const terme=(c,v)=>v?(c===1?v:c===-1?'−'+v:z(c)+v):z(c);
+const somme=l=>l.filter(([c])=>c).map(([c,v],i)=>i?(c<0?' − ':' + ')+terme(Math.abs(c),v):terme(c,v)).join('')||'0';
+const pol=(l,x='x')=>somme(l.map((c,i)=>{const n=l.length-1-i;return [c,n>1?ex(x,n):n?x:'']}));
+const K=(r,l)=>({r:String(r),c:[...new Set(l.map(String))].filter(x=>x!==String(r)).slice(0,3)}),KZ=(r,l)=>K(z(r),[...l,-r,r+1,r-1,r+2].map(x=>z(x)));
+const NN=(a,b,...no)=>{let x;do x=R(a,b);while(!x||no.includes(x));return x};
+/* √72 → 6√2 */
+const rac=n=>{let k=1;for(let i=2;i*i<=n;i++)while(n%(i*i)===0){n/=i*i;k*=i}return n===1?String(k):(k>1?k:'')+'√'+n};
+return {g,z,pz,ex,fq,somme,pol,K,KZ,NN,rac}})();
+/* Secondaire : graphiques, solides cotés, triangles */
+Object.assign(V,(()=>{const {svg,B,C,O,T}=V,tx=(x,y,s,a='middle',c=T,n=15)=>`<text x="${x}" y="${y}" font-size="${n}" font-weight="700" text-anchor="${a}" fill="${c}">${s}</text>`;
+/* graphe([{f:x=>…},{p:[[x,y],…]},{pt:[x,y],n:'A',o:true}], {x:[−5,5],y:[…],px,py,nx,ny}) */
+const graphe=(L,{x=[-5,5],y=[-5,5],px=1,py=1,nx='x',ny='y',h=270}={})=>{const X=v=>40+(v-x[0])/(x[1]-x[0])*262,Y=v=>22+(y[1]-v)/(y[1]-y[0])*(h-52),x0=x[0]<=0&&x[1]>=0?0:x[0],y0=y[0]<=0&&y[1]>=0?0:y[0],q=(a,b,p)=>{const o=[];for(let v=Math.ceil(a/p)*p;v<=b+1e-9;v+=p)o.push(+v.toFixed(6));return o};let d='';
+ q(x[0],x[1],px).forEach(v=>d+=`<path d="M${X(v)} ${Y(y[0])}V${Y(y[1])}" stroke="#dccfa6"/>`+(v!==x0||x0===x[0]?tx(X(v),Y(y0)+15,V.dec(v),'middle',T,11):''));q(y[0],y[1],py).forEach(v=>d+=`<path d="M${X(x[0])} ${Y(v)}H${X(x[1])}" stroke="#dccfa6"/>`+(v!==y0||(y0!==0&&x0===x[0])?tx(X(x0)-5,Y(v)+4,V.dec(v),'end',T,11):''));
+ d+=`<path d="M${X(x[0])} ${Y(y0)}H${X(x[1])}M${X(x0)} ${Y(y[0])}V${Y(y[1])}" stroke="${T}" stroke-width="2.2"/>`+tx(306,Y(y0)-6,nx,'end',T,13)+tx(X(x0)+(x0===x[0]?0:8),13,ny,x0===x[0]?'start':'start',T,13);
+ L.forEach((l,i)=>{const c=l.c||[B,'#c0392b','#3c8a62'][i%3];if(l.f){let p='',on=false;for(let k=0;k<=160;k++){const a=x[0]+(x[1]-x[0])*k/160,b=l.f(a);if(Number.isFinite(b)&&b>=y[0]-1e-9&&b<=y[1]+1e-9){p+=(on?'L':'M')+X(a).toFixed(1)+' '+Y(b).toFixed(1);on=true}else on=false}d+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="3"/>`}
+  if(l.p)d+=`<path d="M${l.p.map(a=>X(a[0]).toFixed(1)+' '+Y(a[1]).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="3"/>`;
+  if(l.pt)d+=`<circle cx="${X(l.pt[0])}" cy="${Y(l.pt[1])}" r="5" fill="${l.o?'#fff':'#c0392b'}" stroke="#c0392b" stroke-width="2"/>`+(l.n?tx(X(l.pt[0])+9,Y(l.pt[1])-8,l.n,'start',B):'')});return svg(320,h,d,'graphique')};
+/* solides : corps('cylindre',{r:'3 cm',h:'8 cm'}) */
+const corps=(t,{a='',b='',h='',r='',ap=''}={})=>{const S=`stroke="${B}" stroke-width="3" fill="${C}" fill-opacity=".45"`,P=`stroke="${B}" stroke-width="2" stroke-dasharray="5 5" fill="none"`,M=`stroke="#c0392b" stroke-width="2.5" fill="none"`,k='#a33';
+ return svg(280,190,{prisme:`<path d="M50 70H190V160H50ZM50 70L95 35H235L190 70M235 35V125L190 160" ${S}/><path d="M50 160L95 125H235M95 125V35" ${P}/>`+tx(120,180,a)+tx(222,156,b,'start')+tx(42,120,h,'end'),
+  cylindre:`<path d="M60 40V150A70 20 0 0 0 200 150V40" ${S}/><ellipse cx="130" cy="40" rx="70" ry="20" ${S}/><path d="M60 150A70 20 0 0 1 200 150" ${P}/><path d="M130 40H200" ${M}/>`+tx(165,34,r,'middle',k)+tx(210,100,h,'start'),
+  cone:`<path d="M130 20L60 150A70 20 0 0 0 200 150Z" ${S}/><path d="M60 150A70 20 0 0 1 200 150" ${P}/><path d="M130 20V150H200" ${M}/>`+tx(163,144,r,'middle',k)+tx(123,105,h,'end',k)+tx(176,80,ap,'start'),
+  boule:`<circle cx="130" cy="95" r="78" ${S}/><path d="M52 95A78 22 0 0 0 208 95" stroke="${B}" stroke-width="2" fill="none"/><path d="M52 95A78 22 0 0 1 208 95" ${P}/><path d="M130 95H208" ${M}/>`+tx(168,88,r,'middle',k),
+  pyramide:`<path d="M140 18L45 145H165L230 110ZM140 18L165 145" ${S}/><path d="M45 145L110 110H230M110 110L140 18" ${P}/><path d="M140 18V127" ${M}/><path d="M140 18L105 145" stroke="#3c8a62" stroke-width="2.5" fill="none"/>`+tx(105,166,a)+tx(146,96,h,'start',k)+tx(94,72,ap,'end','#2c6e4c')}[t],t)};
+/* triangle rectangle : côté vertical v, horizontal h, hypoténuse hy ; an : angle en bas à droite, an2 : angle en haut */
+const triR=({v='',h='',hy='',an='',an2='',s=['','','']}={})=>svg(280,190,`<path d="M60 25V150H230Z" fill="${C}" fill-opacity=".45" stroke="${B}" stroke-width="3.5"/><path d="M60 136H74V150" fill="none" stroke="#c0392b" stroke-width="2.5"/>`+tx(52,95,v,'end')+tx(145,174,h)+tx(156,78,hy,'start')+(an?`<path d="M196 150A34 34 0 0 1 203 130" fill="none" stroke="#c0392b" stroke-width="2.5"/>`+tx(188,145,an,'end','#a33',14):'')+(an2?`<path d="M60 58A33 33 0 0 0 87 45" fill="none" stroke="#c0392b" stroke-width="2.5"/>`+tx(66,78,an2,'start','#a33',14):'')+tx(60,18,s[0])+tx(48,164,s[1])+tx(240,164,s[2]),'triangle rectangle');
+/* triangle quelconque : a en face de A (haut), b en face de B (bas à gauche), c en face de C (bas à droite) */
+const tri=({a='',b='',c='',A='',Bb='',Cc='',s=['A','B','C'],haut=false}={})=>svg(280,190,`<path d="M110 28L40 150H240Z" fill="${C}" fill-opacity=".45" stroke="${B}" stroke-width="3.5"/>`+(haut?`<path d="M110 28V150M110 138h12v12" fill="none" stroke="#c0392b" stroke-width="2.5"/>`:'')+tx(140,174,a)+tx(184,84,b,'start')+tx(66,84,c,'end')+tx(112,58,A,'middle','#a33',14)+tx(58,144,Bb,'start','#a33',14)+tx(206,144,Cc,'end','#a33',14)+tx(110,20,s[0])+tx(28,164,s[1])+tx(252,164,s[2]),'triangle');
+/* deux triangles semblables avec leurs trois côtés */
+const semb=(p,q)=>svg(320,170,`<path d="M36 146L64 84H130Z" transform="translate(-6 0)" fill="${C}" fill-opacity=".45" stroke="${B}" stroke-width="3"/><path d="M160 146L202 53H301Z" fill="${O}" fill-opacity=".4" stroke="${B}" stroke-width="3"/>`+tx(38,112,p[0],'end')+tx(92,76,p[1])+tx(86,132,p[2],'start')+tx(174,96,q[0],'end')+tx(252,45,q[1])+tx(238,118,q[2],'start'),'triangles semblables');
+/* deux parallèles et une sécante : angle connu en haut, angle cherché à la place k (0 à 3) en bas */
+const paral=(a,k)=>{const P=[[204,46],[150,46],[142,72],[196,72]],Q=[[158,116],[104,116],[96,142],[150,142]];return svg(300,170,`<path d="M20 55H280M20 125H280M60 162L240 18" stroke="${B}" stroke-width="3.5"/><path d="M250 50l8 5-8 5M250 120l8 5-8 5" fill="none" stroke="#c0392b" stroke-width="2.5"/>`+tx(226,46,a+'°','middle',B,17)+tx([128,74,62,118][k]+(k===0?14:0),[116,116,142,144][k],'?','middle','#c0392b',19),'droites parallèles et sécante')};
+return {graphe,corps,triR,tri,semb,paral}})());
 /* Aides des cours de français : phrases à compléter, à observer, textes à lire, conjugaison */
 const FR=(()=>{const trou=(q,l)=>l.map(([p,r,...c])=>{let x='';if(c[c.length-1]&&typeof c[c.length-1]==='object')x=c.pop().x+' ';return [q,r,...c,{v:V.mot(p.replace(/… ?,/g,'…,').replace(/… ?\.(?!\.)/g,'…\u00a0.')),d:q+' '+p,x:x+(n=>n>2?r.split(', ').reduce((t,z)=>t.replace('…','**'+z+'**'),p):p.replace('…','**'+r+'**'))(p.split('…').length).replace(/\*\* (?=[.,])/g,'**')}]});
 const lecture=(t,...q)=>q.map(([a,...r])=>[a,...r,{v:V.lire(t.replace(/\*\*(.+?)\*\*/,'<b>$1</b>')),d:a}]);
