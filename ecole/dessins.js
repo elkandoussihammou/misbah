@@ -8,11 +8,11 @@ const dix=(n,m=0)=>{const t=n+m,k=Math.max(1,Math.ceil(t/10));let d='';for(let b
 /* matériel en base dix */
 const blocs=n=>{const M=Math.floor(n/1000),c=Math.floor(n/100)%10,z=Math.floor(n/10)%10,u=n%10;let x=4,d='';
  for(let i=0;i<M;i++){d+=`<path d="M${x} 26l22-22h80v80l-22 22h-80zM${x} 26h80v80M${x+80} 26l22-22" fill="${C}" stroke="${B}" stroke-width="2"/><text x="${x+40}" y="74" font-size="20" font-weight="700" text-anchor="middle" fill="${B}">1000</text>`;x+=112}
- for(let i=0;i<c;i++){d+=`<rect x="${x}" y="6" width="100" height="100" fill="${C}" stroke="${B}"/>`;for(let k=1;k<10;k++)d+=`<path d="M${x+k*10} 6v100M${x} ${6+k*10}h100" stroke="${B}" stroke-width=".7"/>`;x+=c>3?34:108}
- if(c>3)x+=74;
+ const L=c>3?3:c,x0=x;for(let i=0;i<c;i++){const X=x0+(i%3)*108,Y=6+Math.floor(i/3)*108;d+=`<rect x="${X}" y="${Y}" width="100" height="100" fill="${C}" stroke="${B}"/>`;for(let k=1;k<10;k++)d+=`<path d="M${X+k*10} ${Y}v100M${X} ${Y+k*10}h100" stroke="${B}" stroke-width=".7"/>`}
+ x+=L*108;
  for(let i=0;i<z;i++){d+=`<rect x="${x}" y="6" width="12" height="100" fill="${C}" stroke="${B}"/>`;for(let k=1;k<10;k++)d+=`<path d="M${x} ${6+k*10}h12" stroke="${B}"/>`;x+=18}
  if(z)x+=8;for(let i=0;i<u;i++)d+=`<rect x="${x+(i%3)*18}" y="${92-Math.floor(i/3)*20}" width="13" height="13" fill="${O}" stroke="#8a5a10"/>`;
- return svg(x+(u?56:4),112,d,'blocs')};
+ return svg(x+(u?56:4),c>3?4+108*Math.ceil(c/3):112,d,'blocs')};
 /* droite numérique */
 const droite=(a,b,pas=1,cache=[],etq=x=>x)=>{const n=Math.round((b-a)/pas),W=330,s=(W-40)/n;let d=`<path d="M6 30h${W-14}" stroke="${T}" stroke-width="2.5"/><path d="M${W-6} 30l-9-5v10z" fill="${T}"/>`;
  for(let i=0;i<=n;i++){const v=+(a+i*pas).toFixed(3),x=18+i*s,h=cache.includes(v);d+=`<path d="M${x} 22v16" stroke="${T}" stroke-width="2"/>`;const e=etq(v);if(h)d+=`<circle cx="${x}" cy="58" r="13" fill="${O}"/><text x="${x}" y="64" font-size="17" font-weight="700" text-anchor="middle">?</text>`;else if(e!=='')d+=`<text x="${x}" y="62" font-size="${n>11?12:16}" text-anchor="middle" fill="${T}">${e}</text>`}return svg(W,76,d,'droite numérique')};
@@ -206,7 +206,7 @@ moins:{p:[['au début',0,10,1,9],['j’enlève',0,10,1,3]],d:(a,b)=>b>a?[o('🍪
 moit:{p:[['une moitié',1,10,1,4]],d:n=>[`<div class="l">${V.objets('🍪',n,5)}</div><div class="l">${V.objets('🍪',n,5)}</div>`,`La moitié de **${2*n}** est **${n}**. Le double de ${n} est ${2*n}.`]},
 regle:{p:[['longueur',1,10,1,5]],d:n=>[V.regle(n),`Le crayon va de 0 à ${n} : il mesure **${n} cm**.`]},
 cdu:{p:[['centaines',0,9,1,2],['dizaines',0,9,1,3],['unités',0,9,1,5]],d:(c,d,u)=>{const n=100*c+10*d+u;return [V.blocs(n),`**${n}**, ${V.nom(n)}. ${100*c} + ${10*d} + ${u}`]}},
-saut2:{p:[['départ',0,500,5,230],['bond',5,100,5,10]],d:(a,b)=>[V.mot([0,1,2,3,4].map(i=>a+i*b).join('&ensp;')),`Je pars de ${a} et j’ajoute **${b}** chaque fois.`]},
+saut2:{p:[['départ',0,500,5,130],['bond',5,100,5,100]],d:(a,b)=>[V.mot([0,1,2,3,4].map(i=>a+i*b).join('&ensp;')),`Je pars de ${a} et j’ajoute **${b}** chaque fois.`]},
 arr:{p:[['nombre',11,99,1,43]],d:n=>{const a=Math.floor(n/10)*10,u=n%10,r=u<5?a:a+10;return [V.droite(a,a+10,1,[],x=>x===n||x===a||x===a+10?x:''),u?`**${n}** est à ${u} pas de ${a} et à ${10-u} pas de ${a+10}. J’arrondis à **${r}**.`:`**${n}** est déjà une dizaine.`]}},
 famille:{p:[['premier',1,10,1,8],['deuxième',1,10,1,5]],d:(a,b)=>[V.dix(a,b),`**${a} + ${b} = ${a+b}** et ${b} + ${a} = ${a+b}. Donc **${a+b} − ${b} = ${a}** et ${a+b} − ${a} = ${b}.`]},
 add2:{p:[['premier',10,50,1,38],['deuxième',10,49,1,26]],d:(a,b)=>{const u=a%10+b%10;return [V.pose(a,b,'+',a+b),`Unités : ${a%10} + ${b%10} = ${u}. ${u>9?`J’écris ${u-10} et je garde **1 dizaine**.`:'Pas de retenue.'} Dizaines : ${Math.floor(a/10)} + ${Math.floor(b/10)}${u>9?' + 1':''} = ${Math.floor((a+b)/10)}.`]}},
