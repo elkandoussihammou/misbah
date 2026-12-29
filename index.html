@@ -1956,18 +1956,19 @@ const F={fr:{l:'🔗 Envoyer le lien (iPhone et Android)',f:'🤖 Envoyer l’ap
 en:{l:'🔗 Send the link (iPhone and Android)',f:'🤖 Send the app (Android)',p:'Preparing Misbah…',e:'Sharing did not work. Try again.',t:'Misbah: calendar, Quran, Adhkar and prayer times. For Android phones: open the file Misbah.apk, then tap “Install”.'},
 ar:{l:'🔗 إرسال الرابط (آيفون وأندرويد)',f:'🤖 إرسال التطبيق (أندرويد)',p:'جارٍ تجهيز مصباح…',e:'لم تنجح المشاركة. أعد المحاولة.',t:'مصباح: تقويم، قرآن، أذكار ومواقيت الصلاة. لهواتف أندرويد: افتح الملف Misbah.apk ثم المس «تثبيت».'}};
 const msg=x=>x.t+'\n'+URL_+'\n\n'+x.h;
-// Page web : les deux mêmes boutons que l'application. Une page ne peut pas envoyer le fichier : celui d'Android envoie le lien et la façon de l'installer.
-const W={fr:{f:'🤖 Envoyer pour Android (à installer)',t:"Misbah – Agenda Islamique, pour téléphone Android : calendrier, Coran, Adkar et heures de prière.",h:"Ouvrez ce lien dans Chrome, puis touchez le menu ⋮ et « Ajouter à l'écran d'accueil » : Misbah s'ouvre ensuite comme une application."},
-en:{f:'🤖 Send for Android (to install)',t:'Misbah – Islamic Agenda, for Android phones: calendar, Quran, Adhkar and prayer times.',h:'Open this link in Chrome, then tap the ⋮ menu and "Add to Home screen": Misbah then opens like an app.'},
-ar:{f:'🤖 إرسال لهاتف أندرويد (للتثبيت)',t:'مصباح – أجندة إسلامية، لهواتف أندرويد: تقويم، قرآن، أذكار ومواقيت الصلاة.',h:'افتح هذا الرابط في Chrome، ثم المس القائمة ⋮ و«إضافة إلى الشاشة الرئيسية»: يفتح مصباح بعدها كتطبيق.'}};
-const wmsg=a=>a.t+'\n'+URL_+'\n\n'+a.h;
+// Page web : les deux mêmes boutons que l'application. Une page ne peut pas envoyer le fichier : celui d'Android envoie le lien de téléchargement (android/Misbah.apk, déposé sur le site à part)
+const APK='https://elkandoussihammou.github.io/misbah/android/Misbah.apk';
+const W={fr:{t:'Misbah – Agenda Islamique, l’application pour téléphone Android. Téléchargez-la ici :',h:'Une fois le fichier téléchargé, ouvrez-le, puis touchez « Installer ». Si Android le demande, autorisez l’installation depuis votre navigateur.'},
+en:{t:'Misbah – Islamic Agenda, the app for Android phones. Download it here:',h:'Once the file is downloaded, open it, then tap “Install”. If Android asks, allow installing from your browser.'},
+ar:{t:'مصباح – أجندة إسلامية، التطبيق لهواتف أندرويد. حمّله من هنا:',h:'بعد تنزيل الملف، افتحه ثم المس «تثبيت». إذا طلب أندرويد ذلك، فاسمح بالتثبيت من متصفحك.'}};
+const wmsg=a=>a.t+'\n'+APK+'\n\n'+a.h;
 // Le téléphone montre ses propres applications (WhatsApp, SMS…). S'il ne sait pas le faire, on montre les boutons d'ici.
-async function envoie(m,h){if(navigator.share)try{await navigator.share({text:m});$('shdlg').classList.remove('open');return}catch(e){if(e.name==='AbortError')return}
- const x=u(),e=encodeURIComponent(m);$('shu').value=URL_;$('shp').textContent=h;$('shwa').href='https://wa.me/?text='+e;$('shsms').href='sms:?&body='+e;$('shml').href='mailto:?subject=Misbah&body='+e;$('shcp').textContent=x.c;$('shdlg').classList.remove('nat');$('shdlg').classList.add('choisi')}
-function dlg(){const x=u(),l=(window.__A&&window.__A.lang),f=F[l]||F.fr,a=W[l]||W.fr;$('shh').textContent=x.l;$('shx').textContent=x.x;$('shl').textContent=f.l;$('shf').textContent=a.f;$('shn').hidden=false;
- $('shl').onclick=()=>envoie(msg(x),x.h);$('shf').onclick=()=>envoie(wmsg(a),a.h);$('shdlg').classList.remove('choisi');$('shdlg').classList.add('nat','open')}
+let lien=URL_;async function envoie(m,h,l){lien=l;if(navigator.share)try{await navigator.share({text:m});$('shdlg').classList.remove('open');return}catch(e){if(e.name==='AbortError')return}
+ const x=u(),e=encodeURIComponent(m);$('shu').value=l;$('shp').textContent=h;$('shwa').href='https://wa.me/?text='+e;$('shsms').href='sms:?&body='+e;$('shml').href='mailto:?subject=Misbah&body='+e;$('shcp').textContent=x.c;$('shdlg').classList.remove('nat');$('shdlg').classList.add('choisi')}
+function dlg(){const x=u(),l=(window.__A&&window.__A.lang),f=F[l]||F.fr,a=W[l]||W.fr;$('shh').textContent=x.l;$('shx').textContent=x.x;$('shl').textContent=f.l;$('shf').textContent=f.f;$('shn').hidden=false;
+ $('shl').onclick=()=>envoie(msg(x),x.h,URL_);$('shf').onclick=()=>envoie(wmsg(a),a.h,APK);$('shdlg').classList.remove('choisi');$('shdlg').classList.add('nat','open')}
 $('shx').onclick=()=>$('shdlg').classList.remove('open');$('shdlg').onclick=e=>{if(e.target.id==='shdlg')$('shdlg').classList.remove('open')};
-$('shcp').onclick=async()=>{const i=$('shu');i.select();let ok=false;try{await navigator.clipboard.writeText(URL_);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}if(ok)$('shcp').textContent=u().ok};
+$('shcp').onclick=async()=>{const i=$('shu');i.select();let ok=false;try{await navigator.clipboard.writeText(lien);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}if(ok)$('shcp').textContent=u().ok};
 b.onclick=async()=>{const x=u();
  // Dans l'application, au choix : le lien de la page web (iPhone et Android) ou le fichier de la version installée (Android)
  if(NAT){const f=F[(window.__A&&window.__A.lang)]||F.fr,go=async(m,t)=>{$('shdlg').classList.remove('open');try{await CAP.nativePromise('ShareApp',m,{title:x.l,text:t})}catch(e){window.__toast&&__toast(f.e)}};
