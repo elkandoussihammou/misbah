@@ -14,7 +14,7 @@ const T=s=>esc(String(s).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u
 /* Voix */
 const dans=parent!==window;let hote=null;try{if(parent!==window&&parent.__dire)hote=parent}catch(e){}
 const nat=!!(hote&&hote.Capacitor&&hote.Capacitor.isNativePlatform&&hote.Capacitor.isNativePlatform()),web='speechSynthesis' in window;
-const oral=(s,en)=>{s=String(s).replace(/\*\*/g,'').replace(/<\/?[a-z][^>]*>/gi,' ').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,en?'$1 over $2':'$1 sur $2').replace(/(_ ?)+/g,' … ').replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu,' ');
+const oral=(s,en)=>{s=String(s).replace(/\*\*/g,'').replace(/<\/?[a-z][^>]*>/gi,' ').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,en?'$1 over $2':'$1 sur $2').replace(/(_ ?)+|❓/g,' … ').replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu,' ');
  if(!en)s=s.replace(/(\d)\s(?=\d{3}\b)/g,'$1').replace(/\s[−-]\s(?=[\d…?(])/g,' moins ').replace(/−(?=\d)/g,'moins ').replace(/\s\+\s/g,' plus ').replace(/×/g,' fois ').replace(/÷/g,' divisé par ').replace(/\s=\s/g,' égale ').replace(/\s<\s/g,' est plus petit que ').replace(/\s>\s/g,' est plus grand que ').replace(/²/g,' au carré').replace(/³/g,' au cube').replace(/√/g,'racine carrée de ').replace(/\bcm\b/g,'centimètres');
  return s.replace(/\s+/g,' ').trim()};
 let tour=0;
