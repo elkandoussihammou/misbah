@@ -3097,9 +3097,9 @@ html body .crow button{min-height:34px}
 <script>(function(){
 let open=-1,gon=false;const secs=b=>[...b.children].filter(x=>x.tagName==='SECTION');
 function apply(){const b=document.getElementById('stb');if(!b)return;secs(b).forEach((s,i)=>{s.classList.toggle('on',i===open);if(s.classList.contains('grp'))s.classList.toggle('gon',gon)})}
-// Alarme, rappels de l'agenda, notifications, verset et jeûne, ouverture du matin : sous une seule ligne. Reconnus à leur dessin, au début du titre.
-function range(b){if(b.querySelector(':scope>.grp'))return;const M=['⏰','🔔','📱','🌅','☀️'].map(k=>secs(b).find(s=>!s.classList.contains('telh')&&s.firstElementChild.textContent.trim().startsWith(k))).filter(Boolean);if(M.length<2)return;
-  const g=document.createElement('section');g.className='grp';g.innerHTML=`<h4>⏰ ${({fr:'Alarmes et rappels',en:'Alarms and reminders',ar:'المنبهات والتذكيرات'})[document.documentElement.lang]||'Alarmes et rappels'}</h4>`;M[0].before(g);let p=g;M.forEach(m=>{m.classList.add('mem');p.after(m);p=m})}
+// Alarme, rappels de l'agenda, notifications, verset et jeûne : sous une seule ligne. L'ouverture du matin a sa propre ligne, juste avant (demande de Hammou). Reconnus à leur dessin, au début du titre.
+function range(b){if(b.querySelector(':scope>.grp'))return;const L=k=>secs(b).find(s=>!s.classList.contains('telh')&&s.firstElementChild.textContent.trim().startsWith(k)),M=['⏰','🔔','📱','🌅'].map(L).filter(Boolean),O=L('☀️');if(M.length<2)return;
+  const g=document.createElement('section');g.className='grp';g.innerHTML=`<h4>⏰ ${({fr:'Alarmes et rappels',en:'Alarms and reminders',ar:'المنبهات والتذكيرات'})[document.documentElement.lang]||'Alarmes et rappels'}</h4>`;M[0].before(g);if(O)g.before(O);let p=g;M.forEach(m=>{m.classList.add('mem');p.after(m);p=m})}
 function init(){const b=document.getElementById('stb');if(!b)return setTimeout(init,200);
   new MutationObserver(()=>{if(b.firstElementChild&&!b.querySelector(':scope>.grp')){range(b);apply()}}).observe(b,{childList:true});
   b.addEventListener('click',e=>{const h=e.target.closest('section>h4');if(!h||h.parentElement.parentElement!==b)return;const s=h.parentElement,i=secs(b).indexOf(s);if(s.classList.contains('grp')){gon=!gon;open=-1}else{open=open===i?-1:i;if(!s.classList.contains('mem'))gon=false}apply();if(open===i||s.classList.contains('gon'))s.scrollIntoView({block:open===i?'start':'nearest'})});
@@ -3209,6 +3209,10 @@ const W={
  mp2:['Téléphone en cours d’utilisation : autoriser la superposition sur d’autres applis','Phone in use: allow display over other apps','الهاتف قيد الاستعمال: السماح بالظهور فوق التطبيقات الأخرى'],
  ma:['Pour que l’alarme s’ouvre sur tout l’écran avec le bouton Stop :','For the alarm to open full screen with the Stop button:','لكي يظهر المنبّه بملء الشاشة مع زر الإيقاف:'],
  mok:['✓ autorisé','✓ allowed','✓ مسموح'],mno:['Autoriser','Allow','سماح'],
+ mnx:['✓ Prochaine ouverture : {h}','✓ Next opening: {h}','✓ الافتتاح القادم: {h}'],mof:['L’ouverture est arrêtée. Choisissez une heure : elle s’active toute seule.','The opening is off. Choose a time: it turns on by itself.','الافتتاح متوقف. اختر الوقت وسيُفعَّل تلقائيًا.'],
+ mma:['⚠️ Misbah ne peut pas encore s’ouvrir tout seul. Touchez le bouton, activez Misbah sur la page qui s’ouvre, puis revenez ici.','⚠️ Misbah cannot open by itself yet. Tap the button, turn on Misbah on the page that opens, then come back here.','⚠️ لا يستطيع مصباح أن يفتح وحده بعد. اضغط الزر، فعّل مصباح في الصفحة التي تُفتح، ثم ارجع إلى هنا.'],
+ mlo:['Dernière fois, {h} : Misbah s’est ouvert.','Last time, {h}: Misbah opened.','آخر مرة، {h}: فُتح مصباح.'],mg:['Autoriser ({n} restantes) : ','Allow ({n} left): ','سماح (بقي {n}): '],mg1:['Autoriser : ','Allow: ','سماح: '],mgk:{notif:['notifications','notifications','الإشعارات'],fsi:['notifications plein écran','full-screen notifications','إشعارات بملء الشاشة'],overlay:['superposition sur d’autres applis','display over other apps','الظهور فوق التطبيقات الأخرى']},mln2:['Dernière fois, {h} : Android a empêché Misbah de s’ouvrir. ','Last time, {h}: Android stopped Misbah from opening. ','آخر مرة، {h}: منع أندرويد مصباح من الفتح. '],
+ mr:{notif:['Les notifications étaient bloquées.','Notifications were blocked.','كانت الإشعارات محظورة.'],overlay:['Le téléphone était en cours d’utilisation : il faut « superposition sur d’autres applis ».','The phone was in use: “display over other apps” is needed.','كان الهاتف قيد الاستعمال: يلزم «الظهور فوق التطبيقات الأخرى».'],fsi:['Il faut les notifications plein écran.','Full-screen notifications are needed.','يلزم السماح بالإشعارات بملء الشاشة.'],x:['Toutes les autorisations étaient pourtant données.','Yet all permissions were given.','مع أن كل الأذونات كانت ممنوحة.']},
  mt1:['🔒 Essayer verrouillé, dans 1 minute','🔒 Try locked, in 1 minute','🔒 تجربة والهاتف مقفل بعد دقيقة'],mt2:['Misbah s’ouvrira à {h}. Verrouillez le téléphone maintenant et attendez.','Misbah will open at {h}. Lock the phone now and wait.','سيفتح مصباح في {h}. اقفل الهاتف الآن وانتظر.'],
  mtry:['▶ Essayer maintenant','▶ Try now','▶ تجربة الآن'],
  mbody:['Les versets du jour vous attendent.','The verses of the day are waiting for you.','آيات اليوم في انتظارك.']
@@ -3386,7 +3390,7 @@ window.__setPlus=(box,L,redraw)=>{const secs=[...box.querySelectorAll(':scope>se
  r.querySelectorAll('[data-fj]').forEach(b=>b.onclick=async()=>{const k=b.dataset.fj;F[k]=F[k]?0:1;R.j=F;saveR();if(F.on)await armFast();redraw()});
  // 5b. Ouverture du matin
  const M=Object.assign({t:'08:00',voice:1,lampes:1},LS.g('zgenda-matin',{}));
- const m=sec(w('mat'),`<p class="note" style="margin-top:0">${w('mx')}</p><div class="row"><input type="time" id="pxmt" value="${M.t}"><button class="b${M.on?' on':''}" id="pxmo">${M.on?'✓ '+w('act'):w('on')}</button>${M.on?`<button class="b" id="pxmx">${w('off')}</button>`:''}</div>
+ const m=sec(w('mat'),`<p class="note" style="margin-top:0">${w('mx')}</p><div class="row"><input type="time" id="pxmt" value="${M.t}"><button class="b${M.on?' on':''}" id="pxmo">${M.on?'✓ '+w('act'):w('on')}</button>${M.on?`<button class="b" id="pxmx">${w('off')}</button>`:''}</div><p class="note" id="pxmi" role="status"></p><div class="row" hidden><button class="b on" id="pxmg"></button></div>
   <div class="row"><button class="b${M.lampes?' on':''}" id="pxml" aria-pressed="${!!M.lampes}">${M.lampes?'✓ ':''}🪔 ${w('ml')}</button></div><p class="note">${w('mln')}</p>
   <div class="row"><button class="b${M.voice?' on':''}" id="pxmv">${M.voice?'✓ ':''}🔊 ${w('mv')}</button></div><p class="note">${w('mvn')}</p><p class="note">${w('mlk')}</p>
   <div class="row mperm" hidden><span>${w('mn0')}</span><button class="b" id="pxmn">${w('mno')}</button></div>
@@ -3397,10 +3401,15 @@ window.__setPlus=(box,L,redraw)=>{const secs=[...box.querySelectorAll(':scope>se
   <div class="row"><button class="b" id="pxmtry">${w('mtry')}</button>${NAT?`<button class="b" id="pxmv1">${w('mt1')}</button>`:''}</div><p class="note" id="pxmm">${NAT?'':w('web')}</p>`);
  box.insertBefore(m,last);
  const saveM=()=>LS.s('zgenda-matin',M);
- const perm=async()=>{if(!NAT)return;try{const c=await RM('check');[['pxmn','notif'],['pxme','exact'],['pxmb','battery'],['pxmf','fsi'],['pxmw','overlay'],['pxaf','fsi'],['pxaw','overlay']].forEach(([id,k])=>{const b=$(id);if(!b)return;b.textContent=c[k]?w('mok'):w('mno');b.classList.toggle('on',!!c[k]);if(id==='pxmn'||id==='pxme')b.parentNode.hidden=!!c[k]})}catch(e){}};perm();
+ const perm=async()=>{if(!NAT)return;try{const c=await RM('check');[['pxmn','notif'],['pxme','exact'],['pxmb','battery'],['pxmf','fsi'],['pxmw','overlay'],['pxaf','fsi'],['pxaw','overlay']].forEach(([id,k])=>{const b=$(id);if(!b)return;b.textContent=c[k]?w('mok'):w('mno');b.classList.toggle('on',!!c[k]);if(id==='pxmn'||id==='pxme')b.parentNode.hidden=!!c[k]});
+  const mq=['notif','fsi','overlay'].filter(k=>!c[k]),g=$('pxmg');if(g){g.parentNode.hidden=!M.on||!mq.length;if(mq.length){g.textContent=(mq.length>1?w('mg').replace('{n}',mq.length):w('mg1'))+W.mgk[mq[0]][li()];g.onclick=()=>RM('openAppSettings',{what:mq[0]}).catch(()=>{})}}
+  const i=$('pxmi');if(i){const h=(t,d)=>new Intl.DateTimeFormat(A.LOC[lg()],{...(d?{weekday:'long'}:{}),hour:'2-digit',minute:'2-digit'}).format(t),l=[];
+   if(!M.on)l.push(w('mof'));else{if(!c.notif||!c.fsi||!c.overlay)l.push(w('mma'));if(c.next>0)l.push(w('mnx').replace('{h}',h(c.next,1)))}
+   const k=c.wake;if(k)l.push((k.ok?w('mlo'):w('mln2')).replace('{h}',h(k.at,1))+(k.ok?'':W.mr[!k.notif?'notif':k.used&&!k.overlay?'overlay':!k.fsi?'fsi':'x'][li()]));
+   i.innerHTML=l.map(t=>`<span style="display:block">${t}</span>`).join('')}}catch(e){}};perm();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('pxmf'))setTimeout(perm,400)});
- $('pxmt').onchange=async e=>{M.t=e.target.value||'08:00';saveM();if(M.on)await armWake()};
- $('pxmo').onclick=async()=>{if(!NAT){$('pxmm').textContent=w('web');return}M.on=1;saveM();if(!(await armWake()))$('pxmm').textContent=w('deny');redraw()};
+ $('pxmt').onchange=async e=>{M.t=e.target.value||'08:00';saveM();if(!NAT)return;const neuf=!M.on;M.on=1;saveM();const ok=await armWake();if(neuf)redraw();else perm();if(!ok)$('pxmm').textContent=w('deny')};
+ $('pxmo').onclick=async()=>{if(!NAT){$('pxmm').textContent=w('web');return}M.on=1;saveM();const ok=await armWake();redraw();if(!ok&&$('pxmm'))$('pxmm').textContent=w('deny')};
  if($('pxmx'))$('pxmx').onclick=async()=>{M.on=0;saveM();await armWake();redraw()};
  $('pxml').onclick=()=>{M.lampes=M.lampes?0:1;saveM();redraw()};
  [['pxmn','notif'],['pxme','exact'],['pxmb','app']].forEach(([i,k])=>$(i).onclick=()=>{if(NAT)RM('openAppSettings',{what:k}).catch(()=>{})});
@@ -3451,8 +3460,8 @@ window.__setPlus=(box,L,redraw)=>{const secs=[...box.querySelectorAll(':scope>se
 #setdlg #stb .lbar.k i{background:#c9961c}
 #setdlg #stb .lcnt{min-width:58px;text-align:center}
 #setdlg #stb #pxmv{height:auto!important;min-height:36px;white-space:normal;line-height:1.2;padding:6px 12px;text-align:start}
-#setdlg #stb #pxml{height:auto;min-height:44px;padding:6px 14px;line-height:1.3}
-#setdlg #stb .row.mperm[hidden]{display:none}
+#setdlg #stb :is(#pxml,#pxmg){height:auto;min-height:44px;padding:6px 14px;line-height:1.3}
+#setdlg #stb .row[hidden]{display:none!important}
 #setdlg #stb .row.mperm{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;font-size:13.5px}
 html[data-notr] .book .body .txt .tr{display:none!important}
 html[data-nohd] .book .body .txt .hdb{display:none!important}
@@ -3567,7 +3576,7 @@ html:not([data-decor=classique]) #ddlg .drem{background:rgba(238,246,239,.35)!im
 html:not([data-decor=classique]) #ddlg :is(.dtop button,.drem input,.dcats button:not(.on)){background:rgba(255,255,255,.35)!important}
 html:not([data-decor=classique]) #ddlg .dk .cnt:not(.done){background:var(--jau)!important}
 /* Réglages : bulles en lumière dorée */
-/* Paramètres : tout sur un seul écran (demande de Hammou). Des lignes simples qui se partagent la hauteur ; le titre a la taille d'une ligne ; les cinq alarmes et rappels sont rangés sous une seule ligne (.grp). Une section ouverte à la fois. */
+/* Paramètres : tout sur un seul écran (demande de Hammou). Des lignes simples qui se partagent la hauteur ; le titre a la taille d'une ligne ; les quatre alarmes et rappels sont rangés sous une seule ligne (.grp). Une section ouverte à la fois. */
 html:not([data-decor=classique]):not([data-decor=zellige]) #setdlg{--dt:31vw}html[data-decor=zellige] #setdlg#setdlg{--dt:41vw;--db:17vw}
 #setdlg#setdlg .sh{flex:none;min-height:36px;padding:0 4px!important;border-radius:0!important;background:none;color:#123f35}html[data-decor=classique] #setdlg#setdlg .sh{padding:max(6px,env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) 16px 0!important}
 #setdlg#setdlg .sh h3{font-size:16px;line-height:1.3}
@@ -5360,6 +5369,7 @@ html body #accm#accm .pt[aria-pressed=true]{background:color-mix(in srgb,var(--m
 // [clé, noms (fr, en, ar), bouton de l'en-tête à appuyer, dessin, le menu reste ouvert]
 const note=()=>document.querySelector(`.notb[data-not="${A.cur}"]`)||document.querySelector('.notb[data-not]');
 const B=[['say',['Écouter la page','Listen to the page','استمع إلى الصفحة'],()=>$('sayBig'),'<path d="M8 5l11 7-11 7z"/>'],
+ ['stp',['Arrêter la lecture','Stop reading','أوقف القراءة'],()=>$('sayBig'),'<path d="M7 7h10v10H7z"/>'],
  ['not',['Note du jour','Note of the day','ملاحظة اليوم'],()=>note(),'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>'],
  ['srv',['Services','Services','خدمات'],()=>document.querySelector('.srvb'),'<path d="M12 20s-7-4.300-7-9.500A3.800 3.800 0 0112 8a3.800 3.800 0 017 2.500C19 15.700 12 20 12 20z"/>'],
  ['par',['Partager','Share','مشاركة'],()=>$('shb'),'<path d="M12 15V4M8 7.500L12 4l4 3.500M6 12v8h12v-8"/>'],
@@ -5367,17 +5377,18 @@ const B=[['say',['Écouter la page','Listen to the page','استمع إلى ال
  ['pre',['Jour précédent','Previous day','اليوم السابق'],()=>$('prev'),'',1],['sui',['Jour suivant','Next day','اليوم التالي'],()=>$('next'),'',1],
  ['snd',['Son des pages','Page sound','صوت الصفحات'],()=>$('snd'),'<path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4.500 4.500 0 010 6"/>',1],
  ['tous',['Tous les réglages','All settings','كل الإعدادات'],()=>$('setb'),'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>']],
- STOP=['Arrêter la lecture','Stop reading','أوقف القراءة'],JOUR=['Jour','Day','اليوم'],LANG=['Langue','Language','اللغة'],REG=['Réglages','Settings','الإعدادات'];
+ JOUR=['Jour','Day','اليوم'],LANG=['Langue','Language','اللغة'],REG=['Réglages','Settings','الإعدادات'];
 const b=document.createElement('button');b.type='button';b.id='accr';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','accm');b.innerHTML=`<svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle r="6.6" stroke-width="3"/><circle r="9.6" stroke-width="3.4" stroke-dasharray="3.77 3.77" stroke-dashoffset="1.9"/></svg>`;ctl.append(b);
 const m=document.createElement('div');m.id='accm';m.setAttribute('role','dialog');
 const sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,D=k=>B.find(d=>d[0]===k),bt=k=>`<button type="button" class="li" data-ac="${k}">${sv(D(k)[3])}<span></span></button>`;
 // ‹ et › se retournent d'eux-mêmes en arabe : ils suivent le sens de lecture
-m.innerHTML=['say','not','srv','par','tel'].map(bt).join('')+`<div class="li">${sv('<rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>')}<span id="acj"></span><div class="gr"><button type="button" class="pt" data-ac="pre"><span>‹</span></button><button type="button" class="pt" data-ac="sui"><span>›</span></button></div></div>`+
+m.innerHTML=['say','stp','not','srv','par','tel'].map(bt).join('')+`<div class="li">${sv('<rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>')}<span id="acj"></span><div class="gr"><button type="button" class="pt" data-ac="pre"><span>‹</span></button><button type="button" class="pt" data-ac="sui"><span>›</span></button></div></div>`+
  `<div class="li">${sv('<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/>')}<span id="acl"></span><div class="gr">`+[['ar','ع','العربية'],['fr','FR','Français'],['en','EN','English']].map(([l,c,n])=>`<button type="button" class="pt" data-al="${l}" lang="${l}" aria-label="${n}">${c}</button>`).join('')+'</div></div>'+bt('snd')+bt('tous');document.body.append(m);
 const x=k=>m.querySelector(`[data-ac=${k}]`);x('snd').setAttribute('role','switch');
 function paint(){const i=li(),s=$('sayBig'),lit=s.getAttribute('aria-pressed')==='true';b.setAttribute('aria-label',REG[i]);m.setAttribute('aria-label',REG[i]);$('acj').textContent=JOUR[i];$('acl').textContent=LANG[i];
- B.forEach(([k,n])=>{if(k==='pre'||k==='sui')x(k).setAttribute('aria-label',n[i]);else x(k).lastChild.textContent=(k==='say'&&lit?STOP:n)[i]});
- x('say').querySelector('path').setAttribute('d',lit?'M7 7h10v10H7z':'M8 5l11 7-11 7z');x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
+ B.forEach(([k,n])=>{if(k==='pre'||k==='sui')x(k).setAttribute('aria-label',n[i]);else x(k).lastChild.textContent=n[i]});
+ // Deux lignes (demande de Hammou) : écouter, et arrêter, qui s'allume pendant la lecture
+ x('say').disabled=s.disabled||lit;x('stp').disabled=!lit;x('say').hidden=x('stp').hidden=s.style.display==='none';
  x('snd').setAttribute('aria-checked',$('snd').getAttribute('aria-pressed')==='true');x('not').classList.toggle('on',!!A.notes[A.cur]);x('tel').hidden=!$('telb')||$('telb').hidden;
  m.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.al===A.lang))}
 // L'encre du menu : crème, ou brun très foncé si le thème est trop clair pour la crème (contraste de 4,5)
@@ -5390,7 +5401,7 @@ m.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.al){d
 document.addEventListener('pointerdown',e=>{if(m.classList.contains('open')&&!e.target.closest('#accm,#accr'))ouvre(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){ouvre(false);b.focus({preventScroll:true});e.stopImmediatePropagation()}},true);
 addEventListener('resize',()=>ouvre(false));
-new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint()})();
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new MutationObserver(paint).observe($('sayBig'),{attributes:true,attributeFilter:['aria-pressed','disabled']});paint()})();
 </script>
 <style id="espoir">
 /* Les deux lampes de l'accueil, de chaque côté de Prières, ouvrent un passage et le font réciter : un par jour, à droite le pardon d'Allah, à gauche le rappel de la mort (versets-lampe.json, fait par outils/versets-lampe).
@@ -5496,7 +5507,7 @@ html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.
 html :is(#accm .pt,#setdlg .adjg .b,#setdlg .sh button,.tfs#tfs button,.bbh,.proch,#ddlg .dact button,#ddlg #dtrl button,#ddlg #dcats button){--h:3px!important}
 /* la place de la tranche entre deux rangées */
 #setdlg#setdlg #stb .row{row-gap:12px}#setdlg#setdlg #stb .adjg{row-gap:11px}#setdlg#setdlg #stb .row:has(.b){margin-bottom:12px}
-#divdlg#divdlg .dvl{gap:12px;padding-bottom:6px}#divdlg#divdlg .dvk{margin-block:12px}#divdlg#divdlg:not(.mnu) .dvm{margin-block:14px}
+#divdlg#divdlg .dvl{gap:12px;padding-bottom:6px}#divdlg#divdlg:not(.mnu):not(.plein) #dvl{padding-inline:3px}#divdlg#divdlg:not(.plein) #dvl>.dvs{margin-inline:1px;font-size:13px}#divdlg#divdlg .dvk{margin-block:12px}#divdlg#divdlg:not(.mnu) .dvm{margin-block:14px}
 #pdlg#pdlg .iqb{margin-bottom:5px}#metdlg#metdlg .mtp{margin-bottom:11px}#hfdlg#hfdlg .hft button{font-size:12.5px;padding:0 2px;white-space:nowrap}
 #setdlg#setdlg .sh{margin-bottom:7px}
 /* Paramètres : chaque ligne fermée est une touche */
@@ -5508,8 +5519,21 @@ html :is(#accm .pt,#setdlg .adjg .b,#setdlg .sh button,.tfs#tfs button,.bbh,.pro
 #setdlg#setdlg #stb>.mem{padding-inline-start:18px}
 html[data-decor=zellige] #setdlg#setdlg #stb>section:not(.on){padding-inline:0}html[data-decor=zellige] #setdlg#setdlg #stb>section>h4{padding-inline:7px}html[data-decor=zellige] #setdlg#setdlg #stb>section>h4::after{padding-inline-start:3px}
 #setdlg#setdlg #stb:has(>section.on)>section:not(.on){flex-basis:39px}
-@media(max-height:700px){#setdlg#setdlg #stb>section:not(.on){padding-bottom:6px}#setdlg#setdlg #stb>section>h4{--h:3px;border-radius:9px}}
+@media(max-height:700px){#setdlg#setdlg .sh{margin-bottom:2px}#setdlg#setdlg #stb>section:not(.on){padding-bottom:6px}#setdlg#setdlg #stb>section>h4{--h:3px;border-radius:9px}}
 @media(prefers-reduced-motion:reduce){html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button.on,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft),#setdlg#setdlg #stb>section>h4{transition:none}}
+</style>
+<style id="soleils-3d">
+/* Les trois soleils de l'accueil en relief (demande de Hammou) : une boule posée sur une tranche cuivrée, un reflet en haut, et le nom en lettres épaisses. Au toucher, le soleil s'enfonce. */
+.bdgrow .bsol.bdg::after{--t:calc(var(--sol)*.075);box-shadow:0 calc(var(--t)*.5) 0 #c67a10,0 var(--t) 0 #9a5a0c,0 calc(var(--t) + 1px) 0 #5a3508,0 calc(var(--t) + 5px) 7px rgba(0,0,0,.45),0 0 16px 5px rgba(255,190,50,.5),inset 0 3px 4px rgba(255,255,255,.9),inset 0 -9px 13px rgba(165,75,0,.62)}
+.mawb::after{--t:calc(var(--sold,13cqw)*.085);box-shadow:0 calc(var(--t)*.5) 0 #c67a10,0 var(--t) 0 #9a5a0c,0 calc(var(--t) + .8px) 0 #5a3508,0 calc(var(--t) + 3px) 5px rgba(60,30,0,.45),inset 0 .5cqw .8cqw rgba(255,255,255,.9),inset 0 -1.5cqw 2.2cqw rgba(165,75,0,.62)}
+.bdgrow .bsol.bdg::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--sol)*.6);height:calc(var(--sol)*.26);margin:calc(var(--sol)*-.46) 0 0 calc(var(--sol)*-.3);border-radius:50%;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+.bdgrow .bsol.bdg::before{z-index:0}.bdgrow .bsol.bdg span{position:relative;z-index:1}
+html body .bdgrow .bsol.bdg span{text-shadow:0 -.6px 0 #fff6cf,0 .8px 0 #c98a2a,0 1.5px 0 #a8650f,0 2.6px 2px rgba(90,45,0,.5)}
+html body .mawb span{text-shadow:0 -.5px 0 #fff6cf,0 .6px 0 #c98a2a,0 1.1px 0 #a8650f,0 1.8px 1.5px rgba(90,45,0,.45)}
+/* Le nom Misbah : lettres d'or épaisses, éclairées par le haut */
+html body header:is(header,#x) h1{color:#ffe9a3!important;font-size:30px!important;text-shadow:0 .7px 0 #b0761b,0 1.4px 0 #a56c17,0 2.1px 0 #996213,0 2.8px 0 #8a5610,0 3.6px 0 #4a2a05,0 6px 6px rgba(0,0,0,.55)!important}
+.bdgrow .bsol.bdg:active,.mawb:active{transform:translateY(3px)}
+.bdgrow .bsol.bdg:active::after,.mawb:active::after{--t:1px}
 </style>
 <style id="maison">
 /* --etx : écart entre le bord de l'écran et les étoiles du bas (maison à gauche, réglages à droite), pour ne jamais couvrir les lampes de l'arcade, qui sont dans les coins :
