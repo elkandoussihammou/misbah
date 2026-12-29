@@ -5201,22 +5201,22 @@ html body header:is(header,#x) .ctl #accr:focus-visible{outline:2px solid #ffdf8
 /* Services et note du jour : dans le panneau ; les ronds restent dans la page, cachés, et le panneau appuie dessus */
 html body .notb.notb{display:none!important}
 /* Le panneau s'ouvre entre le soleil du Coran et l'arcade, sans cacher ni l'un ni l'autre ; il couvre le nom et la rangée des boutons, d'où sa croix */
-/* Menu de la roue dentée : une petite liste sous la roue, une ligne par fonction, couleurs douces comme le panneau du Coran (choix de Hammou). Se ferme en touchant la roue ou à côté. */
-#accm{position:fixed;z-index:70;left:8px;width:min(292px,calc(100vw - 16px));box-sizing:border-box;display:none;padding:3px 14px;border-radius:18px;border:1px solid #d8caa6;background:#f6efdd;box-shadow:0 6px 22px rgba(40,30,5,.38);color:#2c4a40;font:16.5px Spectral,Amiri,serif;overflow-y:auto;overscroll-behavior:contain}
+/* Menu de la roue dentée : une petite liste sous la roue, une ligne par fonction, de la couleur du thème (--desk) pour se fondre dans la page (choix de Hammou). --mt : l'encre, claire ou foncée selon le thème, posée par encre(). Se ferme en touchant la roue ou à côté. */
+#accm{position:fixed;z-index:70;left:8px;width:min(292px,calc(100vw - 16px));box-sizing:border-box;display:none;padding:3px 14px;border-radius:18px;--mt:#fff6dc;border:1px solid color-mix(in srgb,var(--mt) 38%,transparent);background:var(--desk);box-shadow:0 6px 20px rgba(0,0,0,.4);color:var(--mt);font:16.5px Spectral,Amiri,serif;overflow-y:auto;overscroll-behavior:contain}
 #accm.open{display:block}
 [dir=rtl] #accm{left:auto;right:8px;font-family:Amiri,serif;font-size:18px}
-html body #accm#accm button{all:unset;box-sizing:border-box;color:#2c4a40;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html body #accm#accm .li{display:flex;align-items:center;gap:13px;width:100%;height:auto;min-height:46px;border-top:1px solid #e6dcc1;text-align:start}html body #accm#accm .li:first-child{border-top:0}html body #accm#accm .li[hidden]{display:none}
+html body #accm#accm button{all:unset;box-sizing:border-box;color:var(--mt);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #accm#accm .li{display:flex;align-items:center;gap:13px;width:100%;height:auto;min-height:46px;border-top:1px solid color-mix(in srgb,var(--mt) 18%,transparent);text-align:start}html body #accm#accm .li:first-child{border-top:0}html body #accm#accm .li[hidden]{display:none}
 #accm .li>span{flex:1;min-width:0}
-#accm svg{flex:none;width:21px;height:21px;fill:none;stroke:#6f8a78;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-html body #accm#accm button:focus-visible{outline:2px solid #4f7a63;outline-offset:-2px;border-radius:9px}html body #accm#accm button:active{background:#e9e3cd}html body #accm#accm button:disabled{opacity:.45;cursor:default}
-html body #accm#accm .pt{flex:none;display:flex;align-items:center;justify-content:center;min-width:40px;height:36px;padding:0 7px;border-radius:9px;border:1px solid #d3c7a5;color:#6b6448;font-size:15px}#accm .gr{display:flex;gap:6px}
-html body #accm#accm .pt[data-ac]{min-width:48px;font-size:22px;color:#4f6b5b}
-html body #accm#accm .pt[aria-pressed=true]{background:#dbe5d3;border-color:#b9ccb5;color:#24473a;font-weight:700}
-/* une note est écrite ce jour-là : un point vert */
-#accm [data-ac=not].on::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#7fa08a}
+#accm svg{flex:none;width:21px;height:21px;fill:none;stroke:color-mix(in srgb,var(--mt) 78%,transparent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body #accm#accm button:focus-visible{outline:2px solid var(--mt);outline-offset:-2px;border-radius:9px}html body #accm#accm button:active{background:color-mix(in srgb,var(--mt) 14%,transparent)}html body #accm#accm button:disabled{opacity:.45;cursor:default}
+html body #accm#accm .pt{flex:none;display:flex;align-items:center;justify-content:center;min-width:40px;height:36px;padding:0 7px;border-radius:9px;border:1px solid color-mix(in srgb,var(--mt) 34%,transparent);color:var(--mt);font-size:15px}#accm .gr{display:flex;gap:6px}
+html body #accm#accm .pt[data-ac]{min-width:48px;font-size:22px}
+html body #accm#accm .pt[aria-pressed=true]{background:color-mix(in srgb,var(--mt) 20%,transparent);border-color:color-mix(in srgb,var(--mt) 80%,transparent);font-weight:700}
+/* une note est écrite ce jour-là : un point */
+#accm [data-ac=not].on::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--mt)}
 /* le son des pages : un interrupteur */
-#accm [data-ac=snd]::after{content:"";flex:none;width:40px;height:23px;border-radius:12px;background:radial-gradient(circle at 11.5px 50%,#fffdf6 8px,transparent 8.6px) #c4bb9f}#accm [data-ac=snd][aria-checked=true]::after{background:radial-gradient(circle at 28.5px 50%,#fffdf6 8px,transparent 8.6px) #7fa08a}
+#accm [data-ac=snd]::after{content:"";flex:none;width:40px;height:23px;border-radius:12px;background:radial-gradient(circle at 11.5px 50%,var(--mt) 8px,transparent 8.6px) color-mix(in srgb,var(--mt) 24%,transparent)}#accm [data-ac=snd][aria-checked=true]::after{background:radial-gradient(circle at 28.5px 50%,var(--desk) 8px,transparent 8.6px) color-mix(in srgb,var(--mt) 85%,transparent)}
 [dir=rtl] #accm [data-ac=snd]::after{transform:scaleX(-1)}
 </style>
 <script>
@@ -5244,7 +5244,9 @@ function paint(){const i=li(),s=$('sayBig'),lit=s.getAttribute('aria-pressed')==
  x('say').querySelector('path').setAttribute('d',lit?'M7 7h10v10H7z':'M8 5l11 7-11 7z');x('say').disabled=s.disabled;x('say').hidden=s.style.display==='none';
  x('snd').setAttribute('aria-checked',$('snd').getAttribute('aria-pressed')==='true');x('not').classList.toggle('on',!!A.notes[A.cur]);x('tel').hidden=!$('telb')||$('telb').hidden;
  m.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.al===A.lang))}
-const ouvre=o=>{m.classList.toggle('open',o);if(o){paint();const y=Math.round(b.getBoundingClientRect().bottom+5);m.style.top=y+'px';m.style.maxHeight=`calc(100vh - ${y+8}px)`;m.scrollTop=0}};
+// L'encre du menu : crème, ou brun très foncé si le thème est trop clair pour la crème (contraste de 4,5)
+const encre=()=>{const c=(getComputedStyle(m).backgroundColor.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4),y=.2126*c[0]+.7152*c[1]+.0722*c[2];m.style.setProperty('--mt',.97/(y+.05)>=4.5?'#fff6dc':'#140e02')};
+const ouvre=o=>{m.classList.toggle('open',o);if(o){paint();encre();const y=Math.round(b.getBoundingClientRect().bottom+5);m.style.top=y+'px';m.style.maxHeight=`calc(100vh - ${y+8}px)`;m.scrollTop=0}};
 new MutationObserver(()=>b.setAttribute('aria-expanded',m.classList.contains('open'))).observe(m,{attributes:true,attributeFilter:['class']});
 b.onclick=()=>ouvre(!m.classList.contains('open'));
 m.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.al){document.querySelector(`header .lang [data-l=${t.dataset.al}]`).click();return void setTimeout(paint,60)}
