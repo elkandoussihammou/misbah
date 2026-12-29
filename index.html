@@ -2958,10 +2958,15 @@ header #snd svg{width:18px;height:18px}
 const L={fr:['القرآن الكريم\nCoran','Qibla','Prières','Calendrier','Adhkar','Réglages','Date'],en:['القرآن الكريم\nQuran','Qibla','Prayers','Calendar','Adhkar','Settings','Date'],ar:['القرآن\nالكريم','القبلة','الصلوات','التقويم','الأذكار','الإعدادات','التاريخ']};
 const B=[['coran','qrb'],['qibla','qb'],['prieres','prb'],['calendrier','calb'],['adhkar','dkb'],['reglages','setb']];
 function lng(){return (window.__A&&__A.lang)||document.documentElement.lang||'fr'}
-function lab(){const l=L[lng()]||L.fr;document.querySelectorAll('.bdgrow .bdg').forEach(b=>{const k=+b.dataset.k;b.lastChild.textContent=l[k];b.setAttribute('aria-label',l[k].replace('\n',' '))})}
+function lab(){const l=L[lng()]||L.fr;document.querySelectorAll('.bdgrow .bdg').forEach(b=>{const k=+b.dataset.k;b.lastChild.textContent=l[k];b.setAttribute('aria-label',l[k].replace('\n',' '))});heure()}
+// L'étoile Date montre l'heure du téléphone, dans le format des prières, remise à jour à chaque minute et au retour dans l'application
+let hto;function heure(){clearTimeout(hto);const b=document.getElementById('datb');if(b){const l=lng(),d=new Date(),g=new Intl.DateTimeFormat(window.__A&&__A.LOC&&__A.LOC[l]||l,{hour:'2-digit',minute:'2-digit'}).formatToParts(d),v=t=>(g.find(x=>x.type===t)||{}).value||'',p=v('dayPeriod').replace(/[.\s]/g,''),h=(p?v('hour').replace(/^[0٠]/,''):v('hour'))+':'+v('minute');
+  b.lastChild.innerHTML=`<bdi class="hor">${h}</bdi>${p?`<small>${p}</small>`:''}`;b.setAttribute('aria-label',h+(p?' '+p:'')+', '+(L[l]||L.fr)[6])}
+  hto=setTimeout(heure,60050-Date.now()%60000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)heure()});addEventListener('focus',heure);
 // Le Coran est un soleil (style « coran-soleil »), les autres des étoiles avec le nom dedans (style « badges-zellige »)
 const btn=k=>k===0?`<button type="button" class="bdg bsol" data-k="0" data-go="${B[0][1]}"><i></i><span></span></button>`:`<button type="button" class="bdg bzl" data-k="${k}" data-go="${B[k][1]}"><svg aria-hidden="true"></svg><span></span></button>`;
-// L'étoile Date ouvre le panneau #dpan de l'en-tête
+// L'étoile Date (l'horloge) ouvre le panneau #dpan de l'en-tête
 const DAT='<button type="button" class="bdg bzl" data-k="6" id="datb" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"></svg><span></span></button>';
 function init(){if(document.getElementById('badges'))return;const bar=document.getElementById('botb'),hd=document.querySelector('header');if(!bar||!hd)return setTimeout(init,50);
   const top=document.createElement('nav');top.id='badgesTop';top.className='bdgrow';top.setAttribute('aria-label','Navigation');top.innerHTML=btn(0);
@@ -4264,7 +4269,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tasdlg').classList.contai
 })();
 </script>
 <style id="badges-zellige">
-/* Haut : le soleil du Coran, seul au milieu. Bas : quatre étoiles, dont Date ; Prières est entre les flèches. Qibla s'ouvre depuis la page Prières. Le nom est écrit dedans.
+/* Haut : le soleil du Coran, seul au milieu. Bas : quatre étoiles, dont Date, qui montre l'heure ; Prières est entre les flèches. Qibla s'ouvre depuis la page Prières. Le nom est écrit dedans.
    --zh : taille de l'étoile ; --zm : débord des pointes, pour laisser la place à la page. */
 .bdgrow{--zh:min(70px,19.2vw);--zm:-9px;display:grid!important;width:100%;align-items:center}
 #badges.bdgrow{grid-template-columns:repeat(4,var(--zh));justify-content:space-evenly;gap:0;padding:0!important}
@@ -4274,6 +4279,9 @@ header #badgesTop.bdgrow{justify-items:center;padding:0!important}
 .bdgrow .bzl.bdg svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .bdgrow .bzl.bdg span{position:relative;overflow:visible;text-overflow:clip;white-space:pre-line;text-align:center;font:700 12px/1 Spectral,Georgia,serif;text-shadow:0 1px 1px var(--zo)}
 #badges .bzl.bdg{margin-block:-7px 0}
+#badges#badges #datb .hor{display:block;font:700 calc(var(--zh)*.262)/1 Spectral,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#badges#badges #datb small{display:block;margin-top:1px;font:700 11px/1 Spectral,Georgia,serif}
+[dir=rtl] #badges#badges #datb .hor{font-size:calc(var(--zh)*.24);margin-top:3px}[dir=rtl] #badges#badges #datb small{font:700 12px/.8 Amiri,serif;margin:0}
 [dir=rtl] .bdgrow .bzl.bdg span{font-family:Amiri,serif;line-height:1.15}
 .bdgrow .bzl.bdg:active{transform:scale(.95)}
 @media(max-width:340px){header .ctl #month{font-size:10px!important;padding:0 9px!important}header .ctl #today{padding:0 10px!important}}
