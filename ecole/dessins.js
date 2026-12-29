@@ -46,7 +46,7 @@ const NU=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf'
 const nom=n=>{if(n>=1000){const k=Math.floor(n/1000),r=n%1000;return (k>1?nom(k).replace(/(cent|vingt)s$/,'$1')+' ':'')+'mille'+(r?' '+nom(r):'')}if(n>=100){const c=Math.floor(n/100),r=n%100;return (c>1?NU[c]+' ':'')+(c>1&&!r?'cents':'cent')+(r?' '+nom(r):'')}if(n<20)return NU[n];const d=Math.floor(n/10),u=n%10;if(d===7||d===9)return ND[d]+(n===71?' et ':'-')+NU[10+u];if(!u)return ND[d]+(d===8?'s':'');return ND[d]+(u===1&&d<8?' et un':'-'+NU[u])};
 /* opération posée, chiffres alignés */
 const pose=(a,b,o,r='')=>{const w=Math.max(...[a,b,r].map(x=>String(x).length));return `<div style="display:inline-block;font:700 32px/1.3 ui-monospace,Menlo,Consolas,monospace;text-align:right;white-space:pre">  ${String(a).padStart(w)}\n${o} ${String(b).padStart(w)}<div style="border-top:3px solid #1f2a25">${r===''?'&nbsp;':String(r).padStart(w)}</div></div>`};
-const uniq=(l,r)=>[...new Set(l)].filter(x=>x!==r&&x>=0).slice(0,3);
+const uniq=(l,r)=>[...new Set(l)].filter(x=>x!==r&&!(x<0)).slice(0,3);
 /* 4235 → 4 235 */
 const nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;

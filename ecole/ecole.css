@@ -133,3 +133,13 @@ p{margin:0 0 12px}
 @media screen and (max-width:350px){.fiche .vis td,.fiche .vis th{font-size:11.5px;padding:4px 2px}}
 
 .feuille .tp{font-size:14.5pt;margin:14px 0 6px}.feuille .cd>.vis{font-size:15pt}.feuille .calc{font-size:12pt;line-height:1.6;padding:5px 10px;margin:4px 0 8px;break-inside:avoid}.feuille .bt{padding:7px 11px;margin:0 0 9px;break-inside:avoid}.feuille .bt>b:first-child,.feuille .toi summary>b{font-size:11pt}.feuille .bt .vis{font-size:15pt}
+/* Boutons en relief : une touche posée sur une tranche dorée, comme dans le reste de Misbah (demande de Hammou, 29 décembre 2026) */
+@media screen{
+.annees button,.mat,.lec,.rep button,.pave button,.ordre button,.go,.ong button{--t1:#b58a35;--t2:#8a6420;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 2px rgba(120,84,24,.16),0 4px 0 var(--t1),0 5px 0 var(--t2),0 8px 7px rgba(60,38,4,.32);transition:transform .06s,box-shadow .06s}
+.annees button:active,.mat:active,.lec:active,.rep button:active,.pave button:active,.ordre button:active,.go:active,.ong button:active{transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 1px 0 var(--t1),0 2px 3px rgba(60,38,4,.3)}
+.annees{gap:15px 12px}.rep,.pave,.ordre{row-gap:15px}.rep button,.pave button,.ordre button{border:1.5px solid #cfb978}.rep button:active,.pave button:active,.ordre button:active{border-bottom-width:1.5px;margin-bottom:0}
+.lec{border:1.5px solid var(--trait);border-radius:15px;background:var(--carte);padding:8px 12px 8px 8px;margin:0 0 14px}
+.go{margin-top:18px;margin-bottom:9px;--t1:color-mix(in srgb,var(--m) 72%,#000);--t2:color-mix(in srgb,var(--m) 50%,#000);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 4px 0 var(--t1),0 5px 0 var(--t2),0 8px 7px rgba(60,38,4,.32)}
+.go.b{background:#fff;--t1:#b58a35;--t2:#8a6420}
+.mat{margin-bottom:17px}.mat i{white-space:nowrap}.niv i{width:58px;font-size:24px}.pave .ok{--t1:color-mix(in srgb,var(--m) 72%,#000);--t2:color-mix(in srgb,var(--m) 50%,#000)}.ong button:not([aria-pressed=true]){background:#fff}header button{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #06221c,0 5px 5px rgba(0,0,0,.35)}header button:active{transform:translateY(2px);box-shadow:0 1px 0 #06221c}
+}
