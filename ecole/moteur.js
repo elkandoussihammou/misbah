@@ -32,14 +32,18 @@ const etoile=on=>`<svg viewBox="0 0 24 24" class="${on?'on':'off'}" aria-hidden=
 const etoiles=(n,g)=>`<span class="et${g?' gr':''}" role="img" aria-label="${n} étoile${n>1?'s':''} sur 3">${[0,1,2].map(i=>etoile(i<n)).join('')}</span>`;
 function vue(titre,html,ret,cl){tais();redis=null;$('titre').textContent=titre.replace(/(^|\s)-(?=[a-zà-ÿ])/g,'$1\u2011');document.title=titre+' – École Misbah';retour=ret;$('ret').hidden=!ret&&!dans;$('ret').setAttribute('aria-label',ret?'Retour':'Retour à la bibliothèque');pg.innerHTML=`<div class="c ${cl||''}">${html}</div>`;pg.scrollTop=0;$('son').hidden=!cours;peintSon();return pg.firstChild}
 const adr=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
-function accueil(){cours=null;an=null;adr('');const g=[...new Set(ANNEES.map(a=>a.g))];
- vue('École Misbah',g.map(x=>`<h2>${x}</h2><div class="annees">${ANNEES.filter(a=>a.g===x).map(a=>`<button type="button" data-a="${a.id}"><b>${T(a.n)}</b><span>${x==='Primaire'?'année':'secondaire'}</span></button>`).join('')}</div>`).join('')+(ANNEES.length<10?'<p class="petit" style="margin-top:14px">Les autres années arrivent bientôt.</p>':'')+pied(),null);
+const NIVX={Primaire:{h:'primaire',i:'1-6',m:'#17694a',d:'De la 1re à la 6e année'},Secondaire:{h:'secondaire',i:'S1',m:'#1f4f86',d:'1re secondaire'}};
+function accueil(){cours=null;an=null;adr('');
+ vue('École Misbah',Object.keys(NIVX).map(g=>`<button type="button" class="mat niv" style="--m:${NIVX[g].m}" data-g="${g}"><i aria-hidden="true">${NIVX[g].i}</i><div><b>${g}</b><span class="petit">${NIVX[g].d}</span></div></button>`).join('')+pied(),null);
+ pg.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>niveau(b.dataset.g))}
+function niveau(g){cours=null;an=null;adr(NIVX[g].h);
+ vue(g,`<div class="annees">${ANNEES.filter(a=>a.g===g).map(a=>`<button type="button" data-a="${a.id}"><b>${T(a.n)}</b><span>${g==='Primaire'?'année':'secondaire'}</span></button>`).join('')}</div>${g==='Secondaire'?'<p class="petit" style="margin-top:14px">Les autres années arrivent bientôt.</p>':''}`+pied(),accueil);
  pg.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>annee(b.dataset.a))}
 const pied=()=>`<div class="bas petit"><b>Pour les parents.</b> Les leçons suivent les notions enseignées au Québec, sans remplacer l’école. Elles ont été écrites pour Misbah et n’ont pas encore été relues par un enseignant. Les étoiles restent sur cet appareil.</div>`;
 const mat=id=>MAT[id.split('-')[0]];
 const total=id=>Object.values(P[id]||{}).reduce((a,b)=>a+b,0);
 function annee(id){an=ANNEES.find(a=>a.id===id);if(!an)return accueil();cours=null;adr(id);
- vue(an.t,an.c.map(c=>`<button type="button" class="mat" style="--m:${mat(c).m}" data-c="${c}"><i aria-hidden="true">${mat(c).i}</i><div><b>${mat(c).t}</b><span class="petit">${total(c)?`${total(c)} étoile${total(c)>1?'s':''} gagnée${total(c)>1?'s':''}`:'Leçons et exercices'}</span></div></button>`).join('')+(an.s?`<button type="button" class="mat" style="--m:#8a5a10" data-c1><i aria-hidden="true">C1</i><div><b>Situations d’apprentissage</b><span class="petit">Résoudre une situation-problème : versions élève et enseignant</span></div></button>`:'')+pied(),accueil);const c1=pg.querySelector('[data-c1]');if(c1)c1.onclick=()=>situations(an.s);
+ vue(an.t,an.c.map(c=>`<button type="button" class="mat" style="--m:${mat(c).m}" data-c="${c}"><i aria-hidden="true">${mat(c).i}</i><div><b>${mat(c).t}</b><span class="petit">${total(c)?`${total(c)} étoile${total(c)>1?'s':''} gagnée${total(c)>1?'s':''}`:'Leçons et exercices'}</span></div></button>`).join('')+(an.s?`<button type="button" class="mat" style="--m:#8a5a10" data-c1><i aria-hidden="true">C1</i><div><b>Situations d’apprentissage</b><span class="petit">Résoudre une situation-problème : versions élève et enseignant</span></div></button>`:'')+pied(),()=>niveau(an.g));const c1=pg.querySelector('[data-c1]');if(c1)c1.onclick=()=>situations(an.s);
  pg.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>ouvre(b.dataset.c))}
 const charge=id=>LIV[id]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=id+'.js';s.onload=ok;s.onerror=no;document.head.append(s)});
 async function ouvre(id){try{await charge(id)}catch(e){return void vue('Cours','<p>Ce cours n’a pas pu s’ouvrir. Connectez-vous à Internet, puis réessayez.</p>',()=>annee(an.id))}
@@ -138,6 +142,6 @@ const recule=()=>{if(retour)retour();else if(dans){tais();parent.postMessage('ec
 addEventListener('keydown',e=>{if(e.key==='Escape')recule()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)tais()});addEventListener('pagehide',tais);
 if(web)try{speechSynthesis.getVoices()}catch(e){}
-(async()=>{const [a,b,c]=location.hash.slice(1).split('/'),sa=ANNEES.find(x=>x.s===a);if(sa){an=sa;await situations(a);const i=LIV[a]?LIV[a].sit.findIndex(s=>s.id===b):-1;if(i>=0)situation(a,i,c==='prof');return}if(ANNEES.some(x=>x.c.includes(a))){an=ANNEES.find(x=>x.c.includes(a));await ouvre(a);const i=cours?cours.lecons.findIndex(l=>l.id===b):-1,e=cours&&epreuves(a).find(e=>e.id===b);if(i>=0)lecon(i);else if(e)epreuve(e)}else if(a)annee(a);else accueil()})();
+(async()=>{const [a,b,c]=location.hash.slice(1).split('/'),sa=ANNEES.find(x=>x.s===a);if(sa){an=sa;await situations(a);const i=LIV[a]?LIV[a].sit.findIndex(s=>s.id===b):-1;if(i>=0)situation(a,i,c==='prof');return}if(ANNEES.some(x=>x.c.includes(a))){an=ANNEES.find(x=>x.c.includes(a));await ouvre(a);const i=cours?cours.lecons.findIndex(l=>l.id===b):-1,e=cours&&epreuves(a).find(e=>e.id===b);if(i>=0)lecon(i);else if(e)epreuve(e)}else if(a){const g=Object.keys(NIVX).find(g=>NIVX[g].h===a);g?niveau(g):annee(a)}else accueil()})();
 window.__ecole={LIV,ANNEES,norme,tire,ouvre,charge,page,feuille,feuilleC1,epreuves,feuilleE};
 })();
