@@ -103,6 +103,14 @@ p{margin:0 0 12px}
 .rv .bon{background:#dff2e3;border-color:var(--bon)}.rv .faux{background:#f9e1db;border-color:var(--faux)}
 .imp{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-size:18px}.imp svg{width:24px;height:24px;flex:none}
 .note{font:700 44px/1.2 Spectral,Georgia,serif;color:var(--m)}.cor{padding-inline-start:26px}.cor li.ok::marker{color:var(--bon)}.cor li.non{border-inline-start:4px solid var(--faux);padding-inline-start:10px}.cor .vis{font-size:22px;padding:8px}.cor .vis svg{max-height:150px;width:auto}
+/* Cours développé */
+.tp{font-size:24px;margin:0 0 12px}.cd p{white-space:pre-line}.cd>.vis{font-size:26px;padding:12px 8px}.cd .mot{font-size:23px}.cd ul,.cd ol{margin:0 0 14px;padding-inline-start:24px}.cd li{margin:0 0 8px}
+.calc{margin:6px 0 14px;padding:10px 12px;border-radius:12px;background:#f6ecd0;font-weight:600;font-size:19px;line-height:1.75;overflow-wrap:anywhere}li .calc,.bt .calc{margin:6px 0 4px}
+.bt{margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--trait);border-inline-start:6px solid var(--m);background:var(--carte)}.bt>b:first-child,.toi summary>b{display:block;margin:0 0 4px;color:var(--m);font-size:16px}.bt p{margin:0 0 8px}.bt p:last-child{margin:0}.bt .vis{border:0;padding:4px 0;margin:4px 0 8px;font-size:24px}
+.bt.att{border-inline-start-color:var(--faux);background:#fdf1ea}.bt.att>b:first-child{color:var(--faux)}.bt.ret{border-inline-start-color:var(--or);background:#fdf6df}.bt.ret>b:first-child{color:#8a6508}
+.toi summary{list-style:none;cursor:pointer}.toi summary::-webkit-details-marker{display:none}.toi summary>span{display:block}.toi summary i{display:inline-block;margin:8px 0 2px;padding:9px 14px;border-radius:12px;border:2px solid var(--m);color:var(--m);font-style:normal;font-weight:700;font-size:16px}.toi[open] summary i{display:none}.toi .rx{margin-top:8px}.rx b{color:var(--bon)}
+.expl label{display:flex;align-items:center;gap:10px;min-height:46px}.expl label b{width:18px;font-size:20px}.expl input{flex:1;height:34px;accent-color:var(--m)}.expl output{width:46px;text-align:end;font-weight:700}
+.som{margin-top:14px;padding:10px 14px;border:1.5px solid var(--trait);border-radius:14px}.som summary{font-weight:700;min-height:30px;cursor:pointer}.som button{display:block;width:100%;min-height:46px;padding:6px 0;border:0;border-top:1px solid var(--trait);background:none;text-align:start}
 /* Feuilles à imprimer (body.feuille) : une page à part, voir page() dans moteur.js */
 @page{size:letter;margin:14mm 15mm}
 .feuille{display:block;height:auto;background:#fff;font-size:11.5pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -121,3 +129,5 @@ p{margin:0 0 12px}
 .cor li{margin:0 0 4px}
 @media screen and (max-width:430px){.fiche .vis{padding:10px 2px}.fiche .vis td,.fiche .vis th{font-size:13px;padding:5px 3px}}
 @media screen and (max-width:350px){.fiche .vis td,.fiche .vis th{font-size:11.5px;padding:4px 2px}}
+
+.feuille .tp{font-size:14.5pt;margin:14px 0 6px}.feuille .cd>.vis{font-size:15pt}.feuille .calc{font-size:12pt;line-height:1.6;padding:5px 10px;margin:4px 0 8px;break-inside:avoid}.feuille .bt{padding:7px 11px;margin:0 0 9px;break-inside:avoid}.feuille .bt>b:first-child,.feuille .toi summary>b{font-size:11pt}.feuille .bt .vis{font-size:15pt}

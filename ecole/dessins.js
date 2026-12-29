@@ -146,3 +146,11 @@ const verbe=(vs,t,autres=[],per=[0,1,2,3,4,5])=>{const v=UN(vs),comp=/composé|p
  return {q:`Conjugue le verbe ${v} : ${t}.`,v:V.mot(dev+'…'),r,c,x:`On écrit « ${dev}**${r}** ».`}};
 const tableau=(...l)=>{const P=['je','tu','il','nous','vous','ils'];return V.table([l.map(x=>new Set(l.map(y=>y[0])).size<l.length?`${x[0]}<br>${x[1]}`:x[0]),...P.map((p,k)=>l.map(([v,t])=>{const f=conj(v,t)[k];return !k&&/^[aeiouêéh]/.test(f)?'j’'+f:p+' '+f}))])};
 return {enc,vue,trou,dans,lecture,conj,verbe,tableau}})();
+
+/* Curseurs des cours développés : p:[nom,min,max,pas,départ], d(...valeurs) → [dessin, phrase] */
+const EXPL={quad:{p:[['a',-3,3,.5,1],['h',-4,4,1,0],['k',-4,4,1,0]],d:(a,h,k)=>{const n=x=>V.dec(Math.abs(x)),s=x=>x<0?'− '+n(x):'+ '+n(x),g=V.graphe([{f:x=>x*x,c:'#b9ad8c'},{f:x=>a*(x-h)**2+k},...(a?[{pt:[h,k],n:`(${V.dec(h)}, ${V.dec(k)})`}]:[])],{x:[-6,6],y:[-6,6],h:300});
+ if(!a)return [g,`a = 0 : le terme en x² disparaît. On obtient la droite y = ${V.dec(k)}. Ce n’est plus une fonction quadratique.`];
+ return [g,`**f(x) = ${a===1?'':a===-1?'−':V.dec(a)}${h?`(x ${s(-h)})²`:'x²'}${k?' '+s(k):''}**\nOuverte vers le ${a>0?'haut : le sommet est un minimum':'bas : le sommet est un maximum'}. ${Math.abs(a)===1?'Même largeur que y = x²':Math.abs(a)>1?'Plus étroite que y = x²':'Plus large que y = x²'}.\n${h?`Déplacée de ${n(h)} vers la ${h>0?'droite':'gauche'}`:'Pas de déplacement horizontal'}, ${k?`de ${n(k)} vers le ${k>0?'haut':'bas'}`:'pas de déplacement vertical'}.`]}},
+ quadg:{p:[['a',-3,3,.5,1],['b',-6,6,1,-2],['c',-5,5,1,-1]],d:(a,b,c)=>{const h=-b/2/a,k=c-b*b/4/a,D=b*b-4*a*c,r=x=>V.dec(+x.toFixed(2)),g=V.graphe([{f:x=>a*x*x+b*x+c},{pt:[0,c],n:'c'},...(a&&Math.abs(h)<=6&&Math.abs(k)<=6?[{pt:[h,k],n:'S'}]:[])],{x:[-6,6],y:[-6,6],h:300}),t=`**f(x) = ${AL.pol([a,b,c])}**\n`;
+  if(!a)return [g,t+'a = 0 : ce n’est plus une fonction quadratique, c’est une droite.'];
+  return [g,t+`Ordonnée à l’origine : ${V.dec(c)}. Sommet S : (${r(h).replace(',','\u066b')}, ${r(k).replace(',','\u066b')}).\nb² − 4ac = ${r(D)} : ${D>0?'deux zéros':D?'aucun zéro':'un seul zéro'}.`.replace(/\u066b/g,',')]}}};
