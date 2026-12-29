@@ -13,4 +13,4 @@ const ANNEES=[
 ];
 const MAT={maths:{t:'Maths',i:'123',m:'#1f4f86'},francais:{t:'Français',i:'Abc',m:'#8a2f35'},sciences:{t:'Sciences',i:'🔬',m:'#17694a'},anglais:{t:'Anglais',i:'Hi!',m:'#5b3a7a'}};
 /* cours qui ont un fichier exa-<cours>.js (examens en plus) */
-const EXAS=['maths-s1','maths-s2','maths-s3','maths-s4'];
+const EXAS=['maths-s1','maths-s2','maths-s3','maths-s4','sciences-s1','sciences-s2','sciences-s3','sciences-s4','francais-s1','francais-s2','francais-s3','francais-s4','anglais-s1','anglais-s2','anglais-s3','anglais-s4'];
