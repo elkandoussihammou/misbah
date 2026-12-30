@@ -3938,7 +3938,7 @@ html body #qrdlg#qrdlg .lvv,html body #qrdlg#qrdlg .qtop #qver{position:relative
 .cv .crp{all:unset;box-sizing:border-box;cursor:pointer;flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap;padding:1px 12px;border-radius:999px;border:1px solid #c9961c;background:radial-gradient(ellipse at 50% 30%,#fff3c4,#f3cf6e);color:#4a3105;font:700 clamp(11.5px,3.2vw,13.5px)/1.2 Spectral,Amiri,serif;position:relative}
 .cv .crp::after{content:"";position:absolute;inset:-6px -3px -8px}
 .cv .crp small{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:clamp(10.5px,2.8vw,12px);color:#6b4a0c}
-@container (min-aspect-ratio:62/100){.ck>i{display:none!important}.cx{inset:0;background:url(img/livre-couverture.webp) center/contain no-repeat}.cx .ct{visibility:hidden}.cx .cm{background:none}.cb{position:absolute;bottom:3%;flex-direction:row}}
+@container (min-aspect-ratio:62/100){.ck>i{display:none!important}.cx{inset:0;background:url(img/livre-couverture.webp) center/contain no-repeat}.cx .ct{visibility:hidden}.cx .cm{background:none}.cb{position:absolute;bottom:9%;flex-direction:row;gap:8px;max-width:82%}}
 </style>
 <style id="prieres-fondu">
 /* Awqat Salat fondus dans l'arcade, comme le Coran */
@@ -5633,6 +5633,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&au&&!SUI)s
 html{--re:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 2px rgba(120,84,24,.16)}
 html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button,.dtabs button,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.lvv,.crp,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft){--h:4px;--e:#b58a35;--e2:#8a6420;box-shadow:var(--re),0 var(--h) 0 var(--e),0 calc(var(--h) + 1px) 0 var(--e2),0 calc(var(--h) + 4px) 6px rgba(60,38,4,.3)!important;transition:translate .08s ease-out,box-shadow .08s ease-out;-webkit-tap-highlight-color:transparent}
 html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button,.dtabs button,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.lvv,.crp,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft):active{translate:0 3px;box-shadow:inset 0 2px 4px rgba(90,58,8,.3),0 1px 0 var(--e),0 2px 0 var(--e2)!important}
+/* Divertissement et ses pages : la flèche de retour en touche ronde, le titre en lettres épaisses vertes sur tranche dorée (en em : la tranche suit la taille) */
+html body .cdlg .cbox .dtop.dtop.dtop .fret.fret{--h:4px;background:radial-gradient(circle at 50% 24%,#fff3bd,#ffd54f 48%,#efb02c)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.85),inset 0 -3px 4px rgba(150,85,0,.35),0 var(--h) 0 #b9791a,0 calc(var(--h) + 1px) 0 #8a5a10,0 calc(var(--h) + 5px) 7px rgba(60,38,4,.4);transition:translate .08s ease-out,box-shadow .08s ease-out;-webkit-tap-highlight-color:transparent}
+html body .cdlg .cbox .dtop.dtop.dtop .fret.fret:active{translate:0 3px;box-shadow:inset 0 2px 4px rgba(90,58,8,.35),0 1px 0 #b9791a,0 2px 0 #8a5a10}
+.dtop .fret svg{filter:drop-shadow(0 1px 0 rgba(255,246,205,.9))}
+:is(#divdlg,#perdlg,#livdlg,#bibdlg:not(.lit)) .dtop b{padding-block:2px 4px;font-size:21px;line-height:1.15;color:#17603f;text-shadow:0 -.02em 0 #7fc79c,0 .03em 0 #e2b04a,0 .06em 0 #c48f2e,0 .09em 0 #a87522,0 .12em 0 #7d5312,0 .2em .12em rgba(60,38,4,.4)}
+#divdlg.mnu .dtop b{font-size:clamp(23px,7vw,30px)} html[data-decor=zellige] #divdlg.mnu .dtop b{font-size:clamp(16px,5.4vw,28px)}
+html #divdlg#divdlg .dtop,:is(#perdlg,#livdlg,#bibdlg:not(.lit)) .dtop{margin-bottom:7px}
 /* petites touches */
 html :is(#accm .pt,#setdlg .adjg .b,#setdlg .sh button,.tfs#tfs button,.bbh,.proch,#ddlg .dact button,#ddlg #dtrl button,#ddlg #dcats button,#ddlg .dtabs button){--h:3px!important}
 /* Adhkar : les choix (onglets, liste des moments) en boutons séparés, avec le même relief */
@@ -5657,6 +5664,17 @@ html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button:active{translate:0 3px;box
 #tasdlg #tstap .f{text-shadow:0 .05em 0 #a87522,0 .1em 0 #6b440e,0 .16em .14em rgba(0,0,0,.8)}
 html body #ddlg#ddlg .tsopen{box-shadow:inset 0 1.5px 0 rgba(255,240,190,.45),0 4px 0 #b58a35,0 5px 0 #8a6420,0 8px 6px rgba(60,38,4,.3);transition:translate .08s ease-out}
 #ddlg.nv .tsopen{visibility:hidden}
+/* Le panneau tient dans l'ouverture de l'arcade : sous la courbe, entre les colonnes ; les lignes se resserrent, puis la liste défile */
+html:not([data-decor=classique]) body #ddlg#ddlg>#dmenu{--ar:47.5vw;--lw:min(360px,81vw);width:var(--lw)!important;right:calc(50vw - var(--lw)/2);max-height:max(320px,calc(100vh - var(--gb) - 45px - var(--ar)));padding:8px;gap:6px}
+html[data-decor=zellige] body #ddlg#ddlg>#dmenu{--ar:52vw;--lw:min(360px,78vw)}
+html:not([data-decor=classique]) #ddlg#ddlg .dcats{display:flex;flex-direction:column;gap:0;padding:1px 2px 5px}
+html:not([data-decor=classique]) body #ddlg#ddlg .dcats button{flex:0 1 31px;height:auto;min-height:24.2px!important;font-size:14.5px;--h:2px!important}
+html:not([data-decor=classique]) body #ddlg#ddlg .dcats button+button{margin-top:4.2px}
+html:not([data-decor=classique]) body #ddlg#ddlg .dcats button i{width:36px;height:auto;align-self:stretch;margin-inline-end:10px;font-size:15px}
+html:not([data-decor=classique]) body #ddlg#ddlg .dtabs button{height:31px;font-size:15px}
+html:not([data-decor=classique]) #ddlg#ddlg #dmenu .dreg{margin:0 -8px -8px;padding:6px 8px 9px;gap:7px}
+html:not([data-decor=classique]) body #ddlg#ddlg .dreg .dtrl button{height:28px}
+html:not([data-decor=classique]) body #ddlg#ddlg .dreg .dact button{height:38px;gap:0;font-size:clamp(10px,3vw,13px)}
 html body #ddlg#ddlg .tsopen:active{translate:0 3px;box-shadow:0 1px 0 #b58a35,0 2px 0 #8a6420}
 /* la place de la tranche entre deux rangées */
 #setdlg#setdlg #stb .row{row-gap:12px}#setdlg#setdlg #stb .adjg{row-gap:11px}#setdlg#setdlg #stb .row:has(.b){margin-bottom:12px}
@@ -5673,6 +5691,7 @@ html body #ddlg#ddlg .tsopen:active{translate:0 3px;box-shadow:0 1px 0 #b58a35,0
 html[data-decor=zellige] #setdlg#setdlg #stb>section:not(.on){padding-inline:0}@media(max-height:700px){html[data-decor=zellige] #setdlg#setdlg #stb:not(:has(>section.on))>section:not(.on){flex-basis:22.7px!important;padding-bottom:4px}}html[data-decor=zellige] #setdlg#setdlg #stb>section>h4{padding-inline:7px}html[data-decor=zellige] #setdlg#setdlg #stb>section>h4::after{padding-inline-start:3px}
 #setdlg#setdlg #stb:has(>section.on)>section:not(.on){flex-basis:39px}
 @media(max-height:700px){#setdlg#setdlg .sh{margin-bottom:2px}#setdlg#setdlg #stb:not(:has(>section.on))>section:not(.on){flex-basis:26px!important;min-height:0;padding-bottom:5px}#setdlg#setdlg #stb:not(:has(>section.on))>section:not(.on)>h4{min-height:0!important;height:auto;line-height:1.1}#setdlg#setdlg #stb>section.on~section,#setdlg#setdlg #stb>section:has(~.on){padding-bottom:6px}#setdlg#setdlg #stb>section>h4{--h:3px;border-radius:9px}}
+@media(prefers-reduced-motion:reduce){html body .cdlg .cbox .dtop.dtop.dtop .fret.fret{transition:none}}
 @media(prefers-reduced-motion:reduce){html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button,.dtabs button,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.lvv,.crp,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft),#setdlg#setdlg #stb>section>h4{transition:none}}
 </style>
 <style id="soleils-3d">
