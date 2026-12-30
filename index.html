@@ -1673,6 +1673,10 @@ window.__qrData=async()=>{if(!Q){Q=await (await fetch('quran.json')).json();mark
 window.__qrSens=async(s,y)=>{await trLoad(trL());return trHtml(s,y-1,true)};
 window.__qrRiwaya=async()=>{if(RW()&&!QW){try{QW=await (await fetch('quran-warsh.json')).json()}catch(e){}}if(Q&&$('qrdlg').classList.contains('open')){const k=$('qtxt').scrollTop,o=!$('tfs').hidden;tfK=o;const w=show(cur,LV()?true:false);tfK=false;$('qtxt').scrollTop=k;await w;if(o)tafsir(ts,Math.min(ty,(RW()&&QW?QW.v:Q.v)[ts-1].length-1))}};
 const close=()=>{vShut();yKeep();$('qrdlg').classList.remove('open')};
+// Barre du téléphone (heure, notifications, batterie) : en foncé quand le haut du Coran est clair, sinon en blanc. Dans le livre, tout l'écran est clair : les boutons du bas aussi.
+{const C=window.Capacitor;let b0='DARK DARK';const f=()=>{const c=$('qrdlg').classList,o=c.contains('open')&&!c.contains('cov'),lv=o&&LV(),h=lv||o&&(document.documentElement.dataset.decor||'classique')!=='classique'?'LIGHT':'DARK',n=lv?'LIGHT':'DARK',k=h+' '+n;$('qrdlg').classList.toggle('hcl',h==='LIGHT'&&!lv);
+ if(k===b0||!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.nativePromise))return;b0=k;[['StatusBar',h],['NavigationBar',n]].forEach(([bar,style])=>C.nativePromise('SystemBars','setStyle',{bar,style}).catch(()=>{}))},m=new MutationObserver(f);
+ m.observe($('qrdlg'),{attributes:true,attributeFilter:['class']});m.observe(document.documentElement,{attributes:true,attributeFilter:['data-decor']})}
 $('qx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&$('qrdlg').classList.contains('open'))close()});
 $('qsel').onchange=e=>show(+e.target.value);
 $('qprev').onclick=()=>LV()?bookGo(1):cur>1&&show(cur-1);$('qnext').onclick=()=>LV()?bookGo(-1):cur<114&&show(cur+1);
@@ -3756,6 +3760,8 @@ html body #qrdlg#qrdlg>#qret{--rh:28px;all:unset;position:fixed;z-index:6;bottom
 html body #qrdlg#qrdlg.livre>#qret{--rh:clamp(26px,104*var(--u),44px);left:calc(50vw - var(--fw)/2 + 82*var(--u) - var(--rh)/2);bottom:calc(var(--sb) + 86*var(--u) - var(--rh)/2)}
 /* Sur la couverture, l'étoile dorée se perdait dans le cadre doré : elle y est rouge, maison ivoire */
 #qrdlg.livre.cov>#qret path:first-child{fill:#b3141f;stroke:#fff1c4;stroke-width:2.6}#qrdlg.livre.cov>#qret path:last-child{fill:#fff8e3}
+/* sous l'arcade sculptée, un voile clair derrière l'heure et les icônes du téléphone, écrites en foncé */
+#qrdlg.open:not(.cov)::before{content:"";position:fixed;z-index:1;inset:0 0 auto;height:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))*1.3);pointer-events:none;background:linear-gradient(rgba(38,26,8,.66) 60%,rgba(38,26,8,0))}
 #qret svg{display:block;width:100%;height:100%}#qret::after{content:"";position:absolute;inset:-14px -14px -6px -6px}#qret:focus-visible{outline:2px solid #123f35!important}
 /* Panneau du Coran, couleurs douces (crème et vert, demande de Hammou) : la traduction, et trois listes déroulantes (.tfm ouvre #tfo, au-dessus). L'autre modèle proposé, en lignes, n'est pas dans le code. */
 .tfs#tfs{--tl:#e6dcc1;--tb:#d8caa6;--tg:#6b6448;position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 8px);width:min(520px,calc(100vw - 16px));max-height:46vh;box-sizing:border-box;display:flex;flex-direction:column;padding:4px 12px 5px;border-radius:18px;border:1px solid var(--tb);background:#f6efdd;box-shadow:0 4px 18px rgba(60,45,10,.28);color:#2c4a40;font:16px Spectral,Amiri,serif;direction:ltr}

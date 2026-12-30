@@ -148,3 +148,5 @@ p{margin:0 0 12px}
 .feuille .pbl{margin:0 0 14px}.feuille .pbl h3,.feuille .pbl>p{break-after:avoid}.feuille .qp{break-inside:avoid;margin:0 0 8px}.feuille .pbl small{font-weight:400}
 .feuille .cd .bt.exr:has(.sol){break-inside:auto}.feuille .sol li{break-inside:avoid}.feuille .bt>b:first-child{break-after:avoid}
 .sol li.ca .calc{margin-top:0}
+/* tableaux des leçons sur téléphone, 351 à 430 px : sinon trois d'entre eux sortent de l'écran */
+@media screen and (max-width:430px){.cd>.vis{padding-inline:4px}.cd>.vis td,.cd>.vis th{font-size:13px;padding:5px 3px}}@media screen and (max-width:350px){.cd>.vis td,.cd>.vis th{font-size:12px;padding:5px 2px}}

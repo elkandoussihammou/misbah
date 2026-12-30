@@ -2,7 +2,7 @@
 (()=>{const m=V.mot,T=V.table,G=e=>`<div style="font-size:60px">${e}</div>`;
 const [MAT,TER,VIV]=['Je découvre les choses','Je regarde le ciel','Je découvre les vivants'];
 const tri=(q,F,l)=>()=>{const [a,r,x]=UN(l);return {q,v:m(a),d:q+' '+a,r:F[r],c:F.filter((_,k)=>k!==r).slice(0,3),x:x||''}};
-COURS('sciences-1',{lecons:[
+COURS('sciences-1',{auto:true,lecons:[
 {id:'sens',g:VIV,t:'Mes cinq sens',i:'👀',
  d:[['Cinq amis',T([['Je…','avec…'],['vois','mes yeux 👀'],['entends','mes oreilles 👂'],['sens','mon nez 👃'],['goûte','ma langue 👅'],['touche','ma peau ✋']]),{a:'Avec quoi est-ce que j’entends ?',r:'Mes oreilles',x:'👂'}],
  ['J’explore une orange 🍊',{ex:'Je prends une orange.',p:[['Je vois.','elle est orange et ronde'],['Je touche.','elle a de petites bosses'],['Je sens.','ça sent bon'],['Je goûte.','c’est sucré']]},{a:'Quel sens me dit que c’est sucré ?',r:'Le goût',x:'Avec ma langue.'}],

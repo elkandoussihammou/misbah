@@ -4,7 +4,7 @@ const [MAT,TER,VIV]=['Les choses autour de moi','Le ciel et la Terre','Les vivan
 /* tri : une question sur un élément pris au hasard dans une liste [élément, n° de groupe, explication] */
 const tri=(q,F,l)=>()=>{const [a,r,x]=UN(l);return {q,v:m(a),d:q+' '+a,r:F[r],c:F.filter((_,k)=>k!==r).slice(0,3),x:x||''}};
 const omb=(h,w)=>svg(260,150,`<path d="M10 130H250" stroke="#7a5a12" stroke-width="4"/><circle cx="${h?70:26}" cy="${h?24:84}" r="16" fill="#f2b632"/><path d="M110 130V74" stroke="#5b3a1a" stroke-width="10"/><circle cx="110" cy="60" r="26" fill="#3c8a62"/><path d="M116 132H${116+w}" stroke="#444" stroke-width="9" opacity=".55"/>`,'arbre avec son ombre');
-COURS('sciences-2',{lecons:[
+COURS('sciences-2',{auto:true,lecons:[
 {id:'eau',g:MAT,t:'L’eau change',i:'🧊',
  d:[['Trois visages de l’eau',T([['Glace','Eau','Vapeur'],['🧊','💧','♨️'],['dure','elle coule','elle monte dans l’air']]),{def:'La glace est **solide**. L’eau du verre est **liquide**. La vapeur est un **gaz**.'},{a:'Le glaçon est-il solide ou liquide ?',r:'Solide',x:'Il est dur et garde sa forme.'}],
  ['Chaud et froid',{ret:['Il fait **chaud** : la glace **fond**.','Il fait très **froid** : l’eau **gèle**.']},{ex:'Je laisse un glaçon sur la table.',p:[['Il fait chaud dans la cuisine.','il fond'],['Après.','une petite flaque d’eau']]},{att:'L’eau gèle à **0 °C**.'},{a:'Je mets un verre d’eau au congélateur. Que devient-elle ?',r:'De la glace',x:'Elle gèle.'}],
