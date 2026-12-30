@@ -4631,8 +4631,9 @@ header .ctl #metb:active{transform:scale(.92)}
 #metdlg .mtn b{direction:ltr;font:700 50px/1 Spectral,Georgia,serif}
 #metdlg .mtc{text-align:center;font:700 18px/1.35 Spectral,Georgia,serif;color:#8a6420}
 #metdlg .mtr{text-align:center;font:15px/1.5 Spectral,Georgia,serif}
-#metdlg .mtd{margin:10px 0;border-block:1px solid rgba(176,140,60,.55)}
-#metdlg .mtd>div{display:grid;grid-template-columns:1fr 28px 46px 72px;align-items:center;gap:5px;min-height:40px;font:15px/1.2 Spectral,Georgia,serif}
+/* Chaque jour dans sa touche en relief, comme les prières */
+#metdlg .mtd{display:flex;flex-direction:column;gap:10px;margin:12px 1px 16px}
+#metdlg .mtd>div{display:grid;grid-template-columns:1fr 28px 46px 72px;align-items:center;gap:5px;min-height:42px;box-sizing:border-box;padding:3px 12px;border:1px solid #c9a350;border-radius:16px;background:linear-gradient(#fffdf3,#f9edca 55%,#efd99d);box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px rgba(150,105,25,.18),0 4px 0 #b58a35,0 5px 0 #8a6420,0 8px 5px rgba(60,38,4,.3);font:15px/1.2 Spectral,Georgia,serif}
 #metdlg .mtd svg{width:28px;height:28px}
 #metdlg .mtd i{font-style:normal;font-size:13px;color:#2a6293;white-space:nowrap;direction:ltr;text-align:center}
 #metdlg .mtd span:last-child{direction:ltr;text-align:right;white-space:nowrap}
@@ -4647,11 +4648,13 @@ header .ctl #metb:active{transform:scale(.92)}
 [dir=rtl] #metdlg :is(.mtl,.mtc,.mtr,.mto,.mtp,select,.mts,.mtd>div){font-family:Amiri,serif}
 /* Étroit (petit téléphone, décor zellige) : on retire la colonne de la pluie pour garder le nom du jour */
 #metl{container-type:inline-size}
-@container(max-width:250px){#metdlg .mtd>div{grid-template-columns:1fr 28px 72px}#metdlg .mtd i{display:none}}
+@container(max-width:280px){#metdlg .mtd>div{grid-template-columns:1fr 28px 72px;padding-inline:8px}#metdlg .mtd i{display:none}}
 @media(max-width:700px){
 html:not([data-decor=classique]):not([data-decor=zellige]) #metdlg{--ds:8vw;--db:2.5vw;--dt:30vw}
 html:not([data-decor=classique]) #metdlg>.cbox{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px 6px!important}
 html:not([data-decor=classique]) #metl{-webkit-mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);padding-block:8px 16px}
+/* La liste s'arrête au-dessus des lanternes du bas */
+html:not([data-decor=classique]):not([data-decor=zellige]) #metl{margin-bottom:max(0px,calc(25vw - 45px))}
 html:not([data-decor=classique]) #metdlg .dtop{padding-inline:7%}
 html:not([data-decor=classique]) #metdlg .dtop button{background:rgba(255,255,255,.35)!important}
 }
