@@ -4082,6 +4082,15 @@ html header .ctl::before{left:auto;right:calc(50% + min(25vw - 13.5px,130px) - 4
 html header #ttl small{display:none!important}
 [dir=rtl] header #ttl{font:700 27px/1 Amiri,serif!important;letter-spacing:0;padding-bottom:7px!important}
 </style>
+<style id="date-simple">
+/* Mois et Aujourd'hui (panneau de l'étoile Date) : boutons jaunes unis en relief, sans cadre de zellige */
+html header .ctl .dpan{gap:13px;padding:13px 13px 18px;background:linear-gradient(#fdf8ea,#f1e4c3);border:1px solid #cdb47c}
+html header .ctl .dpan :is(#month,#today){height:44px!important;min-height:44px!important;padding:0 12px!important;border:1px solid #c9961c!important;border-image:none!important;border-radius:12px!important;background:linear-gradient(#ffe588,#f2b92c)!important;color:#3b1c00!important;font-size:17px!important;text-shadow:none!important;filter:none!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 4px 0 #b58a35,0 5px 0 #8a6420,0 8px 6px rgba(60,38,4,.3)!important;transition:translate .08s ease-out,box-shadow .08s ease-out}
+html header .ctl .dpan :is(#month,#today):active{transform:none!important;translate:0 3px;box-shadow:inset 0 2px 4px rgba(90,58,8,.3),0 1px 0 #b58a35,0 2px 0 #8a6420!important}
+html header .ctl .dpan :is(#month,#today):focus-visible{outline:2.5px solid #123f35;outline-offset:2px}
+html header .ctl .dpan #month option{background:#fffdf5;color:#3b1c00}
+@media(prefers-reduced-motion:reduce){html header .ctl .dpan :is(#month,#today){transition:none}}
+</style>
 <script>(function(){const g=document.querySelector('header .ctl .lang');if(!g)return;const b=document.createElement('button');b.type='button';b.id='lgb';b.setAttribute('aria-haspopup','true');b.setAttribute('aria-label','Langue / Language / اللغة');g.before(b);
 const N={ar:'العربية',fr:'Français',en:'English'},S={ar:'ع',fr:'FR',en:'EN'};
 g.querySelectorAll('button').forEach(x=>{x.textContent=N[x.dataset.l]||x.textContent});
@@ -5691,12 +5700,12 @@ html body #tasdlg#tasdlg#tasdlg#tasdlg #tsmenu button:active{translate:0 3px;box
 #tasdlg #tstap .a{color:#ffedb8;text-shadow:0 -.012em 0 #fffbe8,0 .018em 0 #dba63d,0 .036em 0 #c48f2e,0 .054em 0 #a87522,0 .072em 0 #8a5c17,0 .09em 0 #6b440e,0 .15em .09em rgba(0,0,0,.85),0 .22em .22em rgba(0,0,0,.55)}
 #tasdlg #tstap .f{text-shadow:0 .05em 0 #a87522,0 .1em 0 #6b440e,0 .16em .14em rgba(0,0,0,.8)}
 html body #ddlg#ddlg .tsopen{box-shadow:inset 0 1.5px 0 rgba(255,240,190,.45),0 4px 0 #b58a35,0 5px 0 #8a6420,0 8px 6px rgba(60,38,4,.3);transition:translate .08s ease-out}
-#ddlg.nv .tsopen{visibility:hidden}
+#ddlg.nv :is(.tsopen,.dlist>:not(:first-child)){visibility:hidden}
 /* Le panneau tient dans l'ouverture de l'arcade : sous la courbe, entre les colonnes ; les lignes se resserrent, puis la liste défile */
-html:not([data-decor=classique]) body #ddlg#ddlg>#dmenu{--ar:47.5vw;--lw:min(360px,81vw);width:var(--lw)!important;right:calc(50vw - var(--lw)/2);max-height:max(320px,calc(100vh - var(--gb) - 45px - var(--ar)));padding:8px;gap:6px}
-html[data-decor=zellige] body #ddlg#ddlg>#dmenu{--ar:52vw;--lw:min(360px,78vw)}
-html:not([data-decor=classique]) #ddlg#ddlg .dcats{display:flex;flex-direction:column;gap:0;padding:1px 2px 5px}
-html:not([data-decor=classique]) body #ddlg#ddlg .dcats button{flex:0 1 31px;height:auto;min-height:24.2px!important;font-size:14.5px;--h:2px!important}
+html:not([data-decor=classique]) body #ddlg#ddlg>#dmenu{--ar:41vw;--lw:min(360px,81vw);width:var(--lw)!important;right:calc(50vw - var(--lw)/2);height:max(320px,calc(100vh - var(--gb) - 45px - var(--ar)));max-height:none;padding:8px;gap:6px}
+html[data-decor=zellige] body #ddlg#ddlg>#dmenu{--ar:52vw;--lw:min(360px,76vw)}
+html:not([data-decor=classique]) #ddlg#ddlg .dcats{display:flex;flex-direction:column;flex:1 1 0;gap:0;padding:1px 2px 5px}
+html:not([data-decor=classique]) body #ddlg#ddlg .dcats button{flex:1 1 24px;height:auto;min-height:24.2px!important;max-height:44px;font-size:14.5px;--h:2px!important}
 html:not([data-decor=classique]) body #ddlg#ddlg .dcats button+button{margin-top:4.2px}
 html:not([data-decor=classique]) body #ddlg#ddlg .dcats button i{width:36px;height:auto;align-self:stretch;margin-inline-end:10px;font-size:15px}
 html:not([data-decor=classique]) body #ddlg#ddlg .dtabs button{height:31px;font-size:15px}
