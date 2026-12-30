@@ -30,7 +30,7 @@ const COURT=[
  P('Une affiche losange a des diagonales de 40 cm et 25 cm. Quelle est son aire, en cm² ?',500,'40 × 25 ÷ 2 = 500.'),
  P('Une pizza de 36 cm de diamètre est coupée en 8 parts égales. Quelle est l’aire d’une part, en cm² ? Utilise π ≈ 3,14 et arrondis à l’unité.',127,'3,14 × 18² = 1 017,36, puis ÷ 8 = 127,17, donc environ 127.'),
  P('On lance un dé deux fois. La probabilité d’avoir deux nombres pairs est de quel pourcentage ?',25,'{1/2} × {1/2} = {1/4} = 25 %.'),
- P('Un cube a une aire totale de 150 cm². Combien de centimètres mesure son arête ?',5,'150 ÷ 6 = 25 et √25 = 5.'),
+ P('Une boîte cubique sans couvercle a une aire extérieure de 125 cm². Combien de centimètres mesure son arête ?',5,'Sans couvercle, il reste 5 faces : 125 ÷ 5 = 25 et √25 = 5.'),
  P('Trouve l’erreur : Léo écrit 2(x + 4) = 20, puis 2x + 4 = 20, donc x = 8. Quelle est la bonne valeur de x ?',6,'Léo n’a pas multiplié le 4 par 2. 2x + 8 = 20, donc x = 6.'),
  P('Une photo de 10 cm sur 15 cm est agrandie. Sa nouvelle largeur est de 24 cm. Combien de centimètres mesure sa nouvelle longueur ?',36,'k = 24 ÷ 10 = 2,4, puis 15 × 2,4 = 36.'),
  P('Une étudiante a obtenu 72, 80 et 76. Combien doit-elle avoir au quatrième examen pour une moyenne de 78 ?',84,'4 × 78 = 312 et 72 + 80 + 76 = 228. 312 − 228 = 84.')],

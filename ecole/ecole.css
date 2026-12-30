@@ -143,3 +143,8 @@ p{margin:0 0 12px}
 .go.b{background:#fff;--t1:#b58a35;--t2:#8a6420}
 .mat{margin-bottom:17px}.mat i{white-space:nowrap}.niv i{width:58px;font-size:24px}.pave .ok{--t1:color-mix(in srgb,var(--m) 72%,#000);--t2:color-mix(in srgb,var(--m) 50%,#000)}.ong button:not([aria-pressed=true]){background:#fff}header button{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #06221c,0 5px 5px rgba(0,0,0,.35)}header button:active{transform:translateY(2px);box-shadow:0 1px 0 #06221c}
 }
+/* Problèmes et défis */
+.lec small{display:block;font-size:14.5px;color:var(--doux);font-weight:400}.go.pbd{margin:0 0 6px}ol.abc{list-style:lower-alpha;padding-inline-start:26px;margin:0 0 12px}ol.abc li{margin:0 0 10px}.sol+.sol{border-top:1px solid var(--trait);margin-top:10px;padding-top:10px}
+.feuille .pbl{margin:0 0 14px}.feuille .pbl h3,.feuille .pbl>p{break-after:avoid}.feuille .qp{break-inside:avoid;margin:0 0 8px}.feuille .pbl small{font-weight:400}
+.feuille .cd .bt.exr:has(.sol){break-inside:auto}.feuille .sol li{break-inside:avoid}.feuille .bt>b:first-child{break-after:avoid}
+.sol li.ca .calc{margin-top:0}
