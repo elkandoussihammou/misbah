@@ -830,16 +830,48 @@ function det(){const box=$c('cdet');if(sel==null||!A.D){box.innerHTML='';return}
   const r=await rearmDay(i);grid();if(r!=='ok')$c('crmsg').textContent=u().deny};
  box.querySelectorAll('.crx').forEach(b=>b.onclick=async()=>{const i=sel,list=rl(i).slice();list.splice(+b.dataset.k,1);if(list.length)R[i]=list;else delete R[i];saveR();if(NAT)await rearmDay(i);grid()});
  ta.addEventListener('change',()=>{if(R[sel]&&NAT)rearmDay(sel)})}
+/* Deux mois côte à côte, une ligne par jour ; toucher un jour pour écrire, la note s'affiche sur sa ligne */
+const TD={fr:{mois:'Calendrier',deux:'Agenda',ok:'Terminé',del:'Effacer',ph:'Ex. : rencontrer Mohamed et Khalid',plus:'Rendez-vous et rappel'},en:{mois:'Calendar',deux:'Agenda',ok:'Done',del:'Clear',ph:'E.g. meet Mohamed and Khalid',plus:'Appointment and reminder'},ar:{mois:'التقويم',deux:'المفكرة',ok:'تم',del:'مسح',ph:'مثال: لقاء محمد وخالد',plus:'موعد وتذكير'}},td=()=>TD[L()];
+const DU2=document.createElement('div');DU2.id='duo';
+DU2.innerHTML='<div class="dut"><button type="button" id="dup" aria-label="‹">‹</button><b id="duh"></b><button type="button" id="dun" aria-label="›">›</button></div><div class="duc" id="duc"></div><div class="dub"><button type="button" id="dum"></button><button type="button" id="dux"></button></div><div class="duv" id="duv"><div class="duf" role="dialog" aria-modal="true" aria-labelledby="dud"><b id="dud"></b><small id="duj"></small><textarea id="dua" rows="3"></textarea><div class="dur"><button type="button" id="due"></button><button type="button" id="duk"></button></div><button type="button" id="dug"></button></div></div>';
+$c('cdlg').append(DU2);
+const dbt=document.createElement('button');dbt.type='button';dbt.id='cduo';$c('cclose').before(dbt);
+let dm=0;
+function duoOuvre(){dm=Math.min(58,m);DU2.classList.add('on');duo();const t=DU2.querySelector('.dul.auj')||DU2.querySelector('.dul.sel');$c('duc').scrollTop=0;if(t){const c=$c('duc'),b=t.getBoundingClientRect(),k=c.getBoundingClientRect();if(b.bottom>k.bottom)c.scrollTop=b.bottom-k.bottom+40}}
+function duo(){if(!A.D)return;const loc=A.LOC[L()],li={fr:0,en:1,ar:2}[L()],HM=A.HM[L()]||A.HM.fr,wn=new Intl.DateTimeFormat(loc,{weekday:'narrow'}),mn=new Intl.DateTimeFormat(loc,{month:'long'}),now=new Date(),tI=dayIdx((now.getFullYear()-Y)*12+now.getMonth(),now.getDate()),cap=x=>x[0].toUpperCase()+x.slice(1);
+ const y1=new Date(Y,dm,1).getFullYear(),y2=new Date(Y,dm+1,1).getFullYear();$c('duh').textContent=td().deux+' '+(y1===y2?y1:y1+' – '+y2);
+ $c('duc').innerHTML=[dm,dm+1].map(k=>{const n=new Date(Y,k+1,0).getDate(),a=hijri(dayIdx(k,1)),z=hijri(dayIdx(k,n));
+  let o=`<div class="dum1"><h4>${cap(mn.format(new Date(Y,k,1,12)))}<small>${HM[a[1]-1]}${a[1]!==z[1]?' – '+HM[z[1]-1]:''}</small></h4>`;
+  for(let d=1;d<=n;d++){const i=dayIdx(k,d),dt=new Date(Y,k,d,12),h=hijri(i),e=evOf(h),f=e&&e[3]?(e[li]||e[2]):'',w=dt.getDay(),nt=(A.notes[i]||'').trim(),rv=rl(i).map(x=>'🔔 '+x.t+(x.n?' '+x.n:'')).join(' · ');
+   const c=['dul'];if(w===6)c.push('sa');if(w===0)c.push('di');if(f)c.push('fe');if(nt||rv)c.push('no');if(i===tI)c.push('auj');if(i===sel)c.push('sel');
+   o+=`<button type="button" class="${c.join(' ')}" data-i="${i}"><b>${d}</b><i>${wn.format(dt)}</i><span>${f?`<em>${escR(f)}</em>`:''}${nt?`<q>${escR(nt)}</q>`:''}${rv?`<q>${escR(rv)}</q>`:''}</span><u>${h[0]}</u></button>`}
+  return o+'</div>'}).join('');
+ $c('dum').textContent=td().mois;$c('dux').textContent=u().close;$c('dup').disabled=dm<=0;$c('dun').disabled=dm>=58}
+const duoVa=x=>{dm=Math.max(0,Math.min(58,dm+x));duo();$c('duc').scrollTop=0};
+function ecris(i){sel=i;const h=hijri(i),t=$c('dua');$c('dud').textContent=new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(Y,0,1+i,12));
+ $c('duj').textContent=h[0]+' '+(A.HM[L()]||A.HM.fr)[h[1]-1]+' '+h[2]+(L()==='ar'?' هـ':'');t.value=A.notes[i]||'';t.placeholder=td().ph;t.setAttribute('aria-label',u().noteL);$c('duk').textContent=td().ok;$c('due').textContent=td().del;$c('dug').textContent='🔔 '+td().plus;
+ DU2.classList.add('ed');duo();t.focus();t.setSelectionRange(t.value.length,t.value.length)}
+function finNote(){const i=sel;DU2.classList.remove('ed');$c('dua').blur();if(rl(i).length&&NAT)rearmDay(i);const y=$c('duc').scrollTop;duo();grid();$c('duc').scrollTop=y;const b=DU2.querySelector(`.dul[data-i="${i}"]`);if(b)b.scrollIntoView({block:'nearest'})}
+$c('dua').addEventListener('input',()=>{const v=$c('dua').value;if(v.trim())A.notes[sel]=v;else delete A.notes[sel];saveNotes()});
+$c('duc').addEventListener('click',e=>{const b=e.target.closest('.dul');if(b)ecris(+b.dataset.i)});
+$c('duv').addEventListener('click',e=>{if(e.target.id==='duv')finNote()});
+$c('duk').onclick=finNote;$c('due').onclick=()=>{const t=$c('dua');t.value='';t.dispatchEvent(new Event('input'));t.focus()};
+$c('dug').onclick=()=>{const i=sel;finNote();const d=new Date(Y,0,1+i,12);m=(d.getFullYear()-Y)*12+d.getMonth();DU2.classList.remove('on');grid();const t=$c('ctime');if(t)t.scrollIntoView({block:'center'})};
+$c('dup').onclick=()=>duoVa(-2);$c('dun').onclick=()=>duoVa(2);$c('dux').onclick=()=>hide();
+$c('dum').onclick=()=>{if(sel!=null){const d=new Date(Y,0,1+sel,12),k=(d.getFullYear()-Y)*12+d.getMonth();m=k===dm||k===dm+1?k:dm}DU2.classList.remove('on');grid()};
+dbt.onclick=()=>duoOuvre();
+let tx=null;$c('duc').addEventListener('touchstart',e=>{tx=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+$c('duc').addEventListener('touchend',e=>{if(!tx)return;const c=e.changedTouches[0],x=c.clientX-tx[0],y=c.clientY-tx[1];tx=null;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))duoVa((x<0)===(document.documentElement.dir!=='rtl')?2:-2)});
 let tick=null;function clock(){const el=$c('cclock');if(el)el.textContent=new Intl.DateTimeFormat(A.LOC[L()],{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}
-function show(){isOpen=true;clock();clearInterval(tick);tick=setInterval(clock,1000);const now=new Date();const c=A.cur;m=(x=>(x.getFullYear()-Y)*12+x.getMonth())(new Date(Y,0,1+c,12));sel=c;$c('cclose').textContent=u().close;$c('cdlg').classList.add('open');grid()}
-function hide(){isOpen=false;clearInterval(tick);$c('cdlg').classList.remove('open');try{render()}catch(e){}}
+function show(){isOpen=true;clock();clearInterval(tick);tick=setInterval(clock,1000);const now=new Date();const c=A.cur;m=(x=>(x.getFullYear()-Y)*12+x.getMonth())(new Date(Y,0,1+c,12));sel=c;$c('cclose').textContent=u().close;$c('cdlg').classList.add('open');grid();dbt.textContent='📖 '+td().deux}
+function hide(){if(DU2.classList.contains('ed'))finNote();DU2.classList.remove('on');isOpen=false;clearInterval(tick);$c('cdlg').classList.remove('open');try{render()}catch(e){}}
 $c('cgrid').addEventListener('click',e=>{const b=e.target.closest('.cday');if(!b||b.classList.contains('empty'))return;sel=+b.dataset.i;grid()});
 $c('cprev').onclick=()=>{const r=document.documentElement.dir==='rtl';m=Math.max(0,Math.min(59,m+(r?1:-1)));grid()};
 $c('cnext').onclick=()=>{const r=document.documentElement.dir==='rtl';m=Math.max(0,Math.min(59,m+(r?-1:1)));grid()};
 $c('cclose').onclick=hide;$c('cdlg').addEventListener('click',e=>{if(e.target.id==='cdlg')hide()});
-addEventListener('keydown',e=>{if(isOpen&&e.key==='Escape')hide()});
+addEventListener('keydown',e=>{if(isOpen&&e.key==='Escape'){if(DU2.classList.contains('ed')){finNote();return}hide()}});
 const btn=$c('calb');btn.onclick=show;
-function lbl(){btn.querySelector('span').textContent=u().b;btn.setAttribute('aria-label',u().b);if(isOpen){$c('cclose').textContent=u().close;grid()}}
+function lbl(){btn.querySelector('span').textContent=u().b;btn.setAttribute('aria-label',u().b);if(isOpen){$c('cclose').textContent=u().close;dbt.textContent='📖 '+td().deux;grid();if(DU2.classList.contains('on'))duo()}}
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setTimeout(lbl,0));lbl();
 })();
 </script>
@@ -3561,6 +3593,42 @@ html #cdlg#cdlg#cdlg .ctop{margin-bottom:3px}
 html #cdlg#cdlg#cdlg .crow{margin-top:8px;padding-bottom:4px}
 @media(prefers-reduced-motion:reduce){html #cdlg#cdlg#cdlg button{transition:none!important}}
 </style>
+<style id="cal-duo">
+/* Calendrier : deux mois côte à côte, chaque jour est une touche en relief où la note reste écrite */
+body:has(#cdlg.open #duo.on){--etx:max(3px,calc(50vw - 320px))}
+html #cdlg#cdlg#cdlg #duo{display:none;position:fixed;inset:0;z-index:3;box-sizing:border-box;width:100%!important;max-height:none;border-radius:0;flex-direction:column;gap:5px;padding:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 7px) max(6px,calc(50vw - 380px)) calc(max(calc(env(safe-area-inset-bottom,0px)*.5),var(--safe-area-inset-bottom,0px)) + 7px);background:linear-gradient(#f8f1de,#ecdfbf)!important;color:#1d2b26;font-family:Spectral,Georgia,serif}
+html[dir=rtl] #cdlg#cdlg#cdlg #duo{font-family:Amiri,Spectral,serif}
+html #cdlg#cdlg#cdlg #duo.on{display:flex}
+#duo button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#duo .dut{display:flex;align-items:center;gap:8px;flex:none}#duo .dut>b{flex:1;text-align:center;font-size:21px;line-height:1.1;color:#123f35}
+html #cdlg#cdlg #duo :is(.dut,.dub,.dur) button,html #cdlg#cdlg #duo #dug,html #cdlg#cdlg #cduo{--e:#c3a468;min-height:38px;border:1px solid #cdb47c;border-radius:10px;background:linear-gradient(#fffdf6,#f3e8cd);color:#123f35;font-size:15px;font-weight:700;box-shadow:inset 0 1.5px 0 #fff,0 4px 0 var(--e),0 6px 5px rgba(74,48,8,.3);transition:translate .09s,box-shadow .09s}
+html #cdlg#cdlg #duo .dut button{width:46px;font-size:22px;line-height:1}html #cdlg#cdlg #duo button:disabled{opacity:.4}
+html #cdlg#cdlg #duo :is(.dut,.dub,.dur) button:active,html #cdlg#cdlg #duo #dug:active,html #cdlg#cdlg #cduo:active{translate:0 3px;box-shadow:inset 0 2px 4px rgba(90,58,8,.3),0 1px 0 var(--e)}
+html #cdlg#cdlg#cdlg #cduo{min-height:34px;height:34px;padding:0;--e:#a8720f;background:linear-gradient(#ffe588,#f2b92c)!important;border-color:#c9961c;color:#3b1c00}
+html #cdlg#cdlg #duo #dux{--e:#5f9c7d;background:linear-gradient(#e6f5e8,#c5e2cc);border-color:#7fb596}
+html #cdlg#cdlg #duo #duk{--e:#a8720f;background:linear-gradient(#ffe588,#f2b92c);border-color:#c9961c;color:#3b1c00}
+#duo .dub{display:flex;gap:10px;flex:none;padding:0 42px 5px}#duo .dub button{flex:1}
+#duo .duc{flex:1;min-height:0;overflow-y:auto;display:flex;gap:7px;padding:0 2px 5px}
+#duo .dum1{flex:1 1 0;min-width:0;min-height:max-content;display:flex;flex-direction:column;gap:3.5px}
+#duo h4{margin:0;text-align:center;font-size:16px;line-height:1.1;color:#123f35;flex:none}#duo h4 small{display:block;font-size:11px;font-weight:400;color:#7d5a14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#duo .dul{--e:#cdb88a;all:unset;box-sizing:border-box;flex:1 0 18px;max-height:none;display:flex;align-items:center;gap:3px;padding:0 5px;border-radius:6px;background:linear-gradient(#fffefa,#f8f1df);box-shadow:inset 0 1px 0 #fff,0 2.5px 0 var(--e),0 3.5px 2px rgba(74,48,8,.22);font-size:14px;line-height:1.1;cursor:pointer;transition:translate .09s,box-shadow .09s}
+#duo .dul>b{flex:none;width:17px;font-weight:700}#duo .dul>i{flex:none;width:14px;font-style:normal;text-align:center;font-size:12.5px}
+#duo .dul>span{flex:1;min-width:0;padding:1px 0;overflow-wrap:anywhere}#duo .dul>u{flex:none;text-decoration:none;font-size:10px;color:#7d5a14}
+#duo :is(em,q){display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;quotes:none;font-size:12.5px;line-height:1.12;font-weight:700}#duo q{-webkit-line-clamp:4}#duo q::before,#duo q::after{content:none}#duo em{-webkit-line-clamp:2;color:#96242c}
+#duo .dul.sa{--e:#b3aed2;background:linear-gradient(#f4f2fd,#e0dcf3)}
+#duo .dul.di{--e:#88abcd;background:linear-gradient(#e3f0fc,#bcd8f0)}
+#duo .dul.fe{--e:#cf9189;background:linear-gradient(#fdeae6,#f4cbc4)}
+#duo .dul.no{--e:#d0a238;background:linear-gradient(#fff6cf,#ffe795)}
+#duo .dul.auj{--e:#4f9670;background:linear-gradient(#d3f0da,#a2d9b2)}
+#duo .dul.sel{outline:2px solid #1e6b55;outline-offset:-1px}
+#duo .dul:active{translate:0 2px;box-shadow:inset 0 1px 3px rgba(90,58,8,.35),0 .5px 0 var(--e)}#duo .dul:focus-visible{outline:2.5px solid #123f35}
+#duo .duv{display:none;position:absolute;inset:0;z-index:2;background:rgba(40,28,6,.45);padding:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 34px) 16px 0}#duo.ed .duv{display:block}
+#duo .duf{box-sizing:border-box;width:min(420px,100%);margin:0 auto;display:flex;flex-direction:column;gap:9px;padding:14px 14px 18px;border-radius:16px;background:linear-gradient(#fffaf0,#f5e9cb);box-shadow:0 6px 0 #a98647,0 14px 26px rgba(40,25,0,.45)}
+#duo .duf>b{font-size:18px;line-height:1.2;color:#123f35}#duo .duf>b::first-letter{text-transform:uppercase}#duo .duf>small{font-size:14px;color:#7d5a14;margin-top:-7px}
+html #cdlg#cdlg#cdlg #dua{box-sizing:border-box;width:100%;border:1px solid #cdbf9e;border-radius:10px;padding:9px 10px;font:18px/1.35 Spectral,Georgia,serif;color:#1d2b26;resize:none}html[dir=rtl] #cdlg#cdlg#cdlg #dua{font-family:Amiri,Spectral,serif}
+#duo .dur{display:flex;gap:10px}#duo .dur #due{flex:1}#duo .dur #duk{flex:2}
+@media(prefers-reduced-motion:reduce){#duo button{transition:none!important}}
+</style>
 <style id="coran-boutons-verts">
 /* Coran : boutons du bas en vert clair, barre descendue au plus bas */
 html:not([data-decor=classique]):not([data-decor=zellige]) #qrdlg{--db:0px}
@@ -5352,6 +5420,7 @@ html body .notb.notb{display:none!important}
 [dir=rtl] #accm{left:auto;right:8px;font-family:Amiri,serif;font-size:18px}
 html body #accm#accm button{all:unset;box-sizing:border-box;color:var(--mt);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body #accm#accm .li{display:flex;align-items:center;gap:13px;width:100%;height:auto;min-height:46px;border-top:1px solid color-mix(in srgb,var(--mt) 18%,transparent);text-align:start}html body #accm#accm .li:first-child{border-top:0}html body #accm#accm .li[hidden]{display:none}
+@media(max-height:620px){html body #accm#accm .li{min-height:38px}html body #accm#accm .pt{height:32px}}
 #accm .li>span{flex:1;min-width:0}
 #accm svg{flex:none;width:21px;height:21px;fill:none;stroke:color-mix(in srgb,var(--mt) 78%,transparent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html body #accm#accm button:focus-visible{outline:2px solid var(--mt);outline-offset:-2px;border-radius:9px}html body #accm#accm button:active{background:color-mix(in srgb,var(--mt) 14%,transparent)}html body #accm#accm button:disabled{opacity:.45;cursor:default}
@@ -5519,7 +5588,7 @@ html :is(#accm .pt,#setdlg .adjg .b,#setdlg .sh button,.tfs#tfs button,.bbh,.pro
 #setdlg#setdlg #stb>.mem{padding-inline-start:18px}
 html[data-decor=zellige] #setdlg#setdlg #stb>section:not(.on){padding-inline:0}html[data-decor=zellige] #setdlg#setdlg #stb>section>h4{padding-inline:7px}html[data-decor=zellige] #setdlg#setdlg #stb>section>h4::after{padding-inline-start:3px}
 #setdlg#setdlg #stb:has(>section.on)>section:not(.on){flex-basis:39px}
-@media(max-height:700px){#setdlg#setdlg .sh{margin-bottom:2px}#setdlg#setdlg #stb>section:not(.on){padding-bottom:6px}#setdlg#setdlg #stb>section>h4{--h:3px;border-radius:9px}}
+@media(max-height:700px){#setdlg#setdlg .sh{margin-bottom:2px}#setdlg#setdlg #stb:not(:has(>section.on))>section:not(.on){flex-basis:26px!important;min-height:0;padding-bottom:5px}#setdlg#setdlg #stb:not(:has(>section.on))>section:not(.on)>h4{min-height:0!important;height:auto;line-height:1.1}#setdlg#setdlg #stb>section.on~section,#setdlg#setdlg #stb>section:has(~.on){padding-bottom:6px}#setdlg#setdlg #stb>section>h4{--h:3px;border-radius:9px}}
 @media(prefers-reduced-motion:reduce){html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button.on,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft),#setdlg#setdlg #stb>section>h4{transition:none}}
 </style>
 <style id="soleils-3d">
@@ -5530,6 +5599,8 @@ html[data-decor=zellige] #setdlg#setdlg #stb>section:not(.on){padding-inline:0}h
 .bdgrow .bsol.bdg::before{z-index:0}.bdgrow .bsol.bdg span{position:relative;z-index:1}
 html body .bdgrow .bsol.bdg span{text-shadow:0 -.6px 0 #fff6cf,0 .8px 0 #c98a2a,0 1.5px 0 #a8650f,0 2.6px 2px rgba(90,45,0,.5)}
 html body .mawb span{text-shadow:0 -.5px 0 #fff6cf,0 .6px 0 #c98a2a,0 1.1px 0 #a8650f,0 1.8px 1.5px rgba(90,45,0,.45)}
+/* petits soleils (Fès) : ombre légère, le nom reste lisible */
+html[data-decor=zellige]:not([dir=rtl]) body .mawb span{text-shadow:0 .6px 0 #ffe9a0}
 /* Le nom Misbah : lettres d'or épaisses, éclairées par le haut */
 html body header:is(header,#x) h1{color:#ffe9a3!important;font-size:30px!important;text-shadow:0 .7px 0 #b0761b,0 1.4px 0 #a56c17,0 2.1px 0 #996213,0 2.8px 0 #8a5610,0 3.6px 0 #4a2a05,0 6px 6px rgba(0,0,0,.55)!important}
 .bdgrow .bsol.bdg:active,.mawb:active{transform:translateY(3px)}
