@@ -182,7 +182,7 @@ isoler:[
 {n:3,s:'La vitesse moyenne',t:'On fait un aller à la vitesse a et le retour, sur le même chemin de longueur d, à la vitesse b.',a:[
  ['Montre que la vitesse moyenne est v = {2ab/a + b}.','La distance d se simplifie.','Temps total. // {d/a} + {d/b} = {d(a + b)/ab}','2d ÷ {d(a + b)/ab} = {2ab/a + b}'],
  ['Calcule-la pour 80 km/h et 120 km/h.','96 km/h','2 × 80 × 120 ÷ (80 + 120) = 96'],
- ['On fait l’aller à 40 km/h. À quelle vitesse faut-il revenir pour une moyenne de 80 km/h ?','C’est impossible.','80(40 + b) = 80b // 3200 = 0','Le temps permis est déjà tout utilisé à l’aller.']]}],
+ ['On fait l’aller à 40 km/h. À quelle vitesse faut-il revenir pour une moyenne de 80 km/h ?','C’est impossible.','80(40 + b) = 80b // 3200 + 80b = 80b','Il faudrait 3 200 = 0 : aucune vitesse ne convient.','Le temps permis est déjà tout utilisé à l’aller.']]}],
 fonction:[
 {n:1,s:'Fonction ou non ?',t:'Dis si y est une fonction de x. Justifie.',a:[
  ['x : un élève ; y : sa date de naissance','Oui','Chaque élève a une seule date de naissance.'],

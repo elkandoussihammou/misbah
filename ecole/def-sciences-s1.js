@@ -157,7 +157,7 @@ plaques:[
  ['Dessine deux plaques qui s’écartent, se rapprochent et glissent. Donne une conséquence de chaque.','S’écartent : nouvelle croûte ; se rapprochent : montagnes ou volcans ; glissent : séismes','Exemples : Islande, Himalaya, Californie.']]},
 {n:2,s:'Le Maroc et le Québec s’éloignent',t:'L’Atlantique s’élargit d’environ 2,5 cm par an.',a:[
  ['De combien s’élargit-il en 80 ans, le temps d’une vie ?','2 m','2,5 × 80 = 200'],
- ['L’océan a 5 000 km de large ici. Depuis quand s’ouvre-t-il, si la vitesse est constante ?','200 millions d’années','500000000 ÷ 2,5 = 200000000','5 000 km = 500 000 000 cm.'],
+ ['L’océan a 5 000 km de large ici. Depuis quand s’ouvre-t-il, si la vitesse est constante ?','200 millions d’années','5 000 km = 500 000 000 cm.','500000000 ÷ 2,5 = 200000000'],
  ['Donne deux indices que les continents étaient réunis.','Côtes qui s’emboîtent ; mêmes fossiles et mêmes roches des deux côtés','C’était la Pangée.']]},
 {n:3,s:'Localiser un séisme',t:'Trois villes mesurent leur distance au séisme : A 100 km, B 150 km, C 80 km.',a:[
  ['Comment trouver l’endroit sur une carte ?','Tracer un cercle autour de chaque ville','Le séisme est au point où les trois cercles se croisent.'],
