@@ -5735,6 +5735,24 @@ html[data-decor=zellige] #setdlg#setdlg #stb>section:not(.on){padding-inline:0}@
 @media(prefers-reduced-motion:reduce){html body .cdlg .cbox .dtop.dtop.dtop .fret.fret{transition:none}}
 @media(prefers-reduced-motion:reduce){html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button,.dtabs button,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.lvv,.crp,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft),#setdlg#setdlg #stb>section>h4{transition:none}}
 </style>
+<style id="menu-accueil-3d">
+/* Menu de la roue dentée de l'accueil : chaque choix est un bouton jaune simple en relief, comme le mois et Aujourd'hui (demande de Hammou) */
+html body #accm#accm#accm{--mt:#3b1c00!important;padding:11px 11px 15px;background:linear-gradient(#fdf8ea,#f1e4c3);border:1px solid #cdb47c}
+html body #accm#accm#accm.open{display:flex;flex-direction:column;gap:10px}
+html body #accm#accm#accm .li{flex:none;min-height:38px;border-top:0;font-weight:700}
+html body #accm#accm#accm div.li{padding-inline:12px 1px}
+html body #accm#accm#accm :is(button.li,.pt){--h:4px;border:1px solid #c9961c;background:linear-gradient(#ffe588,#f2b92c);color:#3b1c00;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 var(--h) 0 #b58a35,0 calc(var(--h) + 1px) 0 #8a6420,0 calc(var(--h) + 3px) 5px rgba(60,38,4,.3)!important;transition:translate .08s ease-out,box-shadow .08s ease-out}
+html body #accm#accm#accm button.li{padding:0 12px;border-radius:12px}
+html body #accm#accm#accm .pt{--h:3px;height:33px;border-radius:10px;font-weight:700}
+html body #accm#accm#accm .pt[data-al]{background:linear-gradient(#fffdf6,#f3e8cd);border-color:#cdb47c}
+html body #accm#accm#accm .pt[aria-pressed=true]{background:linear-gradient(#ffe588,#f2b92c);border-color:#8a5a08}
+html body #accm#accm#accm :is(button.li,.pt):active{translate:0 3px;box-shadow:inset 0 2px 4px rgba(90,58,8,.3),0 1px 0 #b58a35,0 2px 0 #8a6420!important}
+html body #accm#accm#accm button.li:disabled{opacity:1;color:#8d7a55;--mt:#8d7a55;background:#f3ead2;border-color:#ddcda3;box-shadow:none!important;translate:none}
+html body #accm#accm#accm button:focus-visible{outline:2.5px solid #123f35;outline-offset:1px}
+#accm#accm [data-ac=snd]::after{background:radial-gradient(circle at 11.5px 50%,#fffdf6 8px,transparent 8.6px) #b79a5c}#accm#accm [data-ac=snd][aria-checked=true]::after{background:radial-gradient(circle at 28.5px 50%,#fffdf6 8px,transparent 8.6px) #1e6b55}
+@media(max-height:700px){html body #accm#accm#accm.open{gap:8px}html body #accm#accm#accm .li{min-height:31px}html body #accm#accm#accm .pt{height:28px}html body #accm#accm#accm button.li{--h:3px}}
+@media(prefers-reduced-motion:reduce){html body #accm#accm#accm button{transition:none}}
+</style>
 <style id="prieres-mois">
 /* Prières, heures du mois : le choix du mois en touches, puis le tableau, qui défile seul entre les flèches et « Fermer » */
 #pdlg .iqq .prg{min-height:36px;margin:0}
