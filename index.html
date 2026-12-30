@@ -1227,7 +1227,7 @@ function times(date,pl,m){const y=date.getFullYear(),mo=date.getMonth()+1,dd=dat
  r[2]+=1/60; // Dhuhr : 1 min après le zénith
  if(m==='ma'){r[4]+=5/60}
  let aj=[];try{aj=JSON.parse(localStorage.getItem('zgenda-prieres-adj')||'[]')}catch(e){}
- return r.map((h,j)=>{const x=new Date(y,mo-1,dd,0,0,0);x.setTime(x.getTime()+(Math.round(h*60)+(+aj[j]||0))*60000);return x})}
+ return r.map((h,j)=>new Date(y,mo-1,dd,0,Math.round(h*60)+(+aj[j]||0)))} // en heures d'horloge : juste aussi les jours de changement d'heure
 const hm=d=>new Intl.DateTimeFormat(A.LOC[L()],{hour:'2-digit',minute:'2-digit'}).format(d);
 const LN=(m,o)=>CAP.nativePromise('LocalNotifications',m,o||{}),AD0=(m,o)=>CAP.nativePromise('Adhan',m,o||{});
 async function cancelAll(){await AD0('cancel').catch(()=>{});const ids=[];for(let i=0;i<80;i++)ids.push({id:7000+i});await LN('cancel',{notifications:ids}).catch(()=>{})}
@@ -1299,12 +1299,37 @@ function drawPr(box){const x=u(),fj=FJ[L()];
  $('pbtn').onclick=async()=>{if(S.on){S.on=false;save();if(NAT)cancelAll();draw();return}
   if(!NAT){$('pmsg').textContent=x.web;return}
   if(await arm()){S.on=true;save();draw()}else denied($('pmsg'))}}
-function draw(){const box=$('cpr');if(!box||!A.D)return;window.__proMaj&&__proMaj();wrap.querySelector('.pnav').hidden=iqv||prv;if(iqv)return drawIq(box);if(prv)return drawPr(box);const x=u(),n=N[L()],pl=place(),d=selDay(),t=times(d,pl,S.m);
+/* Heures du mois (demande de Hammou) : un bouton ouvre le choix du mois, puis le tableau de l'adhan jour par jour, pour la position et la méthode choisies.
+   L'iqama n'y est pas : la mosquée la change au fil de l'année. mo : null (page du jour), {k} (choix : 12 mois à partir de k), {y,m} (tableau). */
+let mo=null,moR=null;const MO={fr:{b:'Mois',c:'Choisissez un mois',a:'Heures de l’adhan',o:'Touchez un jour pour l’ouvrir',r:'Retour aux horaires',j:'Jour',n:['Fajr','Lever','Dhuhr','Asr','Maghrib','Icha'],g:'Choisir un autre mois',p:'Précédent',s:'Suivant'},en:{b:'Month',c:'Choose a month',a:'Adhan times',o:'Tap a day to open it',r:'Back to prayer times',j:'Day',n:['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'],g:'Choose another month',p:'Previous',s:'Next'},ar:{b:'الشهر',c:'اختر الشهر',a:'مواقيت الأذان',o:'المس يومًا لفتحه',r:'العودة إلى المواقيت',j:'اليوم',n:N.ar,g:'اختيار شهر آخر',p:'السابق',s:'التالي'}};
+const moF=(d,o)=>{const s=new Intl.DateTimeFormat(A.LOC[L()],o).format(d);return s[0].toUpperCase()+s.slice(1)},moLieu=pl=>/[^\d.,\s-]/.test(pl.name)?pl.name:{fr:'Ma position',en:'My location',ar:'موقعي'}[L()];
+const moNow=()=>{const n=new Date();return n.getFullYear()*12+n.getMonth()};
+function moNav(){const x=MO[L()],t=$('ptoday');wrap.classList.toggle('mois',!!mo);$('pprev').setAttribute('aria-label',mo?x.p:'‹');$('pnext').setAttribute('aria-label',mo?x.s:'›');t.removeAttribute('aria-label');
+ if(!mo){t.textContent=b()[2];return}
+ if(mo.k!=null){const a=Math.floor(mo.k/12),z=Math.floor((mo.k+11)/12);t.textContent=a===z?a:a+' – '+z}
+ else{t.textContent=moF(new Date(mo.y,mo.m,1,12),{month:'long',year:'numeric'})+' ▾';t.setAttribute('aria-label',t.textContent.slice(0,-2)+' – '+x.g)}}
+function moMv(k){if(mo.k!=null)mo={k:mo.k+12*k};else{const d=new Date(mo.y,mo.m+k,1,12);mo={y:d.getFullYear(),m:d.getMonth()}}draw()}
+function drawMo(box){const x=MO[L()],pl=place();
+ if(mo.k!=null){const c=moNow();
+  box.innerHTML=`<h4>📅 ${x.c}</h4><div class="pc">${x.a} · 📍 ${esc(moLieu(pl))}</div><div class="mog">${Array.from({length:12},(_,i)=>{const k=mo.k+i,y=Math.floor(k/12),m=k%12;return `<button type="button" class="iqb${k===c?' on':''}" data-mk="${k}"${k===c?' aria-current="date"':''}>${moF(new Date(y,m,1,12),{month:'long'})}<small>${y}</small></button>`}).join('')}</div><button type="button" class="iqb" id="mox">${x.r}</button>`;
+  box.querySelectorAll('[data-mk]').forEach(e=>e.onclick=()=>{mo={y:Math.floor(e.dataset.mk/12),m:e.dataset.mk%12};draw()});$('mox').onclick=()=>{mo=pd=null;draw()};return}
+ const F=new Intl.DateTimeFormat(A.LOC[L()],{hour:'2-digit',minute:'2-digit'}),f=t=>F.formatToParts(t).filter(p=>/hour|minute/.test(p.type)).map(p=>p.value).join(':'),w=new Intl.DateTimeFormat(A.LOC[L()],{weekday:'short'}),w2=new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}),nb=new Date(mo.y,mo.m+1,0).getDate(),n=new Date(),auj=n.getFullYear()===mo.y&&n.getMonth()===mo.m?n.getDate():0;
+ let h='';for(let i=1;i<=nb;i++){const d=new Date(mo.y,mo.m,i,12);h+=`<tr data-dj="${i}" class="${i===auj?'auj':''}${d.getDay()===5?' ven':''}"><th scope="row"><button type="button" aria-label="${esc(w2.format(d))}"${i===auj?' aria-current="date"':''}><b>${i}</b> <span>${w.format(d).replace('.','')}</span></button></th>${times(d,pl,S.m).map((t,j)=>`<td${j===1?' class="rise"':''}>${f(t)}</td>`).join('')}</tr>`}
+ box.innerHTML=`<div class="pc">${x.a} · 📍 ${esc(moLieu(pl))}</div><div class="mot"><table><thead><tr><th scope="col">${x.j}</th>${x.n.map((e,j)=>`<th scope="col"${j===1?' class="rise"':''}>${e}</th>`).join('')}</tr></thead><tbody>${h}</tbody></table></div><div class="pc moo">${x.o}</div>`;
+ const T=box.querySelector('.mot'),a=box.querySelector('.auj'),E=T.firstChild;
+ // arcade étroite ou grands caractères du téléphone : sans le nom du jour, puis en plus petit, pour que l'Icha reste visible
+ if(E.offsetWidth>T.clientWidth)T.classList.add('ser');for(let z=.96;E.offsetWidth>T.clientWidth&&z>.55;z-=.04)E.style.fontSize=`calc(min(14.5px,3.55vw)*${z.toFixed(2)})`;
+ if(a)T.scrollTop=Math.max(0,a.offsetTop-T.clientHeight/2);
+ box.querySelectorAll('[data-dj]').forEach(e=>e.onclick=()=>{moR=mo;pd=new Date(mo.y,mo.m,+e.dataset.dj,12);mo=null;draw()})}
+// Bouton Retour du téléphone : tableau, puis choix du mois, puis page du jour ; un jour ouvert depuis le tableau y revient
+window.__moisFin=()=>{if(!wrap.classList.contains('open')||iqv||prv)return false;if(mo){mo=mo.k!=null?null:{k:moK(mo.y*12+mo.m)};if(!mo)moR=pd=null}else if(moR){mo=moR;moR=null}else return false;draw();return true};
+const moK=k=>{const c=moNow();return c+12*Math.floor((k-c)/12)}; // la page de 12 mois, comptée depuis le mois en cours, qui contient k
+function draw(){const box=$('cpr');if(!box||!A.D)return;window.__proMaj&&__proMaj();if(iqv||prv)mo=null;moNav();wrap.querySelector('.pnav').hidden=iqv||prv;if(iqv)return drawIq(box);if(prv)return drawPr(box);if(mo)return drawMo(box);const x=u(),n=N[L()],pl=place(),d=selDay(),t=times(d,pl,S.m);
  const y=uq(),qc=j=>{if(!I.on)return '';if(j===1)return '<span></span>';const q=iqama(t,j);return q?`<span class="t q">${hm(q)}</span>`:`<button type="button" class="qv" data-qe="${j}" aria-label="${esc(y.en.replace('{p}',iqName(t,j)))}">–</button>`};
  const miss=I.on&&t.some((p,j)=>j!==1&&!iqama(t,j)),mq=MQ.find(m=>km(m,pl)<40),hh=H();
  let rows=I.on?`<span></span><span></span><span class="ph">${y.a}</span><span class="ph">${y.i}</span>`:'';t.forEach((p,j)=>{rows+=j===1?`<span></span><span class="rise">${n[j]}</span><span class="t rise">${hm(p)}</span>${qc(j)}`:`<input type="checkbox" data-j="${j}" ${S.p[j]?'checked':''} aria-label="${n[j]}"><span>${I.on?iqName(t,j):n[j]}</span><span class="t">${hm(p)}</span>${qc(j)}`});
- box.innerHTML=`<h4>${x.h}</h4><div class="pc"><button type="button" id="pvil">📍 ${/[^\d.,\s-]/.test(pl.name)?esc(pl.name):{fr:'Ma position',en:'My location',ar:'موقعي'}[L()]}</button> · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}${iqJum(d)}</div>${I.on?`<div class="iqn" id="iqn"></div>${miss&&!iqFar()&&!hh.q?`<div class="iqs">${y.tp}${mq?`<br>${y.sm.replace('{m}',`<a href="${mq.u}" target="_blank" rel="noopener">${mq.n[li()]}</a>`)}`:''}</div>`:''}${hh.d&&(hh.q||iqHas())?`<div class="pc" style="text-align:center;margin:2px 0 0">${hh.m?esc(hh.m)+' · ':''}${(hh.q?y.ur:y.up).replace('{d}',iqDate(hh.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><button type="button" class="iqb prg" id="prg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path stroke-width="3" d="M12 1.8v4M12 18.2v4M1.8 12h4M18.2 12h4M4.8 4.8l2.8 2.8M16.4 16.4l2.8 2.8M4.8 19.2l2.8-2.8M16.4 7.6l2.8-2.8"/><circle cx="12" cy="12" r="6.6"/></svg>${PR[L()].h}</button>`;
- if(I.on)iqLine(t);$('iqb').onclick=()=>{iqv=true;draw()};$('prg').onclick=()=>{prv=true;draw();wrap.firstChild.scrollTop=0};$('pvil').onclick=()=>window.__ville&&__ville();
+ box.innerHTML=`<h4>${x.h}</h4><div class="pc"><button type="button" id="pvil">📍 ${/[^\d.,\s-]/.test(pl.name)?esc(pl.name):{fr:'Ma position',en:'My location',ar:'موقعي'}[L()]}</button> · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}${iqJum(d)}</div>${I.on?`<div class="iqn" id="iqn"></div>${miss&&!iqFar()&&!hh.q?`<div class="iqs">${y.tp}${mq?`<br>${y.sm.replace('{m}',`<a href="${mq.u}" target="_blank" rel="noopener">${mq.n[li()]}</a>`)}`:''}</div>`:''}${hh.d&&(hh.q||iqHas())?`<div class="pc" style="text-align:center;margin:2px 0 0">${hh.m?esc(hh.m)+' · ':''}${(hh.q?y.ur:y.up).replace('{d}',iqDate(hh.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><div class="iqq"><button type="button" class="iqb" id="pmo"><span aria-hidden="true">📅</span>${MO[L()].b}</button><button type="button" class="iqb prg" id="prg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path stroke-width="3" d="M12 1.8v4M12 18.2v4M1.8 12h4M18.2 12h4M4.8 4.8l2.8 2.8M16.4 16.4l2.8 2.8M4.8 19.2l2.8-2.8M16.4 7.6l2.8-2.8"/><circle cx="12" cy="12" r="6.6"/></svg>${PR[L()].h}</button></div>`;
+ $('pmo').onclick=()=>{moR=null;mo={k:moNow()};draw();wrap.firstChild.scrollTop=0};if(I.on)iqLine(t);$('iqb').onclick=()=>{iqv=true;draw()};$('prg').onclick=()=>{prv=true;draw();wrap.firstChild.scrollTop=0};$('pvil').onclick=()=>window.__ville&&__ville();
  box.querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{const j=b.dataset.qe;iqv=true;draw();const s=box.querySelector(`[data-qt="${j}"]`);
   if(!s.value&&!iqFar()){s.value='d';s.onchange()}else (box.querySelector(`[data-qv="${j}"]`)||s).focus()});$('pqib').onclick=()=>$('qb').click();
  box.querySelectorAll('input[data-j]').forEach(c=>c.onchange=()=>{S.p[+c.dataset.j]=c.checked?1:0;save();alState();if(S.on&&NAT)arm()});}
@@ -1320,9 +1345,9 @@ function lbl(){hb.lastChild.textContent=b()[0];$('pclose').textContent=b()[1];$(
 lbl();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lang button'))setTimeout(()=>{lbl();if(wrap.classList.contains('open'))draw()},50)});
 let pd=null;selDay=()=>{if(pd)return pd;const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)};
 const mv=k=>{const d=new Date(selDay());d.setDate(d.getDate()+k);pd=d;draw()};
-$('pprev').onclick=()=>mv(document.documentElement.dir==='rtl'?1:-1);$('pnext').onclick=()=>mv(document.documentElement.dir==='rtl'?-1:1);
-$('ptoday').onclick=()=>{pd=null;draw()};
-const open=()=>{pd=null;iqv=prv=false;lbl();wrap.classList.add('open');draw()},close=e=>{wrap.classList.remove('open');if(playing&&e&&e.isTrusted){playing='';AD0('stop').catch(()=>{})}}; // seulement « Écouter », et seulement si la personne ferme elle-même la page : un retour automatique à l'accueil ne coupe rien
+const mvN=k=>{if(document.documentElement.dir==='rtl')k=-k;mo?moMv(k):mv(k)};$('pprev').onclick=()=>mvN(-1);$('pnext').onclick=()=>mvN(1);
+$('ptoday').onclick=()=>{if(mo){mo={k:mo.k!=null?moNow():moK(mo.y*12+mo.m)}}else{pd=null;moR=null}draw()};
+const open=()=>{pd=mo=moR=null;iqv=prv=false;lbl();wrap.classList.add('open');draw()},close=e=>{wrap.classList.remove('open');if(playing&&e&&e.isTrusted){playing='';AD0('stop').catch(()=>{})}}; // seulement « Écouter », et seulement si la personne ferme elle-même la page : un retour automatique à l'accueil ne coupe rien
 window.__lieu=place;
 // Ville choisie dans « Où êtes-vous ? » : la méthode de calcul suit le pays, sauf si la personne l'a choisie elle-même (S.mm)
 window.__prVille=k=>{if(!S.mm&&M[k]){S.m=k;S.mm=0}save();draw();if(S.on&&NAT)arm()};window.__prHeures=()=>{const n=N[L()];return times(new Date(),place(),S.m).map((t,j)=>[n[j],hm(t)]).filter((x,j)=>j!==1)};
@@ -5694,6 +5719,30 @@ html[data-decor=zellige] #setdlg#setdlg #stb>section:not(.on){padding-inline:0}@
 @media(prefers-reduced-motion:reduce){html body .cdlg .cbox .dtop.dtop.dtop .fret.fret{transition:none}}
 @media(prefers-reduced-motion:reduce){html body :is(#achdlg button,#depm button,#aradlg :is(#arx,.aro button,.arc a),.pjb,.pjg button,.bbh,#bibap,#bibav,#bibdlg :is(.aro button,.arc a),#ddlg :is(.dact button,#dtrl button,#dcats button,.dtabs button,.cnt),#hfdlg :is(#hfx,#hfl button),#divdlg :is(.dvl a,a.dvm,.dvk,.sdn button,.ef),#divdlg:not(.mnu) .dvm,#espdlg .esn button,#mawdlg :is(#mawx,.mwl a),#metdlg :is(.mtp,#metx),#notdlg button,#pdlg :is(#pclose,.iqb,.pnav button),#qdlg :is(button,.qgo),#shdlg .shbtns>*,#setdlg :is(.b,.sh button),#vilg,.proch,#accm .pt,#qrdlg :is(.sjb,#qver,.lvv,.crp,.tfm button,.tfrw button,.tft2 button,.tfr>button,.tfs2 button,.qdv button,.qpb button,.mwb button,#qpx,.qriw button),#tasdlg#tasdlg :is(#tsm,#tsx),.dvt:not(.pjs),.pjs button,.art,#hfdlg .hft),#setdlg#setdlg #stb>section>h4{transition:none}}
 </style>
+<style id="prieres-mois">
+/* Prières, heures du mois : le choix du mois en touches, puis le tableau, qui défile seul entre les flèches et « Fermer » */
+#pdlg .iqq .prg{min-height:36px;margin:0}
+#pdlg .mog{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin:10px 1px 14px}
+#pdlg#pdlg .mog .iqb{width:auto;min-width:0;min-height:52px;margin:0;padding:2px;border-radius:14px;font-size:min(15px,3.7vw);line-height:1.15}
+#pdlg .mog small{display:block;font-weight:400;font-size:.82em}
+#pdlg#pdlg .mog .iqb.on{background:#1e6b55!important;color:#fff!important}
+html body #pdlg.mois>.cbox{display:flex;flex-direction:column}
+html body #pdlg.mois:has(.mot)>.cbox{overflow:hidden}
+html body #pdlg.mois:has(.mot) .cpr{display:flex;flex-direction:column;flex:1 1 0!important;min-height:0}
+html[data-decor=classique] #pdlg.mois:has(.mot)>.cbox{height:100%}
+#pdlg .mot{position:relative;flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;border-block:1px solid rgba(176,140,60,.55)}
+#pdlg .mot table{width:100%;border-collapse:collapse;font:700 min(14.5px,3.55vw)/1.2 Spectral,Amiri,serif;font-variant-numeric:tabular-nums;color:#1e1608}
+#pdlg .mot :is(th,td){padding:0 1px;text-align:center;white-space:nowrap}
+#pdlg .mot thead th{position:sticky;top:0;z-index:1;height:28px;background:#1e6b55;color:#fff;font-size:.83em;letter-spacing:-.01em}
+#pdlg .mot tbody tr{height:36px;border-bottom:1px solid rgba(176,140,60,.28);cursor:pointer}
+#pdlg .mot tbody th{text-align:start}
+#pdlg .mot tbody .rise{font-weight:400;opacity:.75}
+#pdlg .mot tbody button{all:unset;box-sizing:border-box;padding-inline:3px 1px;font-weight:400;font-size:.88em;color:#123f35;cursor:pointer}#pdlg .mot tbody button b{font-size:1.15em}#pdlg .mot tbody button:focus-visible{outline:2px solid #123f35}
+#pdlg .mot.ser tbody button span{display:none}
+#pdlg .mot .ven{background:rgba(242,194,48,.2)}
+#pdlg .mot .auj{background:rgba(30,107,85,.24)}
+#pdlg .cpr .moo{margin:3px 0 0}
+</style>
 <style id="soleils-3d">
 /* Les trois soleils de l'accueil en relief (demande de Hammou) : une boule posée sur une tranche cuivrée, un reflet en haut, et le nom en lettres épaisses. Au toucher, le soleil s'enfonce. */
 .bdgrow .bsol.bdg::after{--t:calc(var(--sol)*.075);box-shadow:0 calc(var(--t)*.5) 0 #c67a10,0 var(--t) 0 #9a5a0c,0 calc(var(--t) + 1px) 0 #5a3508,0 calc(var(--t) + 5px) 7px rgba(0,0,0,.45),0 0 16px 5px rgba(255,190,50,.5),inset 0 3px 4px rgba(255,255,255,.9),inset 0 -9px 13px rgba(165,75,0,.62)}
@@ -5734,7 +5783,7 @@ body:has(:is(#pdlg,#cdlg,#qdlg,#ddlg,#achdlg,#setdlg,#depm,#mawdlg,#divdlg,#notd
 </style>
 <script>
 /* Bouton Retour du téléphone (MainActivity) : comme la flèche de la page ouverte, un niveau à la fois. Rend false s'il n'y a rien à fermer. */
-window.__retour=()=>{if(window.__sportFin&&__sportFin())return true;if(window.__villeFin&&__villeFin())return true;const $=i=>document.getElementById(i),ouv=i=>$(i)&&$(i).classList.contains('open'),esc=()=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})),ec=$('ecodlg');
+window.__retour=()=>{if(window.__moisFin&&__moisFin())return true;if(window.__sportFin&&__sportFin())return true;if(window.__villeFin&&__villeFin())return true;const $=i=>document.getElementById(i),ouv=i=>$(i)&&$(i).classList.contains('open'),esc=()=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})),ec=$('ecodlg');
  if(ec){try{ec.firstChild.contentDocument.getElementById('ret').click()}catch(e){ec.remove()}return true}
  for(const [d,x] of [['depm','dmx'],['shdlg','shx'],['livdlg','livx'],['perdlg','perx'],['bibdlg','bibx']])if(ouv(d)){$(x).click();return true}
  const D=()=>[...document.querySelectorAll('[role=dialog].open,#dpan.open')],n=D();if(!n.length)return false;
