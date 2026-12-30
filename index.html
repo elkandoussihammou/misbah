@@ -1163,7 +1163,7 @@ const iqFar=()=>iqOwn()&&!!I.p&&km(I.p,place())>40; // heures saisies pour une a
 const iqName=(t,j)=>N[L()][j];
 // Joumou'a : heures du sermon, sous les cinq prières le vendredi
 function iqJum(d){if(!I.on||d.getDay()!==5||iqFar())return '';const h=H(),x=uq(),g={ar:x.la,fr:x.lf,en:x.le};
- return [h.j,h.j2].map((k,i)=>/^\d\d:\d\d$/.test(k||'')?`<span></span><span class="jm">${x.j.replace(/ \(.*/,'')} <small>${x.se2}${h.jl&&h.jl[i]?' · '+h.jl[i].split('+').map(c=>g[c]).join(L()==='ar'?'، ':', '):''}</small></span><span class="t q jt">${hm(new Date(d.getFullYear(),d.getMonth(),d.getDate(),+k.slice(0,2),+k.slice(3)))}</span>`:'').join('')}
+ return [h.j,h.j2].map((k,i)=>/^\d\d:\d\d$/.test(k||'')?`<div class="pk plat"><span></span><span class="jm">${x.j.replace(/ \(.*/,'')} <small>${x.se2}${h.jl&&h.jl[i]?' · '+h.jl[i].split('+').map(c=>g[c]).join(L()==='ar'?'، ':', '):''}</small></span><span class="t q jt">${hm(new Date(d.getFullYear(),d.getMonth(),d.getDate(),+k.slice(0,2),+k.slice(3)))}</span></div>`:'').join('')}
 function iqLine(t){const e=$('iqn');if(!e)return;const x=uq(),now=new Date();let h='';
  for(let k=0;k<2&&!h;k++){const d=times(new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,12),place(),S.m);
   for(let j=0;j<6;j++){const q=iqama(d,j);if(q&&q>now){const n=Math.ceil((q-now)/60000);h=esc(x.nx.replace('{p}',iqName(d,j)).replace('{h}',hm(q)).replace('{n}',n<60?x.min.replace('{n}',n):x.hr.replace('{h}',Math.floor(n/60)).replace('{n}',String(n%60).padStart(2,'0'))));break}}}
@@ -1319,7 +1319,7 @@ function drawMo(box){const x=MO[L()],pl=place();
  const T=box.querySelector('.mot'),a=box.querySelector('.auj'),E=T.firstChild;
  // arcade étroite ou grands caractères du téléphone : sans le nom du jour, puis en plus petit, pour que l'Icha reste visible
  if(E.offsetWidth>T.clientWidth)T.classList.add('ser');for(let z=.96;E.offsetWidth>T.clientWidth&&z>.55;z-=.04)E.style.fontSize=`calc(min(14.5px,3.55vw)*${z.toFixed(2)})`;
- if(a)T.scrollTop=Math.max(0,a.offsetTop-T.clientHeight/2);
+ if(a){const c=()=>T.scrollTop=Math.max(0,a.offsetTop-T.clientHeight/2),o=new ResizeObserver(c);c();o.observe(T);T.addEventListener('pointerdown',()=>o.disconnect(),{once:true})} // la hauteur se règle juste après l'ouverture
  box.querySelectorAll('[data-dj]').forEach(e=>e.onclick=()=>{moR=mo;pd=new Date(mo.y,mo.m,+e.dataset.dj,12);mo=null;draw()})}
 // Bouton Retour du téléphone : tableau, puis choix du mois, puis page du jour ; un jour ouvert depuis le tableau y revient
 window.__moisFin=()=>{if(!wrap.classList.contains('open')||iqv||prv)return false;if(mo){mo=mo.k!=null?null:{k:moK(mo.y*12+mo.m)};if(!mo)moR=pd=null}else if(moR){mo=moR;moR=null}else return false;draw();return true};
@@ -1327,7 +1327,7 @@ const moK=k=>{const c=moNow();return c+12*Math.floor((k-c)/12)}; // la page de 1
 function draw(){const box=$('cpr');if(!box||!A.D)return;window.__proMaj&&__proMaj();if(iqv||prv)mo=null;moNav();wrap.querySelector('.pnav').hidden=iqv||prv;if(iqv)return drawIq(box);if(prv)return drawPr(box);if(mo)return drawMo(box);const x=u(),n=N[L()],pl=place(),d=selDay(),t=times(d,pl,S.m);
  const y=uq(),qc=j=>{if(!I.on)return '';if(j===1)return '<span></span>';const q=iqama(t,j);return q?`<span class="t q">${hm(q)}</span>`:`<button type="button" class="qv" data-qe="${j}" aria-label="${esc(y.en.replace('{p}',iqName(t,j)))}">–</button>`};
  const miss=I.on&&t.some((p,j)=>j!==1&&!iqama(t,j)),mq=MQ.find(m=>km(m,pl)<40),hh=H();
- let rows=I.on?`<span></span><span></span><span class="ph">${y.a}</span><span class="ph">${y.i}</span>`:'';t.forEach((p,j)=>{rows+=j===1?`<span></span><span class="rise">${n[j]}</span><span class="t rise">${hm(p)}</span>${qc(j)}`:`<input type="checkbox" data-j="${j}" ${S.p[j]?'checked':''} aria-label="${n[j]}"><span>${I.on?iqName(t,j):n[j]}</span><span class="t">${hm(p)}</span>${qc(j)}`});
+ let rows=I.on?`<div class="pk plat"><span></span><span></span><span class="ph">${y.a}</span><span class="ph">${y.i}</span></div>`:'';t.forEach((p,j)=>{rows+=j===1?`<div class="pk plat"><span></span><span class="rise">${n[j]}</span><span class="t rise">${hm(p)}</span>${qc(j)}</div>`:`<div class="pk"><input type="checkbox" data-j="${j}" ${S.p[j]?'checked':''} aria-label="${n[j]}"><span>${I.on?iqName(t,j):n[j]}</span><span class="t">${hm(p)}</span>${qc(j)}</div>`});
  box.innerHTML=`<h4>${x.h}</h4><div class="pc"><button type="button" id="pvil">📍 ${/[^\d.,\s-]/.test(pl.name)?esc(pl.name):{fr:'Ma position',en:'My location',ar:'موقعي'}[L()]}</button> · ${new Intl.DateTimeFormat(A.LOC[L()],{weekday:'long',day:'numeric',month:'long'}).format(d)}</div><div class="pl${I.on?' iq':''}">${rows}${iqJum(d)}</div>${I.on?`<div class="iqn" id="iqn"></div>${miss&&!iqFar()&&!hh.q?`<div class="iqs">${y.tp}${mq?`<br>${y.sm.replace('{m}',`<a href="${mq.u}" target="_blank" rel="noopener">${mq.n[li()]}</a>`)}`:''}</div>`:''}${hh.d&&(hh.q||iqHas())?`<div class="pc" style="text-align:center;margin:2px 0 0">${hh.m?esc(hh.m)+' · ':''}${(hh.q?y.ur:y.up).replace('{d}',iqDate(hh.d))}</div>`:''}`:''}<div class="iqq"><button class="iqb" id="iqb">${y.b}</button><button class="iqb" id="pqib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.6 7.5L12 19.5 9.4 12z" fill="currentColor" stroke="none"/></svg>${{en:'Qibla',ar:'القبلة'}[L()]||'Qibla'}</button></div><div class="iqq"><button type="button" class="iqb" id="pmo"><span aria-hidden="true">📅</span>${MO[L()].b}</button><button type="button" class="iqb prg" id="prg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path stroke-width="3" d="M12 1.8v4M12 18.2v4M1.8 12h4M18.2 12h4M4.8 4.8l2.8 2.8M16.4 16.4l2.8 2.8M4.8 19.2l2.8-2.8M16.4 7.6l2.8-2.8"/><circle cx="12" cy="12" r="6.6"/></svg>${PR[L()].h}</button></div>`;
  $('pmo').onclick=()=>{moR=null;mo={k:moNow()};draw();wrap.firstChild.scrollTop=0};if(I.on)iqLine(t);$('iqb').onclick=()=>{iqv=true;draw()};$('prg').onclick=()=>{prv=true;draw();wrap.firstChild.scrollTop=0};$('pvil').onclick=()=>window.__ville&&__ville();
  box.querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{const j=b.dataset.qe;iqv=true;draw();const s=box.querySelector(`[data-qt="${j}"]`);
@@ -5742,6 +5742,21 @@ html[data-decor=classique] #pdlg.mois:has(.mot)>.cbox{height:100%}
 #pdlg .mot .ven{background:rgba(242,194,48,.2)}
 #pdlg .mot .auj{background:rgba(30,107,85,.24)}
 #pdlg .cpr .moo{margin:3px 0 0}
+/* Un grand bouton en relief pour chaque prière, avec ses heures (demande de Hammou) ; seule la case se touche, pour ne pas couper une alerte par erreur.
+   Le lever du soleil et le sermon du vendredi restent à plat. Les colonnes sont communes à toutes les lignes (subgrid). */
+html body #pdlg#pdlg .cpr .pl{flex:1 1 auto;align-content:stretch;row-gap:9px!important;margin:0 1px;padding:2px 0 11px;border:0}
+#pdlg .pl .pk{display:grid;grid-column:1/-1;grid-template-columns:auto 1fr auto auto;grid-template-columns:subgrid;align-items:center;box-sizing:border-box;padding:3px 11px;border:1px solid #c9a350;border-radius:16px;background:linear-gradient(#fffdf3,#f9edca 55%,#efd99d);--h:4px;box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px rgba(150,105,25,.18),0 var(--h) 0 #b58a35,0 calc(var(--h) + 1px) 0 #8a6420,0 calc(var(--h) + 4px) 5px rgba(60,38,4,.3)}
+#pdlg .pl .pk.plat{padding-block:0;border-color:transparent;background:none;box-shadow:none}
+#pdlg .pl .pk>input::after{content:"";position:absolute;inset:-10px -9px}#pdlg .pl .pk>input{position:relative}
+html[data-decor=zellige] body #pdlg#pdlg .pk{padding-inline:6px;border-radius:12px}html[data-decor=zellige] body #pdlg#pdlg .cpr .pl{column-gap:4px;row-gap:8px!important}
+html[dir=rtl] body #pdlg#pdlg .pk{padding-inline:8px}html[dir=rtl] body #pdlg#pdlg .cpr .pl{column-gap:5px}
+@media(max-height:640px){html body #pdlg#pdlg .cpr .pl{row-gap:7px!important}#pdlg .pl .pk{--h:3px;padding-block:1px}}
+html body #pdlg#pdlg .cpr .pl:has(.jm){max-height:none}
+#pdlg .pl .pk .jm{grid-column:2/4;line-height:1.1!important}#pdlg .pl .pk .jt{grid-column:4}#pdlg .pl .pk .jm small{display:inline-block}
+html:not([data-decor=zellige]) #pdlg#pdlg .pl .rise:not(.t){font-size:min(17px,4.3vw)}
+#pdlg .pl input[type=checkbox]{accent-color:#1e6b55}
+/* Les flèches du haut, entre les deux bords de la courbe */
+html:not([data-decor=classique]):not([data-decor=zellige]) #pdlg .pnav{padding-inline:7.5vw}
 </style>
 <style id="soleils-3d">
 /* Les trois soleils de l'accueil en relief (demande de Hammou) : une boule posée sur une tranche cuivrée, un reflet en haut, et le nom en lettres épaisses. Au toucher, le soleil s'enfonce. */
