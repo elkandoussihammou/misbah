@@ -70,7 +70,7 @@ add10:[
  ['Il y a 2 chats, 3 chiens et 4 oiseaux. Combien d’animaux ?','9','2 + 3 + 4 = 9'],
  ['Un chat s’en va. Combien d’animaux ?','8','9 − 1 = 8']]},
 {n:3,s:'Toutes les façons de faire 6',a:[
- ['Trouve toutes les additions de deux nombres qui font 6.','0 + 6, 1 + 5, 2 + 4, 3 + 3, 4 + 2, 5 + 1, 6 + 0','1 + 5 = 6 // 2 + 4 = 6 // 3 + 3 = 6'],
+ ['Trouve toutes les additions de deux nombres qui font 6.','0 + 6, 1 + 5, 2 + 4, 3 + 3, 4 + 2, 5 + 1, 6 + 0','Commence par 0 + 6, puis enlève 1 à droite et ajoute 1 à gauche. // 0 + 6 = 6 // 1 + 5 = 6 // 2 + 4 = 6 // 3 + 3 = 6 // Change l’ordre : 4 + 2, 5 + 1 et 6 + 0.'],
  ['Fais 6 avec trois nombres.','Par exemple 1 + 2 + 3','1 + 2 + 3 = 6 // 2 + 2 + 2 = 6']]}],
 amis:[
 {n:1,s:'Les doigts',a:[
