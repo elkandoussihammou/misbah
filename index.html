@@ -833,7 +833,7 @@ function det(){const box=$c('cdet');if(sel==null||!A.D){box.innerHTML='';return}
 /* Deux mois côte à côte, une ligne par jour ; toucher un jour pour écrire, la note s'affiche sur sa ligne */
 const TD={fr:{mois:'Calendrier',deux:'Agenda',ok:'Terminé',del:'Effacer',ph:'Ex. : rencontrer Mohamed et Khalid',plus:'Rendez-vous et rappel'},en:{mois:'Calendar',deux:'Agenda',ok:'Done',del:'Clear',ph:'E.g. meet Mohamed and Khalid',plus:'Appointment and reminder'},ar:{mois:'التقويم',deux:'المفكرة',ok:'تم',del:'مسح',ph:'مثال: لقاء محمد وخالد',plus:'موعد وتذكير'}},td=()=>TD[L()];
 const DU2=document.createElement('div');DU2.id='duo';
-DU2.innerHTML='<div class="dut"><button type="button" id="dup" aria-label="‹">‹</button><b id="duh"></b><button type="button" id="dun" aria-label="›">›</button></div><div class="duc" id="duc"></div><div class="dub"><button type="button" id="dum"></button><button type="button" id="dux"></button></div><div class="duv" id="duv"><div class="duf" role="dialog" aria-modal="true" aria-labelledby="dud"><b id="dud"></b><small id="duj"></small><textarea id="dua" rows="3"></textarea><div class="dur"><button type="button" id="due"></button><button type="button" id="duk"></button></div><button type="button" id="dug"></button></div></div>';
+DU2.innerHTML='<div class="dut"><button type="button" id="dup" aria-label="‹">‹</button><b id="duh"></b><button type="button" id="dun" aria-label="›">›</button></div><div class="duc" id="duc"></div><div class="dub"><button type="button" id="dum"></button><button type="button" id="duq"></button><button type="button" id="dux"></button></div><div class="duv" id="duv"><div class="duf" role="dialog" aria-modal="true" aria-labelledby="dud"><b id="dud"></b><small id="duj"></small><textarea id="dua" rows="3"></textarea><div class="dur"><button type="button" id="due"></button><button type="button" id="duk"></button></div><button type="button" id="dug"></button></div></div>';
 $c('cdlg').append(DU2);
 const dbt=document.createElement('button');dbt.type='button';dbt.id='cduo';$c('cclose').before(dbt);
 let dm=0;
@@ -846,7 +846,7 @@ function duo(){if(!A.D)return;const loc=A.LOC[L()],li={fr:0,en:1,ar:2}[L()],HM=A
    const c=['dul'];if(w===6)c.push('sa');if(w===0)c.push('di');if(f)c.push('fe');if(nt||rv)c.push('no');if(i===tI)c.push('auj');if(i===sel)c.push('sel');
    o+=`<button type="button" class="${c.join(' ')}" data-i="${i}"><b>${d}</b><i>${wn.format(dt)}</i><span>${f?`<em>${escR(f)}</em>`:''}${nt?`<q>${escR(nt)}</q>`:''}${rv?`<q>${escR(rv)}</q>`:''}</span><u>${h[0]}</u></button>`}
   return o+'</div>'}).join('');
- $c('dum').textContent=td().mois;$c('dux').textContent=u().close;$c('dup').disabled=dm<=0;$c('dun').disabled=dm>=58;tient()}
+ $c('dum').textContent=td().mois;$c('duq').textContent=tc().b;$c('dux').textContent=u().close;$c('dup').disabled=dm<=0;$c('dun').disabled=dm>=58;tient()}
 /* Tout tient sur un écran : la taille suit la hauteur ; les notes prennent 3 lignes s'il y a la place, sinon 2, sinon 1 */
 function tient(){const c=$c('duc');if(!c.clientHeight)return;const ok=()=>c.scrollHeight<=c.clientHeight+1,h=c.querySelector('h4').offsetHeight;let f=Math.max(11,Math.min(15,((c.clientHeight-h-5)/31-2.5)*.8)),n=3;const pose=()=>{c.style.setProperty('--df',f+'px');c.style.setProperty('--dl',n);c.classList.toggle('une',n===1)};pose();while(n>1&&!ok()){n--;pose()}while(f>8&&!ok()){f-=.5;pose()}}
 addEventListener('resize',()=>{if(DU2.classList.contains('on')&&!DU2.classList.contains('ed'))tient()});
@@ -863,6 +863,36 @@ $c('dug').onclick=()=>{const i=sel;finNote();const d=new Date(Y,0,1+i,12);m=(d.g
 $c('dup').onclick=()=>duoVa(-2);$c('dun').onclick=()=>duoVa(2);$c('dux').onclick=()=>hide();
 $c('dum').onclick=()=>{if(sel!=null){const d=new Date(Y,0,1+sel,12),k=(d.getFullYear()-Y)*12+d.getMonth();m=k===dm||k===dm+1?k:dm}DU2.classList.remove('on');grid()};
 dbt.onclick=()=>duoOuvre();
+/* Répéter les notes d'une semaine, jour par jour (lundi → tous les lundis), jusqu'à la fin d'un mois. Un jour qui a déjà une note n'est jamais modifié ; la dernière copie s'annule. Les rendez-vous (R) ne sont pas copiés. */
+const TC={fr:{b:'Copier',t:'Copier mes notes chaque semaine',s:'Semaine à copier',j:'Jusqu’à fin',go:'Copier',x:'Fermer',an:'Annuler la copie',vide:'Écrivez d’abord vos notes sur une semaine, du lundi au dimanche. Vous pourrez ensuite les copier ici.',rien:'Rien à copier : ces jours ont déjà une note.',av:'Notes à ajouter : {n}',occ:'Jours déjà écrits, gardés comme ils sont : {n}',ok:'✓ Notes copiées : {n}',nul:'La copie est annulée.'},
+en:{b:'Copy',t:'Copy my notes every week',s:'Week to copy',j:'Until the end of',go:'Copy',x:'Close',an:'Undo the copy',vide:'First write your notes on one week, Monday to Sunday. You can then copy them here.',rien:'Nothing to copy: these days already have a note.',av:'Notes to add: {n}',occ:'Days already written, kept as they are: {n}',ok:'✓ Notes copied: {n}',nul:'The copy has been undone.'},
+ar:{b:'نسخ',t:'نسخ ملاحظاتي كل أسبوع',s:'الأسبوع المراد نسخه',j:'إلى نهاية',go:'نسخ',x:'إغلاق',an:'إلغاء النسخ',vide:'اكتب أولاً ملاحظاتك في أسبوع واحد، من الاثنين إلى الأحد، ثم يمكنك نسخها هنا.',rien:'لا شيء للنسخ: هذه الأيام فيها ملاحظات.',av:'ملاحظات ستُضاف: {n}',occ:'أيام مكتوبة من قبل، تبقى كما هي: {n}',ok:'✓ ملاحظات منسوخة: {n}',nul:'تم إلغاء النسخ.'}},tc=()=>TC[L()];
+const DC=document.createElement('div');DC.className='duv';DC.id='ducp';
+DC.innerHTML='<div class="duf" role="dialog" aria-modal="true" aria-labelledby="dcT"><b id="dcT"></b><label><span id="dcS"></span><select id="dcs"></select></label><div id="dcl"></div><label><span id="dcJ"></span><select id="dcj"></select></label><p id="dcp" role="status"></p><div class="dur"><button type="button" id="dcf"></button><button type="button" id="dcg"></button></div></div>';
+DU2.append(DC);
+let cpS=null,cpJ=0,cpF=null;/* cpS : lundi de la semaine modèle ; cpJ : dernier mois ; cpF : dernière copie */
+const FIN=dayIdx(60,0),jour=i=>new Date(Y,0,1+i,12),lundi=i=>i-(jour(i).getDay()+6)%7,moisDe=i=>{const d=jour(i);return (d.getFullYear()-Y)*12+d.getMonth()},aNote=i=>!!(A.notes[i]||'').trim();
+const semaines=()=>{const o={};for(const i in A.notes)if(aNote(i))o[lundi(+i)]=(o[lundi(+i)]||0)+1;return o};
+const maiApres=i=>{let j=moisDe(i+7);while(j%12!==4)j++;return Math.min(59,j)};
+function copiePlan(){const l=[];let occ=0;const n=new Date(),auj=dayIdx((n.getFullYear()-Y)*12+n.getMonth(),n.getDate()),fin=Math.min(FIN,dayIdx(cpJ+1,0));
+ if(cpS!==null)for(let d=0;d<7;d++){if(!aNote(cpS+d))continue;for(let i=cpS+d+7;i<=fin;i+=7){if(i<auj)continue;if(aNote(i))occ++;else l.push([i,A.notes[cpS+d]])}}return {l,occ}}
+function copieVue(){const x=tc(),loc=A.LOC[L()],fm=new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}),fd=new Intl.DateTimeFormat(loc,{day:'numeric',month:'short'}),fw=new Intl.DateTimeFormat(loc,{weekday:'long'}),W=semaines(),op=(v,t,s)=>`<option value="${v}"${s?' selected':''}>${escR(t)}</option>`,vide=cpS===null;
+ $c('dcT').textContent=x.t;$c('dcS').textContent=x.s;$c('dcJ').textContent=x.j;$c('dcf').textContent=x.x;
+ DC.querySelectorAll('label').forEach(b=>b.hidden=vide);
+ $c('dcs').innerHTML=Object.keys(W).map(Number).sort((a,b)=>a-b).map(k=>op(k,fd.format(jour(k))+' – '+fd.format(jour(k+6)),k===cpS)).join('');
+ let o='';if(!vide)for(let k=moisDe(cpS+7);k<=Math.min(59,moisDe(cpS)+24);k++)o+=op(k,fm.format(new Date(Y,k,1,12)),k===cpJ);$c('dcj').innerHTML=o;
+ o='';if(!vide)for(let d=0;d<7;d++)if(aNote(cpS+d))o+=`<div><b>${escR(fw.format(jour(cpS+d)))}</b><span>${escR(A.notes[cpS+d].trim())}</span></div>`;$c('dcl').innerHTML=o;
+ const p=copiePlan(),n=p.l.length,fait=Array.isArray(cpF);
+ $c('dcp').textContent=vide?x.vide:cpF==='nul'?x.nul:fait?x.ok.replace('{n}',cpF.length):!n?x.rien:x.av.replace('{n}',n)+(p.occ?'\n'+x.occ.replace('{n}',p.occ):'');
+ $c('dcg').textContent=fait?x.an:x.go;$c('dcg').disabled=!fait&&!n}
+function copieOuvre(){cpF=null;const W=semaines(),K=Object.keys(W).map(Number).sort((a,b)=>a-b),vue=K.filter(k=>k+6>=dayIdx(dm,1)&&k<dayIdx(dm+2,1));
+ cpS=null;for(const k of vue.length?vue:K)if(cpS===null||W[k]>W[cpS])cpS=k;if(cpS!==null)cpJ=maiApres(cpS);DU2.classList.add('cp');copieVue()}
+function copieFerme(){DU2.classList.remove('cp');duo();grid()}
+async function copieRappels(l){if(NAT)for(const [i] of l)if(rl(i).length)await rearmDay(i)}
+$c('duq').onclick=copieOuvre;$c('dcf').onclick=copieFerme;DC.addEventListener('click',e=>{if(e.target===DC)copieFerme()});
+$c('dcs').onchange=e=>{cpS=+e.target.value;cpJ=maiApres(cpS);cpF=null;copieVue()};
+$c('dcj').onchange=e=>{cpJ=+e.target.value;cpF=null;copieVue()};
+$c('dcg').onclick=()=>{let l;if(Array.isArray(cpF)){l=cpF.filter(([i,t])=>A.notes[i]===t);for(const [i] of l)delete A.notes[i];cpF='nul'}else{l=copiePlan().l;for(const [i,t] of l)A.notes[i]=t;cpF=l}saveNotes();duo();copieVue();copieRappels(l)};
 let tx=null;$c('duc').addEventListener('touchstart',e=>{tx=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 $c('duc').addEventListener('touchend',e=>{if(!tx)return;const c=e.changedTouches[0],x=c.clientX-tx[0],y=c.clientY-tx[1];tx=null;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))duoVa((x<0)===(document.documentElement.dir!=='rtl')?2:-2)});
 let tick=null;function clock(){const el=$c('cclock');if(el)el.textContent=new Intl.DateTimeFormat(A.LOC[L()],{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}
@@ -872,7 +902,7 @@ $c('cgrid').addEventListener('click',e=>{const b=e.target.closest('.cday');if(!b
 $c('cprev').onclick=()=>{const r=document.documentElement.dir==='rtl';m=Math.max(0,Math.min(59,m+(r?1:-1)));grid()};
 $c('cnext').onclick=()=>{const r=document.documentElement.dir==='rtl';m=Math.max(0,Math.min(59,m+(r?-1:1)));grid()};
 $c('cclose').onclick=hide;$c('cdlg').addEventListener('click',e=>{if(e.target.id==='cdlg')hide()});
-addEventListener('keydown',e=>{if(isOpen&&e.key==='Escape'){if(DU2.classList.contains('ed')){finNote();return}hide()}});
+addEventListener('keydown',e=>{if(isOpen&&e.key==='Escape'){if(DU2.classList.contains('ed')){finNote();return}if(DU2.classList.contains('cp')){copieFerme();return}hide()}});
 const btn=$c('calb');btn.onclick=show;
 function lbl(){btn.querySelector('span').textContent=u().b;btn.setAttribute('aria-label',u().b);if(isOpen){$c('cclose').textContent=u().close;dbt.textContent='📖 '+td().deux;grid();if(DU2.classList.contains('on'))duo()}}
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setTimeout(lbl,0));lbl();
@@ -3631,7 +3661,7 @@ html #cdlg#cdlg #duo :is(.dut,.dub,.dur) button:active,html #cdlg#cdlg #duo #dug
 html #cdlg#cdlg#cdlg #cduo{min-height:34px;height:34px;padding:0;--e:#a8720f;background:linear-gradient(#ffe588,#f2b92c)!important;border-color:#c9961c;color:#3b1c00}
 html #cdlg#cdlg #duo #dux{--e:#5f9c7d;background:linear-gradient(#e6f5e8,#c5e2cc);border-color:#7fb596}
 html #cdlg#cdlg #duo #duk{--e:#a8720f;background:linear-gradient(#ffe588,#f2b92c);border-color:#c9961c;color:#3b1c00}
-#duo .dub{display:flex;gap:10px;flex:none;padding:0 42px 5px}#duo .dub button{flex:1}
+#duo .dub{display:flex;gap:8px;flex:none;padding:0 8px 5px 40px}#duo .dub button{flex:1}
 #duo .duc{flex:1;min-height:0;overflow-y:auto;display:flex;gap:7px;padding:0 2px 5px}
 #duo .dum1{flex:1 1 0;min-width:0;min-height:max-content;display:flex;flex-direction:column;gap:2.5px}
 #duo h4{position:sticky;top:0;z-index:1;padding-bottom:1px;background:#f7efda;margin:0;text-align:center;font-size:16px;line-height:1.1;color:#123f35;flex:none}#duo h4 small{display:block;font-size:11px;font-weight:400;color:#7d5a14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3646,10 +3676,13 @@ html #cdlg#cdlg #duo #duk{--e:#a8720f;background:linear-gradient(#ffe588,#f2b92c
 #duo .dul.auj{--e:#4f9670;background:linear-gradient(#d3f0da,#a2d9b2)}
 #duo .dul.sel{outline:2px solid #1e6b55;outline-offset:-1px}
 #duo .dul:active{translate:0 2px;box-shadow:inset 0 1px 3px rgba(90,58,8,.35),0 .5px 0 var(--e)}#duo .dul:focus-visible{outline:2.5px solid #123f35}
-#duo .duv{display:none;position:absolute;inset:0;z-index:2;background:rgba(40,28,6,.45);padding:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 34px) 16px 0}#duo.ed .duv{display:block}
+#duo .duv{display:none;position:absolute;inset:0;z-index:2;background:rgba(40,28,6,.45);padding:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 34px) 16px 0}#duo.ed #duv,#duo.cp #ducp{display:block}
 #duo .duf{box-sizing:border-box;width:min(420px,100%);margin:0 auto;display:flex;flex-direction:column;gap:9px;padding:14px 14px 18px;border-radius:16px;background:linear-gradient(#fffaf0,#f5e9cb);box-shadow:0 6px 0 #a98647,0 14px 26px rgba(40,25,0,.45)}
 #duo .duf>b{font-size:18px;line-height:1.2;color:#123f35}#duo .duf>b::first-letter{text-transform:uppercase}#duo .duf>small{font-size:14px;color:#7d5a14;margin-top:-7px}
 html #cdlg#cdlg#cdlg #dua{box-sizing:border-box;width:100%;border:1px solid #cdbf9e;border-radius:10px;padding:9px 10px;font:18px/1.35 Spectral,Georgia,serif;color:#1d2b26;resize:none}html[dir=rtl] #cdlg#cdlg#cdlg #dua{font-family:Amiri,Spectral,serif}
+#ducp label{display:flex;align-items:center;gap:10px;font-size:16px;color:#123f35}#ducp label>span{flex:1}#ducp p{margin:0;font-size:16px;line-height:1.3;font-weight:700;color:#123f35;white-space:pre-line}#ducp label[hidden],#dcl:empty{display:none}#dcl{max-height:30vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:10px;background:#fff6cf;font-size:16px;line-height:1.25;color:#1d2b26}#dcl div{display:flex;gap:8px}#dcl b{flex:0 0 5.4em;color:#123f35}#dcl span{flex:1;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html #cdlg#cdlg#cdlg #ducp select{flex:1.4;min-width:0;min-height:40px;border:1px solid #cdbf9e;border-radius:10px;padding:4px 8px;background:#fffdf6;color:#1d2b26;font:600 16px Spectral,Georgia,serif}html[dir=rtl] #cdlg#cdlg#cdlg #ducp select{font-family:Amiri,Spectral,serif}
+#ducp .dur button{flex:1}html #cdlg#cdlg #duo #dcg{--e:#a8720f;background:linear-gradient(#ffe588,#f2b92c);border-color:#c9961c;color:#3b1c00}
 #duo .dur{display:flex;gap:10px}#duo .dur #due{flex:1}#duo .dur #duk{flex:2}
 @media(prefers-reduced-motion:reduce){#duo button{transition:none!important}}
 </style>
@@ -3900,11 +3933,12 @@ html body #qrdlg#qrdlg .lvv,html body #qrdlg#qrdlg .qtop #qver{position:relative
 .cx :is(.cm,.ct){flex:none;width:calc(764*var(--c));background:0 0/100% 100% no-repeat}
 .cx .cm{height:calc(909*var(--c));background-image:url(img/livre-couverture-medaillon.webp)}
 .cx .ct{height:calc(368*var(--c));background-image:url(img/livre-couverture-titres.webp)}
-.cb{display:flex;justify-content:center;gap:clamp(4px,2vw,8px);max-width:calc(100% - 170*var(--c))}@media(max-width:345px){html body .cv .crp{padding:2px 6px;font-size:10.5px}html body .cv .crp small{font-size:10px}}
-.cv .crp{all:unset;box-sizing:border-box;cursor:pointer;flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap;padding:3px 9px;border-radius:999px;border:1px solid #c9961c;background:radial-gradient(ellipse at 50% 30%,#fff3c4,#f3cf6e);color:#4a3105;font:700 clamp(11.5px,3.2vw,13.5px)/1.25 Spectral,Amiri,serif;position:relative}
+/* L'un sous l'autre : ils restent loin du cadre même si le téléphone agrandit les caractères */
+.cb{display:flex;flex-direction:column;align-items:stretch;gap:11px;max-width:calc(100% - 420*var(--c))}@media(max-width:345px){html body .cv .crp{padding:0 10px;font-size:10.5px}html body .cv .crp small{font-size:10px}}
+.cv .crp{all:unset;box-sizing:border-box;cursor:pointer;flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap;padding:1px 12px;border-radius:999px;border:1px solid #c9961c;background:radial-gradient(ellipse at 50% 30%,#fff3c4,#f3cf6e);color:#4a3105;font:700 clamp(11.5px,3.2vw,13.5px)/1.2 Spectral,Amiri,serif;position:relative}
 .cv .crp::after{content:"";position:absolute;inset:-6px -3px -8px}
 .cv .crp small{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:clamp(10.5px,2.8vw,12px);color:#6b4a0c}
-@container (min-aspect-ratio:62/100){.ck>i{display:none!important}.cx{inset:0;background:url(img/livre-couverture.webp) center/contain no-repeat}.cx .ct{visibility:hidden}.cx .cm{background:none}.cb{position:absolute;bottom:3%}}
+@container (min-aspect-ratio:62/100){.ck>i{display:none!important}.cx{inset:0;background:url(img/livre-couverture.webp) center/contain no-repeat}.cx .ct{visibility:hidden}.cx .cm{background:none}.cb{position:absolute;bottom:3%;flex-direction:row}}
 </style>
 <style id="prieres-fondu">
 /* Awqat Salat fondus dans l'arcade, comme le Coran */
