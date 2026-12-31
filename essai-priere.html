@@ -2187,7 +2187,8 @@ function draw(){$('dttl').textContent=u().t;cats();menu();const c=ALL.find(x=>x.
  $('dlist').querySelectorAll('.cnt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=c.l[i];const left=cnt[i]==null?d.n:cnt[i];if(left>0){cnt[i]=left-1;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}draw2(i)}})
  const sel=$('dcats').querySelector('.on');sel&&sel.scrollIntoView({inline:'center',block:'nearest'})}
 function draw2(i){const top=$('dlist').scrollTop;draw();$('dlist').scrollTop=top}
-const open=k=>{cnt={};if(typeof k==='string')cat=k;$('ddlg').classList.add('open');nv(false);draw();rem();$('dlist').scrollTop=0},close=()=>$('ddlg').classList.remove('open');
+// « Adhkar » ouvre d'abord la liste des moments ; un rappel ouvre directement le sien
+const open=k=>{cnt={};if(typeof k==='string')cat=k;$('ddlg').classList.add('open');nv(typeof k!=='string');draw();rem();$('dlist').scrollTop=0},close=()=>$('ddlg').classList.remove('open');
 $('dx').onclick=close;$('dgear').onclick=()=>nv(!$('ddlg').classList.contains('nv'));$('dbell').onclick=()=>{rem();$('drem').hidden=!$('drem').hidden;bell();$('drem').scrollIntoView({block:'nearest'})};
 // un appui sur le texte referme les boutons
 $('ddlg').addEventListener('pointerdown',e=>{if(!e.target.closest('#dmenu,#dgear'))nv(false)});
